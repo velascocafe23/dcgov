@@ -50,11 +50,11 @@ Detalles de obtención de datos en [`docs/reproducibilidad.md`](docs/reproducibi
 |---|---|
 | Entorno reproducible y CI | listo |
 | Ledger de verdad-terreno y métricas | listo |
-| Taxonomía formal | borrador (Chat 2) |
-| Arnés completo de inyección | 3 de 10 estrategias (Chat 3) |
-| Líneas base comparativas | pendiente (Chat 4) |
-| Especificación del contrato | pendiente (Chat 5) |
-| Compilador contrato → checks | pendiente (Chat 6) |
+| Taxonomía formal | borrador  |
+| Arnés completo de inyección | 3 de 10 estrategias  |
+| Líneas base comparativas | pendiente  |
+| Especificación del contrato | pendiente  |
+| Compilador contrato → checks | pendiente  |
 
 ## Licencia
 
