@@ -18,3 +18,4 @@ data/processed/*
 .databricks/
 .env
 .DS_Store
+data/

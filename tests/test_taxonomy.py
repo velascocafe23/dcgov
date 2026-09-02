@@ -84,13 +84,13 @@ def test_codigos_faltantes_no_cuentan_como_fallo(t: TipoFallo):
 
 
 def test_campo_ausente_devuelve_no_evaluable():
-    assert eevv.B8.evaluar({"N_HIJOSV": 5}) is None
-    assert eevv.B1.evaluar({"COD_DPTO": 5, "COD_MUNIC": 1}, {}) is None
+    assert eevv.B8.evaluar({"n_hijosv": 5}) is None
+    assert eevv.B1.evaluar({"cod_dpto": 5, "cod_munic": 1}, {}) is None
 
 
 def test_nulo_no_se_confunde_con_codigo_de_faltante():
-    assert eevv.A1.evaluar({"PESO_NAC": None}) is True
-    assert eevv.A1.evaluar({"PESO_NAC": 9}) is False
+    assert eevv.A1.evaluar({"peso_nac": None}) is True
+    assert eevv.A1.evaluar({"peso_nac": 9}) is False
 
 
 # --- Casos legitimos: falsos positivos por tipo ----------------------------
@@ -114,8 +114,8 @@ def test_par_de_gestacion_37_semanas_es_legitimo():
     Es la ambiguedad que un perfilador no puede inferir y que un ingeniero
     apurado clasifica mal.
     """
-    assert eevv.B3.evaluar({"T_GES": 3, "T_GES_AGRU_CIE": 4}) is False
-    assert eevv.B3.evaluar({"T_GES": 4, "T_GES_AGRU_CIE": 3}) is True
+    assert eevv.B3.evaluar({"t_ges": 3, "t_ges_agru_cie": 4}) is False
+    assert eevv.B3.evaluar({"t_ges": 4, "t_ges_agru_cie": 3}) is True
 
 
 # --- La prediccion falsable del marco -------------------------------------
@@ -184,7 +184,11 @@ def test_la_compuerta_bloquea_el_congelamiento_sin_procedencia():
     candidato = dataclasses.replace(REG, version="1.0.0")
     errores = verificar_registro(candidato)
     assert any("procedencia documental" in e for e in errores)
-    assert any("variables recorridas" in e for e in errores)
+    pendientes = REG.pendientes_de_fuente()
+    assert set(pendientes) == {
+        "B4_peso_vs_gestacion", "B5_controles_vs_gestacion",
+        "B7_paridad_vs_edad", "B10_apgar_caida_implausible",
+    }, "los pendientes son exactamente los que el DDI no fundamenta"
 
 
 def test_huella_estable_y_sensible():

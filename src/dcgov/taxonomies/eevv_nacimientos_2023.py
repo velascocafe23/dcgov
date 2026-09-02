@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from dcgov.taxonomy import (
+    Fuente,
     Alcance,
     CasoLegitimo,
     Celda,
@@ -31,16 +32,29 @@ from dcgov.taxonomy import (
 VERSION = "1.0.0rc1"
 
 CODIGOS_FALTANTES: Dict[str, set] = {
-    "PESO_NAC": {9}, "TALLA_NAC": {9},
-    "T_GES": {6, 9}, "T_GES_AGRU_CIE": {6, 9},
-    "EDAD_MADRE": {99}, "NIV_EDUM": {99}, "ULTCURMAD": {99},
-    "N_HIJOSV": {99}, "N_EMB": {99},
-    "APGAR1": {99}, "APGAR2": {99}, "NUMCONSUL": {99},
-    "ATEN_PAR": {9}, "SIT_PARTO": {9}, "AREANAC": {9},
-    "TIPO_PARTO": {4, 9}, "MUL_PARTO": {9},
-    "SEG_SOCIAL": {9}, "IDCLASADMI": {9},
-    "EDAD_PADRE": {999},
+    # DDI COL-DANE-EEVV-2023. "Ignorado" y "Sin informacion" son categorias
+    # documentadas y distintas entre si; ninguna es un fallo.
+    "peso_nac": {9}, "talla_nac": {9},
+    "t_ges": {6, 9}, "t_ges_agru_cie": {6, 9},
+    "edad_madre": {99}, "niv_edum": {99}, "ultcurmad": {99},
+    "n_hijosv": {99}, "n_emb": {99},
+    "apgar1": {99}, "apgar2": {99}, "numconsul": {99},
+    "aten_par": {9}, "sit_parto": {9}, "areanac": {9},
+    "tipo_parto": {4, 9}, "mul_parto": {9},
+    "seg_social": {9}, "idclasadmi": {9},
+    "edad_padre": {999},
+    # sexo NO declara codigo de faltante: su dominio es {1, 2, 3} y nada mas.
 }
+
+FUENTE_DDI = dict(
+    documento="DDI COL-DANE-EEVV-2023, codeBook v1.2.2 (fichero F35, nac2023)",
+    version="metadato 2025-09-12; ficha modificada 2025-09-16",
+    fecha_consulta="2026-09-02",
+)
+
+
+def _f(localizador: str, cita: str = "") -> Fuente:
+    return Fuente(localizador=localizador, cita=cita, **FUENTE_DDI)
 
 DOMINIO_SEXO = {1, 2, 3}
 
@@ -54,6 +68,7 @@ PARES_GES_VALIDOS = {(1, 1), (2, 2), (3, 3), (3, 4), (4, 4), (5, 5)}
 # que la revision del codebook sea una edicion de constantes y no de predicados.
 UMBRAL_CONSULTAS_PRETERMINO_EXTREMO = 18
 UMBRAL_PARIDAD_EDAD_TEMPRANA = 6
+MAX_CONSULTAS_DOCUMENTADO = 25  # DDI: numconsul admite 00-25 y 99
 UMBRAL_APGAR1_NORMAL = 8
 UMBRAL_APGAR2_CRITICO = 2
 NIVELES_POSGRADO = {11, 12}
@@ -88,6 +103,7 @@ def _todos(fila, *campos) -> Optional[Tuple]:
 
 A1 = TipoFallo(
     id="A1_nulo_campo_obligatorio",
+    fuente=_f('var V1786 peso_nac, catgry 1-9', 'codigo 9 = "Sin informacion"'),
     nombre="Nulo en campo obligatorio",
     definicion=(
         "El campo declarado obligatorio en el contrato aparece ausente o nulo. "
@@ -97,26 +113,27 @@ A1 = TipoFallo(
     procedencia=Procedencia.DISTRIBUCION,
     alcance=Alcance.UNIVARIADO,
     dimensiones=(Dimension.COMPLETITUD,),
-    campos=("PESO_NAC",),
-    predicado_fila=lambda f, ctx: "PESO_NAC" in f and f["PESO_NAC"] is None,
-    ejemplo={"PESO_NAC": None},
-    contraejemplos=({"PESO_NAC": 9}, {"PESO_NAC": 5}),
+    campos=("peso_nac",),
+    predicado_fila=lambda f, ctx: "peso_nac" in f and f["peso_nac"] is None,
+    ejemplo={"peso_nac": None},
+    contraejemplos=({"peso_nac": 9}, {"peso_nac": 5}),
     nota="El contraejemplo PESO_NAC=9 es la distincion que mas errores de medicion produce.",
 )
 
 A2 = TipoFallo(
     id="A2_valor_fuera_de_dominio",
+    fuente=_f('var V1785 sexo, catgry 1-3', '1 Masculino, 2 Femenino, 3 Indeterminado'),
     nombre="Valor fuera del dominio observado",
     definicion="El valor no pertenece al conjunto de categorias admitidas para el campo.",
     procedencia=Procedencia.DISTRIBUCION,
     alcance=Alcance.UNIVARIADO,
     dimensiones=(Dimension.VALIDEZ,),
-    campos=("SEXO",),
+    campos=("sexo",),
     predicado_fila=lambda f, ctx: (
-        None if _v(f, "SEXO") is None else _v(f, "SEXO") not in DOMINIO_SEXO
+        None if _v(f, "sexo") is None else _v(f, "sexo") not in DOMINIO_SEXO
     ),
-    ejemplo={"SEXO": 7},
-    contraejemplos=({"SEXO": 1}, {"SEXO": 3}),
+    ejemplo={"sexo": 7},
+    contraejemplos=({"sexo": 1}, {"sexo": 3}),
     nota=(
         "Granularidad pendiente de decision: el dominio observado y el dominio "
         "declarado en el codebook coinciden solo si la ventana de referencia "
@@ -129,15 +146,16 @@ A2 = TipoFallo(
 
 A3 = TipoFallo(
     id="A3_tipo_incorrecto",
+    fuente=_f('var V1801 edad_madre, varFormat discrete', ''),
     nombre="Tipo de dato incorrecto",
     definicion="El valor no admite la conversion al tipo declarado para el campo.",
     procedencia=Procedencia.DISTRIBUCION,
     alcance=Alcance.UNIVARIADO,
     dimensiones=(Dimension.VALIDEZ,),
-    campos=("EDAD_MADRE",),
-    predicado_fila=lambda f, ctx: _es_no_entero(f.get("EDAD_MADRE")),
-    ejemplo={"EDAD_MADRE": "N/D"},
-    contraejemplos=({"EDAD_MADRE": 3}, {"EDAD_MADRE": 99}),
+    campos=("edad_madre",),
+    predicado_fila=lambda f, ctx: _es_no_entero(f.get("edad_madre")),
+    ejemplo={"edad_madre": "N/D"},
+    contraejemplos=({"edad_madre": 3}, {"edad_madre": 99}),
 )
 
 
@@ -155,7 +173,7 @@ def _duplicados_exactos(filas: Sequence, ctx) -> List[int]:
     vistos: Dict[Tuple, int] = {}
     repetidas: List[int] = []
     for i, f in enumerate(filas):
-        clave = tuple(sorted((k, str(v)) for k, v in f.items() if k != "ID_FILA"))
+        clave = tuple(sorted((k, str(v)) for k, v in f.items() if k != "id_fila"))
         if clave in vistos:
             repetidas.append(i)
         else:
@@ -165,6 +183,7 @@ def _duplicados_exactos(filas: Sequence, ctx) -> List[int]:
 
 A4 = TipoFallo(
     id="A4_duplicado_exacto",
+    fuente=_f('fileDscr F35 nac2023, 39 variables, 515.549 registros', ''),
     nombre="Registro duplicado exacto",
     definicion="Dos o mas filas coinciden en todos los campos sustantivos.",
     procedencia=Procedencia.DISTRIBUCION,
@@ -172,8 +191,8 @@ A4 = TipoFallo(
     dimensiones=(Dimension.UNICIDAD,),
     campos=("*",),
     predicado_tabla=_duplicados_exactos,
-    ejemplo={"_filas": [{"SEXO": 1, "PESO_NAC": 5}, {"SEXO": 1, "PESO_NAC": 5}]},
-    contraejemplos=({"_filas": [{"SEXO": 1, "PESO_NAC": 5}, {"SEXO": 2, "PESO_NAC": 5}]},),
+    ejemplo={"_filas": [{"sexo": 1, "peso_nac": 5}, {"sexo": 1, "peso_nac": 5}]},
+    contraejemplos=({"_filas": [{"sexo": 1, "peso_nac": 5}, {"sexo": 2, "peso_nac": 5}]},),
 )
 
 # --------------------------------------------------------------------------
@@ -185,12 +204,13 @@ def _b1(f, ctx) -> Optional[bool]:
     catalogo = ctx.get("divipola")
     if catalogo is None:
         return None
-    par = _todos(f, "COD_DPTO", "COD_MUNIC")
+    par = _todos(f, "cod_dpto", "cod_munic")
     return None if par is None else par not in catalogo
 
 
 B1 = TipoFallo(
     id="B1_divipola_par_inexistente",
+    fuente=_f('var V1780 cod_dpto y V1781 cod_munic', 'codigo segun la Division Politico-Administrativa del DANE'),
     nombre="Par departamento-municipio inexistente",
     definicion=(
         "La combinacion de codigo de departamento y codigo de municipio no "
@@ -200,11 +220,11 @@ B1 = TipoFallo(
     procedencia=Procedencia.CATALOGO_EXTERNO,
     alcance=Alcance.REFERENCIAL,
     dimensiones=(Dimension.VALIDEZ, Dimension.CONSISTENCIA),
-    campos=("COD_DPTO", "COD_MUNIC"),
+    campos=("cod_dpto", "cod_munic"),
     predicado_fila=_b1,
     requiere_contexto=("divipola",),
-    ejemplo={"COD_DPTO": 8, "COD_MUNIC": 1},
-    contraejemplos=({"COD_DPTO": 5, "COD_MUNIC": 1},),
+    ejemplo={"cod_dpto": 8, "cod_munic": 1},
+    contraejemplos=({"cod_dpto": 5, "cod_munic": 1},),
     nota=(
         "En el spike el catalogo se aproximo con los pares observados en el "
         "universo 2023. Para la tesis debe reemplazarse por DIVIPOLA oficial y "
@@ -215,7 +235,7 @@ B1 = TipoFallo(
 
 
 def _b2(f, ctx) -> Optional[bool]:
-    par = _todos(f, "SEG_SOCIAL", "IDCLASADMI")
+    par = _todos(f, "seg_social", "idclasadmi")
     if par is None:
         return None
     regimen, admin = par
@@ -224,6 +244,7 @@ def _b2(f, ctx) -> Optional[bool]:
 
 B2 = TipoFallo(
     id="B2_regimen_vs_administradora",
+    fuente=_f('var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5', '1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado'),
     nombre="Regimen declarado incompatible con la administradora",
     definicion=(
         "El regimen de afiliacion declarado y la clase de administradora "
@@ -232,20 +253,21 @@ B2 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.CONSISTENCIA,),
-    campos=("SEG_SOCIAL", "IDCLASADMI"),
+    campos=("seg_social", "idclasadmi"),
     predicado_fila=_b2,
-    ejemplo={"SEG_SOCIAL": 1, "IDCLASADMI": 2},
-    contraejemplos=({"SEG_SOCIAL": 1, "IDCLASADMI": 1}, {"SEG_SOCIAL": 2, "IDCLASADMI": 2}),
+    ejemplo={"seg_social": 1, "idclasadmi": 2},
+    contraejemplos=({"seg_social": 1, "idclasadmi": 1}, {"seg_social": 2, "idclasadmi": 2}),
 )
 
 
 def _b3(f, ctx) -> Optional[bool]:
-    par = _todos(f, "T_GES", "T_GES_AGRU_CIE")
+    par = _todos(f, "t_ges", "t_ges_agru_cie")
     return None if par is None else par not in PARES_GES_VALIDOS
 
 
 B3 = TipoFallo(
     id="B3_ges_doble_codificacion",
+    fuente=_f('var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5', 't_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41'),
     nombre="Doble codificacion de gestacion inconsistente",
     definicion=(
         "Las dos codificaciones del mismo hecho, tiempo de gestacion, se "
@@ -256,16 +278,16 @@ B3 = TipoFallo(
     procedencia=Procedencia.DEFINICIONES_CRUZADAS,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD),
-    campos=("T_GES", "T_GES_AGRU_CIE"),
+    campos=("t_ges", "t_ges_agru_cie"),
     predicado_fila=_b3,
-    ejemplo={"T_GES": 3, "T_GES_AGRU_CIE": 1},
-    contraejemplos=({"T_GES": 3, "T_GES_AGRU_CIE": 4}, {"T_GES": 4, "T_GES_AGRU_CIE": 4}),
+    ejemplo={"t_ges": 3, "t_ges_agru_cie": 1},
+    contraejemplos=({"t_ges": 3, "t_ges_agru_cie": 4}, {"t_ges": 4, "t_ges_agru_cie": 4}),
     nota="Tipo testigo de P3: exige leer dos definiciones distintas y advertir que designan el mismo hecho.",
 )
 
 
 def _b4(f, ctx) -> Optional[bool]:
-    par = _todos(f, "T_GES", "PESO_NAC")
+    par = _todos(f, "t_ges", "peso_nac")
     if par is None:
         return None
     ges, peso = par
@@ -282,16 +304,16 @@ B4 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.EXACTITUD, Dimension.CONSISTENCIA),
-    campos=("T_GES", "PESO_NAC"),
+    campos=("t_ges", "peso_nac"),
     predicado_fila=_b4,
-    ejemplo={"T_GES": 1, "PESO_NAC": 8},
-    contraejemplos=({"T_GES": 5, "PESO_NAC": 8}, {"T_GES": 1, "PESO_NAC": 1}),
+    ejemplo={"t_ges": 1, "peso_nac": 8},
+    contraejemplos=({"t_ges": 5, "peso_nac": 8}, {"t_ges": 1, "peso_nac": 1}),
     nota="FUNDAMENTACION PENDIENTE: el codebook define los codigos, no la incompatibilidad.",
 )
 
 
 def _b5(f, ctx) -> Optional[bool]:
-    par = _todos(f, "T_GES", "NUMCONSUL")
+    par = _todos(f, "t_ges", "numconsul")
     if par is None:
         return None
     ges, consultas = par
@@ -308,16 +330,16 @@ B5 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.EXACTITUD,),
-    campos=("T_GES", "NUMCONSUL"),
+    campos=("t_ges", "numconsul"),
     predicado_fila=_b5,
-    ejemplo={"T_GES": 1, "NUMCONSUL": 20},
-    contraejemplos=({"T_GES": 4, "NUMCONSUL": 20}, {"T_GES": 1, "NUMCONSUL": 3}),
+    ejemplo={"t_ges": 1, "numconsul": 20},
+    contraejemplos=({"t_ges": 4, "numconsul": 20}, {"t_ges": 1, "numconsul": 3}),
     nota="FUNDAMENTACION PENDIENTE: el umbral es un parametro sin respaldo documental todavia.",
 )
 
 
 def _b6(f, ctx) -> Optional[bool]:
-    vals = _todos(f, "TIPO_PARTO", "ATEN_PAR", "SIT_PARTO")
+    vals = _todos(f, "tipo_parto", "aten_par", "sit_parto")
     if vals is None:
         return None
     tipo, aten, sitio = vals
@@ -326,6 +348,7 @@ def _b6(f, ctx) -> Optional[bool]:
 
 B6 = TipoFallo(
     id="B6_cesarea_partera_domicilio",
+    fuente=_f('var V1794 tipo_parto; V1790 aten_par; V1783 sit_parto', '2 Cesarea, 5 Partera, 2 Domicilio'),
     nombre="Cesarea atendida por partera en domicilio",
     definicion=(
         "Se declara un procedimiento quirurgico junto a un tipo de atendiente y "
@@ -334,18 +357,18 @@ B6 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.CONSISTENCIA,),
-    campos=("TIPO_PARTO", "ATEN_PAR", "SIT_PARTO"),
+    campos=("tipo_parto", "aten_par", "sit_parto"),
     predicado_fila=_b6,
-    ejemplo={"TIPO_PARTO": 2, "ATEN_PAR": 5, "SIT_PARTO": 2},
+    ejemplo={"tipo_parto": 2, "aten_par": 5, "sit_parto": 2},
     contraejemplos=(
-        {"TIPO_PARTO": 1, "ATEN_PAR": 5, "SIT_PARTO": 2},
-        {"TIPO_PARTO": 2, "ATEN_PAR": 1, "SIT_PARTO": 1},
+        {"tipo_parto": 1, "aten_par": 5, "sit_parto": 2},
+        {"tipo_parto": 2, "aten_par": 1, "sit_parto": 1},
     ),
 )
 
 
 def _b7(f, ctx) -> Optional[bool]:
-    par = _todos(f, "EDAD_MADRE", "N_HIJOSV")
+    par = _todos(f, "edad_madre", "n_hijosv")
     if par is None:
         return None
     edad, hijos = par
@@ -362,16 +385,16 @@ B7 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.EXACTITUD,),
-    campos=("EDAD_MADRE", "N_HIJOSV"),
+    campos=("edad_madre", "n_hijosv"),
     predicado_fila=_b7,
-    ejemplo={"EDAD_MADRE": 1, "N_HIJOSV": 8},
-    contraejemplos=({"EDAD_MADRE": 9, "N_HIJOSV": 12}, {"EDAD_MADRE": 1, "N_HIJOSV": 1}),
+    ejemplo={"edad_madre": 1, "n_hijosv": 8},
+    contraejemplos=({"edad_madre": 9, "n_hijosv": 12}, {"edad_madre": 1, "n_hijosv": 1}),
     nota="FUNDAMENTACION PENDIENTE: el umbral depende de la amplitud del grupo etario del instrumento.",
 )
 
 
 def _b8(f, ctx) -> Optional[bool]:
-    par = _todos(f, "N_HIJOSV", "N_EMB")
+    par = _todos(f, "n_hijosv", "n_emb")
     if par is None:
         return None
     hijos, embarazos = par
@@ -380,6 +403,7 @@ def _b8(f, ctx) -> Optional[bool]:
 
 B8 = TipoFallo(
     id="B8_hijos_vs_embarazos",
+    fuente=_f('var V1809 n_hijosv; var V1811 n_emb', 'hijos nacidos vivos incluido el presente frente a embarazos incluido el presente'),
     nombre="Hijos nacidos vivos superan el numero de embarazos",
     definicion=(
         "El conteo de hijos nacidos vivos excede el de embarazos, relacion "
@@ -388,16 +412,16 @@ B8 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.CONSISTENCIA,),
-    campos=("N_HIJOSV", "N_EMB"),
+    campos=("n_hijosv", "n_emb"),
     predicado_fila=_b8,
-    ejemplo={"N_HIJOSV": 5, "N_EMB": 2},
-    contraejemplos=({"N_HIJOSV": 2, "N_EMB": 5}, {"N_HIJOSV": 3, "N_EMB": 3}),
+    ejemplo={"n_hijosv": 5, "n_emb": 2},
+    contraejemplos=({"n_hijosv": 2, "n_emb": 5}, {"n_hijosv": 3, "n_emb": 3}),
     nota="Caso minimo de P1: la regla se deriva de la definicion, sin conocimiento clinico.",
 )
 
 
 def _b9(f, ctx) -> Optional[bool]:
-    par = _todos(f, "EDAD_MADRE", "NIV_EDUM")
+    par = _todos(f, "edad_madre", "niv_edum")
     if par is None:
         return None
     edad, nivel = par
@@ -406,6 +430,7 @@ def _b9(f, ctx) -> Optional[bool]:
 
 B9 = TipoFallo(
     id="B9_educacion_vs_edad",
+    fuente=_f('var V1803 niv_edum catgry 01-13; var V1801 edad_madre catgry 1-9', '11 Maestria, 12 Doctorado; 1 = De 10-14 Anos'),
     nombre="Nivel educativo incompatible con el grupo de edad",
     definicion=(
         "El nivel educativo alcanzado requiere una cantidad de anos de estudio "
@@ -414,15 +439,15 @@ B9 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.EXACTITUD,),
-    campos=("EDAD_MADRE", "NIV_EDUM"),
+    campos=("edad_madre", "niv_edum"),
     predicado_fila=_b9,
-    ejemplo={"EDAD_MADRE": 1, "NIV_EDUM": 12},
-    contraejemplos=({"EDAD_MADRE": 6, "NIV_EDUM": 12}, {"EDAD_MADRE": 1, "NIV_EDUM": 3}),
+    ejemplo={"edad_madre": 1, "niv_edum": 12},
+    contraejemplos=({"edad_madre": 6, "niv_edum": 12}, {"edad_madre": 1, "niv_edum": 3}),
 )
 
 
 def _b10(f, ctx) -> Optional[bool]:
-    par = _todos(f, "APGAR1", "APGAR2")
+    par = _todos(f, "apgar1", "apgar2")
     if par is None:
         return None
     a1, a2 = par
@@ -440,10 +465,10 @@ B10 = TipoFallo(
     procedencia=Procedencia.DEFINICION_VARIABLE,
     alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.EXACTITUD,),
-    campos=("APGAR1", "APGAR2"),
+    campos=("apgar1", "apgar2"),
     predicado_fila=_b10,
-    ejemplo={"APGAR1": 9, "APGAR2": 1},
-    contraejemplos=({"APGAR1": 3, "APGAR2": 9}, {"APGAR1": 9, "APGAR2": 10}),
+    ejemplo={"apgar1": 9, "apgar2": 1},
+    contraejemplos=({"apgar1": 3, "apgar2": 9}, {"apgar1": 9, "apgar2": 10}),
     nota="FUNDAMENTACION PENDIENTE: la direccionalidad esperada es conocimiento clinico, no del codebook.",
 )
 
@@ -458,14 +483,14 @@ CASOS_LEGITIMOS: Tuple[CasoLegitimo, ...] = (
         id="C1_madre_mayor_primeriza",
         nombre="Madre en grupo etario alto con un solo hijo",
         descripcion="Primer parto en edad avanzada. Raro, plenamente valido.",
-        ejemplo={"EDAD_MADRE": 9, "N_HIJOSV": 1, "N_EMB": 1, "NIV_EDUM": 12},
+        ejemplo={"edad_madre": 9, "n_hijosv": 1, "n_emb": 1, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B7_paridad_vs_edad", "B8_hijos_vs_embarazos", "B9_educacion_vs_edad"),
     ),
     CasoLegitimo(
         id="C2_macrosomia_postermino",
         nombre="Macrosomia en gestacion postermino",
         descripcion="Peso en la categoria superior con gestacion de 42 semanas o mas.",
-        ejemplo={"PESO_NAC": 8, "T_GES": 5, "T_GES_AGRU_CIE": 5},
+        ejemplo={"peso_nac": 8, "t_ges": 5, "t_ges_agru_cie": 5},
         tipos_que_no_debe_disparar=("B4_peso_vs_gestacion", "B3_ges_doble_codificacion"),
     ),
     CasoLegitimo(
@@ -475,14 +500,14 @@ CASOS_LEGITIMOS: Tuple[CasoLegitimo, ...] = (
             "Configuracion frecuente en zonas rurales dispersas. Es el caso que "
             "el perfilador marco masivamente como defectuoso en el spike."
         ),
-        ejemplo={"TIPO_PARTO": 1, "ATEN_PAR": 5, "SIT_PARTO": 2, "AREANAC": 3},
+        ejemplo={"tipo_parto": 1, "aten_par": 5, "sit_parto": 2, "areanac": 3},
         tipos_que_no_debe_disparar=("B6_cesarea_partera_domicilio",),
     ),
     CasoLegitimo(
         id="C4_prematuro_extremo",
         nombre="Prematuro extremo de bajo peso",
         descripcion="Gestacion menor a 22 semanas con peso en la categoria inferior.",
-        ejemplo={"T_GES": 1, "T_GES_AGRU_CIE": 1, "PESO_NAC": 1, "NUMCONSUL": 2},
+        ejemplo={"t_ges": 1, "t_ges_agru_cie": 1, "peso_nac": 1, "numconsul": 2},
         tipos_que_no_debe_disparar=(
             "B4_peso_vs_gestacion",
             "B5_controles_vs_gestacion",
@@ -493,14 +518,14 @@ CASOS_LEGITIMOS: Tuple[CasoLegitimo, ...] = (
         id="C5_alta_paridad_edad_alta",
         nombre="Alta paridad en grupo etario alto",
         descripcion="Doce hijos nacidos vivos sobre catorce embarazos.",
-        ejemplo={"EDAD_MADRE": 8, "N_HIJOSV": 12, "N_EMB": 14},
+        ejemplo={"edad_madre": 8, "n_hijosv": 12, "n_emb": 14},
         tipos_que_no_debe_disparar=("B7_paridad_vs_edad", "B8_hijos_vs_embarazos"),
     ),
     CasoLegitimo(
         id="C6_posgrado_edad_alta",
         nombre="Nivel de posgrado en grupo etario alto",
         descripcion="Doctorado declarado por madre en grupo etario compatible.",
-        ejemplo={"EDAD_MADRE": 7, "NIV_EDUM": 12},
+        ejemplo={"edad_madre": 7, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B9_educacion_vs_edad",),
     ),
 )
@@ -607,14 +632,23 @@ CIERRE = {
     ),
 }
 
+# Manifiesto de saturacion documental. Se recorrieron en el DDI las variables
+# que intervienen en algun tipo. Las 21 restantes del fichero F35 quedan
+# pendientes: la saturacion no esta completa y por eso la version sigue en rc.
+VARIABLES_REVISADAS = (
+    "cod_dpto", "cod_munic", "sit_parto", "sexo", "peso_nac", "aten_par",
+    "t_ges", "t_ges_agru_cie", "numconsul", "tipo_parto", "apgar1", "apgar2",
+    "edad_madre", "niv_edum", "n_hijosv", "n_emb", "seg_social", "idclasadmi",
+)
+
 REGISTRO = Registro(
     dominio="DANE EEVV Nacimientos 2023",
     version=VERSION,
     tipos=TIPOS,
     casos_legitimos=CASOS_LEGITIMOS,
     cierre=CIERRE,
-    variables_revisadas=(),  # pendiente: manifiesto de recorrido del codebook
-    fuentes_recorridas=(),
+    variables_revisadas=VARIABLES_REVISADAS,
+    fuentes_recorridas=(_f("fichero F35, 39 variables"),),
     notas="Migracion de los tipos del spike al marco facetado. Procedencia documental pendiente.",
 )
 
