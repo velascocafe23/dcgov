@@ -26,7 +26,8 @@ make demo        # el arnés de medición en 20 segundos, sin descargar datos
 ```
 src/dcgov/
   seeds.py          Control central de aleatoriedad. Nada usa azar por fuera de aquí.
-  taxonomy.py       Taxonomía operativa de fallos semánticos.
+  taxonomy.py       Marco de la taxonomía: facetas, formas, instancias y cierre.
+  taxonomies/       Registros por dominio. El primero es EEVV Nacimientos 2023.
   injection/        Motor de inyección y ledger de verdad-terreno.
   evaluation/       Métricas comunes a todas las líneas base.
 experiments/
@@ -34,6 +35,7 @@ experiments/
   spike_dane/       Experimento sobre EEVV Nacimientos 2023.
 docs/
   adr/              Registros de decisión arquitectónica.
+  fuentes/          Documentación instrumental de las fuentes (DDI, diccionarios).
   reproducibilidad.md
   ROADMAP.md        Plan de trabajo por entregable.
 ```
@@ -50,11 +52,32 @@ Detalles de obtención de datos en [`docs/reproducibilidad.md`](docs/reproducibi
 |---|---|
 | Entorno reproducible y CI | listo |
 | Ledger de verdad-terreno y métricas | listo |
-| Taxonomía formal | borrador  |
-| Arnés completo de inyección | 3 de 10 estrategias  |
-| Líneas base comparativas | pendiente  |
-| Especificación del contrato | pendiente  |
-| Compilador contrato → checks | pendiente  |
+| Taxonomía formal | v1.0rc1 · 11 formas, 14 instancias, 10/14 con procedencia |
+| Arnés completo de inyección | 3 de 10 estrategias (Chat 3) |
+| Líneas base comparativas | pendiente (Chat 4) |
+| Especificación del contrato | pendiente (Chat 5) |
+| Compilador contrato → checks | pendiente (Chat 6) |
+
+## Taxonomía
+
+Los fallos se clasifican por **procedencia de la expectativa**, esto es, por el
+artefacto del que debe extraerse la regla para poder enunciarla: la distribución
+observada, la definición instrumental de la variable, un catálogo de autoridad
+externa, o la confrontación de dos definiciones del mismo hecho. De ahí se sigue
+una predicción falsable: un mecanismo que induce reglas de los datos observados
+solo alcanza el primer nivel, por principio y no por implementación.
+
+La clasificación distingue dos niveles. Una **forma** es la relación que se
+vulnera, con criterio explícito de pertenencia, independiente de las columnas.
+Una **instancia** es la regla concreta y es la unidad que el ledger mide. Así, la
+granularidad deja de ser un artefacto del orden en que el autor concibió las
+reglas.
+
+No se afirma cobertura del espacio de fallos posibles. Se afirma cierre sobre el
+plano procedencia × alcance, con las veinte celdas declaradas una a una, y
+saturación relativa a una fuente documental declarada. `verificar_registro` lo
+comprueba en CI: una versión sin sufijo `rc` no pasa si alguna instancia carece
+de procedencia.
 
 ## Licencia
 

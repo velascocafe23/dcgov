@@ -19,3 +19,5 @@ data/processed/*
 .env
 .DS_Store
 data/
+!data/README.md
+!data/raw/CHECKSUMS.txt
