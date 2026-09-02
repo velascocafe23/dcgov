@@ -1,0 +1,36 @@
+# Databricks Asset Bundle: despliegue declarativo y versionado del artefacto.
+# El objetivo es que el experimento en Databricks se despliegue con
+# `databricks bundle deploy -t dev`, no con notebooks copiados a mano.
+
+bundle:
+  name: dcgov
+
+variables:
+  catalog:
+    description: Catalogo de Unity Catalog para los artefactos del experimento
+    default: sva_dev
+  schema:
+    default: dcgov
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-REEMPLAZAR.azuredatabricks.net
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-REEMPLAZAR.azuredatabricks.net
+
+resources:
+  jobs:
+    baseline_dqx:
+      name: "[dcgov] Linea base DQX sobre corpus con verdad-terreno"
+      tasks:
+        - task_key: perfilar_y_evaluar
+          notebook_task:
+            notebook_path: ./notebooks/baseline_dqx.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}

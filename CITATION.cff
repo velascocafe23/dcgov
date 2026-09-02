@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "dcgov: capa de gobernanza de contratos de datos con observabilidad activa para pipelines Bronze-Silver"
+message: "Si usa este software, por favor cítelo como se indica."
+type: software
+authors:
+  - given-names: Sebastián
+    family-names: Velasco Ardila
+    email: sebastian.velasco@upb.edu.co
+    affiliation: Universidad Pontificia Bolivariana
+version: 0.1.0
+date-released: "2026-09-02"
+license: Apache-2.0
+keywords:
+  - data contracts
+  - data quality
+  - lakehouse
+  - shift-left governance
+  - ODCS

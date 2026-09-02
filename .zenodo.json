@@ -1,0 +1,13 @@
+{
+  "title": "dcgov: capa de gobernanza de contratos de datos con observabilidad activa para pipelines Bronze-Silver",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Velasco Ardila, Sebastián",
+      "affiliation": "Universidad Pontificia Bolivariana"
+    }
+  ],
+  "keywords": ["data contracts", "data quality", "lakehouse", "ODCS", "shift-left"],
+  "language": "spa"
+}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcgov"
+version = "0.1.0"
+description = "Capa de gobernanza de contratos de datos con observabilidad activa para pipelines Bronze-Silver"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sebastian Velasco Ardila", email = "sebastian.velasco@upb.edu.co" }]
+keywords = ["data contracts", "data quality", "lakehouse", "odcs", "shift-left"]
+
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.21",
+    "pyarrow>=10",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dane = ["pyreadstat<1.3"]
+databricks = ["databricks-sdk>=0.30", "databricks-labs-dqx>=0.9"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]
+
+[project.scripts]
+dcgov = "dcgov.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=dcgov --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
