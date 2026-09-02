@@ -18,6 +18,8 @@ data/processed/*
 .databricks/
 .env
 .DS_Store
-data/
+# Datos: se ignora el contenido, no la documentacion de procedencia
+data/*
 !data/README.md
+data/raw/*
 !data/raw/CHECKSUMS.txt
