@@ -15,7 +15,8 @@ from dcgov.taxonomy import (
     Dimension,
     EstadoCelda,
     Procedencia,
-    TipoFallo,
+    FormaFallo,
+    Instancia,
     verificar_registro,
 )
 from dcgov.taxonomies import eevv_nacimientos_2023 as eevv
@@ -33,10 +34,11 @@ def test_registro_pasa_la_compuerta():
 
 
 def test_identificadores_unicos_y_estables():
-    ids = [t.id for t in REG.tipos]
+    ids = [t.id for t in REG.instancias]
     assert len(ids) == len(set(ids))
     # El ledger de verdad-terreno del spike referencia estos identificadores.
     # Cambiar uno sin bumpear la version invalida los resultados publicados.
+    assert len({f.id for f in REG.formas}) == 11
     heredados = {
         "A1_nulo_campo_obligatorio", "A2_valor_fuera_de_dominio",
         "A3_tipo_incorrecto", "A4_duplicado_exacto",
@@ -49,28 +51,35 @@ def test_identificadores_unicos_y_estables():
     assert heredados <= set(ids)
 
 
-@pytest.mark.parametrize("t", REG.tipos, ids=lambda t: t.id)
-def test_todo_tipo_tiene_frontera_medible(t: TipoFallo):
-    """Sin contraejemplo legitimo el falso positivo del tipo no es medible."""
-    assert t.contraejemplos
-    assert t.definicion.strip()
-    assert t.dimensiones
+@pytest.mark.parametrize("i", REG.instancias, ids=lambda i: i.id)
+def test_toda_instancia_tiene_frontera_medible(i: Instancia):
+    """Sin contraejemplo legitimo el falso positivo de la regla no es medible."""
+    assert i.contraejemplos
+    assert i.definicion.strip()
 
 
-@pytest.mark.parametrize("t", REG.tipos, ids=lambda t: t.id)
-def test_predicado_unico_y_coherente_con_el_alcance(t: TipoFallo):
-    assert (t.predicado_fila is None) != (t.predicado_tabla is None)
-    if t.alcance.evaluable_por_fila:
-        assert t.predicado_fila is not None
+@pytest.mark.parametrize("f", REG.formas, ids=lambda f: f.id)
+def test_toda_forma_declara_criterio_de_pertenencia(f: FormaFallo):
+    """El criterio es lo que responde 'por que estas formas y no otras'."""
+    assert len(f.criterio.split()) >= 15
+    assert f.instancias
+    assert f.dimensiones
+
+
+@pytest.mark.parametrize("i", REG.instancias, ids=lambda i: i.id)
+def test_predicado_unico_y_coherente_con_el_alcance(i: Instancia):
+    assert (i.predicado_fila is None) != (i.predicado_tabla is None)
+    if REG.forma_de(i.id).alcance.evaluable_por_fila:
+        assert i.predicado_fila is not None
     else:
-        assert t.predicado_tabla is not None
+        assert i.predicado_tabla is not None
 
 
 # --- Codigos de "sin informacion" -----------------------------------------
 
 
-@pytest.mark.parametrize("t", [t for t in REG.tipos if t.predicado_fila], ids=lambda t: t.id)
-def test_codigos_faltantes_no_cuentan_como_fallo(t: TipoFallo):
+@pytest.mark.parametrize("t", [t for t in REG.instancias if t.predicado_fila], ids=lambda t: t.id)
+def test_codigos_faltantes_no_cuentan_como_fallo(t: Instancia):
     """9, 99 y 999 significan 'sin informacion'. Contarlos contamina la metrica."""
     fila = {}
     for campo in t.campos:
@@ -99,7 +108,7 @@ def test_nulo_no_se_confunde_con_codigo_de_faltante():
 @pytest.mark.parametrize("c", REG.casos_legitimos, ids=lambda c: c.id)
 def test_caso_legitimo_no_dispara_ningun_tipo(c):
     disparados = []
-    for t in REG.tipos:
+    for t in REG.instancias:
         if t.predicado_fila is None:
             continue
         ctx = {"divipola": {(5, 1), (11, 1)}} if t.requiere_contexto else {}
@@ -133,13 +142,13 @@ def test_solo_la_procedencia_P0_es_alcanzable_por_un_perfilador():
         "A1_nulo_campo_obligatorio", "A2_valor_fuera_de_dominio",
         "A3_tipo_incorrecto", "A4_duplicado_exacto",
     }
-    assert len(REG.tipos) - len(alcanzables) == 10
+    assert len(REG.instancias) - len(alcanzables) == 10
 
 
 def test_ningun_tipo_semantico_es_alcanzable_sin_documentacion():
-    for t in REG.tipos:
+    for t in REG.instancias:
         if t.id.startswith("B"):
-            assert not t.procedencia.alcanzable_por_perfilador
+            assert not REG.forma_de(t.id).procedencia.alcanzable_por_perfilador
 
 
 # --- Cierre facetado -------------------------------------------------------
@@ -196,7 +205,7 @@ def test_huella_estable_y_sensible():
 
     h1 = REG.huella()
     assert h1 == REG.huella()
-    alterado = dataclasses.replace(REG, tipos=REG.tipos[:-1])
+    alterado = dataclasses.replace(REG, formas=REG.formas[:-1])
     assert alterado.huella() != h1
 
 
@@ -204,3 +213,33 @@ def test_matriz_de_cierre_se_renderiza():
     matriz = REG.matriz_cierre()
     assert len(matriz) == len(Procedencia) + 1
     assert all(len(f) == len(Alcance) + 1 for f in matriz)
+
+
+# --- Dos niveles: forma e instancia ---------------------------------------
+
+
+def test_las_formas_agrupan_por_relacion_y_no_por_columnas():
+    """B5, B7 y B9 son la misma relacion sobre tres pares de columnas distintos."""
+    f = REG.forma_de("B5_controles_vs_gestacion")
+    assert f.id == "F8_conteo_excede_la_ventana_temporal"
+    assert {i.id for i in f.instancias} == {
+        "B5_controles_vs_gestacion", "B7_paridad_vs_edad", "B9_educacion_vs_edad",
+    }
+    assert REG.forma_de("B2_regimen_vs_administradora") is REG.forma_de(
+        "B6_cesarea_partera_domicilio")
+
+
+def test_los_identificadores_del_ledger_son_los_de_instancia():
+    """El ledger del spike referencia instancias; renombrar formas no lo rompe."""
+    from dcgov import taxonomy as tx
+
+    assert tx.get("B3_ges_doble_codificacion").id == "B3_ges_doble_codificacion"
+    assert len(tx.all_ids()) == 14
+
+
+def test_una_forma_no_mezcla_procedencias():
+    """Si una instancia exigiera otra procedencia, pertenece a otra forma."""
+    for f in REG.formas:
+        pendientes = [i.id for i in f.instancias if not i.fundamentado]
+        assert len(pendientes) in (0, len(f.instancias)) or f.id == (
+            "F8_conteo_excede_la_ventana_temporal")

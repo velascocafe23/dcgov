@@ -166,27 +166,17 @@ class CasoLegitimo:
 
 
 @dataclass(frozen=True)
-class TipoFallo:
-    """Definicion operativa de un tipo de fallo.
+class Instancia:
+    """Regla concreta sobre columnas concretas. Es lo que se mide y se compila.
 
-    Un tipo solo es admisible si un tercero puede decidir, sin consultar al
-    autor, si un registro pertenece o no. Por eso el test de pertenencia es
-    codigo ejecutable y no prosa, y por eso todo tipo exige un ejemplo positivo
-    y al menos un contraejemplo legitimo: sin contraejemplo, la regla no tiene
-    frontera y el falso positivo no es medible.
-
-    Exactamente uno de `predicado_fila` o `predicado_tabla` debe estar definido,
-    y cual de los dos lo determina `alcance`. El predicado devuelve None cuando
-    la fila no es evaluable (codigos de "sin informacion", campos ausentes); None
-    nunca cuenta como fallo ni como acierto.
+    El ledger de verdad-terreno referencia estos identificadores, no los de la
+    forma: la cobertura se mide por instancia porque es la unidad que un motor
+    puede ejecutar y fallar.
     """
 
     id: str
     nombre: str
     definicion: str
-    procedencia: Procedencia
-    alcance: Alcance
-    dimensiones: Tuple[Dimension, ...]
     campos: Tuple[str, ...]
     ejemplo: Dict[str, object]
     contraejemplos: Tuple[Dict[str, object], ...]
@@ -198,7 +188,7 @@ class TipoFallo:
 
     def evaluar(self, fila: Fila, ctx: Optional[Contexto] = None) -> Optional[bool]:
         if self.predicado_fila is None:
-            raise TypeError(f"{self.id} es de alcance {self.alcance.codigo}: use evaluar_tabla")
+            raise TypeError(f"{self.id} exige evaluar_tabla")
         return self.predicado_fila(fila, ctx or {})
 
     def evaluar_tabla(self, filas: Sequence[Fila], ctx: Optional[Contexto] = None) -> List[int]:
@@ -210,18 +200,6 @@ class TipoFallo:
     def fundamentado(self) -> bool:
         return self.fuente is not None
 
-    # --- Atributos heredados del borrador 0.1.0 (ver puente al final) ---
-
-    @property
-    def dimension(self) -> Dimension:
-        """Dimension principal. El campo canonico es `dimensiones`."""
-        return self.dimensiones[0]
-
-    @property
-    def detectable_por_esquema(self) -> bool:
-        """Heredado. Equivale a `procedencia.alcanzable_por_perfilador`."""
-        return self.procedencia.alcanzable_por_perfilador
-
     @property
     def fuente_autoritativa(self) -> str:
         if self.fuente is None:
@@ -229,20 +207,62 @@ class TipoFallo:
         return f"{self.fuente.documento} ({self.fuente.version}), {self.fuente.localizador}"
 
     def a_dict(self) -> Dict[str, object]:
-        """Serializacion canonica. Excluye los predicados: se versionan por Git."""
         return {
-            "id": self.id,
-            "nombre": self.nombre,
-            "definicion": self.definicion,
-            "procedencia": self.procedencia.codigo,
-            "alcance": self.alcance.codigo,
-            "dimensiones": sorted(d.value for d in self.dimensiones),
+            "id": self.id, "nombre": self.nombre, "definicion": self.definicion,
             "campos": list(self.campos),
             "fuente": None if self.fuente is None else {
                 "documento": self.fuente.documento,
                 "version": self.fuente.version,
                 "localizador": self.fuente.localizador,
             },
+        }
+
+
+@dataclass(frozen=True)
+class FormaFallo:
+    """Forma de la relacion que el fallo viola. Es el tipo de la taxonomia.
+
+    La forma responde a la pregunta que un jurado hace: por que estos y no
+    otros. Su respuesta es el `criterio`, que enuncia que hace que una regla
+    pertenezca a esta forma y no a otra. Las columnas concretas viven en las
+    instancias, no aqui: la forma es independiente del dominio y por eso el
+    registro de un segundo dominio puede poblar las mismas formas con
+    instancias distintas, que es lo que permite comparar dominios.
+
+    Las facetas se declaran en la forma, no en la instancia, porque el cierre
+    se afirma sobre formas. Una instancia que exigiera otra procedencia es
+    senal de que pertenece a otra forma.
+    """
+
+    id: str
+    nombre: str
+    definicion: str
+    criterio: str
+    procedencia: Procedencia
+    alcance: Alcance
+    dimensiones: Tuple[Dimension, ...]
+    instancias: Tuple[Instancia, ...]
+    nota: str = ""
+
+    def __getitem__(self, id_inst: str) -> Instancia:
+        for i in self.instancias:
+            if i.id == id_inst:
+                return i
+        raise KeyError(id_inst)
+
+    @property
+    def fundamentada(self) -> bool:
+        return all(i.fundamentado for i in self.instancias)
+
+    def a_dict(self) -> Dict[str, object]:
+        return {
+            "id": self.id,
+            "nombre": self.nombre,
+            "criterio": self.criterio,
+            "procedencia": self.procedencia.codigo,
+            "alcance": self.alcance.codigo,
+            "dimensiones": sorted(d.value for d in self.dimensiones),
+            "instancias": [i.a_dict() for i in self.instancias],
         }
 
 
@@ -263,60 +283,70 @@ class Registro:
 
     dominio: str
     version: str
-    tipos: Tuple[TipoFallo, ...]
+    formas: Tuple[FormaFallo, ...]
     casos_legitimos: Tuple[CasoLegitimo, ...]
     cierre: Dict[Tuple[Procedencia, Alcance], Celda]
     variables_revisadas: Tuple[str, ...] = ()
     fuentes_recorridas: Tuple[Fuente, ...] = ()
     notas: str = ""
 
-    _indice: Dict[str, TipoFallo] = field(default_factory=dict, repr=False)
+    _if: Dict[str, FormaFallo] = field(default_factory=dict, repr=False)
+    _ii: Dict[str, Instancia] = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
-        self._indice = {t.id: t for t in self.tipos}
+        self._if = {f.id: f for f in self.formas}
+        self._ii = {i.id: i for f in self.formas for i in f.instancias}
 
-    def __getitem__(self, id_tipo: str) -> TipoFallo:
-        return self._indice[id_tipo]
+    def __getitem__(self, id_: str):
+        """Resuelve por identificador de forma o de instancia, en ese orden."""
+        if id_ in self._if:
+            return self._if[id_]
+        return self._ii[id_]
+
+    @property
+    def instancias(self) -> Tuple[Instancia, ...]:
+        return tuple(i for f in self.formas for i in f.instancias)
+
+    def forma_de(self, id_inst: str) -> FormaFallo:
+        for f in self.formas:
+            if any(i.id == id_inst for i in f.instancias):
+                return f
+        raise KeyError(id_inst)
 
     @property
     def congelado(self) -> bool:
         return not any(s in self.version for s in ("rc", "dev", "draft"))
 
-    def por_procedencia(self, p: Procedencia) -> List[TipoFallo]:
-        return [t for t in self.tipos if t.procedencia is p]
+    def por_procedencia(self, p: Procedencia) -> List[FormaFallo]:
+        return [f for f in self.formas if f.procedencia is p]
 
-    def alcanzables_por_perfilador(self) -> List[TipoFallo]:
+    def alcanzables_por_perfilador(self) -> List[Instancia]:
         """Prediccion del marco: lo maximo que puede ver un inductor de reglas."""
-        return [t for t in self.tipos if t.procedencia.alcanzable_por_perfilador]
+        return [i for f in self.formas if f.procedencia.alcanzable_por_perfilador
+                for i in f.instancias]
 
     def pendientes_de_fuente(self) -> List[str]:
-        return [t.id for t in self.tipos if not t.fundamentado]
+        return [i.id for i in self.instancias if not i.fundamentado]
 
     def celdas_sin_declarar(self) -> List[Tuple[str, str]]:
-        return [
-            (p.codigo, a.codigo)
-            for p, a in product(Procedencia, Alcance)
-            if (p, a) not in self.cierre
-        ]
+        return [(p.codigo, a.codigo) for p, a in product(Procedencia, Alcance)
+                if (p, a) not in self.cierre]
 
     def incoherencias_de_cierre(self) -> List[str]:
-        """Celda declarada vacia que sin embargo tiene tipos, y viceversa."""
-        ocupadas = {(t.procedencia, t.alcance) for t in self.tipos}
+        ocupadas = {(f.procedencia, f.alcance) for f in self.formas}
         problemas = []
         for (p, a), celda in self.cierre.items():
             hay = (p, a) in ocupadas
             if hay and celda.estado is not EstadoCelda.POBLADA:
-                problemas.append(f"{p.codigo}x{a.codigo}: declarada {celda.estado.value} pero tiene tipos")
+                problemas.append(f"{p.codigo}x{a.codigo}: declarada {celda.estado.value} pero tiene formas")
             if not hay and celda.estado is EstadoCelda.POBLADA:
-                problemas.append(f"{p.codigo}x{a.codigo}: declarada poblada pero sin tipos")
+                problemas.append(f"{p.codigo}x{a.codigo}: declarada poblada pero sin formas")
             if celda.estado is not EstadoCelda.POBLADA and not celda.justificacion.strip():
                 problemas.append(f"{p.codigo}x{a.codigo}: {celda.estado.value} sin justificacion")
         return problemas
 
     def matriz_cierre(self) -> List[List[str]]:
-        """Matriz legible Procedencia x Alcance para el documento."""
-        cab = [""] + [a.codigo for a in Alcance]
-        filas = [cab]
+        filas = [[""] + [a.codigo for a in Alcance]]
         for p in Procedencia:
             fila = [p.codigo]
             for a in Alcance:
@@ -324,8 +354,8 @@ class Registro:
                 if celda is None:
                     fila.append("?")
                 elif celda.estado is EstadoCelda.POBLADA:
-                    ids = [t.id for t in self.tipos if t.procedencia is p and t.alcance is a]
-                    fila.append(",".join(sorted(ids)))
+                    fila.append(",".join(sorted(
+                        f.id for f in self.formas if f.procedencia is p and f.alcance is a)))
                 elif celda.estado is EstadoCelda.IMPOSIBLE:
                     fila.append("--")
                 else:
@@ -338,20 +368,18 @@ class Registro:
             "marco": VERSION_MARCO,
             "dominio": self.dominio,
             "version": self.version,
-            "tipos": [t.a_dict() for t in self.tipos],
+            "formas": [f.a_dict() for f in self.formas],
             "casos_legitimos": [
                 {"id": c.id, "nombre": c.nombre, "no_dispara": list(c.tipos_que_no_debe_disparar)}
                 for c in self.casos_legitimos
             ],
-            "cierre": {
-                f"{p.codigo}x{a.codigo}": c.estado.value
-                for (p, a), c in sorted(self.cierre.items(), key=lambda kv: (kv[0][0].codigo, kv[0][1].codigo))
-            },
+            "cierre": {f"{p.codigo}x{a.codigo}": c.estado.value
+                       for (p, a), c in sorted(self.cierre.items(),
+                                               key=lambda kv: (kv[0][0].codigo, kv[0][1].codigo))},
             "variables_revisadas": list(self.variables_revisadas),
         }
 
     def huella(self) -> str:
-        """SHA-256 de la serializacion canonica. El ledger la referencia."""
         payload = json.dumps(self.a_dict(), sort_keys=True, ensure_ascii=True).encode()
         return hashlib.sha256(payload).hexdigest()
 
@@ -362,76 +390,84 @@ class Registro:
 
 
 def verificar_registro(reg: Registro) -> List[str]:
-    """Devuelve la lista de defectos. Vacia significa que el registro es congelable.
-
-    Se ejecuta en CI. Es la definicion operativa de "taxonomia v1.0 congelada":
-    no una afirmacion en prosa sino una compuerta que pasa o no pasa.
-    """
+    """Defectos del registro. Lista vacia significa que es congelable."""
     errores: List[str] = []
 
-    ids = [t.id for t in reg.tipos]
-    if len(ids) != len(set(ids)):
-        errores.append("identificadores de tipo duplicados")
+    ids_f = [f.id for f in reg.formas]
+    ids_i = [i.id for i in reg.instancias]
+    for etiqueta, ids in (("forma", ids_f), ("instancia", ids_i)):
+        if len(ids) != len(set(ids)):
+            errores.append(f"identificadores de {etiqueta} duplicados")
+    if set(ids_f) & set(ids_i):
+        errores.append("un identificador de forma colisiona con uno de instancia")
 
-    for t in reg.tipos:
-        pref = f"[{t.id}]"
-        if not t.definicion.strip():
-            errores.append(f"{pref} sin definicion operativa")
-        if not t.campos:
-            errores.append(f"{pref} no declara campos")
-        if not t.dimensiones:
-            errores.append(f"{pref} no declara dimension de calidad")
-        if not t.contraejemplos:
-            errores.append(f"{pref} sin contraejemplo legitimo: la frontera no es medible")
+    for f in reg.formas:
+        pf = f"[{f.id}]"
+        if not f.criterio.strip():
+            errores.append(f"{pf} sin criterio de pertenencia: la forma no es defendible")
+        if not f.instancias:
+            errores.append(f"{pf} forma sin instancias")
+        if not f.dimensiones:
+            errores.append(f"{pf} no declara dimension de calidad")
+        for i in f.instancias:
+            if f.alcance.evaluable_por_fila and i.predicado_fila is None:
+                errores.append(f"[{i.id}] alcance {f.alcance.codigo} exige predicado_fila")
+            if not f.alcance.evaluable_por_fila and i.predicado_tabla is None:
+                errores.append(f"[{i.id}] alcance {f.alcance.codigo} exige predicado_tabla")
 
-        tiene_fila = t.predicado_fila is not None
-        tiene_tabla = t.predicado_tabla is not None
-        if tiene_fila == tiene_tabla:
-            errores.append(f"{pref} debe definir exactamente un predicado")
-        if t.alcance.evaluable_por_fila and not tiene_fila:
-            errores.append(f"{pref} alcance {t.alcance.codigo} exige predicado_fila")
-        if not t.alcance.evaluable_por_fila and not tiene_tabla:
-            errores.append(f"{pref} alcance {t.alcance.codigo} exige predicado_tabla")
+    for i in reg.instancias:
+        pi = f"[{i.id}]"
+        if not i.definicion.strip():
+            errores.append(f"{pi} sin definicion operativa")
+        if not i.campos:
+            errores.append(f"{pi} no declara campos")
+        if not i.contraejemplos:
+            errores.append(f"{pi} sin contraejemplo legitimo: la frontera no es medible")
+        if (i.predicado_fila is None) == (i.predicado_tabla is None):
+            errores.append(f"{pi} debe definir exactamente un predicado")
+            continue
 
-        # El ejemplo debe instanciar el tipo y el contraejemplo no.
-        ctx = {k: v for k, v in _CONTEXTO_PRUEBA.items() if k in t.requiere_contexto}
+        ctx = {k: v for k, v in _CONTEXTO_PRUEBA.items() if k in i.requiere_contexto}
         try:
-            if tiene_fila:
-                if t.evaluar(t.ejemplo, ctx) is not True:
-                    errores.append(f"{pref} el ejemplo no satisface su propio predicado")
-                for i, ce in enumerate(t.contraejemplos):
-                    if t.evaluar(ce, ctx) is True:
-                        errores.append(f"{pref} el contraejemplo {i} se marca como fallo")
+            if i.predicado_fila is not None:
+                if i.evaluar(i.ejemplo, ctx) is not True:
+                    errores.append(f"{pi} el ejemplo no satisface su propio predicado")
+                for n, ce in enumerate(i.contraejemplos):
+                    if i.evaluar(ce, ctx) is True:
+                        errores.append(f"{pi} el contraejemplo {n} se marca como fallo")
             else:
-                filas_ej = t.ejemplo.get("_filas")
-                if not isinstance(filas_ej, list):
-                    errores.append(f"{pref} alcance de tabla: el ejemplo debe traer '_filas'")
-                elif not t.evaluar_tabla(filas_ej, ctx):
-                    errores.append(f"{pref} el ejemplo no satisface su propio predicado")
-                for i, ce in enumerate(t.contraejemplos):
-                    filas_ce = ce.get("_filas")
-                    if isinstance(filas_ce, list) and t.evaluar_tabla(filas_ce, ctx):
-                        errores.append(f"{pref} el contraejemplo {i} se marca como fallo")
+                filas = i.ejemplo.get("_filas")
+                if not isinstance(filas, list):
+                    errores.append(f"{pi} alcance de tabla: el ejemplo debe traer '_filas'")
+                elif not i.evaluar_tabla(filas, ctx):
+                    errores.append(f"{pi} el ejemplo no satisface su propio predicado")
+                for n, ce in enumerate(i.contraejemplos):
+                    fce = ce.get("_filas")
+                    if isinstance(fce, list) and i.evaluar_tabla(fce, ctx):
+                        errores.append(f"{pi} el contraejemplo {n} se marca como fallo")
         except Exception as exc:  # noqa: BLE001
-            errores.append(f"{pref} el predicado lanzo excepcion: {exc!r}")
+            errores.append(f"{pi} el predicado lanzo excepcion: {exc!r}")
 
-        if reg.congelado and not t.fundamentado:
-            errores.append(f"{pref} version congelada sin procedencia documental")
+        if reg.congelado and not i.fundamentado:
+            errores.append(f"{pi} version congelada sin procedencia documental")
 
+    conocidos = set(ids_f) | set(ids_i)
     for c in reg.casos_legitimos:
-        for id_tipo in c.tipos_que_no_debe_disparar:
-            if id_tipo not in {t.id for t in reg.tipos}:
-                errores.append(f"[{c.id}] referencia el tipo inexistente {id_tipo}")
+        for ref in c.tipos_que_no_debe_disparar:
+            if ref not in conocidos:
+                errores.append(f"[{c.id}] referencia el identificador inexistente {ref}")
                 continue
-            t = reg[id_tipo]
-            if t.predicado_fila is None:
-                continue
-            ctx = {k: v for k, v in _CONTEXTO_PRUEBA.items() if k in t.requiere_contexto}
-            try:
-                if t.evaluar(c.ejemplo, ctx) is True:
-                    errores.append(f"[{c.id}] falso positivo sobre {id_tipo}")
-            except Exception as exc:  # noqa: BLE001
-                errores.append(f"[{c.id}] excepcion evaluando {id_tipo}: {exc!r}")
+            objetivo = reg[ref]
+            insts = objetivo.instancias if isinstance(objetivo, FormaFallo) else (objetivo,)
+            for i in insts:
+                if i.predicado_fila is None:
+                    continue
+                ctx = {k: v for k, v in _CONTEXTO_PRUEBA.items() if k in i.requiere_contexto}
+                try:
+                    if i.evaluar(c.ejemplo, ctx) is True:
+                        errores.append(f"[{c.id}] falso positivo sobre {i.id}")
+                except Exception as exc:  # noqa: BLE001
+                    errores.append(f"[{c.id}] excepcion evaluando {i.id}: {exc!r}")
 
     faltantes = reg.celdas_sin_declarar()
     if faltantes:
@@ -483,16 +519,16 @@ def fijar_registro_por_defecto(reg: Registro) -> None:
     _REGISTRO_POR_DEFECTO = reg
 
 
-def get(id_tipo: str) -> TipoFallo:
+def get(id_tipo: str):
     """API heredada: resuelve un identificador contra el registro por defecto."""
     try:
         return registro_por_defecto()[id_tipo]
     except KeyError:
         raise KeyError(
             f"tipo de fallo desconocido: {id_tipo!r}. "
-            f"Disponibles: {sorted(t.id for t in registro_por_defecto().tipos)}"
+            f"Disponibles: {all_ids()}"
         ) from None
 
 
 def all_ids() -> List[str]:
-    return sorted(t.id for t in registro_por_defecto().tipos)
+    return sorted(i.id for i in registro_por_defecto().instancias)

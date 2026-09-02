@@ -25,7 +25,8 @@ from dcgov.taxonomy import (
     EstadoCelda,
     Procedencia,
     Registro,
-    TipoFallo,
+    FormaFallo,
+    Instancia,
     registrar_contexto_prueba,
 )
 
@@ -101,7 +102,7 @@ def _todos(fila, *campos) -> Optional[Tuple]:
 # es la procedencia sino la herramienta, y el experimento no mide lo que dice.
 # --------------------------------------------------------------------------
 
-A1 = TipoFallo(
+A1 = Instancia(
     id="A1_nulo_campo_obligatorio",
     fuente=_f('var V1786 peso_nac, catgry 1-9', 'codigo 9 = "Sin informacion"'),
     nombre="Nulo en campo obligatorio",
@@ -110,9 +111,6 @@ A1 = TipoFallo(
         "Se distingue del codigo de 'sin informacion', que es un valor valido y "
         "documentado del dominio."
     ),
-    procedencia=Procedencia.DISTRIBUCION,
-    alcance=Alcance.UNIVARIADO,
-    dimensiones=(Dimension.COMPLETITUD,),
     campos=("peso_nac",),
     predicado_fila=lambda f, ctx: "peso_nac" in f and f["peso_nac"] is None,
     ejemplo={"peso_nac": None},
@@ -120,14 +118,11 @@ A1 = TipoFallo(
     nota="El contraejemplo PESO_NAC=9 es la distincion que mas errores de medicion produce.",
 )
 
-A2 = TipoFallo(
+A2 = Instancia(
     id="A2_valor_fuera_de_dominio",
     fuente=_f('var V1785 sexo, catgry 1-3', '1 Masculino, 2 Femenino, 3 Indeterminado'),
     nombre="Valor fuera del dominio observado",
     definicion="El valor no pertenece al conjunto de categorias admitidas para el campo.",
-    procedencia=Procedencia.DISTRIBUCION,
-    alcance=Alcance.UNIVARIADO,
-    dimensiones=(Dimension.VALIDEZ,),
     campos=("sexo",),
     predicado_fila=lambda f, ctx: (
         None if _v(f, "sexo") is None else _v(f, "sexo") not in DOMINIO_SEXO
@@ -144,14 +139,11 @@ A2 = TipoFallo(
     ),
 )
 
-A3 = TipoFallo(
+A3 = Instancia(
     id="A3_tipo_incorrecto",
     fuente=_f('var V1801 edad_madre, varFormat discrete', ''),
     nombre="Tipo de dato incorrecto",
     definicion="El valor no admite la conversion al tipo declarado para el campo.",
-    procedencia=Procedencia.DISTRIBUCION,
-    alcance=Alcance.UNIVARIADO,
-    dimensiones=(Dimension.VALIDEZ,),
     campos=("edad_madre",),
     predicado_fila=lambda f, ctx: _es_no_entero(f.get("edad_madre")),
     ejemplo={"edad_madre": "N/D"},
@@ -181,14 +173,11 @@ def _duplicados_exactos(filas: Sequence, ctx) -> List[int]:
     return repetidas
 
 
-A4 = TipoFallo(
+A4 = Instancia(
     id="A4_duplicado_exacto",
     fuente=_f('fileDscr F35 nac2023, 39 variables, 515.549 registros', ''),
     nombre="Registro duplicado exacto",
     definicion="Dos o mas filas coinciden en todos los campos sustantivos.",
-    procedencia=Procedencia.DISTRIBUCION,
-    alcance=Alcance.INTRATABLA,
-    dimensiones=(Dimension.UNICIDAD,),
     campos=("*",),
     predicado_tabla=_duplicados_exactos,
     ejemplo={"_filas": [{"sexo": 1, "peso_nac": 5}, {"sexo": 1, "peso_nac": 5}]},
@@ -208,7 +197,7 @@ def _b1(f, ctx) -> Optional[bool]:
     return None if par is None else par not in catalogo
 
 
-B1 = TipoFallo(
+B1 = Instancia(
     id="B1_divipola_par_inexistente",
     fuente=_f('var V1780 cod_dpto y V1781 cod_munic', 'codigo segun la Division Politico-Administrativa del DANE'),
     nombre="Par departamento-municipio inexistente",
@@ -217,9 +206,6 @@ B1 = TipoFallo(
         "corresponde a una entidad territorial vigente segun DIVIPOLA. Cada "
         "codigo por separado puede ser valido."
     ),
-    procedencia=Procedencia.CATALOGO_EXTERNO,
-    alcance=Alcance.REFERENCIAL,
-    dimensiones=(Dimension.VALIDEZ, Dimension.CONSISTENCIA),
     campos=("cod_dpto", "cod_munic"),
     predicado_fila=_b1,
     requiere_contexto=("divipola",),
@@ -242,7 +228,7 @@ def _b2(f, ctx) -> Optional[bool]:
     return regimen == 1 and admin == 2
 
 
-B2 = TipoFallo(
+B2 = Instancia(
     id="B2_regimen_vs_administradora",
     fuente=_f('var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5', '1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado'),
     nombre="Regimen declarado incompatible con la administradora",
@@ -250,9 +236,6 @@ B2 = TipoFallo(
         "El regimen de afiliacion declarado y la clase de administradora "
         "registrada pertenecen a subsistemas excluyentes entre si."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA,),
     campos=("seg_social", "idclasadmi"),
     predicado_fila=_b2,
     ejemplo={"seg_social": 1, "idclasadmi": 2},
@@ -265,7 +248,7 @@ def _b3(f, ctx) -> Optional[bool]:
     return None if par is None else par not in PARES_GES_VALIDOS
 
 
-B3 = TipoFallo(
+B3 = Instancia(
     id="B3_ges_doble_codificacion",
     fuente=_f('var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5', 't_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41'),
     nombre="Doble codificacion de gestacion inconsistente",
@@ -275,9 +258,6 @@ B3 = TipoFallo(
         "correspondencia admisible no es la identidad: el par (3,4) es legitimo "
         "y corresponde a la semana 37."
     ),
-    procedencia=Procedencia.DEFINICIONES_CRUZADAS,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD),
     campos=("t_ges", "t_ges_agru_cie"),
     predicado_fila=_b3,
     ejemplo={"t_ges": 3, "t_ges_agru_cie": 1},
@@ -294,16 +274,13 @@ def _b4(f, ctx) -> Optional[bool]:
     return ges in (1, 2) and peso == 8
 
 
-B4 = TipoFallo(
+B4 = Instancia(
     id="B4_peso_vs_gestacion",
     nombre="Peso al nacer incompatible con el tiempo de gestacion",
     definicion=(
         "El peso registrado corresponde a la categoria superior mientras el "
         "tiempo de gestacion corresponde a las categorias de prematurez extrema."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD, Dimension.CONSISTENCIA),
     campos=("t_ges", "peso_nac"),
     predicado_fila=_b4,
     ejemplo={"t_ges": 1, "peso_nac": 8},
@@ -320,16 +297,13 @@ def _b5(f, ctx) -> Optional[bool]:
     return ges == 1 and consultas >= UMBRAL_CONSULTAS_PRETERMINO_EXTREMO
 
 
-B5 = TipoFallo(
+B5 = Instancia(
     id="B5_controles_vs_gestacion",
     nombre="Controles prenatales incompatibles con la duracion de la gestacion",
     definicion=(
         "El numero de controles prenatales excede el maximo materialmente "
         "posible en el tiempo de gestacion declarado."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD,),
     campos=("t_ges", "numconsul"),
     predicado_fila=_b5,
     ejemplo={"t_ges": 1, "numconsul": 20},
@@ -346,7 +320,7 @@ def _b6(f, ctx) -> Optional[bool]:
     return tipo == 2 and aten == 5 and sitio == 2
 
 
-B6 = TipoFallo(
+B6 = Instancia(
     id="B6_cesarea_partera_domicilio",
     fuente=_f('var V1794 tipo_parto; V1790 aten_par; V1783 sit_parto', '2 Cesarea, 5 Partera, 2 Domicilio'),
     nombre="Cesarea atendida por partera en domicilio",
@@ -354,9 +328,6 @@ B6 = TipoFallo(
         "Se declara un procedimiento quirurgico junto a un tipo de atendiente y "
         "un sitio de ocurrencia que lo excluyen."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA,),
     campos=("tipo_parto", "aten_par", "sit_parto"),
     predicado_fila=_b6,
     ejemplo={"tipo_parto": 2, "aten_par": 5, "sit_parto": 2},
@@ -375,16 +346,13 @@ def _b7(f, ctx) -> Optional[bool]:
     return edad in (1, 2) and hijos >= UMBRAL_PARIDAD_EDAD_TEMPRANA
 
 
-B7 = TipoFallo(
+B7 = Instancia(
     id="B7_paridad_vs_edad",
     nombre="Paridad incompatible con el grupo de edad de la madre",
     definicion=(
         "El numero de hijos nacidos vivos excede lo materialmente posible para "
         "el grupo de edad declarado."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD,),
     campos=("edad_madre", "n_hijosv"),
     predicado_fila=_b7,
     ejemplo={"edad_madre": 1, "n_hijosv": 8},
@@ -401,7 +369,7 @@ def _b8(f, ctx) -> Optional[bool]:
     return hijos > embarazos
 
 
-B8 = TipoFallo(
+B8 = Instancia(
     id="B8_hijos_vs_embarazos",
     fuente=_f('var V1809 n_hijosv; var V1811 n_emb', 'hijos nacidos vivos incluido el presente frente a embarazos incluido el presente'),
     nombre="Hijos nacidos vivos superan el numero de embarazos",
@@ -409,9 +377,6 @@ B8 = TipoFallo(
         "El conteo de hijos nacidos vivos excede el de embarazos, relacion "
         "imposible por la definicion misma de ambas variables."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA,),
     campos=("n_hijosv", "n_emb"),
     predicado_fila=_b8,
     ejemplo={"n_hijosv": 5, "n_emb": 2},
@@ -428,7 +393,7 @@ def _b9(f, ctx) -> Optional[bool]:
     return edad == 1 and nivel in NIVELES_POSGRADO
 
 
-B9 = TipoFallo(
+B9 = Instancia(
     id="B9_educacion_vs_edad",
     fuente=_f('var V1803 niv_edum catgry 01-13; var V1801 edad_madre catgry 1-9', '11 Maestria, 12 Doctorado; 1 = De 10-14 Anos'),
     nombre="Nivel educativo incompatible con el grupo de edad",
@@ -436,9 +401,6 @@ B9 = TipoFallo(
         "El nivel educativo alcanzado requiere una cantidad de anos de estudio "
         "superior a la edad declarada de la madre."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD,),
     campos=("edad_madre", "niv_edum"),
     predicado_fila=_b9,
     ejemplo={"edad_madre": 1, "niv_edum": 12},
@@ -454,7 +416,7 @@ def _b10(f, ctx) -> Optional[bool]:
     return a1 >= UMBRAL_APGAR1_NORMAL and a2 <= UMBRAL_APGAR2_CRITICO
 
 
-B10 = TipoFallo(
+B10 = Instancia(
     id="B10_apgar_caida_implausible",
     nombre="Caida implausible del Apgar entre el primer y el quinto minuto",
     definicion=(
@@ -462,9 +424,6 @@ B10 = TipoFallo(
         "valor normal al primer minuto, trayectoria contraria a la evolucion "
         "esperada del indicador."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE,
-    alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD,),
     campos=("apgar1", "apgar2"),
     predicado_fila=_b10,
     ejemplo={"apgar1": 9, "apgar2": 1},
@@ -472,7 +431,182 @@ B10 = TipoFallo(
     nota="FUNDAMENTACION PENDIENTE: la direccionalidad esperada es conocimiento clinico, no del codebook.",
 )
 
-TIPOS: Tuple[TipoFallo, ...] = (A1, A2, A3, A4, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10)
+# --------------------------------------------------------------------------
+# Formas: el tipo de la taxonomia. Agrupan instancias por la relacion que se
+# viola, no por las columnas que intervienen. El criterio de cada forma es lo
+# que responde "por que estas y no otras".
+# --------------------------------------------------------------------------
+
+F1 = FormaFallo(
+    id="F1_ausencia_de_valor_obligatorio",
+    nombre="Ausencia de valor en un campo obligatorio",
+    definicion="El campo declarado obligatorio no trae valor.",
+    criterio=(
+        "Pertenece a esta forma toda regla que verifique la presencia de un "
+        "valor, sin examinar cual. Se distingue de F2 en que F2 supone un valor "
+        "presente y evalua su admisibilidad."
+    ),
+    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.COMPLETITUD,), instancias=(A1,),
+)
+
+F2 = FormaFallo(
+    id="F2_valor_fuera_del_dominio",
+    nombre="Valor fuera del dominio admitido",
+    definicion="El valor presente no pertenece al conjunto de categorias admitidas.",
+    criterio=(
+        "Pertenece a esta forma toda regla que confronte un valor con un "
+        "conjunto enumerable de categorias admitidas para su propio campo, sin "
+        "intervencion de otro campo ni de una autoridad externa."
+    ),
+    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.VALIDEZ,), instancias=(A2,),
+)
+
+F3 = FormaFallo(
+    id="F3_valor_no_convertible_al_tipo",
+    nombre="Valor no convertible al tipo declarado",
+    definicion="El valor no admite la conversion al tipo declarado para el campo.",
+    criterio=(
+        "Pertenece a esta forma toda regla cuya verificacion se agota en la "
+        "representacion del valor y no en su significado."
+    ),
+    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.VALIDEZ,), instancias=(A3,),
+)
+
+F4 = FormaFallo(
+    id="F4_repeticion_indebida_de_entidad",
+    nombre="Repeticion indebida de una entidad",
+    definicion="Una misma entidad aparece mas de una vez donde debe aparecer una sola.",
+    criterio=(
+        "Pertenece a esta forma toda regla que compare filas entre si buscando "
+        "coincidencia total o de una llave, sin evaluar el contenido de cada fila."
+    ),
+    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.INTRATABLA,
+    dimensiones=(Dimension.UNICIDAD,), instancias=(A4,),
+)
+
+F5 = FormaFallo(
+    id="F5_combinacion_inexistente_en_catalogo",
+    nombre="Combinacion inexistente en un catalogo de autoridad",
+    definicion=(
+        "La combinacion de valores no corresponde a ninguna entrada vigente de "
+        "un catalogo mantenido por una autoridad externa a la fuente."
+    ),
+    criterio=(
+        "Pertenece a esta forma toda regla cuya verificacion exige consultar un "
+        "artefacto que la fuente no contiene y que puede cambiar de vigencia con "
+        "independencia de ella. Los valores por separado pueden ser validos."
+    ),
+    procedencia=Procedencia.CATALOGO_EXTERNO, alcance=Alcance.REFERENCIAL,
+    dimensiones=(Dimension.VALIDEZ, Dimension.CONSISTENCIA), instancias=(B1,),
+)
+
+F6 = FormaFallo(
+    id="F6_categorias_mutuamente_excluyentes",
+    nombre="Coexistencia de categorias mutuamente excluyentes",
+    definicion=(
+        "Dos o mas campos declaran categorias que, por su definicion, no pueden "
+        "concurrir en el mismo registro."
+    ),
+    criterio=(
+        "Pertenece a esta forma toda regla que niegue una combinacion de valores "
+        "categoricos por incompatibilidad de sus significados, sin recurrir a "
+        "magnitudes, conteos ni orden temporal. La incompatibilidad se lee en las "
+        "etiquetas, no se calcula."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA,), instancias=(B2, B6),
+)
+
+F7 = FormaFallo(
+    id="F7_relacion_de_contencion_entre_conteos",
+    nombre="Violacion de una relacion de contencion entre conteos",
+    definicion="Un conteo excede a otro del cual es, por definicion, un subconjunto.",
+    criterio=(
+        "Pertenece a esta forma toda regla que compare dos conteos entre los "
+        "cuales la definicion del instrumento establece contencion. Se distingue "
+        "de F8 en que aqui la cota es otro conteo del mismo registro y no una "
+        "ventana de tiempo."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA,), instancias=(B8,),
+)
+
+F8 = FormaFallo(
+    id="F8_conteo_excede_la_ventana_temporal",
+    nombre="Conteo que excede la ventana temporal disponible",
+    definicion=(
+        "El numero de eventos registrado supera el maximo que la duracion "
+        "declarada permite acumular."
+    ),
+    criterio=(
+        "Pertenece a esta forma toda regla que acote un conteo de eventos por el "
+        "tiempo transcurrido que otro campo declara. La cota depende de una tasa "
+        "maxima de ocurrencia, y por eso su fundamentacion no se agota en el "
+        "codebook: exige una fuente que establezca esa tasa."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.EXACTITUD,), instancias=(B5, B7, B9),
+    nota=(
+        "Agrupa consultas prenatales por semanas de gestacion, hijos por anos "
+        "fertiles y anos de escolaridad por edad. Tres dominios distintos, una "
+        "sola relacion."
+    ),
+)
+
+F9 = FormaFallo(
+    id="F9_magnitud_incompatible_con_la_duracion",
+    nombre="Magnitud incompatible con la duracion acumulada",
+    definicion=(
+        "Una magnitud que crece con el tiempo alcanza un valor que la duracion "
+        "declarada no permite."
+    ),
+    criterio=(
+        "Pertenece a esta forma toda regla que confronte una magnitud continua "
+        "con una duracion mediante una relacion de crecimiento. Se distingue de "
+        "F8 en que lo acotado no es un conteo de eventos sino una cantidad."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.EXACTITUD, Dimension.CONSISTENCIA), instancias=(B4,),
+)
+
+F10 = FormaFallo(
+    id="F10_trayectoria_inadmisible_entre_medidas_repetidas",
+    nombre="Trayectoria inadmisible entre medidas repetidas",
+    definicion=(
+        "Dos aplicaciones del mismo instrumento en momentos distintos describen "
+        "una trayectoria que su definicion no admite."
+    ),
+    criterio=(
+        "Pertenece a esta forma toda regla que compare medidas del mismo "
+        "instrumento tomadas en momentos distintos. Se distingue de F11 en que "
+        "alli hay dos codificaciones del mismo hecho y aqui una sola codificacion "
+        "aplicada dos veces."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.EXACTITUD,), instancias=(B10,),
+)
+
+F11 = FormaFallo(
+    id="F11_discrepancia_entre_codificaciones",
+    nombre="Discrepancia entre dos codificaciones del mismo hecho",
+    definicion=(
+        "Dos campos que codifican el mismo hecho con esquemas distintos se "
+        "contradicen."
+    ),
+    criterio=(
+        "Pertenece a esta forma toda regla que confronte codificaciones "
+        "alternativas de un mismo hecho. La correspondencia admisible no es la "
+        "identidad cuando los puntos de corte difieren, y determinarla exige leer "
+        "ambas definiciones."
+    ),
+    procedencia=Procedencia.DEFINICIONES_CRUZADAS, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD), instancias=(B3,),
+)
+
+FORMAS: Tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11)
 
 # --------------------------------------------------------------------------
 # Bloque C: casos legitimos. Definen el falso positivo por tipo.
@@ -644,7 +778,7 @@ VARIABLES_REVISADAS = (
 REGISTRO = Registro(
     dominio="DANE EEVV Nacimientos 2023",
     version=VERSION,
-    tipos=TIPOS,
+    formas=FORMAS,
     casos_legitimos=CASOS_LEGITIMOS,
     cierre=CIERRE,
     variables_revisadas=VARIABLES_REVISADAS,
