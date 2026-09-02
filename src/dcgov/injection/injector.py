@@ -11,13 +11,13 @@ dataset nuevo es escribir un YAML, no tocar el codigo.
 
 from __future__ import annotations
 
+import re
 from typing import Callable
 
 import numpy as np
 import pandas as pd
 
 from ..seeds import rng
-from ..taxonomy import get as get_error_type
 from .ledger import Entry, Ledger
 
 Strategy = Callable[[pd.DataFrame, dict, np.random.Generator], list[Entry]]
@@ -25,11 +25,26 @@ Strategy = Callable[[pd.DataFrame, dict, np.random.Generator], list[Entry]]
 _REGISTRY: dict[str, Strategy] = {}
 
 
+_ID_ESTRATEGIA = re.compile(r"E\d{2}_[a-z0-9_]+$")
+
+
+def _validar_id_estrategia(error_id: str) -> None:
+    """Las estrategias son mecanismos de corrupcion, no tipos de un dominio.
+
+    Deliberadamente NO se validan contra `dcgov.taxonomy`: el arnes debe correr
+    sobre cualquier dataset, y resolver identificadores contra un registro fijo
+    lo ataria a EEVV. La union entre estrategia y tipo del dominio la declara la
+    configuracion del experimento (Sesion 3), no el inyector.
+    """
+    if not _ID_ESTRATEGIA.match(error_id):
+        raise ValueError(f"identificador de estrategia invalido: {error_id!r}")
+
+
 def strategy(error_id: str) -> Callable[[Strategy], Strategy]:
     """Registra una estrategia de corrupcion para un tipo de la taxonomia."""
 
     def decorator(fn: Strategy) -> Strategy:
-        get_error_type(error_id)  # falla temprano si el tipo no existe
+        _validar_id_estrategia(error_id)
         _REGISTRY[error_id] = fn
         return fn
 
