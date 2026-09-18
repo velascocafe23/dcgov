@@ -88,7 +88,7 @@ Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
 | Objetivo específico | Estado | Evidencia |
 |---|---|---|
 | OE1 · Caracterizar el estado del arte | **completo** | Informe V0.5: estado del arte con seis líneas de trabajo y la brecha (4.2), taxonomía (4.1.9), síntesis de fases 1–2 (7.1.1) |
-| OE2 · Diseñar la arquitectura y el lenguaje de contratos | en curso | ADR-000 a ADR-003; ODCS como lenguaje, compilado por DQX · faltan C4 y capítulo 6 |
+| OE2 · Diseñar la arquitectura y el lenguaje de contratos | en curso | **Lenguaje listo** (ADR-004, `docs/contratos/perfil-procedencia.md`), compilado por DQX 0.16 · faltan diseño de componentes, C4 y capítulo 6 |
 | OE3 · Implementar el framework en Databricks | inicial | Arnés, censo y runners de líneas base · faltan superficie de autoría, cuarentena y observabilidad |
 | OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas · faltan L4, L5, USAFacts y preregistro |
 
@@ -103,7 +103,8 @@ La brecha que orienta el trabajo: **la documentación propone las reglas y los d
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
 | Líneas base | L1–L3 medidas · L5 implementada, sin correr · L4 pendiente |
-| Especificación del contrato y superficie de autoría | pendiente (sesiones 5 y 10) |
+| Lenguaje de contratos | listo · ODCS v3.1.0 con perfil de procedencia 1.0 (ADR-004) |
+| Superficie de autoría | pendiente (sesión 10) |
 | Compilador contrato → checks | delegado al generador nativo de DQX (ADR-003) |
 | Cuarentena y observabilidad | pendiente |
 | Segundo caso de estudio (USAFacts) | pendiente |

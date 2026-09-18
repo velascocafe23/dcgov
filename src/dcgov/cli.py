@@ -128,6 +128,16 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_validar_contrato(args: argparse.Namespace) -> int:
+    from .contrato import cargar, validar
+
+    errores = validar(cargar(args.contrato), args.ddi)
+    for e in errores:
+        print(f"  {e}")
+    print(f"{args.contrato}: {'valido' if not errores else f'{len(errores)} defectos'}")
+    return 0 if not errores else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="dcgov", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -148,6 +158,11 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--nativas", default=None, help="CSV con row_id de violaciones nativas a excluir")
     p_eval.add_argument("--registro", default=None, help="registro: acierto por fila en sus campos")
     p_eval.set_defaults(func=_cmd_evaluate)
+
+    p_val = sub.add_parser("validar-contrato", help="validar un contrato contra ODCS v3.1.0 y el perfil")
+    p_val.add_argument("contrato")
+    p_val.add_argument("--ddi", default=None, help="documento fuente para verificar localizadores y huella")
+    p_val.set_defaults(func=_cmd_validar_contrato)
 
     args = parser.parse_args(argv)
     return args.func(args)

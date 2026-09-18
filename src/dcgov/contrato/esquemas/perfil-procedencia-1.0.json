@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.com/velascocafe23/dcgov/contrato/perfil-procedencia-1.0.json",
+  "title": "Perfil de procedencia dcgov 1.0 para reglas de calidad ODCS v3.1.0",
+  "description": "Restricciones adicionales que dcgov impone a cada regla de calidad ejecutable (type custom, engine dqx) de un contrato ODCS. No agrega campos al estándar: usa id, authoritativeDefinitions y customProperties, que ODCS v3.1.0 ya define.",
+  "type": "object",
+  "required": ["id", "type", "engine", "description", "dimension", "implementation", "authoritativeDefinitions", "customProperties"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^dcgov-R[0-9]{3}$"},
+    "type": {"const": "custom"},
+    "engine": {"const": "dqx"},
+    "description": {"type": "string", "minLength": 20},
+    "dimension": {"enum": ["accuracy", "completeness", "conformity", "consistency", "coverage", "timeliness", "uniqueness"]},
+    "implementation": {
+      "type": "object",
+      "required": ["name", "criticality", "check"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^dcgov_r[0-9]{3}$"},
+        "criticality": {"enum": ["error", "warn"]},
+        "check": {
+          "type": "object",
+          "required": ["function", "arguments"],
+          "properties": {"function": {"type": "string"}, "arguments": {"type": "object"}}
+        }
+      }
+    },
+    "authoritativeDefinitions": {
+      "type": "array",
+      "minItems": 1,
+      "contains": {
+        "type": "object",
+        "required": ["type", "url", "description"],
+        "properties": {
+          "type": {"const": "sourceDocumentation"},
+          "url": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 10}
+        }
+      }
+    },
+    "customProperties": {
+      "type": "array",
+      "allOf": [
+        {"contains": {"properties": {"property": {"const": "dcgovLocalizadores"}, "value": {"type": "array", "minItems": 1, "items": {"type": "string"}}}, "required": ["property", "value"]}},
+        {"contains": {"properties": {"property": {"const": "dcgovCenso"}, "value": {
+          "type": "object",
+          "required": ["muestra", "evaluables", "violacionesNativas", "tasa", "umbral", "veredicto"],
+          "properties": {
+            "muestra": {"type": "string"},
+            "evaluables": {"type": "integer", "minimum": 0},
+            "violacionesNativas": {"type": "integer", "minimum": 0},
+            "tasa": {"type": "number", "minimum": 0, "maximum": 1},
+            "umbral": {"type": "number", "minimum": 0, "maximum": 1},
+            "veredicto": {"enum": ["aceptada", "revisar"]}
+          }
+        }}, "required": ["property", "value"]}},
+        {"contains": {"properties": {"property": {"const": "dcgovRevision"}, "value": {
+          "type": "object",
+          "required": ["decision", "revisor", "fecha", "justificacion"],
+          "properties": {
+            "decision": {"enum": ["aceptada", "rechazada"]},
+            "revisor": {"type": "string", "minLength": 1},
+            "fecha": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "justificacion": {"type": "string", "minLength": 10}
+          }
+        }}, "required": ["property", "value"]}},
+        {"contains": {"properties": {"property": {"const": "dcgovAutoria"}, "value": {
+          "type": "object",
+          "required": ["origen"],
+          "properties": {
+            "origen": {"enum": ["llm", "manual"]},
+            "modelo": {"type": "string"},
+            "huellaEntrada": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }}, "required": ["property", "value"]}}
+      ]
+    }
+  }
+}

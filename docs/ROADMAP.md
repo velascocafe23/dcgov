@@ -120,6 +120,15 @@ Corrida limpia: ledger `09c89895`, trampas sin corrupciones. Salidas en
    la fundamentación. Una instancia fundamentada con tasa nativa alta vuelve a
    revisión (`revisar` en el censo).
 
+### Cerrada en la sesión 5 (lenguaje de contratos)
+
+- [x] **Lenguaje de contratos** (ADR-004): ODCS v3.1.0 con perfil de
+      procedencia 1.0, JSON Schema oficial y del perfil, validación semántica,
+      `dcgov validar-contrato` y `make validar-contratos`. Contrato de ejemplo
+      en `contratos/eevv_2023/`, compilado por DQX 0.16 real.
+- [x] **Decisiones de arquitectura** para la sesión 6: Airflow en alcance,
+      Unity Catalog con linaje, cuarentena con una tabla por fuente.
+
 ### Abierta
 
 - [ ] **Protocolo de L5** (reglas manuales en Great Expectations): autor,

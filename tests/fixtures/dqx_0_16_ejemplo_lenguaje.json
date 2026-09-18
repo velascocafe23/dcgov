@@ -1,0 +1,78 @@
+[
+ {
+  "check": {
+   "function": "is_in_list",
+   "arguments": {
+    "column": "mes",
+    "allowed": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ]
+   }
+  },
+  "name": "dcgov_r003",
+  "criticality": "error",
+  "user_metadata": {
+   "contract_id": "urn-dcgov-eevv-nacimientos-2023-ejemplo",
+   "contract_version": "0.1.0",
+   "odcs_version": "v3.1.0",
+   "schema": "eevv_2023",
+   "rule_type": "explicit",
+   "field": "mes"
+  }
+ },
+ {
+  "check": {
+   "function": "sql_expression",
+   "arguments": {
+    "expression": "NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')",
+    "columns": [
+     "tipo_parto",
+     "aten_par",
+     "sit_parto"
+    ]
+   }
+  },
+  "name": "dcgov_r001",
+  "criticality": "error",
+  "user_metadata": {
+   "contract_id": "urn-dcgov-eevv-nacimientos-2023-ejemplo",
+   "contract_version": "0.1.0",
+   "odcs_version": "v3.1.0",
+   "schema": "eevv_2023",
+   "rule_type": "explicit"
+  }
+ },
+ {
+  "check": {
+   "function": "sql_expression",
+   "arguments": {
+    "expression": "NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))",
+    "columns": [
+     "n_hijosv",
+     "n_emb",
+     "mul_parto"
+    ]
+   }
+  },
+  "name": "dcgov_r002",
+  "criticality": "error",
+  "user_metadata": {
+   "contract_id": "urn-dcgov-eevv-nacimientos-2023-ejemplo",
+   "contract_version": "0.1.0",
+   "odcs_version": "v3.1.0",
+   "schema": "eevv_2023",
+   "rule_type": "explicit"
+  }
+ }
+]

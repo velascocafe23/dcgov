@@ -17,6 +17,8 @@ dependencies = [
     "numpy>=1.21",
     "pyarrow>=10",
     "PyYAML>=6.0",
+    # Validacion de contratos contra el JSON Schema oficial de ODCS v3.1.0 (draft 2019-09).
+    "jsonschema>=4.18",
 ]
 
 [project.optional-dependencies]
@@ -35,6 +37,9 @@ dcgov = "dcgov.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"dcgov.contrato" = ["esquemas/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
