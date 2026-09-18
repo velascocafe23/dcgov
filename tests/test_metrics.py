@@ -23,7 +23,7 @@ def test_perfilador_ciego_a_lo_semantico():
     r = evaluate(LEDGER, [(3, "area")], "profiler", n_rows=100)
     assert r.recall == 1 / 3
     assert r.types_covered == 1
-    assert r.per_type.set_index("error_type").loc["E06_desplazamiento_de_categoria", "recall"] == 0.0
+    assert r.per_type.set_index("tipo").loc["E06_desplazamiento_de_categoria", "recall"] == 0.0
 
 
 def test_falsos_positivos_sobre_trampas():

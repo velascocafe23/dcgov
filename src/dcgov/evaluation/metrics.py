@@ -7,6 +7,13 @@ comparativa signifique algo.
 Convencion: una deteccion es un par (row_id, column). El acierto se cuenta a
 nivel de celda, no de fila: marcar la fila correcta por la columna equivocada
 no es una deteccion, es coincidencia.
+
+Excepcion: las anotaciones de fila completa (columna `*`), que son los
+duplicados inyectados y las trampas. No tienen una celda culpable, y se cuentan
+como acertadas si la herramienta marca cualquier columna de esa fila.
+
+La cobertura se desglosa por instancia de la taxonomia cuando el ledger la
+declara, y por estrategia en caso contrario (ADR-002).
 """
 
 from __future__ import annotations
@@ -16,7 +23,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from ..injection.ledger import Ledger
+from ..injection.ledger import ROW_LEVEL, Ledger
 
 Cell = tuple[object, str]
 
@@ -79,27 +86,35 @@ def evaluate(
             lo que sobreestima la cobertura de herramientas que aciertan por azar.
     """
     detected = _as_cells(detections)
-    truth = {(_key(e.row_id), e.column) for e in ledger.corruptions}
-    trap_cells = {(_key(e.row_id), e.column) for e in ledger.traps}
+    detected_rows = {row for row, _ in detected}
 
-    true_positives = detected & truth
-    false_positives = detected - truth
-    trap_hits = detected & trap_cells
+    def acertada(cell: Cell) -> bool:
+        return cell[0] in detected_rows if cell[1] == ROW_LEVEL else cell in detected
+
+    truth = {(_key(e.row_id), e.column) for e in ledger.corruptions}
+    truth_rows = {row for row, col in truth if col == ROW_LEVEL}
+    trap_rows = {_key(e.row_id) for e in ledger.traps}
+
+    true_positives = {c for c in truth if acertada(c)}
+    false_positives = {c for c in detected if c not in truth and c[0] not in truth_rows}
+    trap_hits = trap_rows & detected_rows
 
     recall = len(true_positives) / len(truth) if truth else 0.0
-    precision = len(true_positives) / len(detected) if detected else 0.0
+    precision = (len(detected) - len(false_positives)) / len(detected) if detected else 0.0
     clean_cells = max(n_rows - len(truth), 1)
     fp_rate = len(false_positives) / clean_cells
-    trap_rate = len(trap_hits) / len(trap_cells) if trap_cells else 0.0
+    trap_rate = len(trap_hits) / len(trap_rows) if trap_rows else 0.0
 
     rows: list[dict] = []
-    for error_type in sorted({e.error_type for e in ledger.corruptions}):
-        type_cells = {(_key(e.row_id), e.column) for e in ledger.corruptions if e.error_type == error_type}
-        hits = len(type_cells & detected)
+    for unidad in sorted({e.unidad for e in ledger.corruptions}):
+        entradas = [e for e in ledger.corruptions if e.unidad == unidad]
+        type_cells = {(_key(e.row_id), e.column) for e in entradas}
+        hits = sum(1 for c in type_cells if acertada(c))
         type_recall = hits / len(type_cells) if type_cells else 0.0
         rows.append(
             {
-                "error_type": error_type,
+                "tipo": unidad,
+                "estrategias": ",".join(sorted({e.strategy for e in entradas})),
                 "n_injected": len(type_cells),
                 "n_detected": hits,
                 "recall": type_recall,

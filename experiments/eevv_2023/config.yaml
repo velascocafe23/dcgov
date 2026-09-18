@@ -1,0 +1,57 @@
+# Experimento EEVV Nacimientos 2023 (DANE, catalogo ANDA 843).
+# El codigo no cambia entre datasets: cambia este archivo y el registro.
+#
+# ESTADO: propuesta de la sesion 3. Las decisiones marcadas [DECIDIR] son del
+# autor y quedan fijadas en el preregistro (sesion 11).
+
+run_label: "eevv_2023"
+registro: dcgov.taxonomies.eevv_nacimientos_2023
+
+preparacion:
+  raw: data/raw/BD-EEVV-Nacimientos-2023.sav
+  divipola: data/raw/divipola.csv          # catalogo oficial; sin el, B1 sale del experimento
+  muestra:                                 # [DECIDIR] null = archivo completo
+    n: 50000
+    estratos: [cod_dpto]
+  cupo_trampas: 150                        # [DECIDIR] piso del spike
+  salida_censo: data/processed/eevv_2023_censo.csv
+  salida_conteo_trampas: data/processed/eevv_2023_trampas_conteo.csv
+
+input: data/interim/eevv_2023.parquet
+nativas: data/processed/eevv_2023_nativas.csv       # filas protegidas: ya violan algo
+traps_ledger: data/interim/eevv_2023_trampas.csv
+output_data: data/processed/eevv_2023_corrupto.parquet
+output_ledger: data/processed/eevv_2023_ledger.csv
+
+# Plan: cada bloque une una estrategia (mecanismo) con una instancia
+# (expectativa). El motor usa la instancia como oraculo: solo registra
+# corrupciones que la violan, sobre filas que antes no la violaban.
+# [DECIDIR] n por bloque.
+plan:
+  # ---- Bloque A: control. Un perfilador debe verlos.
+  - {strategy: E01_valor_fuera_de_dominio, instance: A2_valor_fuera_de_dominio,
+     column: sexo, sentinels: ["4", "7", "8"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: A3_tipo_incorrecto,
+     column: edad_madre, sentinels: ["N/D", "sin dato", "?"], n: 100}
+  - {strategy: E09_duplicado_semantico, instance: A4_duplicado_exacto, n: 100}
+
+  # ---- Bloque B: semanticos con procedencia.
+  - {strategy: E04_codigo_invalido_estructura_valida, instance: B1_divipola_par_inexistente,
+     column: cod_munic, n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B2_regimen_vs_administradora,
+     combinaciones: [{seg_social: "1", idclasadmi: "2"}], n: 100}
+  - {strategy: E06_desplazamiento_de_categoria, instance: B3_ges_doble_codificacion,
+     column: t_ges_agru_cie, domain: ["1", "2", "3", "4", "5"], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B6_cesarea_partera_domicilio,
+     combinaciones: [{tipo_parto: "2", aten_par: "5", sit_parto: "2"}], n: 100}
+  - {strategy: E03_incoherencia_aritmetica, instance: B8_hijos_vs_embarazos,
+     column: n_hijosv, referencia: n_emb, sentido: mayor, n: 100}
+  - {strategy: E08_violacion_de_dependencia_condicional, instance: B9_educacion_vs_edad,
+     column: niv_edum, condition_column: edad_madre, condition_value: "1",
+     forbidden_value: ["11", "12"], n: 100}
+
+  # ---- Instancias sin procedencia: fuera del experimento hasta fundamentarse.
+  - {strategy: E03_incoherencia_aritmetica, instance: B4_peso_vs_gestacion, excluir: sin_fuente}
+  - {strategy: E03_incoherencia_aritmetica, instance: B5_controles_vs_gestacion, excluir: sin_fuente}
+  - {strategy: E03_incoherencia_aritmetica, instance: B7_paridad_vs_edad, excluir: sin_fuente}
+  - {strategy: E05_relacion_temporal_imposible, instance: B10_apgar_caida_implausible, excluir: sin_fuente}

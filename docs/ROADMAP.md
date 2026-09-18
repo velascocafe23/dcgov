@@ -11,7 +11,7 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 |---|---|---|---|---|
 | 1 | Repositorio y entorno reproducible | paquete, semillas, ledger, métricas, CI, DAB | Anexo de reproducibilidad, ADR-000 | hecho |
 | 2 | Taxonomía formal de fallos semánticos | `taxonomy.py` v1.0rc1 + registro EEVV | Marco conceptual | hecho |
-| 3 | Arnés completo de inyección | 10 estrategias, preparación EEVV, trampas | Diseño experimental | |
+| 3 | Arnés completo de inyección | 10 estrategias, preparación EEVV, trampas | Diseño experimental | código hecho · documento pendiente |
 | 4 | Líneas base comparativas | runners DQX, GX, datacontract-cli, monitoreo agéntico | Estado del arte con cifras | |
 | 5 | Especificación del contrato | perfil ODCS con procedencia documental, JSON Schema | Capítulo de diseño, ADR-001 | |
 | 6 | Compilador contrato → checks | backends DQX y GX | Arquitectura C4 | |
@@ -36,24 +36,44 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 
 ## Deuda abierta
 
-Registrada en la sesión 2. Cada punto bloquea algo concreto.
+### Cerrada en la sesión 3
 
-- [ ] **ADR-002: estrategia de inyección frente a tipo de fallo.** Son capas
-      distintas: la estrategia es un mecanismo de corrupción sin dominio
-      (`E01`, `E06`), la instancia es una expectativa con procedencia (`B3`).
-      El ledger de la sesión 3 debe registrar ambas columnas: la cobertura se
-      mide contra instancias, la validez interna se argumenta con estrategias.
-- [ ] **Retirar el puente `taxonomy.get()`.** Resuelve identificadores contra un
-      registro global fijo, lo que ata el inyector a EEVV. Desaparece cuando el
-      inyector reciba la instancia explícitamente (sesión 3).
-- [ ] **Completar la saturación documental.** Se recorrieron 18 de las 39
-      variables del fichero F35, solo las que intervienen en alguna instancia.
-      Las 21 restantes pueden poblar celdas hoy vacías.
-- [ ] **Fundamentar F8 y F9.** Dependen de una tasa máxima de ocurrencia que el
-      DDI no establece. Afecta a `B4`, `B5`, `B7` y `B10`. Bloquea el paso a
-      `1.0.0`: la compuerta falla mientras falte procedencia.
-- [ ] **Revisar la excepción de `test_una_forma_no_mezcla_procedencias`.** Hoy
-      tolera que `B9` esté fundamentada mientras `B5` y `B7` no, dentro de F8.
-      O `B9` está fundamentada de más o las otras dos de menos.
-- [ ] **`cli.py` sin pruebas** desde la sesión 1. El objetivo declarado en el
-      anteproyecto es superar el 70 % con integración incluida.
+- [x] **ADR-002.** Estrategia e instancia como capas separadas, oráculo de
+      instancia, ledger v2. `docs/adr/ADR-002-estrategia-e-instancia.md`.
+- [x] **Puente `taxonomy.get()` retirado.** El motor recibe el registro de
+      forma explícita; una prueba impide que el registro global reaparezca.
+- [x] **Ledger con dos columnas.** `strategy` e `instance`. Los ledgers v1 se
+      leen y se verifican con su firma original.
+- [x] **Campos contra el esquema real.** `test_procedencia.py` lo verifica en
+      CI contra el DDI versionado, sin microdatos. Verifica además que todo
+      código usado por el registro figure entre las categorías del DDI.
+- [x] **`cli.py` sin pruebas.** Estaba además roto desde la sesión 2 (importaba
+      `TAXONOMY`, que ya no existía). Cobertura 0 % → 99 %.
+- [x] **Restricción de `pyreadstat`.** Enmienda de ADR-000: marcadores de
+      entorno, verificados en 3.9.25 y 3.12.
+- [x] **CI en rojo desde la sesión 2.** `ruff check` reportaba 94 errores
+      sobre `main`. Corregidos sin cambiar la huella del registro.
+
+### Abierta
+
+- [ ] **Selectores de los casos legítimos (bloque C).** Con el selector por
+      defecto (coincidencia exacta con el ejemplo) la población de C1, C4 y C5
+      es prácticamente nula. Cada caso necesita un selector que exprese el
+      patrón, no un ejemplo. Bloquea el bloque de trampas.
+- [ ] **Circularidad del oráculo.** El oráculo usa los predicados de las
+      instancias. Cómo se garantiza que el contrato evaluado sea independiente
+      de ellos se decide antes de la sesión 5 y se fija en el preregistro.
+- [ ] **`A1` inalcanzable.** Ninguna de las diez estrategias anula un valor.
+      O se añade una estrategia, o `A1` se reporta como fuera del arnés.
+- [ ] **`n_emb` puede no ser evaluable.** El DDI solo documenta su código 99.
+      Si en el `.sav` es casi todo 99, `B8` queda sin población. Lo dirá el
+      censo de `make prepare-eevv`.
+- [ ] **Catálogo DIVIPOLA oficial** en `data/raw/divipola.csv`. Sin él, `B1`
+      sale del experimento.
+- [ ] **Unidad de detección para instancias multicampo.** `B6` abarca tres
+      columnas y el acierto se cuenta por celda. Si el detector marca la fila
+      por otra de las tres, hoy cuenta como fallo. Resolver en la sesión 4.
+- [ ] **Completar la saturación documental.** 21 de 39 variables de F35 sin
+      recorrer. Inventario en `docs/fuentes/saturacion_F35.md`.
+- [ ] **Fundamentar F8 y F9** (`B4`, `B5`, `B7`, `B10`). Sin cambios.
+- [ ] **Excepción de `test_una_forma_no_mezcla_procedencias`.** Sin cambios.

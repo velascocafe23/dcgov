@@ -14,25 +14,25 @@ predicados devuelven None sobre ellos.
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Sequence, Tuple
+from collections.abc import Sequence
 
 from dcgov.taxonomy import (
-    Fuente,
     Alcance,
     CasoLegitimo,
     Celda,
     Dimension,
     EstadoCelda,
+    FormaFallo,
+    Fuente,
+    Instancia,
     Procedencia,
     Registro,
-    FormaFallo,
-    Instancia,
     registrar_contexto_prueba,
 )
 
 VERSION = "1.0.0rc1"
 
-CODIGOS_FALTANTES: Dict[str, set] = {
+CODIGOS_FALTANTES: dict[str, set] = {
     # DDI COL-DANE-EEVV-2023. "Ignorado" y "Sin informacion" son categorias
     # documentadas y distintas entre si; ninguna es un fallo.
     "peso_nac": {9}, "talla_nac": {9},
@@ -75,7 +75,7 @@ UMBRAL_APGAR2_CRITICO = 2
 NIVELES_POSGRADO = {11, 12}
 
 
-def _v(fila, campo) -> Optional[object]:
+def _v(fila, campo) -> object | None:
     """Valor evaluable del campo, o None si falta o codifica 'sin informacion'."""
     if campo not in fila:
         return None
@@ -91,7 +91,7 @@ def _v(fila, campo) -> Optional[object]:
     return num
 
 
-def _todos(fila, *campos) -> Optional[Tuple]:
+def _todos(fila, *campos) -> tuple | None:
     vals = tuple(_v(fila, c) for c in campos)
     return None if any(v is None for v in vals) else vals
 
@@ -151,7 +151,7 @@ A3 = Instancia(
 )
 
 
-def _es_no_entero(val) -> Optional[bool]:
+def _es_no_entero(val) -> bool | None:
     if val is None:
         return None
     try:
@@ -161,9 +161,9 @@ def _es_no_entero(val) -> Optional[bool]:
         return True
 
 
-def _duplicados_exactos(filas: Sequence, ctx) -> List[int]:
-    vistos: Dict[Tuple, int] = {}
-    repetidas: List[int] = []
+def _duplicados_exactos(filas: Sequence, ctx) -> list[int]:
+    vistos: dict[tuple, int] = {}
+    repetidas: list[int] = []
     for i, f in enumerate(filas):
         clave = tuple(sorted((k, str(v)) for k, v in f.items() if k != "id_fila"))
         if clave in vistos:
@@ -189,7 +189,7 @@ A4 = Instancia(
 # --------------------------------------------------------------------------
 
 
-def _b1(f, ctx) -> Optional[bool]:
+def _b1(f, ctx) -> bool | None:
     catalogo = ctx.get("divipola")
     if catalogo is None:
         return None
@@ -199,7 +199,10 @@ def _b1(f, ctx) -> Optional[bool]:
 
 B1 = Instancia(
     id="B1_divipola_par_inexistente",
-    fuente=_f('var V1780 cod_dpto y V1781 cod_munic', 'codigo segun la Division Politico-Administrativa del DANE'),
+    fuente=_f(
+        'var V1780 cod_dpto y V1781 cod_munic',
+        'codigo segun la Division Politico-Administrativa del DANE',
+    ),
     nombre="Par departamento-municipio inexistente",
     definicion=(
         "La combinacion de codigo de departamento y codigo de municipio no "
@@ -220,7 +223,7 @@ B1 = Instancia(
 )
 
 
-def _b2(f, ctx) -> Optional[bool]:
+def _b2(f, ctx) -> bool | None:
     par = _todos(f, "seg_social", "idclasadmi")
     if par is None:
         return None
@@ -230,7 +233,10 @@ def _b2(f, ctx) -> Optional[bool]:
 
 B2 = Instancia(
     id="B2_regimen_vs_administradora",
-    fuente=_f('var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5', '1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado'),
+    fuente=_f(
+        'var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5',
+        '1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado',
+    ),
     nombre="Regimen declarado incompatible con la administradora",
     definicion=(
         "El regimen de afiliacion declarado y la clase de administradora "
@@ -243,14 +249,17 @@ B2 = Instancia(
 )
 
 
-def _b3(f, ctx) -> Optional[bool]:
+def _b3(f, ctx) -> bool | None:
     par = _todos(f, "t_ges", "t_ges_agru_cie")
     return None if par is None else par not in PARES_GES_VALIDOS
 
 
 B3 = Instancia(
     id="B3_ges_doble_codificacion",
-    fuente=_f('var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5', 't_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41'),
+    fuente=_f(
+        'var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5',
+        't_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41',
+    ),
     nombre="Doble codificacion de gestacion inconsistente",
     definicion=(
         "Las dos codificaciones del mismo hecho, tiempo de gestacion, se "
@@ -266,7 +275,7 @@ B3 = Instancia(
 )
 
 
-def _b4(f, ctx) -> Optional[bool]:
+def _b4(f, ctx) -> bool | None:
     par = _todos(f, "t_ges", "peso_nac")
     if par is None:
         return None
@@ -289,7 +298,7 @@ B4 = Instancia(
 )
 
 
-def _b5(f, ctx) -> Optional[bool]:
+def _b5(f, ctx) -> bool | None:
     par = _todos(f, "t_ges", "numconsul")
     if par is None:
         return None
@@ -312,7 +321,7 @@ B5 = Instancia(
 )
 
 
-def _b6(f, ctx) -> Optional[bool]:
+def _b6(f, ctx) -> bool | None:
     vals = _todos(f, "tipo_parto", "aten_par", "sit_parto")
     if vals is None:
         return None
@@ -338,7 +347,7 @@ B6 = Instancia(
 )
 
 
-def _b7(f, ctx) -> Optional[bool]:
+def _b7(f, ctx) -> bool | None:
     par = _todos(f, "edad_madre", "n_hijosv")
     if par is None:
         return None
@@ -361,7 +370,7 @@ B7 = Instancia(
 )
 
 
-def _b8(f, ctx) -> Optional[bool]:
+def _b8(f, ctx) -> bool | None:
     par = _todos(f, "n_hijosv", "n_emb")
     if par is None:
         return None
@@ -371,7 +380,10 @@ def _b8(f, ctx) -> Optional[bool]:
 
 B8 = Instancia(
     id="B8_hijos_vs_embarazos",
-    fuente=_f('var V1809 n_hijosv; var V1811 n_emb', 'hijos nacidos vivos incluido el presente frente a embarazos incluido el presente'),
+    fuente=_f(
+        'var V1809 n_hijosv; var V1811 n_emb',
+        'hijos nacidos vivos incluido el presente frente a embarazos incluido el presente',
+    ),
     nombre="Hijos nacidos vivos superan el numero de embarazos",
     definicion=(
         "El conteo de hijos nacidos vivos excede el de embarazos, relacion "
@@ -385,7 +397,7 @@ B8 = Instancia(
 )
 
 
-def _b9(f, ctx) -> Optional[bool]:
+def _b9(f, ctx) -> bool | None:
     par = _todos(f, "edad_madre", "niv_edum")
     if par is None:
         return None
@@ -395,7 +407,10 @@ def _b9(f, ctx) -> Optional[bool]:
 
 B9 = Instancia(
     id="B9_educacion_vs_edad",
-    fuente=_f('var V1803 niv_edum catgry 01-13; var V1801 edad_madre catgry 1-9', '11 Maestria, 12 Doctorado; 1 = De 10-14 Anos'),
+    fuente=_f(
+        'var V1803 niv_edum catgry 01-13; var V1801 edad_madre catgry 1-9',
+        '11 Maestria, 12 Doctorado; 1 = De 10-14 Anos',
+    ),
     nombre="Nivel educativo incompatible con el grupo de edad",
     definicion=(
         "El nivel educativo alcanzado requiere una cantidad de anos de estudio "
@@ -408,7 +423,7 @@ B9 = Instancia(
 )
 
 
-def _b10(f, ctx) -> Optional[bool]:
+def _b10(f, ctx) -> bool | None:
     par = _todos(f, "apgar1", "apgar2")
     if par is None:
         return None
@@ -606,13 +621,13 @@ F11 = FormaFallo(
     dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD), instancias=(B3,),
 )
 
-FORMAS: Tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11)
+FORMAS: tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11)
 
 # --------------------------------------------------------------------------
 # Bloque C: casos legitimos. Definen el falso positivo por tipo.
 # --------------------------------------------------------------------------
 
-CASOS_LEGITIMOS: Tuple[CasoLegitimo, ...] = (
+CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     CasoLegitimo(
         id="C1_madre_mayor_primeriza",
         nombre="Madre en grupo etario alto con un solo hijo",

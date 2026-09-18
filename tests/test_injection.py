@@ -14,8 +14,8 @@ def _frame(n=1000):
 
 
 PLAN = [
-    {"error_type": "E01_valor_fuera_de_dominio", "column": "sexo", "rate": 0.02, "sentinel": "9"},
-    {"error_type": "E06_desplazamiento_de_categoria", "column": "area", "rate": 0.02},
+    {"strategy": "E01_valor_fuera_de_dominio", "column": "sexo", "rate": 0.02, "sentinel": "9"},
+    {"strategy": "E06_desplazamiento_de_categoria", "column": "area", "rate": 0.02},
 ]
 
 
@@ -34,7 +34,7 @@ def test_etiqueta_de_corrida_cambia_el_resultado():
 
 def test_tasa_de_corrupcion_respetada():
     _, ledger = inject(_frame(1000), PLAN, run_label="t")
-    por_tipo = ledger.to_frame().groupby("error_type").size()
+    por_tipo = ledger.to_frame().groupby("strategy").size()
     assert por_tipo["E01_valor_fuera_de_dominio"] == 20
 
 

@@ -1,13 +1,14 @@
 """Interfaz de linea de comandos.
 
-dcgov inject   --config experiments/spike_dane/config.yaml
-dcgov evaluate --ledger data/interim/ledger.csv --detections runs/dqx.csv --tool DQX
-dcgov info
+dcgov info     [--registro dcgov.taxonomies.eevv_nacimientos_2023]
+dcgov inject   --config experiments/eevv_2023/config.yaml
+dcgov evaluate --ledger data/processed/ledger.csv --detections runs/dqx.csv --tool DQX --n-rows N
 """
 
 from __future__ import annotations
 
 import argparse
+import importlib
 import sys
 from pathlib import Path
 
@@ -19,46 +20,82 @@ from .evaluation.metrics import evaluate
 from .injection.injector import inject, registered
 from .injection.ledger import Ledger
 from .seeds import GLOBAL_SEED
-from .taxonomy import TAXONOMY, TAXONOMY_VERSION
+from .taxonomy import VERSION_MARCO, Registro
 
 
-def _cmd_info(_: argparse.Namespace) -> int:
+def cargar_registro(ruta_modulo: str) -> Registro:
+    """Importa un registro por ruta de modulo. Explicito: no hay registro por defecto."""
+    registro = getattr(importlib.import_module(ruta_modulo), "REGISTRO", None)
+    if not isinstance(registro, Registro):
+        raise ValueError(f"{ruta_modulo} no expone un REGISTRO")
+    return registro
+
+
+def _cmd_info(args: argparse.Namespace) -> int:
     print(f"dcgov {__version__}")
     print(f"semilla global: {GLOBAL_SEED}")
-    print(f"taxonomia: {TAXONOMY_VERSION} ({len(TAXONOMY)} tipos)")
-    print(f"estrategias registradas: {len(registered())}/{len(TAXONOMY)}")
-    for error_id in sorted(TAXONOMY):
-        marca = "si" if error_id in registered() else "--"
-        print(f"  [{marca}] {error_id}")
+    print(f"marco de taxonomia: {VERSION_MARCO}")
+    print(f"estrategias registradas ({len(registered())}):")
+    for sid in registered():
+        print(f"  {sid}")
+    if args.registro:
+        reg = cargar_registro(args.registro)
+        print(f"registro: {reg.dominio} {reg.version} ({len(reg.instancias)} instancias)")
+        for inst in reg.instancias:
+            marca = "fuente" if inst.fundamentado else "PENDIENTE"
+            print(f"  [{marca:>9}] {inst.id}")
     return 0
+
+
+def _leer(ruta: str | Path) -> pd.DataFrame:
+    ruta = Path(ruta)
+    frame = pd.read_parquet(ruta) if ruta.suffix == ".parquet" else pd.read_csv(ruta, dtype=str)
+    if "row_id" in frame.columns:
+        frame = frame.set_index("row_id", drop=False)
+        frame.index.name = None
+    return frame
 
 
 def _cmd_inject(args: argparse.Namespace) -> int:
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    source = Path(config["input"])
-    frame = pd.read_parquet(source) if source.suffix == ".parquet" else pd.read_csv(source)
+    frame = _leer(config["input"])
+    registro = cargar_registro(config["registro"]) if config.get("registro") else None
+
+    traps: list = []
+    if config.get("traps_ledger"):
+        traps = [e for e in Ledger.load(config["traps_ledger"]).entries if e.is_trap]
+    protegidas: set = set()
+    if config.get("nativas"):
+        nativas = pd.read_csv(config["nativas"], dtype=str)
+        protegidas = {type(frame.index[0])(r) for r in nativas["row_id"]} if len(frame) else set()
 
     corrupted, ledger = inject(
         frame,
-        plan=config["plan"],
-        traps=config.get("traps"),
+        plan=[b for b in config["plan"] if not b.get("excluir")],
+        traps=traps,
         run_label=config.get("run_label", "default"),
+        registro=registro,
+        protegidas=protegidas,
     )
 
     out_data = Path(config["output_data"])
     out_data.parent.mkdir(parents=True, exist_ok=True)
-    corrupted.to_parquet(out_data, index=False)
+    corrupted.astype(str).to_parquet(out_data, index=False)
     ledger.save(config["output_ledger"])
 
     print(f"corpus corrupto -> {out_data}")
     print(f"ledger          -> {config['output_ledger']}  ({len(ledger)} anotaciones)")
     print(f"checksum        -> {ledger.checksum()}")
+    for b in ledger.metadata["bloques"]:
+        falta = "" if b["aplicadas"] >= b["solicitadas"] else "  << INCOMPLETO"
+        inst = b["instance"] or "-"
+        print(f"  {b['strategy']:<42} {inst:<30} {b['aplicadas']:>5}/{b['solicitadas']}{falta}")
     return 0
 
 
 def _cmd_evaluate(args: argparse.Namespace) -> int:
     ledger = Ledger.load(args.ledger)
-    detections = pd.read_csv(args.detections)
+    detections = pd.read_csv(args.detections, dtype=str)
     pairs = list(zip(detections["row_id"], detections["column"]))
     result = evaluate(ledger, pairs, tool=args.tool, n_rows=args.n_rows)
     print(result.summary())
@@ -71,7 +108,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="dcgov", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("info", help="estado del paquete y la taxonomia").set_defaults(func=_cmd_info)
+    p_info = sub.add_parser("info", help="estado del paquete y, opcionalmente, de un registro")
+    p_info.add_argument("--registro", default=None)
+    p_info.set_defaults(func=_cmd_info)
 
     p_inject = sub.add_parser("inject", help="inyectar errores segun un plan YAML")
     p_inject.add_argument("--config", required=True)

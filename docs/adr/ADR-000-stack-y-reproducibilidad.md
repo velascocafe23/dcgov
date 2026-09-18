@@ -3,6 +3,7 @@
 - **Estado:** aceptada
 - **Fecha:** 2026-09-02
 - **Decisor:** Sebastián Velasco Ardila
+- **Enmendada:** 2026-09-18 (sesión 3), ver al final
 
 ## Contexto
 
@@ -43,3 +44,11 @@ Existe una restricción de entorno heredada: el equipo de desarrollo local opera
 **Negativas.** El régimen impone disciplina permanente: cada experimento nuevo debe entrar como target y como prueba, lo que es más lento que explorar en un notebook. La matriz de tres versiones de Python encarece el CI.
 
 **Riesgo abierto.** La reproducción completa depende de que el microdato EEVV 2023 siga disponible en el portal ANDA. Mitigación: depositar en Zenodo el corpus derivado —la muestra estratificada y el ledger, no el crudo— junto con su checksum, verificando previamente las condiciones de uso de la fuente.
+
+## Enmienda · 2026-09-18
+
+**Qué se corrige.** El contexto afirmaba que el equipo de desarrollo local opera Python 3.9. Es falso: el entorno local es Python 3.12. La restricción de `pyreadstat` sigue siendo real, pero no afecta al autor sino a cualquier evaluador que reproduzca en 3.9, que la matriz de integración continua mantiene como versión mínima.
+
+**Qué cambia.** El pin `pyreadstat<1.3` aplicado a todas las versiones impedía usar la versión vigente en 3.10 o superior. Se reemplaza por marcadores de entorno en el extra `dane`: `pyreadstat<1.3` para Python anterior a 3.10 y `pyreadstat>=1.3` a partir de 3.10. El marcador es necesario, y no basta con dejar la resolución a pip, porque `pyreadstat` no declara `requires_python` en ninguna de sus versiones: sin marcador, pip en 3.9 intentaría instalar 1.3 y fallaría al compilar. Verificado el 2026-09-18: el extra resuelve a 1.2.9 en Python 3.9.25 y a 1.3.6 en 3.12.
+
+**Qué no cambia.** La matriz 3.9, 3.11 y 3.12 se mantiene. La alternativa descartada de fijar una sola versión de Python sigue descartada, ahora con un motivo más preciso: la matriz es la que detectó que la restricción era de la dependencia y no del entorno del autor.

@@ -1,0 +1,153 @@
+"""Preparacion del corpus antes de inyectar.
+
+Tres operaciones que el experimento necesita y que no son inyeccion:
+
+1. `verificar_campos`: toda instancia del registro nombra campos que existen
+   en el esquema real de la fuente. Sin esto, una instancia con un campo mal
+   escrito devuelve "no evaluable" en todas las filas y la cobertura se mide
+   contra una regla que nunca corrio.
+2. `censo_de_instancias`: por instancia, cuantas filas son evaluables y
+   cuantas ya la violan en los datos oficiales. Las que ya violan se retiran
+   del experimento: si entraran, la deteccion de un fallo real se contaria
+   como falso positivo. Se reportan aparte, como hallazgo.
+3. `seleccionar_trampas`: el bloque C. Registros reales, raros y legitimos,
+   que ninguna instancia debe marcar.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+
+import pandas as pd
+
+from ..seeds import rng
+from ..taxonomy import Registro
+from .ledger import ROW_LEVEL, Entry
+
+
+def verificar_campos(registro: Registro, columnas: Iterable[str]) -> list[str]:
+    """Defectos: campos declarados por instancias o trampas que la fuente no tiene."""
+    disponibles = set(columnas)
+    errores = []
+    for inst in registro.instancias:
+        for campo in inst.campos:
+            if campo != "*" and campo not in disponibles:
+                errores.append(f"[{inst.id}] el campo {campo!r} no existe en la fuente")
+    for caso in registro.casos_legitimos:
+        for campo in caso.ejemplo:
+            if campo not in disponibles:
+                errores.append(f"[{caso.id}] el campo {campo!r} no existe en la fuente")
+    return errores
+
+
+def normalizar(frame: pd.DataFrame) -> pd.DataFrame:
+    """Nombres en minuscula y codigos como texto entero, sin ceros ni decimales.
+
+    `pyreadstat` lee los codigos como float64 (`5.0`). Los predicados los
+    convierten con `int()`, pero el corpus que reciben las lineas base debe
+    tener una sola representacion, o una herramienta podria fallar por el
+    formato y no por el contenido.
+    """
+    salida = frame.copy()
+    salida.columns = [c.lower() for c in salida.columns]
+    for col in salida.columns:
+        salida[col] = pd.Series([_como_texto(v) for v in salida[col]], index=salida.index, dtype=object)
+    return salida
+
+
+def _como_texto(valor) -> str | None:
+    if valor is None or (isinstance(valor, float) and pd.isna(valor)):
+        return None
+    if isinstance(valor, float) and valor.is_integer():
+        return str(int(valor))
+    texto = str(valor).strip()
+    if texto == "":
+        return None
+    if texto.isdigit():
+        return str(int(texto))
+    return texto
+
+
+@dataclass
+class Censo:
+    resumen: pd.DataFrame
+    """Por instancia: evaluables, conformes, violaciones nativas, no evaluables."""
+    nativas: pd.DataFrame
+    """Pares (row_id, instance) que ya violan en los datos oficiales."""
+
+    @property
+    def filas_nativas(self) -> set:
+        return set(self.nativas["row_id"])
+
+
+def censo_de_instancias(frame: pd.DataFrame, registro: Registro, ctx: dict | None = None) -> Censo:
+    ctx = dict(ctx or {})
+    resumen, nativas = [], []
+    for inst in registro.instancias:
+        faltan = [c for c in inst.requiere_contexto if c not in ctx]
+        if inst.predicado_fila is None:
+            columnas = [c for c in frame.columns if c not in ("row_id", "id_fila")]
+            repetidas = frame.index[frame.duplicated(subset=columnas, keep="first")]
+            evaluables, violan = len(frame), list(repetidas)
+            no_eval = 0
+        elif faltan:
+            resumen.append(dict(instance=inst.id, fundamentada=inst.fundamentado, evaluables=0,
+                                conformes=0, violaciones_nativas=0, no_evaluables=len(frame),
+                                nota=f"falta contexto: {','.join(faltan)}"))
+            continue
+        else:
+            campos = list(inst.campos)
+            evaluables, no_eval, violan = 0, 0, []
+            for row_id, *valores in frame[campos].itertuples(index=True, name=None):
+                estado = inst.evaluar(dict(zip(campos, valores)), ctx)
+                if estado is None:
+                    no_eval += 1
+                    continue
+                evaluables += 1
+                if estado is True:
+                    violan.append(row_id)
+        nativas.extend((r, inst.id) for r in violan)
+        resumen.append(dict(instance=inst.id, fundamentada=inst.fundamentado, evaluables=evaluables,
+                            conformes=evaluables - len(violan), violaciones_nativas=len(violan),
+                            no_evaluables=no_eval, nota=""))
+    return Censo(pd.DataFrame(resumen), pd.DataFrame(nativas, columns=["row_id", "instance"]))
+
+
+def seleccionar_trampas(
+    frame: pd.DataFrame,
+    registro: Registro,
+    cupo: int,
+    run_label: str,
+    excluir: set | None = None,
+) -> tuple[list[Entry], pd.DataFrame]:
+    """Muestrea, por caso legitimo, hasta `cupo` registros reales que lo realizan.
+
+    Se excluyen las filas con violaciones nativas: una trampa debe ser
+    legitima respecto de todas las instancias, no solo de las que el caso
+    nombra. Devuelve las anotaciones del bloque C y el conteo por caso, que
+    decide si el intervalo de la tasa de falsos positivos es interpretable.
+    """
+    excluir = set(excluir or set())
+    entradas: list[Entry] = []
+    conteo = []
+    usadas: set = set()
+    for caso in registro.casos_legitimos:
+        campos = list(caso.ejemplo)
+        candidatas = [
+            row_id
+            for row_id, *valores in frame[campos].itertuples(index=True, name=None)
+            if row_id not in excluir and row_id not in usadas and caso.selecciona(dict(zip(campos, valores)))
+        ]
+        g = rng(f"{run_label}:trampa:{caso.id}")
+        orden = sorted(g.permutation(len(candidatas))[:cupo]) if candidatas else []
+        elegidas = [candidatas[i] for i in orden]
+        usadas |= set(elegidas)
+        entradas.extend(
+            Entry(row_id=r, column=ROW_LEVEL, strategy="", instance=caso.id, is_trap=True,
+                  rationale="no debe disparar: " + ",".join(caso.tipos_que_no_debe_disparar))
+            for r in elegidas
+        )
+        conteo.append(dict(caso=caso.id, poblacion=len(candidatas), seleccionadas=len(elegidas),
+                           cupo=cupo, suficiente=len(elegidas) >= cupo))
+    return entradas, pd.DataFrame(conteo)

@@ -40,10 +40,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import Enum
 from itertools import product
-from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Callable
 
 VERSION_MARCO = "1.0.0"
 
@@ -155,9 +156,30 @@ class CasoLegitimo:
     id: str
     nombre: str
     descripcion: str
-    ejemplo: Dict[str, object]
-    tipos_que_no_debe_disparar: Tuple[str, ...]
-    fuente: Optional[Fuente] = None
+    ejemplo: dict[str, object]
+    tipos_que_no_debe_disparar: tuple[str, ...]
+    fuente: Fuente | None = None
+    selector: Callable[[Fila], bool] | None = None
+
+    def selecciona(self, fila: Fila) -> bool:
+        """Si un registro real pertenece a este caso.
+
+        Sin selector explicito, pertenece el registro que coincide con el
+        ejemplo en todos sus campos. Es estricto a proposito: un selector
+        permisivo mete en el bloque de trampas registros que no son el caso.
+        """
+        if self.selector is not None:
+            return bool(self.selector(fila))
+        for campo, esperado in self.ejemplo.items():
+            if campo not in fila or fila[campo] is None:
+                return False
+            try:
+                if int(fila[campo]) != int(esperado):
+                    return False
+            except (TypeError, ValueError):
+                if str(fila[campo]) != str(esperado):
+                    return False
+        return True
 
 
 # --------------------------------------------------------------------------
@@ -177,21 +199,21 @@ class Instancia:
     id: str
     nombre: str
     definicion: str
-    campos: Tuple[str, ...]
-    ejemplo: Dict[str, object]
-    contraejemplos: Tuple[Dict[str, object], ...]
-    predicado_fila: Optional[Callable[[Fila, Contexto], Optional[bool]]] = None
-    predicado_tabla: Optional[Callable[[Sequence[Fila], Contexto], List[int]]] = None
-    fuente: Optional[Fuente] = None
-    requiere_contexto: Tuple[str, ...] = ()
+    campos: tuple[str, ...]
+    ejemplo: dict[str, object]
+    contraejemplos: tuple[dict[str, object], ...]
+    predicado_fila: Callable[[Fila, Contexto], bool | None] | None = None
+    predicado_tabla: Callable[[Sequence[Fila], Contexto], list[int]] | None = None
+    fuente: Fuente | None = None
+    requiere_contexto: tuple[str, ...] = ()
     nota: str = ""
 
-    def evaluar(self, fila: Fila, ctx: Optional[Contexto] = None) -> Optional[bool]:
+    def evaluar(self, fila: Fila, ctx: Contexto | None = None) -> bool | None:
         if self.predicado_fila is None:
             raise TypeError(f"{self.id} exige evaluar_tabla")
         return self.predicado_fila(fila, ctx or {})
 
-    def evaluar_tabla(self, filas: Sequence[Fila], ctx: Optional[Contexto] = None) -> List[int]:
+    def evaluar_tabla(self, filas: Sequence[Fila], ctx: Contexto | None = None) -> list[int]:
         if self.predicado_tabla is not None:
             return self.predicado_tabla(filas, ctx or {})
         return [i for i, f in enumerate(filas) if self.evaluar(f, ctx) is True]
@@ -206,7 +228,7 @@ class Instancia:
             return ""
         return f"{self.fuente.documento} ({self.fuente.version}), {self.fuente.localizador}"
 
-    def a_dict(self) -> Dict[str, object]:
+    def a_dict(self) -> dict[str, object]:
         return {
             "id": self.id, "nombre": self.nombre, "definicion": self.definicion,
             "campos": list(self.campos),
@@ -240,8 +262,8 @@ class FormaFallo:
     criterio: str
     procedencia: Procedencia
     alcance: Alcance
-    dimensiones: Tuple[Dimension, ...]
-    instancias: Tuple[Instancia, ...]
+    dimensiones: tuple[Dimension, ...]
+    instancias: tuple[Instancia, ...]
     nota: str = ""
 
     def __getitem__(self, id_inst: str) -> Instancia:
@@ -254,7 +276,7 @@ class FormaFallo:
     def fundamentada(self) -> bool:
         return all(i.fundamentado for i in self.instancias)
 
-    def a_dict(self) -> Dict[str, object]:
+    def a_dict(self) -> dict[str, object]:
         return {
             "id": self.id,
             "nombre": self.nombre,
@@ -283,15 +305,15 @@ class Registro:
 
     dominio: str
     version: str
-    formas: Tuple[FormaFallo, ...]
-    casos_legitimos: Tuple[CasoLegitimo, ...]
-    cierre: Dict[Tuple[Procedencia, Alcance], Celda]
-    variables_revisadas: Tuple[str, ...] = ()
-    fuentes_recorridas: Tuple[Fuente, ...] = ()
+    formas: tuple[FormaFallo, ...]
+    casos_legitimos: tuple[CasoLegitimo, ...]
+    cierre: dict[tuple[Procedencia, Alcance], Celda]
+    variables_revisadas: tuple[str, ...] = ()
+    fuentes_recorridas: tuple[Fuente, ...] = ()
     notas: str = ""
 
-    _if: Dict[str, FormaFallo] = field(default_factory=dict, repr=False)
-    _ii: Dict[str, Instancia] = field(default_factory=dict, repr=False)
+    _if: dict[str, FormaFallo] = field(default_factory=dict, repr=False)
+    _ii: dict[str, Instancia] = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
         self._if = {f.id: f for f in self.formas}
@@ -304,7 +326,7 @@ class Registro:
         return self._ii[id_]
 
     @property
-    def instancias(self) -> Tuple[Instancia, ...]:
+    def instancias(self) -> tuple[Instancia, ...]:
         return tuple(i for f in self.formas for i in f.instancias)
 
     def forma_de(self, id_inst: str) -> FormaFallo:
@@ -317,22 +339,22 @@ class Registro:
     def congelado(self) -> bool:
         return not any(s in self.version for s in ("rc", "dev", "draft"))
 
-    def por_procedencia(self, p: Procedencia) -> List[FormaFallo]:
+    def por_procedencia(self, p: Procedencia) -> list[FormaFallo]:
         return [f for f in self.formas if f.procedencia is p]
 
-    def alcanzables_por_perfilador(self) -> List[Instancia]:
+    def alcanzables_por_perfilador(self) -> list[Instancia]:
         """Prediccion del marco: lo maximo que puede ver un inductor de reglas."""
         return [i for f in self.formas if f.procedencia.alcanzable_por_perfilador
                 for i in f.instancias]
 
-    def pendientes_de_fuente(self) -> List[str]:
+    def pendientes_de_fuente(self) -> list[str]:
         return [i.id for i in self.instancias if not i.fundamentado]
 
-    def celdas_sin_declarar(self) -> List[Tuple[str, str]]:
+    def celdas_sin_declarar(self) -> list[tuple[str, str]]:
         return [(p.codigo, a.codigo) for p, a in product(Procedencia, Alcance)
                 if (p, a) not in self.cierre]
 
-    def incoherencias_de_cierre(self) -> List[str]:
+    def incoherencias_de_cierre(self) -> list[str]:
         ocupadas = {(f.procedencia, f.alcance) for f in self.formas}
         problemas = []
         for (p, a), celda in self.cierre.items():
@@ -345,7 +367,7 @@ class Registro:
                 problemas.append(f"{p.codigo}x{a.codigo}: {celda.estado.value} sin justificacion")
         return problemas
 
-    def matriz_cierre(self) -> List[List[str]]:
+    def matriz_cierre(self) -> list[list[str]]:
         filas = [[""] + [a.codigo for a in Alcance]]
         for p in Procedencia:
             fila = [p.codigo]
@@ -363,7 +385,7 @@ class Registro:
             filas.append(fila)
         return filas
 
-    def a_dict(self) -> Dict[str, object]:
+    def a_dict(self) -> dict[str, object]:
         return {
             "marco": VERSION_MARCO,
             "dominio": self.dominio,
@@ -389,9 +411,9 @@ class Registro:
 # --------------------------------------------------------------------------
 
 
-def verificar_registro(reg: Registro) -> List[str]:
+def verificar_registro(reg: Registro) -> list[str]:
     """Defectos del registro. Lista vacia significa que es congelable."""
-    errores: List[str] = []
+    errores: list[str] = []
 
     ids_f = [f.id for f in reg.formas]
     ids_i = [i.id for i in reg.instancias]
@@ -482,53 +504,8 @@ def verificar_registro(reg: Registro) -> List[str]:
 
 # Contexto minimo para que la compuerta pueda ejecutar predicados referenciales.
 # Cada registro lo sobreescribe con `registrar_contexto_prueba`.
-_CONTEXTO_PRUEBA: Dict[str, object] = {}
+_CONTEXTO_PRUEBA: dict[str, object] = {}
 
 
 def registrar_contexto_prueba(**kwargs: object) -> None:
     _CONTEXTO_PRUEBA.update(kwargs)
-
-
-# --------------------------------------------------------------------------
-# Compatibilidad con el borrador 0.1.0 de la Sesion 1
-# --------------------------------------------------------------------------
-# El inyector y el ledger fueron escritos contra `taxonomy.get(id)` y contra
-# los atributos planos del `ErrorType` original. Este puente los mantiene
-# funcionando sin tocarlos. Se retira en la Sesion 3, cuando el inyector pase a
-# recibir el `TipoFallo` de forma explicita y deje de depender de un registro
-# global: un arnes dataset-agnostico no puede resolver identificadores contra
-# un dominio fijo.
-
-TAXONOMY_VERSION = VERSION_MARCO
-
-_REGISTRO_POR_DEFECTO: Optional[Registro] = None
-
-
-def registro_por_defecto() -> Registro:
-    """Registro que resuelve los identificadores del ledger heredado."""
-    global _REGISTRO_POR_DEFECTO
-    if _REGISTRO_POR_DEFECTO is None:
-        from dcgov.taxonomies.eevv_nacimientos_2023 import REGISTRO
-
-        _REGISTRO_POR_DEFECTO = REGISTRO
-    return _REGISTRO_POR_DEFECTO
-
-
-def fijar_registro_por_defecto(reg: Registro) -> None:
-    global _REGISTRO_POR_DEFECTO
-    _REGISTRO_POR_DEFECTO = reg
-
-
-def get(id_tipo: str):
-    """API heredada: resuelve un identificador contra el registro por defecto."""
-    try:
-        return registro_por_defecto()[id_tipo]
-    except KeyError:
-        raise KeyError(
-            f"tipo de fallo desconocido: {id_tipo!r}. "
-            f"Disponibles: {all_ids()}"
-        ) from None
-
-
-def all_ids() -> List[str]:
-    return sorted(i.id for i in registro_por_defecto().instancias)

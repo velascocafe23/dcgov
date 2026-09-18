@@ -32,7 +32,7 @@ src/dcgov/
   evaluation/       Métricas comunes a todas las líneas base.
 experiments/
   demo/             Demo autocontenida.
-  spike_dane/       Experimento sobre EEVV Nacimientos 2023.
+  eevv_2023/        Preparación y plan de inyección sobre EEVV Nacimientos 2023.
 docs/
   adr/              Registros de decisión arquitectónica.
   fuentes/          Documentación instrumental de las fuentes (DDI, diccionarios).
@@ -53,7 +53,7 @@ Detalles de obtención de datos en [`docs/reproducibilidad.md`](docs/reproducibi
 | Entorno reproducible y CI | listo |
 | Ledger de verdad-terreno y métricas | listo |
 | Taxonomía formal | v1.0rc1 · 11 formas, 14 instancias, 10/14 con procedencia |
-| Arnés completo de inyección | 3 de 10 estrategias (Chat 3) |
+| Arnés completo de inyección | 10 de 10 estrategias, oráculo de instancia, preparación EEVV · selectores de trampas pendientes |
 | Líneas base comparativas | pendiente (Chat 4) |
 | Especificación del contrato | pendiente (Chat 5) |
 | Compilador contrato → checks | pendiente (Chat 6) |

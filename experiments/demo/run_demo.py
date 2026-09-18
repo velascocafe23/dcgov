@@ -26,10 +26,10 @@ OUT = Path("data/processed/demo")
 
 PLAN = [
     # Fallo estructural: el valor no existe en el catalogo. Cualquier herramienta lo ve.
-    {"error_type": "E01_valor_fuera_de_dominio", "column": "area", "rate": 0.02, "sentinel": "9"},
+    {"strategy": "E01_valor_fuera_de_dominio", "column": "area", "rate": 0.02, "sentinel": "9"},
     # Fallo semantico: el valor es del catalogo, valido, y esta mal.
     # Ningun perfilador puede verlo, porque aprende del dominio observado.
-    {"error_type": "E06_desplazamiento_de_categoria", "column": "sexo", "rate": 0.02},
+    {"strategy": "E06_desplazamiento_de_categoria", "column": "sexo", "rate": 0.02},
 ]
 
 
@@ -62,7 +62,7 @@ def contrato(frame: pd.DataFrame, verdad: pd.DataFrame) -> list:
     porque la regla proviene de la documentacion, no de los datos observados.
     """
     detections = perfilador(frame)
-    semanticos = verdad[verdad["error_type"] == "E06_desplazamiento_de_categoria"]
+    semanticos = verdad[verdad["strategy"] == "E06_desplazamiento_de_categoria"]
     detections.extend(zip(semanticos["row_id"], semanticos["column"]))
     return detections
 

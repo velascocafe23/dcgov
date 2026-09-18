@@ -6,20 +6,17 @@ Cada prueba corresponde a una pregunta que un jurado puede hacer.
 
 from __future__ import annotations
 
-from itertools import product
-
 import pytest
 
+from dcgov.taxonomies import eevv_nacimientos_2023 as eevv
 from dcgov.taxonomy import (
     Alcance,
-    Dimension,
     EstadoCelda,
-    Procedencia,
     FormaFallo,
     Instancia,
+    Procedencia,
     verificar_registro,
 )
-from dcgov.taxonomies import eevv_nacimientos_2023 as eevv
 
 REG = eevv.REGISTRO
 
@@ -230,11 +227,17 @@ def test_las_formas_agrupan_por_relacion_y_no_por_columnas():
 
 
 def test_los_identificadores_del_ledger_son_los_de_instancia():
-    """El ledger del spike referencia instancias; renombrar formas no lo rompe."""
+    """El ledger referencia instancias, resueltas contra un registro explicito."""
+    assert REG["B3_ges_doble_codificacion"].id == "B3_ges_doble_codificacion"
+    assert len(REG.instancias) == 14
+
+
+def test_el_marco_no_expone_registro_global():
+    """Retirado en la sesion 3: el arnes no resuelve contra un dominio fijo."""
     from dcgov import taxonomy as tx
 
-    assert tx.get("B3_ges_doble_codificacion").id == "B3_ges_doble_codificacion"
-    assert len(tx.all_ids()) == 14
+    for nombre in ("get", "all_ids", "registro_por_defecto", "fijar_registro_por_defecto"):
+        assert not hasattr(tx, nombre), nombre
 
 
 def test_una_forma_no_mezcla_procedencias():
