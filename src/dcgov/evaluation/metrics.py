@@ -8,6 +8,14 @@ Convencion: una deteccion es un par (row_id, column). El acierto se cuenta a
 nivel de celda, no de fila: marcar la fila correcta por la columna equivocada
 no es una deteccion, es coincidencia.
 
+Criterio de acierto (decision del autor, sesion 4). La unidad es el par
+(fila, instancia). Una instancia que involucra varias columnas, como B6, se
+cuenta acertada si la herramienta marca esa fila por cualquiera de las columnas
+que la instancia declara: una herramienta que reporta la violacion por
+`aten_par` cuando la corrupcion toco `tipo_parto` vio el fallo. Marcarla por
+una columna ajena a la instancia no cuenta. Sin mapa de campos, la unidad
+admite solo las columnas corrompidas, que es el criterio por celda anterior.
+
 Excepcion: las anotaciones de fila completa (columna `*`), que son los
 duplicados inyectados y las trampas. No tienen una celda culpable, y se cuentan
 como acertadas si la herramienta marca cualquier columna de esa fila.
@@ -18,7 +26,7 @@ declara, y por estrategia en caso contrario (ADR-002).
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 import pandas as pd
@@ -74,6 +82,7 @@ def evaluate(
     n_rows: int,
     coverage_threshold: float = 0.5,
     excluidas: Iterable | None = None,
+    campos: Mapping[str, Iterable[str]] | None = None,
 ) -> Result:
     """Compara las detecciones de una herramienta contra el ledger.
 
@@ -90,39 +99,64 @@ def evaluate(
             herramienta puede estar viendo un fallo real que el ledger no
             anota. Se descartan antes de contar, y tambien salen del
             denominador de celdas limpias.
+        campos: columnas que declara cada instancia ({id: campos}). Con el,
+            el acierto se cuenta por fila dentro de esas columnas.
     """
     fuera = {_key(r) for r in (() if excluidas is None else excluidas)}
     detected = {c for c in _as_cells(detections) if c[0] not in fuera}
-    detected_rows = {row for row, _ in detected}
+    columnas_por_fila: dict[str, set] = {}
+    for row, col in detected:
+        columnas_por_fila.setdefault(row, set()).add(col)
 
-    def acertada(cell: Cell) -> bool:
-        return cell[0] in detected_rows if cell[1] == ROW_LEVEL else cell in detected
+    # Unidades de verdad-terreno: (fila, instancia o estrategia) -> columnas admitidas.
+    unidades: dict[tuple, set | None] = {}
+    etiqueta: dict[tuple, tuple] = {}
+    for e in ledger.corruptions:
+        clave = (_key(e.row_id), e.unidad)
+        if e.column == ROW_LEVEL:
+            unidades[clave] = None  # fila completa
+        elif unidades.get(clave, set()) is not None:
+            declaradas = set((campos or {}).get(e.instance, ())) - {ROW_LEVEL}
+            unidades[clave] = unidades.get(clave, set()) | (declaradas or {e.column})
+        etiqueta.setdefault(clave, set()).add(e.strategy)
 
-    truth = {(_key(e.row_id), e.column) for e in ledger.corruptions}
-    truth_rows = {row for row, col in truth if col == ROW_LEVEL}
+    def acertada(clave: tuple) -> bool:
+        vistas = columnas_por_fila.get(clave[0], set())
+        admitidas = unidades[clave]
+        return bool(vistas) if admitidas is None else bool(vistas & admitidas)
+
+    validas_por_fila: dict[str, set | None] = {}
+    for (row, _), admitidas in unidades.items():
+        previas = validas_por_fila.get(row, set())
+        validas_por_fila[row] = None if admitidas is None or previas is None else previas | admitidas
+
+    def valida(cell: Cell) -> bool:
+        if cell[0] not in validas_por_fila:
+            return False
+        admitidas = validas_por_fila[cell[0]]
+        return admitidas is None or cell[1] in admitidas
+
     trap_rows = {_key(e.row_id) for e in ledger.traps}
+    aciertos = {c for c in unidades if acertada(c)}
+    false_positives = {c for c in detected if not valida(c)}
+    trap_hits = trap_rows & set(columnas_por_fila)
 
-    true_positives = {c for c in truth if acertada(c)}
-    false_positives = {c for c in detected if c not in truth and c[0] not in truth_rows}
-    trap_hits = trap_rows & detected_rows
-
-    recall = len(true_positives) / len(truth) if truth else 0.0
+    recall = len(aciertos) / len(unidades) if unidades else 0.0
     precision = (len(detected) - len(false_positives)) / len(detected) if detected else 0.0
-    clean_cells = max(n_rows - len(fuera) - len(truth), 1)
+    clean_cells = max(n_rows - len(fuera) - len(unidades), 1)
     fp_rate = len(false_positives) / clean_cells
     trap_rate = len(trap_hits) / len(trap_rows) if trap_rows else 0.0
 
     rows: list[dict] = []
-    for unidad in sorted({e.unidad for e in ledger.corruptions}):
-        entradas = [e for e in ledger.corruptions if e.unidad == unidad]
-        type_cells = {(_key(e.row_id), e.column) for e in entradas}
-        hits = sum(1 for c in type_cells if acertada(c))
-        type_recall = hits / len(type_cells) if type_cells else 0.0
+    for unidad in sorted({u for _, u in unidades}):
+        claves = [c for c in unidades if c[1] == unidad]
+        hits = sum(1 for c in claves if acertada(c))
+        type_recall = hits / len(claves) if claves else 0.0
         rows.append(
             {
                 "tipo": unidad,
-                "estrategias": ",".join(sorted({e.strategy for e in entradas})),
-                "n_injected": len(type_cells),
+                "estrategias": ",".join(sorted(set().union(*(etiqueta[c] for c in claves)))),
+                "n_injected": len(claves),
                 "n_detected": hits,
                 "recall": type_recall,
                 "covered": type_recall >= coverage_threshold,

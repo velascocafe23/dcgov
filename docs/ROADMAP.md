@@ -106,9 +106,9 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [ ] **Fijar el umbral de revisión nativa.** Provisional en 1 % en
       `config.yaml`. Con ese valor, B8 original (1,24 %) dispara y la
       reformulada (0,18 %) no.
-- [ ] **Unidad de detección para instancias multicampo.** `B6` abarca tres
-      columnas y el acierto se cuenta por celda. Si el detector marca la fila
-      por otra de las tres, hoy cuenta como fallo. Resolver en la sesión 4.
+- [x] **Unidad de detección para instancias multicampo** (decisión del autor,
+      sesión 4): acierto por fila dentro de las columnas que declara la
+      instancia. `evaluate(campos=...)` y `dcgov evaluate --registro`.
 - [ ] **K16 y K18** esperan el catálogo DIVIPOLA oficial.
 - [ ] **Sección de diseño experimental.** Defensa de la circularidad elegida:
       A + B. Falta la justificación del autor en sus palabras.

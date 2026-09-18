@@ -32,6 +32,10 @@ def cargar_registro(ruta_modulo: str) -> Registro:
     return registro
 
 
+def campos_por_instancia(registro: Registro) -> dict[str, tuple]:
+    return {i.id: tuple(i.campos) for i in registro.instancias}
+
+
 def _cmd_info(args: argparse.Namespace) -> int:
     print(f"dcgov {__version__}")
     print(f"semilla global: {GLOBAL_SEED}")
@@ -116,7 +120,8 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     detections = pd.read_csv(args.detections, dtype=str)
     pairs = list(zip(detections["row_id"], detections["column"]))
     excluidas = pd.read_csv(args.nativas, dtype=str)["row_id"] if args.nativas else None
-    result = evaluate(ledger, pairs, tool=args.tool, n_rows=args.n_rows, excluidas=excluidas)
+    campos = campos_por_instancia(cargar_registro(args.registro)) if args.registro else None
+    result = evaluate(ledger, pairs, tool=args.tool, n_rows=args.n_rows, excluidas=excluidas, campos=campos)
     print(result.summary())
     print()
     print(result.per_type.to_string(index=False))
@@ -141,6 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--tool", required=True)
     p_eval.add_argument("--n-rows", dest="n_rows", type=int, required=True)
     p_eval.add_argument("--nativas", default=None, help="CSV con row_id de violaciones nativas a excluir")
+    p_eval.add_argument("--registro", default=None, help="registro: acierto por fila en sus campos")
     p_eval.set_defaults(func=_cmd_evaluate)
 
     args = parser.parse_args(argv)

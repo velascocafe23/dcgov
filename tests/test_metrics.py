@@ -59,3 +59,33 @@ def test_detecciones_sobre_filas_nativas_no_cuentan():
     assert r.n_detections == 1
     sin = evaluate(LEDGER, [(3, "area"), (50, "sexo")], "atento", n_rows=100)
     assert sin.precision == 0.5
+
+
+B6 = Ledger([
+    Entry(row_id=5, column="tipo_parto", strategy="E02_contradiccion_entre_campos",
+          original_value="1", injected_value="2", instance="B6_cesarea_partera_domicilio"),
+])
+CAMPOS_B6 = {"B6_cesarea_partera_domicilio": ("tipo_parto", "aten_par", "sit_parto")}
+
+
+def test_acierto_por_fila_dentro_de_las_columnas_de_la_instancia():
+    """Decision de la sesion 4: la herramienta vio B6 aunque lo reporte por aten_par."""
+    r = evaluate(B6, [(5, "aten_par")], "por_fila", n_rows=100, campos=CAMPOS_B6)
+    assert r.recall == 1.0 and r.precision == 1.0
+
+
+def test_columna_ajena_a_la_instancia_no_cuenta():
+    r = evaluate(B6, [(5, "sexo")], "ajena", n_rows=100, campos=CAMPOS_B6)
+    assert r.recall == 0.0 and r.precision == 0.0
+
+
+def test_varias_detecciones_de_la_misma_unidad_cuentan_una_vez():
+    r = evaluate(B6, [(5, "tipo_parto"), (5, "aten_par"), (5, "sit_parto")], "triple", n_rows=100,
+                 campos=CAMPOS_B6)
+    assert r.recall == 1.0 and r.precision == 1.0
+    assert r.per_type.set_index("tipo").loc["B6_cesarea_partera_domicilio", "n_injected"] == 1
+
+
+def test_sin_mapa_de_campos_el_criterio_es_por_celda():
+    r = evaluate(B6, [(5, "aten_par")], "celda", n_rows=100)
+    assert r.recall == 0.0
