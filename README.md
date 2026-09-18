@@ -7,7 +7,7 @@ Autor: Sebastián Velasco Ardila · Director: John Fernando Vargas.
 
 ## Qué es y qué no es
 
-Las librerías de calidad de datos existentes resuelven la **ejecución** de las comprobaciones. Ninguna resuelve de dónde salen las expectativas, quién responde por ellas y cómo evolucionan sin romper a los consumidores. Este proyecto no compite con DQX ni con Great Expectations: los usa como motores de ejecución y aporta la capa que no existe, donde el contrato es un artefacto versionado con procedencia documental que se compila a comprobaciones ejecutables.
+Las librerías de calidad de datos existentes resuelven la **ejecución** de las comprobaciones, y DQX ya compila contratos ODCS a verificaciones desde su versión 0.11. Lo que ninguna resuelve es de dónde salen las expectativas y cómo se verifica que sean ciertas antes de ejecutarlas. Este proyecto no compite con DQX: lo usa como motor de ejecución y de compilación (ADR-003) y aporta la **especificación con procedencia documental**, la compuerta de censo contra datos reales y el instrumento que mide la diferencia.
 
 La afirmación anterior no es una opinión. Es una hipótesis que este repositorio mide, con verdad-terreno, sobre datos oficiales.
 
@@ -28,16 +28,22 @@ src/dcgov/
   seeds.py          Control central de aleatoriedad. Nada usa azar por fuera de aquí.
   taxonomy.py       Marco de la taxonomía: facetas, formas, instancias y cierre.
   taxonomies/       Registros por dominio. El primero es EEVV Nacimientos 2023.
-  injection/        Motor de inyección y ledger de verdad-terreno.
+  fuentes.py        Lectura del DDI y su presentación canónica para modelos de lenguaje.
+  injection/        Motor de inyección (11 estrategias, oráculo), censo y ledger.
   evaluation/       Métricas comunes a todas las líneas base.
+  lineas_base/      Líneas base L1–L5: extracción probada y ejecución en Databricks.
 experiments/
   demo/             Demo autocontenida.
-  eevv_2023/        Preparación y plan de inyección sobre EEVV Nacimientos 2023.
+  eevv_2023/        Preparación, reglas candidatas y plan de inyección sobre EEVV 2023.
+notebooks/
+  lineas_base.py    Ejecución de L1–L5 en Databricks (job del bundle).
 docs/
   adr/              Registros de decisión arquitectónica.
   fuentes/          Documentación instrumental de las fuentes (DDI, diccionarios).
+  resultados/       Resultados versionados de cada corrida citada en el informe.
+  tesis/            Informe (V0.3) y presentaciones de avance.
   reproducibilidad.md
-  ROADMAP.md        Plan de trabajo por entregable.
+  ROADMAP.md        Plan de trabajo, deuda abierta y hallazgos por sesión.
 ```
 
 ## Reproducibilidad
@@ -46,17 +52,50 @@ Todo resultado que aparezca en el documento sale de un target del `Makefile`. To
 
 Detalles de obtención de datos en [`docs/reproducibilidad.md`](docs/reproducibilidad.md).
 
+## Experimento en Databricks
+
+```bash
+make prepare-eevv       # verifica el .sav, censa instancias y selecciona trampas
+make inject-eevv        # aplica el plan de inyección y firma el ledger
+make subir-eevv         # sube corpus, ledger y nativas al volumen de Unity Catalog
+make lineas-base        # despliega el bundle y ejecuta L1–L5 en serverless
+```
+
+Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_sva` y el volumen `az_dbk_sva.dcgov.eevv`.
+
+| Línea | Origen de las reglas | Qué representa |
+|---|---|---|
+| L1 | Perfilador de DQX | Reglas inducidas de los datos |
+| L2 | Generación asistida por IA de DQX, con estadísticas | Un LLM que ve los datos, no el documento |
+| L3 | Contrato ODCS de solo esquema | Un contrato sin procedencia |
+| L4 | Contrato de dcgov (LLM + DDI + citas + censo + revisión) | La propuesta |
+| L5 | Mismo LLM y mismo DDI, sin el proceso de dcgov | Ablación de L4 |
+
+## Resultados
+
+Primera corrida limpia sobre EEVV Nacimientos 2023 (50.001 registros, 31 instancias evaluadas, ledger `09c89895`). Detalle en [`docs/resultados/sesion4/`](docs/resultados/sesion4/).
+
+| Línea | Instancias cubiertas | Recall | Precisión | FP filas limpias | FP trampas |
+|---|---|---|---|---|---|
+| L1 | 11/31 | 35,5 % | 56,4 % | 0,92 % | 0 |
+| L2 | 3/31 | 9,7 % | 100 % | 0 | 0 |
+| L3 | 0/31 | 0 | — | 0 | 0 |
+
+Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
+
 ## Estado
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo |
-| Ledger de verdad-terreno y métricas | listo |
+| Entorno reproducible y CI | listo · 271 pruebas, Python 3.9–3.12 |
+| Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
-| Arnés completo de inyección | 10 de 10 estrategias, oráculo de instancia, preparación EEVV · selectores de trampas pendientes |
-| Líneas base comparativas | L1–L5 listas para Databricks (ADR-003) · ejecución pendiente |
-| Especificación del contrato | pendiente (Chat 5) |
+| Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
+| Líneas base | L1–L3 medidas · L5 implementada, sin correr · L4 pendiente |
+| Especificación del contrato y superficie de autoría | pendiente (sesiones 5 y 10) |
 | Compilador contrato → checks | delegado al generador nativo de DQX (ADR-003) |
+| Cuarentena y observabilidad | pendiente |
+| Segundo caso de estudio (USAFacts) | pendiente |
 
 ## Taxonomía
 

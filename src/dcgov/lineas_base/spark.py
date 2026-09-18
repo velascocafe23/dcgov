@@ -93,3 +93,31 @@ def aplicar_gx(df: Any, reglas: list[dict]) -> tuple[Extraccion, list[dict]]:
         expectativa = getattr(gx.expectations, regla["expectativa"])(**regla["kwargs"])
         resultados.append(lote.validate(expectativa, result_format=formato).to_json_dict())
     return detecciones_gx(resultados), resultados
+
+
+INSTRUCCION_L5 = (
+    "Genera reglas de calidad de datos para la tabla de nacimientos descrita a "
+    "continuacion, a partir de su documentacion oficial (DDI del DANE). La "
+    "tabla almacena todos los valores como texto, y los codigos numericos sin "
+    "ceros a la izquierda: el codigo que el DDI escribe 05 aparece como 5.\n\n"
+)
+"""Encabezado fijo del texto que recibe L5, y el mismo que recibira L4. No
+menciona la taxonomia, los tipos de fallo ni el experimento: solo la tarea, el
+formato de almacenamiento (una decision de preprocesamiento del proyecto, no
+del productor) y la documentacion."""
+
+
+def reglas_l5(ws: Any, spark: Any, texto_ddi: str, ruta_limpio: str, modelo: str) -> list[dict]:
+    """Ablacion de L4: mismo modelo y mismo DDI, sin el proceso de dcgov.
+
+    Sin localizadores obligatorios, sin censo contra datos reales y sin
+    revision humana. El agente recibe solo el texto del DDI y el esquema de la
+    tabla limpia, que DQX lee de la ruta. La independencia la garantiza lo que
+    esta funcion le entrega, no una instruccion.
+    """
+    from databricks.labs.dqx.config import InputConfig
+
+    return _generador(ws, spark, modelo).generate_dq_rules_ai_assisted(
+        user_input=INSTRUCCION_L5 + texto_ddi,
+        input_config=InputConfig(location=ruta_limpio, format="parquet"),
+    )

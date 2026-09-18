@@ -65,13 +65,12 @@ crear-volumen: ## Crear esquema y volumen en Unity Catalog (una sola vez)
 	-databricks schemas create $(ESQUEMA) $(CATALOGO)
 	-databricks volumes create $(CATALOGO) $(ESQUEMA) $(VOLUMEN) MANAGED
 
-subir-eevv: ## Subir corpus limpio y corrompido, ledger, nativas y reglas de L5
+subir-eevv: ## Subir corpus limpio y corrompido, ledger y nativas
 	databricks fs cp --overwrite data/interim/eevv_2023.parquet $(VOL)/limpio.parquet
 	databricks fs cp --overwrite data/processed/eevv_2023_corrupto.parquet $(VOL)/corrupto.parquet
 	databricks fs cp --overwrite data/processed/eevv_2023_ledger.csv $(VOL)/ledger.csv
 	databricks fs cp --overwrite data/processed/eevv_2023_ledger.csv.meta.json $(VOL)/ledger.csv.meta.json
 	databricks fs cp --overwrite data/processed/eevv_2023_nativas.csv $(VOL)/nativas.csv
-	databricks fs cp --overwrite experiments/eevv_2023/gx_manual.yaml $(VOL)/gx_manual.yaml
 
 desplegar: ## Desplegar el bundle (job de lineas base)
 	databricks bundle deploy -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"

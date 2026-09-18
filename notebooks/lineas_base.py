@@ -6,7 +6,7 @@
 # MAGIC misma funcion. Entradas en el volumen (ver `make subir-eevv`):
 # MAGIC `limpio.parquet`, `corrupto.parquet`, `ledger.csv` (+ `.meta.json`), `nativas.csv`.
 # MAGIC Contratos opcionales: `contrato_l3.yaml` (se genera si falta), `contrato_l4.yaml`.
-# MAGIC Reglas de L5: `gx_manual.yaml`.
+# MAGIC L5 lee el DDI versionado en `docs/fuentes/` y guarda en la salida el texto exacto que recibio.
 
 # COMMAND ----------
 
@@ -94,13 +94,26 @@ for linea, checks in [(k, v) for k, v in reglas.items() if v is not None]:
     print(f"{linea}: {len(checks)} reglas, {len(extracciones[linea].detecciones):,} detecciones")
 
 if "L5" in LINEAS:
-    manual = yaml.safe_load(open(f"{VOL}/gx_manual.yaml")) or []
-    if manual:
-        extracciones["L5"], crudos = lb.aplicar_gx(corrupto, manual)
-        json.dump(crudos, open(f"{SALIDA}/resultados_L5.json", "w"), default=str)
-        print(f"L5: {len(manual)} expectativas, {len(extracciones['L5'].detecciones):,} detecciones")
-    else:
-        notas["L5"] = "gx_manual.yaml vacio"
+    import time
+
+    from dcgov.fuentes import ddi_como_texto, huella_texto
+
+    texto_ddi = ddi_como_texto(os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35")
+    with open(f"{SALIDA}/entrada_L5.txt", "w") as f:
+        f.write(lb.INSTRUCCION_L5 + texto_ddi)
+    inicio = time.perf_counter()
+    reglas["L5"] = intentar("L5", lb.reglas_l5, ws, spark, texto_ddi, f"{VOL}/limpio.parquet", MODELO)
+    notas["L5"] = {
+        "modelo": MODELO,
+        "huella_entrada": huella_texto(lb.INSTRUCCION_L5 + texto_ddi),
+        "caracteres_entrada": len(lb.INSTRUCCION_L5 + texto_ddi),
+        "segundos_generacion": round(time.perf_counter() - inicio, 1),
+    }
+    if reglas["L5"] is not None:
+        with open(f"{SALIDA}/reglas_L5.yaml", "w") as f:
+            yaml.safe_dump(reglas["L5"], f, sort_keys=False, allow_unicode=True)
+        extracciones["L5"] = lb.aplicar_dqx(ws, corrupto, reglas["L5"])
+        print(f"L5: {len(reglas['L5'])} reglas, {len(extracciones['L5'].detecciones):,} detecciones")
 
 # COMMAND ----------
 

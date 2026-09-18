@@ -69,3 +69,25 @@ def test_contrato_l3_declara_solo_esquema_incluido_row_id():
 def test_el_modulo_spark_se_importa_sin_dependencias_de_databricks():
     modulo = importlib.import_module("dcgov.lineas_base.spark")
     assert callable(modulo.aplicar_dqx) and callable(modulo.aplicar_gx)
+
+
+def test_ddi_como_texto_cubre_las_39_variables_y_es_determinista():
+    from pathlib import Path
+
+    from dcgov.fuentes import ddi_como_texto, huella_texto
+
+    ddi = Path(__file__).resolve().parents[1] / "docs/fuentes/COL-DANE-EEVV-2023.xml"
+    a, b = ddi_como_texto(ddi, "F35"), ddi_como_texto(ddi, "F35")
+    assert huella_texto(a) == huella_texto(b)
+    assert a.count("\n## ") + a.startswith("## ") == 39
+    assert "incluido el presente" in a
+    assert "reserva estad" not in a.lower()
+    assert "mas no listadas" in a
+
+
+def test_la_entrada_de_l5_no_filtra_nada_del_experimento():
+    """La independencia de L5 depende de lo que recibe: nada de taxonomia ni ledger."""
+    from dcgov.lineas_base.spark import INSTRUCCION_L5
+
+    prohibidas = ("instancia", "taxonom", "ledger", "inyec", "corromp", "trampa", "B8", "F12", "oracul")
+    assert not any(p.lower() in INSTRUCCION_L5.lower() for p in prohibidas)
