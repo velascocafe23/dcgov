@@ -56,6 +56,21 @@ def _leer(ruta: str | Path) -> pd.DataFrame:
     return frame
 
 
+def _como_texto(frame: pd.DataFrame) -> pd.DataFrame:
+    """Una sola representacion por celda, sin convertir los nulos en texto.
+
+    `astype(str)` escribia None como "None": el nulo inyectado por E11 dejaba
+    de ser nulo en el archivo y ninguna herramienta podia verlo.
+    """
+    salida = frame.copy()
+    for col in salida.columns:
+        salida[col] = pd.Series(
+            [None if v is None or (isinstance(v, float) and pd.isna(v)) else str(v) for v in salida[col]],
+            index=salida.index, dtype=object,
+        )
+    return salida
+
+
 def _cmd_inject(args: argparse.Namespace) -> int:
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     frame = _leer(config["input"])
@@ -80,7 +95,7 @@ def _cmd_inject(args: argparse.Namespace) -> int:
 
     out_data = Path(config["output_data"])
     out_data.parent.mkdir(parents=True, exist_ok=True)
-    corrupted.astype(str).to_parquet(out_data, index=False)
+    _como_texto(corrupted).to_parquet(out_data, index=False)
     ledger.save(config["output_ledger"])
 
     print(f"corpus corrupto -> {out_data}")

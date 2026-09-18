@@ -475,6 +475,8 @@ def verificar_registro(reg: Registro) -> list[str]:
 
     conocidos = set(ids_f) | set(ids_i)
     for c in reg.casos_legitimos:
+        if not c.selecciona(c.ejemplo):
+            errores.append(f"[{c.id}] el ejemplo no satisface su propio selector")
         for ref in c.tipos_que_no_debe_disparar:
             if ref not in conocidos:
                 errores.append(f"[{c.id}] referencia el identificador inexistente {ref}")

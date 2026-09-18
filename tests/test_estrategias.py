@@ -13,8 +13,8 @@ def _proponer(sid, fila, **cfg):
     return inj._REGISTRY[sid].proponer(fila, cfg, G)
 
 
-def test_estan_registradas_las_diez():
-    esperadas = {f"E{n:02d}" for n in range(1, 11)}
+def test_estan_registradas_las_once():
+    esperadas = {f"E{n:02d}" for n in range(1, 12)}
     assert {sid[:3] for sid in inj.registered()} == esperadas
 
 
@@ -95,3 +95,8 @@ def test_la_representacion_del_original_se_conserva():
     assert inj._como_original(7.0, "3") == "7"
     assert inj._como_original(7.0, np.int64(3)) == 7
     assert inj._como_original(7.5, 3.0) == 7.5
+
+
+def test_e11_anula_y_no_aplica_sobre_un_nulo():
+    assert _proponer("E11_anulacion_de_valor", {"peso_nac": "5"}, column="peso_nac") == {"peso_nac": None}
+    assert _proponer("E11_anulacion_de_valor", {"peso_nac": None}, column="peso_nac") is None

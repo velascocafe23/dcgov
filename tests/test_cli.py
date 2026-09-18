@@ -113,3 +113,12 @@ def test_ledger_v1_alterado_se_rechaza(tmp_path):
     (tmp_path / "v1.csv.meta.json").write_text(json.dumps({"checksum_sha256": "0" * 64}))
     with pytest.raises(ValueError, match="v1"):
         Ledger.load(ruta)
+
+
+def test_el_corpus_escrito_conserva_los_nulos(tmp_path):
+    frame = pd.DataFrame({"a": ["1", None], "b": [2.0, float("nan")]})
+    ruta = tmp_path / "x.parquet"
+    cli._como_texto(frame).to_parquet(ruta, index=False)
+    leido = pd.read_parquet(ruta)
+    assert leido["a"].isna().tolist() == [False, True]
+    assert leido["b"].tolist()[0] == "2.0" and pd.isna(leido["b"].tolist()[1])

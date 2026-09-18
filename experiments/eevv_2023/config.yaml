@@ -30,6 +30,8 @@ output_ledger: data/processed/eevv_2023_ledger.csv
 # [DECIDIR] n por bloque.
 plan:
   # ---- Bloque A: control. Un perfilador debe verlos.
+  - {strategy: E11_anulacion_de_valor, instance: A1_nulo_campo_obligatorio,
+     column: peso_nac, n: 100}
   - {strategy: E01_valor_fuera_de_dominio, instance: A2_valor_fuera_de_dominio,
      column: sexo, sentinels: ["4", "7", "8"], n: 100}
   - {strategy: E01_valor_fuera_de_dominio, instance: A3_tipo_incorrecto,

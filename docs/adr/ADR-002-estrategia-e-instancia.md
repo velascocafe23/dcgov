@@ -48,4 +48,6 @@ El oráculo usa los mismos predicados que definen las instancias. Si el contrato
 
 **Positivas.** El mismo motor corre sobre EEVV y sobre USAFacts sin cambios; el registro del segundo dominio se entrega como argumento. La verdad-terreno es válida por construcción. El ledger responde por separado qué se hizo y qué se violó.
 
-**Negativas.** El oráculo exige que la instancia tenga predicado ejecutable, de modo que una expectativa que solo existe en prosa no puede inyectarse. Las instancias sin procedencia (`B4`, `B5`, `B7`, `B10`) quedan fuera del plan hasta fundamentarse. Ninguna de las diez estrategias anula un valor, por lo que `A1` no es alcanzable por el arnés.
+**Negativas.** El oráculo exige que la instancia tenga predicado ejecutable, de modo que una expectativa que solo existe en prosa no puede inyectarse. Las instancias sin procedencia (`B4`, `B5`, `B7`, `B10`) quedan fuera del plan hasta fundamentarse.
+
+**Adenda (misma fecha).** Ninguna de las diez estrategias de la sesión 1 anulaba un valor, de modo que la instancia de control `A1` era inalcanzable. Se añade `E11_anulacion_de_valor` por decisión del autor: un control que no puede ejecutarse no controla nada. Al implementarla se detectó que la CLI escribía el corpus con `astype(str)`, lo que convertía el nulo inyectado en el texto `"None"`; se corrigió para que el nulo siga siendo nulo en el archivo.

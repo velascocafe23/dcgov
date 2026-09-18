@@ -149,7 +149,7 @@ def seleccionar_trampas(
     conteo = []
     usadas: set = set()
     for caso in registro.casos_legitimos:
-        campos = list(caso.ejemplo)
+        campos = [c for c in frame.columns if c not in ("row_id", "id_fila")]
         candidatas = [
             row_id
             for row_id, *valores in frame[campos].itertuples(index=True, name=None)

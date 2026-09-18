@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo prepare-eevv inject-eevv reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo prepare-eevv candidatas-eevv inject-eevv reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -45,6 +45,10 @@ prepare-eevv: install-dane ## Verificar, censar y seleccionar trampas sobre EEVV
 		  echo "Descargar de microdatos.dane.gov.co (catalogo 843) y ver data/README.md"; \
 		  exit 1 )
 	$(BIN)/python experiments/eevv_2023/prepare.py
+
+candidatas-eevv: install ## Censar las reglas candidatas antes de registrarlas
+	$(BIN)/pip install -q pycountry
+	$(BIN)/python experiments/eevv_2023/candidatas.py
 
 inject-eevv: install ## Inyectar segun el plan de EEVV 2023
 	$(BIN)/dcgov inject --config experiments/eevv_2023/config.yaml

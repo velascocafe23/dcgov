@@ -659,23 +659,72 @@ FORMAS: tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11)
 # Bloque C: casos legitimos. Definen el falso positivo por tipo.
 # --------------------------------------------------------------------------
 
+# Selectores del bloque C (aprobados por el autor en la sesion 3). Expresan el
+# patron del caso, no un ejemplo: con coincidencia exacta la poblacion de C1,
+# C5 y C6 en la muestra de 50.001 registros era cero.
+
+
+def _entre(fila, campo, validos) -> bool:
+    val = _v(fila, campo)
+    return val is not None and val in validos
+
+
+def _sel_c1(f) -> bool:
+    """Madre de 40 anos o mas (edad_madre >= 7) con un solo hijo nacido vivo."""
+    return _entre(f, "edad_madre", {7, 8, 9}) and _v(f, "n_hijosv") == 1
+
+
+def _sel_c2(f) -> bool:
+    """Peso de 4.000 g o mas con gestacion de 38 semanas o mas (t_ges 4 o 5)."""
+    return _v(f, "peso_nac") == 8 and _entre(f, "t_ges", {4, 5})
+
+
+def _sel_c3(f) -> bool:
+    """Parto espontaneo atendido por partera en domicilio, area rural dispersa."""
+    return (_v(f, "tipo_parto") == 1 and _v(f, "aten_par") == 5
+            and _v(f, "sit_parto") == 2 and _v(f, "areanac") == 3)
+
+
+def _sel_c4(f) -> bool:
+    """Menos de 28 semanas (t_ges 1 o 2) y menos de 1.500 g (peso_nac 1 o 2)."""
+    return _entre(f, "t_ges", {1, 2}) and _entre(f, "peso_nac", {1, 2})
+
+
+def _sel_c5(f) -> bool:
+    """Madre de 35 anos o mas (edad_madre >= 6) con 5 o mas hijos nacidos vivos."""
+    hijos = _v(f, "n_hijosv")
+    return _entre(f, "edad_madre", {6, 7, 8, 9}) and hijos is not None and hijos >= 5
+
+
+def _sel_c6(f) -> bool:
+    """Madre con maestria o doctorado y 30 anos o mas (edad_madre >= 5)."""
+    return _entre(f, "niv_edum", NIVELES_POSGRADO) and _entre(f, "edad_madre", {5, 6, 7, 8, 9})
+
+
 CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     CasoLegitimo(
         id="C1_madre_mayor_primeriza",
+        selector=_sel_c1,
         nombre="Madre en grupo etario alto con un solo hijo",
         descripcion="Primer parto en edad avanzada. Raro, plenamente valido.",
         ejemplo={"edad_madre": 9, "n_hijosv": 1, "n_emb": 1, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B7_paridad_vs_edad", "B8_hijos_vs_embarazos", "B9_educacion_vs_edad"),
     ),
     CasoLegitimo(
-        id="C2_macrosomia_postermino",
-        nombre="Macrosomia en gestacion postermino",
-        descripcion="Peso en la categoria superior con gestacion de 42 semanas o mas.",
+        id="C2_macrosomia_termino_o_postermino",
+        selector=_sel_c2,
+        nombre="Macrosomia en gestacion a termino o postermino",
+        descripcion=(
+            "Peso en la categoria superior con gestacion de 38 semanas o mas. "
+            "Ampliado desde 'postermino' (42 o mas): con esa definicion la "
+            "muestra solo tenia 6 casos."
+        ),
         ejemplo={"peso_nac": 8, "t_ges": 5, "t_ges_agru_cie": 5},
         tipos_que_no_debe_disparar=("B4_peso_vs_gestacion", "B3_ges_doble_codificacion"),
     ),
     CasoLegitimo(
         id="C3_partera_rural_domicilio",
+        selector=_sel_c3,
         nombre="Parto atendido por partera en domicilio rural",
         descripcion=(
             "Configuracion frecuente en zonas rurales dispersas. Es el caso que "
@@ -686,8 +735,9 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C4_prematuro_extremo",
-        nombre="Prematuro extremo de bajo peso",
-        descripcion="Gestacion menor a 22 semanas con peso en la categoria inferior.",
+        selector=_sel_c4,
+        nombre="Prematuro extremo de muy bajo peso",
+        descripcion="Gestacion menor a 28 semanas con peso menor a 1.500 g.",
         ejemplo={"t_ges": 1, "t_ges_agru_cie": 1, "peso_nac": 1, "numconsul": 2},
         tipos_que_no_debe_disparar=(
             "B4_peso_vs_gestacion",
@@ -697,15 +747,17 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C5_alta_paridad_edad_alta",
+        selector=_sel_c5,
         nombre="Alta paridad en grupo etario alto",
-        descripcion="Doce hijos nacidos vivos sobre catorce embarazos.",
+        descripcion="Cinco o mas hijos nacidos vivos en madre de 35 anos o mas.",
         ejemplo={"edad_madre": 8, "n_hijosv": 12, "n_emb": 14},
         tipos_que_no_debe_disparar=("B7_paridad_vs_edad", "B8_hijos_vs_embarazos"),
     ),
     CasoLegitimo(
         id="C6_posgrado_edad_alta",
+        selector=_sel_c6,
         nombre="Nivel de posgrado en grupo etario alto",
-        descripcion="Doctorado declarado por madre en grupo etario compatible.",
+        descripcion="Maestria o doctorado declarado por madre de 30 anos o mas.",
         ejemplo={"edad_madre": 7, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B9_educacion_vs_edad",),
     ),

@@ -281,9 +281,26 @@ def escala_incorrecta(fila: Fila, cfg: dict, g: np.random.Generator) -> Propuest
     return {cfg["column"]: _como_original(num * float(cfg.get("factor", 1000)), fila.get(cfg["column"]))}
 
 
+@strategy("E11_anulacion_de_valor")
+def anulacion(fila: Fila, cfg: dict, g: np.random.Generator) -> Propuesta:
+    """Borra el valor: la celda queda nula.
+
+    Se anadio en la sesion 3 porque ninguna de las diez estrategias originales
+    producia un nulo, y sin ella la instancia de control A1 era inalcanzable.
+    Parametros: `column`. No aplica si la celda ya es nula.
+    """
+    return None if fila.get(cfg["column"]) is None else {cfg["column"]: None}
+
+
 # --------------------------------------------------------------------------
 # Oraculo
 # --------------------------------------------------------------------------
+
+
+def _mismo_valor(a: Any, b: Any) -> bool:
+    if a is None or b is None:
+        return a is None and b is None
+    return str(a) == str(b)
 
 
 def _sin_id(fila: Fila) -> Fila:
@@ -402,7 +419,7 @@ def inject(
                 if est.agrega_fila:
                     ok = inst is None or _viola_tabla(inst, fila, propuesta, ctx)
                 else:
-                    cambios = {c: v for c, v in propuesta.items() if str(v) != str(fila.get(c))}
+                    cambios = {c: v for c, v in propuesta.items() if not _mismo_valor(v, fila.get(c))}
                     if not cambios:
                         continue
                     ok = inst is None or _estado(inst, {**fila, **cambios}, ctx) is True

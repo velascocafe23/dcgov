@@ -167,3 +167,26 @@ def test_el_censo_marca_para_revision_una_fundamentada_con_tasa_alta(eevv, regis
     assert not tabla.loc[~tabla["fundamentada"], "revisar"].any(), "las pendientes ya estan en revision"
     holgado = censo_de_instancias(eevv, registro, umbral_revision=1.0)
     assert not holgado.resumen["revisar"].any()
+
+
+def test_a1_es_alcanzable_y_el_nulo_es_nulo(eevv, registro):
+    bloque = {"strategy": "E11_anulacion_de_valor", "instance": "A1_nulo_campo_obligatorio",
+              "column": "peso_nac", "n": 25}
+    corrupto, ledger = inject(eevv, [bloque], run_label="t", registro=registro)
+    assert len(ledger.corruptions) == 25
+    assert all(corrupto.at[e.row_id, "peso_nac"] is None for e in ledger.corruptions)
+
+
+def test_selectores_amplian_la_poblacion_de_trampas(eevv, registro):
+    _, conteo = seleccionar_trampas(eevv, registro, cupo=150, run_label="t")
+    assert (conteo["poblacion"] > 0).all(), conteo.to_string()
+
+
+def test_la_compuerta_exige_que_el_ejemplo_cumpla_su_selector(registro):
+    from dataclasses import replace
+
+    from dcgov.taxonomy import verificar_registro
+
+    malo = replace(registro.casos_legitimos[0], selector=lambda f: False)
+    reg = replace(registro, casos_legitimos=(malo,))
+    assert any("su propio selector" in e for e in verificar_registro(reg))

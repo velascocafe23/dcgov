@@ -59,6 +59,12 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [x] **Filas nativas fuera de la evaluación.** `evaluate(excluidas=...)` y
       `dcgov evaluate --nativas`. Adelantado de la sesión 4.
 
+- [x] **Selectores del bloque C** aprobados por el autor. C2 ampliado a
+      término o postérmino (antes: 6 casos). La compuerta exige que el ejemplo
+      de cada caso cumpla su selector.
+- [x] **A1 alcanzable.** `E11_anulacion_de_valor`, decisión del autor. Arregla
+      además un bug de la CLI que escribía los nulos como el texto "None".
+
 ### Hallazgos de la sesión 3 (censo sobre 50.001 registros de EEVV 2023)
 
 1. **B8 era falsa con procedencia documentada.** Afirmaba `n_hijosv <= n_emb`
@@ -79,15 +85,9 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 
 ### Abierta
 
-- [ ] **Selectores de los casos legítimos (bloque C).** Con el selector por
-      defecto (coincidencia exacta con el ejemplo) la población de C1, C4 y C5
-      es prácticamente nula. Cada caso necesita un selector que exprese el
-      patrón, no un ejemplo. Bloquea el bloque de trampas.
 - [ ] **Circularidad del oráculo.** El oráculo usa los predicados de las
       instancias. Cómo se garantiza que el contrato evaluado sea independiente
       de ellos se decide antes de la sesión 5 y se fija en el preregistro.
-- [ ] **`A1` inalcanzable.** Ninguna de las diez estrategias anula un valor.
-      O se añade una estrategia, o `A1` se reporta como fuera del arnés.
 - [ ] **Catálogo DIVIPOLA oficial** en `data/raw/divipola.csv`. Sin él, `B1`
       sale del experimento.
 - [ ] **Fijar el umbral de revisión nativa.** Provisional en 1 % en
@@ -96,6 +96,12 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [ ] **Unidad de detección para instancias multicampo.** `B6` abarca tres
       columnas y el acierto se cuenta por celda. Si el detector marca la fila
       por otra de las tres, hoy cuenta como fallo. Resolver en la sesión 4.
+- [ ] **25 reglas candidatas (K01–K25)** en `experiments/eevv_2023/candidatas.py`.
+      Censar con `make candidatas-eevv` y decidir cuáles entran al registro.
+      Tres abren una forma nueva (presencia condicional) y dos requieren
+      catálogos externos (DIVIPOLA, ISO 3166).
+- [ ] **Sección de diseño experimental.** Defensa de la circularidad elegida:
+      A + B. Falta la justificación del autor en sus palabras.
 - [ ] **Completar la saturación documental.** 21 de 39 variables de F35 sin
       recorrer. Inventario en `docs/fuentes/saturacion_F35.md`.
 - [ ] **Fundamentar F8 y F9** (`B4`, `B5`, `B7`, `B10`). Sin cambios.
