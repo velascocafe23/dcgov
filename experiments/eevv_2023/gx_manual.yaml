@@ -1,0 +1,12 @@
+# L5 - Great Expectations con reglas manuales.
+#
+# PROTOCOLO [PENDIENTE de decision del autor]: quien escribe estas reglas, con
+# que fuentes y con que limite de tiempo. El tiempo empleado se registra: es
+# la medida de esfuerzo de especificacion de esta linea base.
+#
+# Formato: una lista de {expectativa: <clase de gx.expectations>, kwargs: {...}}.
+# Ejemplo (comentado para que no cuente como regla):
+#
+# - expectativa: ExpectColumnValuesToBeInSet
+#   kwargs: {column: sexo, value_set: ["1", "2", "3"]}
+[]

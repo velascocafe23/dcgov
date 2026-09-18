@@ -190,3 +190,12 @@ def test_la_compuerta_exige_que_el_ejemplo_cumpla_su_selector(registro):
     malo = replace(registro.casos_legitimos[0], selector=lambda f: False)
     reg = replace(registro, casos_legitimos=(malo,))
     assert any("su propio selector" in e for e in verificar_registro(reg))
+
+
+def test_la_copia_inyectada_lleva_su_propio_row_id(eevv, registro):
+    """Si conservara el de la original, las detecciones se atribuirian mal."""
+    corrupto, ledger = inject(eevv, [A4], run_label="t", registro=registro)
+    nuevas = {e.row_id for e in ledger.corruptions}
+    copias = corrupto.loc[list(nuevas)]
+    assert set(copias["row_id"]) == nuevas
+    assert corrupto["row_id"].is_unique

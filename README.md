@@ -54,9 +54,9 @@ Detalles de obtención de datos en [`docs/reproducibilidad.md`](docs/reproducibi
 | Ledger de verdad-terreno y métricas | listo |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés completo de inyección | 10 de 10 estrategias, oráculo de instancia, preparación EEVV · selectores de trampas pendientes |
-| Líneas base comparativas | pendiente (Chat 4) |
+| Líneas base comparativas | L1–L5 listas para Databricks (ADR-003) · ejecución pendiente |
 | Especificación del contrato | pendiente (Chat 5) |
-| Compilador contrato → checks | pendiente (Chat 6) |
+| Compilador contrato → checks | delegado al generador nativo de DQX (ADR-003) |
 
 ## Taxonomía
 

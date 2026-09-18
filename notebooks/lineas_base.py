@@ -1,0 +1,111 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # Lineas base comparativas (sesion 4)
+# MAGIC
+# MAGIC Ejecuta L1-L5 sobre el corpus corrompido y las evalua contra el ledger con la
+# MAGIC misma funcion. Entradas en el volumen (ver `make subir-eevv`):
+# MAGIC `limpio.parquet`, `corrupto.parquet`, `ledger.csv` (+ `.meta.json`), `nativas.csv`.
+# MAGIC Contratos opcionales: `contrato_l3.yaml` (se genera si falta), `contrato_l4.yaml`.
+# MAGIC Reglas de L5: `gx_manual.yaml`.
+
+# COMMAND ----------
+
+# MAGIC %pip install -q "databricks-labs-dqx[llm,datacontract]>=0.16" "great_expectations>=1.5,<2" pyyaml
+# MAGIC %restart_python
+
+# COMMAND ----------
+
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+import yaml
+
+sys.path.insert(0, os.path.abspath("../src"))
+
+from databricks.sdk import WorkspaceClient
+
+from dcgov.cli import campos_por_instancia, cargar_registro
+from dcgov.evaluation import comparison_table, evaluate
+from dcgov.injection.ledger import Ledger
+from dcgov.lineas_base import spark as lb
+from dcgov.lineas_base.extraccion import contrato_desde_esquema
+
+dbutils.widgets.text("volumen", "/Volumes/sva_dev/dcgov/eevv")
+dbutils.widgets.text("modelo_llm", "databricks-claude-sonnet-4-5")
+dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
+VOL = dbutils.widgets.get("volumen")
+MODELO = dbutils.widgets.get("modelo_llm")
+LINEAS = [x.strip() for x in dbutils.widgets.get("lineas").split(",") if x.strip()]
+SALIDA = f"{VOL}/resultados/{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+os.makedirs(SALIDA, exist_ok=True)
+ws = WorkspaceClient()
+
+limpio = spark.read.parquet(f"{VOL}/limpio.parquet")
+corrupto = spark.read.parquet(f"{VOL}/corrupto.parquet")
+ledger = Ledger.load(f"{VOL}/ledger.csv")
+nativas = [r.strip() for r in open(f"{VOL}/nativas.csv").read().splitlines()[1:] if r.strip()]
+nativas = [r.split(",")[0] for r in nativas]
+registro = cargar_registro("dcgov.taxonomies.eevv_nacimientos_2023")
+N = corrupto.count()
+print(f"corrupto: {N:,} filas | ledger: {len(ledger.corruptions)} corrupciones, {len(ledger.traps)} trampas")
+
+# COMMAND ----------
+
+reglas, extracciones, notas = {}, {}, {}
+
+if {"L1", "L2"} & set(LINEAS):
+    stats, perfiles, opciones = lb.perfilar(ws, spark, limpio)
+    notas["perfilador"] = opciones
+if "L1" in LINEAS:
+    reglas["L1"] = lb.reglas_l1(ws, spark, perfiles)
+if "L2" in LINEAS:
+    reglas["L2"] = lb.reglas_l2(ws, spark, stats, MODELO)
+    notas["modelo_l2"] = MODELO
+if "L3" in LINEAS:
+    ruta = f"{VOL}/contrato_l3.yaml"
+    if not os.path.exists(ruta):
+        with open(ruta, "w") as f:
+            yaml.safe_dump(contrato_desde_esquema("eevv_2023", limpio.columns), f, sort_keys=False)
+    reglas["L3"] = lb.reglas_contrato(ws, spark, ruta)
+if "L4" in LINEAS:
+    ruta = f"{VOL}/contrato_l4.yaml"
+    if os.path.exists(ruta):
+        reglas["L4"] = lb.reglas_contrato(ws, spark, ruta)
+    else:
+        notas["L4"] = "sin contrato_l4.yaml: se construye en las sesiones 5 y 10"
+
+for linea, checks in reglas.items():
+    with open(f"{SALIDA}/reglas_{linea}.yaml", "w") as f:
+        yaml.safe_dump(checks, f, sort_keys=False, allow_unicode=True)
+    extracciones[linea] = lb.aplicar_dqx(ws, corrupto, checks)
+    print(f"{linea}: {len(checks)} reglas, {len(extracciones[linea].detecciones):,} detecciones")
+
+if "L5" in LINEAS:
+    manual = yaml.safe_load(open(f"{VOL}/gx_manual.yaml")) or []
+    if manual:
+        extracciones["L5"], crudos = lb.aplicar_gx(corrupto, manual)
+        json.dump(crudos, open(f"{SALIDA}/resultados_L5.json", "w"), default=str)
+        print(f"L5: {len(manual)} expectativas, {len(extracciones['L5'].detecciones):,} detecciones")
+    else:
+        notas["L5"] = "gx_manual.yaml vacio"
+
+# COMMAND ----------
+
+campos = campos_por_instancia(registro)
+resultados = []
+for linea, ext in extracciones.items():
+    r = evaluate(ledger, ext.detecciones, tool=linea, n_rows=N, excluidas=nativas, campos=campos)
+    resultados.append(r)
+    r.per_type.to_csv(f"{SALIDA}/por_instancia_{linea}.csv", index=False)
+    with open(f"{SALIDA}/detecciones_{linea}.csv", "w") as f:
+        f.write("row_id,column\n" + "".join(f"{a},{b}\n" for a, b in ext.detecciones))
+    notas[f"{linea}_extraccion"] = {"sin_columnas": ext.sin_columnas, "omitidas": ext.omitidas}
+
+tabla = comparison_table(resultados)
+tabla.to_csv(f"{SALIDA}/comparativa.csv", index=False)
+json.dump({"ledger_checksum": ledger.checksum(), "n_filas": N, **notas},
+          open(f"{SALIDA}/notas.json", "w"), indent=2, default=str)
+display(tabla)
+print(f"resultados en {SALIDA}")

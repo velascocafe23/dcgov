@@ -435,6 +435,11 @@ def inject(
 
             if est.agrega_fila:
                 nuevo = _nuevo_id(frame, len(nuevas))
+                if "row_id" in aceptada:
+                    # La copia hereda el row_id de la original; si no se
+                    # reescribe, toda deteccion sobre ella se atribuye a la
+                    # fila original y A4 se mide contra el identificador errado.
+                    aceptada = {**aceptada, "row_id": nuevo}
                 nuevas.append({"_row_id": nuevo, **aceptada})
                 ledger.add(Entry(row_id=nuevo, column=ROW_LEVEL, strategy=sid,
                                  instance=block.get("instance", ""), rationale=f"copia de {row_id}"))

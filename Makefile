@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo prepare-eevv candidatas-eevv inject-eevv reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -54,6 +54,30 @@ inject-eevv: install ## Inyectar segun el plan de EEVV 2023
 	$(BIN)/dcgov inject --config experiments/eevv_2023/config.yaml
 
 reproduce-eevv: prepare-eevv inject-eevv ## Preparar e inyectar EEVV 2023
+
+# --- Databricks (sesion 4). Requiere la CLI de Databricks autenticada.
+CATALOGO ?= sva_dev
+ESQUEMA  ?= dcgov
+VOLUMEN  ?= eevv
+VOL      := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/$(VOLUMEN)
+
+crear-volumen: ## Crear esquema y volumen en Unity Catalog (una sola vez)
+	-databricks schemas create $(ESQUEMA) $(CATALOGO)
+	-databricks volumes create $(CATALOGO) $(ESQUEMA) $(VOLUMEN) MANAGED
+
+subir-eevv: ## Subir corpus limpio y corrompido, ledger, nativas y reglas de L5
+	databricks fs cp --overwrite data/interim/eevv_2023.parquet $(VOL)/limpio.parquet
+	databricks fs cp --overwrite data/processed/eevv_2023_corrupto.parquet $(VOL)/corrupto.parquet
+	databricks fs cp --overwrite data/processed/eevv_2023_ledger.csv $(VOL)/ledger.csv
+	databricks fs cp --overwrite data/processed/eevv_2023_ledger.csv.meta.json $(VOL)/ledger.csv.meta.json
+	databricks fs cp --overwrite data/processed/eevv_2023_nativas.csv $(VOL)/nativas.csv
+	databricks fs cp --overwrite experiments/eevv_2023/gx_manual.yaml $(VOL)/gx_manual.yaml
+
+desplegar: ## Desplegar el bundle (job de lineas base)
+	databricks bundle deploy -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+
+lineas-base: desplegar ## Ejecutar L1-L5 en Databricks
+	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
 reproduce-all: test demo reproduce-eevv ## Regenerar todos los resultados publicados
 

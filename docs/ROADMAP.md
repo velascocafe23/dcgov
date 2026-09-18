@@ -12,9 +12,9 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 | 1 | Repositorio y entorno reproducible | paquete, semillas, ledger, métricas, CI, DAB | Anexo de reproducibilidad, ADR-000 | hecho |
 | 2 | Taxonomía formal de fallos semánticos | `taxonomy.py` v1.0rc1 + registro EEVV | Marco conceptual | hecho |
 | 3 | Arnés completo de inyección | 10 estrategias, preparación EEVV, trampas | Diseño experimental | hecho |
-| 4 | Líneas base comparativas | runners DQX, GX, datacontract-cli, monitoreo agéntico | Estado del arte con cifras | |
+| 4 | Líneas base comparativas | runners L1–L5 en Databricks (ADR-003) | Estado del arte con cifras | código hecho · ejecución y documento pendientes |
 | 5 | Especificación del contrato | perfil ODCS con procedencia documental, JSON Schema | Capítulo de diseño, ADR-001 | |
-| 6 | Compilador contrato → checks | backends DQX y GX | Arquitectura C4 | |
+| 6 | Integración con el generador nativo de DQX (ADR-003) | contrato → DQX vía `generate_rules_from_contract` | Arquitectura C4 | alcance reducido |
 | 7 | Cuarentena y remediación trazable | aislamiento, metadata, linaje UC | Capítulo de diseño | |
 | 8 | Observabilidad activa | freshness, volumen, KS, Chi², PSI, Wasserstein | Valida capítulo matemático | |
 | 9 | Ciclo de vida del contrato y CI | versionado, clasificación de cambios, bloqueo de merge | Capítulo de diseño | |
@@ -97,6 +97,11 @@ evidencia del fenómeno, no como variables dependientes del experimento.
    revisión (`revisar` en el censo).
 
 ### Abierta
+
+- [ ] **Protocolo de L5** (reglas manuales en Great Expectations): autor,
+      fuentes permitidas y límite de tiempo. Ver `experiments/eevv_2023/gx_manual.yaml`.
+- [ ] **Reformular el objetivo específico del informe** que menciona el
+      compilador: la compilación se delega a DQX (ADR-003).
 
 - [ ] **Circularidad del oráculo.** El oráculo usa los predicados de las
       instancias. Cómo se garantiza que el contrato evaluado sea independiente

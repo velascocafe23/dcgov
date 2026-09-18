@@ -25,12 +25,14 @@ targets:
 
 resources:
   jobs:
-    baseline_dqx:
-      name: "[dcgov] Linea base DQX sobre corpus con verdad-terreno"
+    lineas_base:
+      name: "[dcgov] Lineas base L1-L5 contra verdad-terreno (sesion 4)"
+      # Sin especificacion de cluster: corre en computo serverless.
       tasks:
-        - task_key: perfilar_y_evaluar
+        - task_key: lineas_base
           notebook_task:
-            notebook_path: ./notebooks/baseline_dqx.py
+            notebook_path: ./notebooks/lineas_base.py
             base_parameters:
-              catalog: ${var.catalog}
-              schema: ${var.schema}
+              volumen: /Volumes/${var.catalog}/${var.schema}/eevv
+              modelo_llm: databricks-claude-sonnet-4-5
+              lineas: "L1,L2,L3,L4,L5"

@@ -27,7 +27,7 @@ dane = [
     # Catalogo ISO 3166-1 para B25 (codpres).
     "pycountry>=22.3",
 ]
-databricks = ["databricks-sdk>=0.30", "databricks-labs-dqx>=0.9"]
+databricks = ["databricks-sdk>=0.30", "databricks-labs-dqx[llm,datacontract]>=0.16", "great_expectations>=1.5,<2"]
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]
 
 [project.scripts]
