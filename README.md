@@ -83,6 +83,17 @@ Primera corrida limpia sobre EEVV Nacimientos 2023 (50.001 registros, 31 instanc
 
 Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
 
+## Avance por objetivo
+
+| Objetivo específico | Estado | Evidencia |
+|---|---|---|
+| OE1 · Caracterizar el estado del arte | **completo** | Informe V0.5: estado del arte con seis líneas de trabajo y la brecha (4.2), taxonomía (4.1.9), síntesis de fases 1–2 (7.1.1) |
+| OE2 · Diseñar la arquitectura y el lenguaje de contratos | en curso | ADR-000 a ADR-003; ODCS como lenguaje, compilado por DQX · faltan C4 y capítulo 6 |
+| OE3 · Implementar el framework en Databricks | inicial | Arnés, censo y runners de líneas base · faltan superficie de autoría, cuarentena y observabilidad |
+| OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas · faltan L4, L5, USAFacts y preregistro |
+
+La brecha que orienta el trabajo: **la documentación propone las reglas y los datos las refutan**. Las herramientas actuales ejecutan y compilan reglas, pero ninguna deriva de la documentación de la fuente reglas que relacionen variables, con procedencia rastreable, ni las contrasta con los datos reales antes de aceptarlas.
+
 ## Estado
 
 | Componente | Estado |
