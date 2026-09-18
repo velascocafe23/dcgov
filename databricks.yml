@@ -34,5 +34,5 @@ resources:
             notebook_path: ./notebooks/lineas_base.py
             base_parameters:
               volumen: /Volumes/${var.catalog}/${var.schema}/eevv
-              modelo_llm: databricks-claude-sonnet-4-5
+              modelo_llm: databricks/databricks-claude-sonnet-4-5
               lineas: "L1,L2,L3,L4,L5"

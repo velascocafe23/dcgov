@@ -52,7 +52,10 @@ def perfilar(ws: Any, spark: Any, limpio: Any) -> tuple[Any, Any, dict]:
     from databricks.labs.dqx.profiler.profiler import DQProfiler
 
     datos = limpio.drop(ID)
-    opciones = {"sample_fraction": 1.0, "limit": datos.count()}
+    # llm_primary_key_detection apagado: L1 representa reglas inducidas solo
+    # de los datos. DQX 0.16 lo activa por defecto si el extra [llm] esta
+    # instalado, lo que metia un modelo de lenguaje dentro del perfilador.
+    opciones = {"sample_fraction": 1.0, "limit": datos.count(), "llm_primary_key_detection": False}
     stats, perfiles = DQProfiler(workspace_client=ws, spark=spark).profile(datos, options=opciones)
     return stats, perfiles, opciones
 

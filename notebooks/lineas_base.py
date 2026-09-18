@@ -33,7 +33,7 @@ from dcgov.lineas_base import spark as lb
 from dcgov.lineas_base.extraccion import contrato_desde_esquema
 
 dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
-dbutils.widgets.text("modelo_llm", "databricks-claude-sonnet-4-5")
+dbutils.widgets.text("modelo_llm", "databricks/databricks-claude-sonnet-4-5")
 dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo_llm")
@@ -55,28 +55,39 @@ print(f"corrupto: {N:,} filas | ledger: {len(ledger.corruptions)} corrupciones, 
 
 reglas, extracciones, notas = {}, {}, {}
 
+
+def intentar(linea, funcion, *args):
+    """Una linea base que falla no detiene a las demas: el error queda en notas."""
+    try:
+        return funcion(*args)
+    except Exception as exc:  # noqa: BLE001
+        notas[f"{linea}_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+        print(f"{linea} FALLO: {notas[linea + '_error']}")
+        return None
+
+
 if {"L1", "L2"} & set(LINEAS):
     stats, perfiles, opciones = lb.perfilar(ws, spark, limpio)
     notas["perfilador"] = opciones
 if "L1" in LINEAS:
-    reglas["L1"] = lb.reglas_l1(ws, spark, perfiles)
+    reglas["L1"] = intentar("L1", lb.reglas_l1, ws, spark, perfiles)
 if "L2" in LINEAS:
-    reglas["L2"] = lb.reglas_l2(ws, spark, stats, MODELO)
+    reglas["L2"] = intentar("L2", lb.reglas_l2, ws, spark, stats, MODELO)
     notas["modelo_l2"] = MODELO
 if "L3" in LINEAS:
     ruta = f"{VOL}/contrato_l3.yaml"
     if not os.path.exists(ruta):
         with open(ruta, "w") as f:
             yaml.safe_dump(contrato_desde_esquema("eevv_2023", limpio.columns), f, sort_keys=False)
-    reglas["L3"] = lb.reglas_contrato(ws, spark, ruta)
+    reglas["L3"] = intentar("L3", lb.reglas_contrato, ws, spark, ruta)
 if "L4" in LINEAS:
     ruta = f"{VOL}/contrato_l4.yaml"
     if os.path.exists(ruta):
-        reglas["L4"] = lb.reglas_contrato(ws, spark, ruta)
+        reglas["L4"] = intentar("L4", lb.reglas_contrato, ws, spark, ruta)
     else:
         notas["L4"] = "sin contrato_l4.yaml: se construye en las sesiones 5 y 10"
 
-for linea, checks in reglas.items():
+for linea, checks in [(k, v) for k, v in reglas.items() if v is not None]:
     with open(f"{SALIDA}/reglas_{linea}.yaml", "w") as f:
         yaml.safe_dump(checks, f, sort_keys=False, allow_unicode=True)
     extracciones[linea] = lb.aplicar_dqx(ws, corrupto, checks)
