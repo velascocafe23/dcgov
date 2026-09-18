@@ -1,0 +1,39 @@
+digraph contenedores {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.45, fontname="DejaVu Sans", compound=true];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#5d6673", fillcolor="#f4f1ea", margin="0.15,0.1"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#5d6673", fontcolor="#3d4655"];
+
+  airflow [label="Airflow · DAG por fuente\ndetecta carga → valida →\nenruta → publica métricas", fillcolor="#ffffff"];
+
+  subgraph cluster_uc {
+    label="Databricks · Unity Catalog (propiedades, etiquetas y linaje a nivel de columna)"; fontsize=10; fontcolor="#172231";
+    style="rounded,dashed"; color="#8a919b";
+
+    bronze [label="Bronze\n<fuente>_bronze\n(datos tal cual llegan)", fillcolor="#e9dccb"];
+
+    subgraph cluster_val {
+      label="Artefacto de validación dcgov"; fontsize=10; fontcolor="#f4f1ea";
+      style="rounded,filled"; fillcolor="#172231"; color="#172231";
+      contrato [label="Contrato ODCS\ncon procedencia\n(versionado en Git)", fillcolor="#223044", fontcolor="#f4f1ea", color="#8fd1b5"];
+      validar  [label="Validar contrato\n(ODCS + perfil)", fillcolor="#223044", fontcolor="#f4f1ea", color="#8fd1b5"];
+      compilar [label="DQX compila\n+ dcgov enriquece", fillcolor="#223044", fontcolor="#f4f1ea", color="#8fd1b5"];
+      aplicar  [label="DQX aplica\ny separa", fillcolor="#223044", fontcolor="#f4f1ea", color="#8fd1b5"];
+      {rank=same; contrato; validar; compilar;}
+      contrato -> validar -> compilar [color="#8fd1b5"];
+      compilar -> aplicar [color="#8fd1b5"];
+    }
+
+    silver     [label="Silver\n<fuente>_silver\n(filas conformes)", fillcolor="#dfeee6"];
+    cuarentena [label="Cuarentena\n<fuente>_cuarentena\n(filas + regla + fuente\n+ versión del contrato)", fillcolor="#f6ddd3"];
+    resultados [label="Resultados y métricas\n(por regla, por versión\ndel contrato)", fillcolor="#ffffff"];
+    tablero    [label="Tablero de\nobservabilidad\n(Databricks SQL)", fillcolor="#ffffff"];
+
+    bronze -> aplicar [label="lee por nombre\nde tabla", fontcolor="#c9cfd8"];
+    aplicar -> silver [label="pasa", color="#2f7d63", fontcolor="#2f7d63"];
+    aplicar -> cuarentena [label="no pasa", color="#c4553a", fontcolor="#c4553a"];
+    aplicar -> resultados;
+    resultados -> tablero;
+    {rank=same; silver; cuarentena; resultados;}
+  }
+  airflow -> bronze [lhead=cluster_uc, style=dashed, label="orquesta"];
+}

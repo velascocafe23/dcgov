@@ -88,7 +88,7 @@ Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
 | Objetivo específico | Estado | Evidencia |
 |---|---|---|
 | OE1 · Caracterizar el estado del arte | **completo** | Informe V0.5: estado del arte con seis líneas de trabajo y la brecha (4.2), taxonomía (4.1.9), síntesis de fases 1–2 (7.1.1) |
-| OE2 · Diseñar la arquitectura y el lenguaje de contratos | en curso | **Lenguaje listo** (ADR-004, `docs/contratos/perfil-procedencia.md`), compilado por DQX 0.16 · faltan diseño de componentes, C4 y capítulo 6 |
+| OE2 · Diseñar la arquitectura y el lenguaje de contratos | **completo** | Lenguaje ODCS con perfil de procedencia (ADR-004), arquitectura C4 y componentes (ADR-005, `docs/arquitectura/`), capítulo 6 del informe V0.6 |
 | OE3 · Implementar el framework en Databricks | inicial | Arnés, censo y runners de líneas base · faltan superficie de autoría, cuarentena y observabilidad |
 | OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas · faltan L4, L5, USAFacts y preregistro |
 

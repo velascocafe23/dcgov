@@ -1,0 +1,21 @@
+digraph contexto {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.9, fontname="DejaVu Sans"];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#5d6673", fillcolor="#f4f1ea", margin="0.2,0.12"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5d6673", fontcolor="#3d4655"];
+
+  productor  [label="Productor de la fuente\n(DANE, USAFacts)\n\nentrega datos y su\ndocumentación instrumental", shape=box];
+  gobierno   [label="Responsable de\ngobierno de datos\n\nrevisa, acepta o rechaza\nreglas y versiones", shape=box];
+  consumidor [label="Consumidores\nanalíticos\n\nusan Silver y Gold", shape=box];
+  llm        [label="Servicio de modelos\nde lenguaje\n(Foundation Model API)", fillcolor="#ffffff"];
+  airflow    [label="Apache Airflow\n\norquesta cada carga", fillcolor="#ffffff"];
+
+  dcgov [label="dcgov\n\ncontratos de datos con procedencia\ny validación en la frontera Bronze→Silver\nsobre Databricks y Unity Catalog", fillcolor="#172231", fontcolor="#f4f1ea", color="#172231", fontsize=12, margin="0.35,0.25"];
+
+  productor  -> dcgov      [label="datos crudos y DDI"];
+  airflow    -> dcgov      [label="dispara la validación"];
+  dcgov      -> llm        [label="documentación\ny esquema"];
+  llm        -> dcgov      [label="reglas propuestas\ncon citas"];
+  gobierno   -> dcgov      [label="decisiones de revisión"];
+  dcgov      -> consumidor [label="datos conformes\n(Silver)"];
+  dcgov      -> gobierno   [label="cuarentena y\nmétricas", style=dashed];
+}

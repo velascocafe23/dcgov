@@ -129,6 +129,15 @@ Corrida limpia: ledger `09c89895`, trampas sin corrupciones. Salidas en
 - [x] **Decisiones de arquitectura** para la sesión 6: Airflow en alcance,
       Unity Catalog con linaje, cuarentena con una tabla por fuente.
 
+### Cerrada en la sesión 6 (diseño de la solución)
+
+- [x] **Capítulo 6 del informe** (V0.6): visión general, principios,
+      arquitectura C4, componentes, ciclo de vida del contrato y modo
+      operativo frente a protocolo de evaluación.
+- [x] **Diagramas** en `docs/arquitectura/` (`.dot`, `.png`, `.svg`).
+- [x] **ADR-005**: cuarentena por fuente, enrutamiento por criticidad, Unity
+      Catalog con linaje, tablas por nombre, Airflow, versionado semántico.
+
 ### Abierta
 
 - [ ] **Protocolo de L5** (reglas manuales en Great Expectations): autor,
