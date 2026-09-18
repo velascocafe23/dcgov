@@ -57,10 +57,11 @@ def test_gx_cuenta_como_omitida_la_expectativa_que_fallo_al_ejecutarse():
     assert ext.detecciones == [] and ext.omitidas == 1
 
 
-def test_contrato_l3_declara_solo_esquema_sin_row_id():
+def test_contrato_l3_declara_solo_esquema_incluido_row_id():
+    """Sin row_id, la verificacion estricta de esquema fallaba en todas las filas."""
     c = contrato_desde_esquema("eevv_2023", ["row_id", "sexo", "mes"])
     props = c["schema"][0]["properties"]
-    assert [p["name"] for p in props] == ["sexo", "mes"]
+    assert [p["name"] for p in props] == ["row_id", "sexo", "mes"]
     assert all(p["physicalType"] == "STRING" and not p["required"] for p in props)
     assert c["apiVersion"] == "v3.1.0" and "quality" not in c["schema"][0]
 

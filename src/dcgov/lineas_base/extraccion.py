@@ -117,8 +117,9 @@ def contrato_desde_esquema(nombre: str, columnas: Iterable[str], tipo_fisico: st
                 "physicalType": "table",
                 "properties": [
                     {"name": c, "logicalType": "string", "physicalType": tipo_fisico, "required": False}
+                    # row_id se incluye: la verificacion de esquema de DQX es
+                    # estricta y, sin el, fallaba en todas las filas.
                     for c in columnas
-                    if c != "row_id"
                 ],
             }
         ],
