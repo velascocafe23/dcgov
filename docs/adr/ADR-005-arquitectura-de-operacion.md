@@ -3,7 +3,7 @@
 - **Estado:** aceptada
 - **Fecha:** 2026-09-18
 - **Decisor:** Sebastián Velasco Ardila
-- **Diagramas:** `docs/arquitectura/` · **Capítulo:** 6 del informe (V0.6)
+- **Diagramas:** `docs/arquitectura/` (generados por `generar.py`) · **Capítulo:** 6 del informe (V0.6)
 
 ## Contexto
 

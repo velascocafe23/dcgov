@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo validar-contratos prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo diagramas validar-contratos prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -38,6 +38,10 @@ fmt: install ## Formatear
 
 demo: install ## Demo del arnes en 20 segundos, sin descargar datos
 	$(BIN)/python experiments/demo/run_demo.py
+
+diagramas: ## Regenerar las figuras de arquitectura (SVG y PNG) en docs/arquitectura
+	$(BIN)/pip install -q cairosvg
+	$(BIN)/python docs/arquitectura/generar.py
 
 validar-contratos: install ## Validar todos los contratos contra ODCS v3.1.0 y el perfil de procedencia
 	for c in contratos/*/*.odcs.yaml; do $(BIN)/dcgov validar-contrato $$c --ddi docs/fuentes/COL-DANE-EEVV-2023.xml || exit 1; done
