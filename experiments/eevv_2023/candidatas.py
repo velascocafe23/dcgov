@@ -53,7 +53,7 @@ def presente(fila: dict, campo: str) -> bool:
 
 def fecha_anterior(fila: dict) -> pd.Timestamp | None:
     val = fila.get("fecha_nacm")
-    if val in VACIOS:
+    if val in VACIOS or (isinstance(val, float) and pd.isna(val)):
         return None
     for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%Y%m%d", "%Y-%m", "%Y%m", "%m/%Y"):
         try:
