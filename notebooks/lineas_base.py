@@ -32,7 +32,7 @@ from dcgov.injection.ledger import Ledger
 from dcgov.lineas_base import spark as lb
 from dcgov.lineas_base.extraccion import contrato_desde_esquema
 
-dbutils.widgets.text("volumen", "/Volumes/sva_dev/dcgov/eevv")
+dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
 dbutils.widgets.text("modelo_llm", "databricks-claude-sonnet-4-5")
 dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
 VOL = dbutils.widgets.get("volumen")
