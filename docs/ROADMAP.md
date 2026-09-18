@@ -65,6 +65,14 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [x] **A1 alcanzable.** `E11_anulacion_de_valor`, decisión del autor. Arregla
       además un bug de la CLI que escribía los nulos como el texto "None".
 
+- [x] **22 instancias nuevas (B11–B32)** aprobadas tras el censo. Cuatro
+      formas nuevas: F12 dominio declarado (P1 × A0), F13 presencia
+      condicional, F14 orden temporal, F15 código en catálogo (P2 × A0).
+      Registro 1.1.0rc1: 15 formas, 36 instancias, 7 celdas pobladas. Huella
+      `410cbc1d` → `911ac983`.
+- [x] **Saturación documental completa:** 39 de 39 variables recorridas, cada
+      una con decisión en `docs/fuentes/saturacion_F35.md`.
+
 ### Hallazgos de la sesión 3 (censo sobre 50.001 registros de EEVV 2023)
 
 1. **B8 era falsa con procedencia documentada.** Afirmaba `n_hijosv <= n_emb`
@@ -79,7 +87,12 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 3. **B2, B3, B6 y B9 no tienen violaciones nativas.** Los datos oficiales
    cumplen siempre esas combinaciones.
 4. **`n_emb` sí trae datos** aunque el DDI solo documente su código 99.
-5. **Principio de diseño derivado:** el censo contra datos reales es parte de
+5. **El DDI no declara el rango de las variables numéricas.** K15 afirmaba
+   que `ultcurmad` solo vale 99 y la muestra la contradice en el 96 %.
+6. **Las 22 candidatas aprobadas no tienen violaciones nativas.** El DANE
+   valida dominios y combinaciones antes de publicar; los fallos reales están
+   en relaciones que no valida, como B8.
+7. **Principio de diseño derivado:** el censo contra datos reales es parte de
    la fundamentación. Una instancia fundamentada con tasa nativa alta vuelve a
    revisión (`revisar` en el censo).
 
@@ -96,13 +109,11 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [ ] **Unidad de detección para instancias multicampo.** `B6` abarca tres
       columnas y el acierto se cuenta por celda. Si el detector marca la fila
       por otra de las tres, hoy cuenta como fallo. Resolver en la sesión 4.
-- [ ] **25 reglas candidatas (K01–K25)** en `experiments/eevv_2023/candidatas.py`.
-      Censar con `make candidatas-eevv` y decidir cuáles entran al registro.
-      Tres abren una forma nueva (presencia condicional) y dos requieren
-      catálogos externos (DIVIPOLA, ISO 3166).
+- [ ] **K16 y K18** esperan el catálogo DIVIPOLA oficial.
 - [ ] **Sección de diseño experimental.** Defensa de la circularidad elegida:
       A + B. Falta la justificación del autor en sus palabras.
-- [ ] **Completar la saturación documental.** 21 de 39 variables de F35 sin
-      recorrer. Inventario en `docs/fuentes/saturacion_F35.md`.
+- [ ] **Precisar la predicción sobre F12 antes del preregistro.** Un
+      perfilador puede coincidir con el dominio declarado cuando el observado
+      es igual. Ver la nota de F12 en el registro.
 - [ ] **Fundamentar F8 y F9** (`B4`, `B5`, `B7`, `B10`). Sin cambios.
 - [ ] **Excepción de `test_una_forma_no_mezcla_procedencias`.** Sin cambios.

@@ -1,5 +1,9 @@
 """Censo de reglas candidatas sobre EEVV 2023, antes de registrarlas.
 
+ESTADO (sesion 3): 22 candidatas registradas como B11-B32; K15 descartada;
+K16 y K18 pendientes del catalogo DIVIPOLA. El script se conserva porque es el
+procedimiento que toda regla nueva debe pasar antes de entrar al registro.
+
     python experiments/eevv_2023/candidatas.py
 
 Veinticinco expectativas que el DDI sugiere y que la taxonomia todavia no

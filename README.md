@@ -52,7 +52,7 @@ Detalles de obtención de datos en [`docs/reproducibilidad.md`](docs/reproducibi
 |---|---|
 | Entorno reproducible y CI | listo |
 | Ledger de verdad-terreno y métricas | listo |
-| Taxonomía formal | v1.0rc1 · 11 formas, 14 instancias, 10/14 con procedencia |
+| Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés completo de inyección | 10 de 10 estrategias, oráculo de instancia, preparación EEVV · selectores de trampas pendientes |
 | Líneas base comparativas | pendiente (Chat 4) |
 | Especificación del contrato | pendiente (Chat 5) |

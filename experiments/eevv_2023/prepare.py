@@ -29,7 +29,13 @@ import yaml
 
 from dcgov.cli import cargar_registro
 from dcgov.injection.ledger import Ledger
-from dcgov.injection.preparacion import censo_de_instancias, normalizar, seleccionar_trampas, verificar_campos
+from dcgov.injection.preparacion import (
+    cargar_contexto,
+    censo_de_instancias,
+    normalizar,
+    seleccionar_trampas,
+    verificar_campos,
+)
 from dcgov.seeds import derive_seed
 
 SHA256_SAV = "e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da39"
@@ -41,13 +47,6 @@ def sha256(path: Path) -> str:
         for bloque in iter(lambda: f.read(1 << 20), b""):
             h.update(bloque)
     return h.hexdigest()
-
-
-def cargar_divipola(path: Path) -> set | None:
-    if not path.exists():
-        return None
-    tabla = pd.read_csv(path, dtype=str)
-    return {(int(d), int(m)) for d, m in zip(tabla["cod_dpto"], tabla["cod_munic"])}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,12 +89,10 @@ def main(argv: list[str] | None = None) -> int:
         ).sort_index()
         print(f"muestra estratificada por {muestra['estratos']}: {len(frame):,} filas")
 
-    ctx = {}
-    divipola = cargar_divipola(Path(prep.get("divipola", "data/raw/divipola.csv")))
-    if divipola is not None:
-        ctx["divipola"] = divipola
-    else:
-        print("sin catalogo DIVIPOLA: B1 queda no evaluable y fuera del experimento")
+    ctx = cargar_contexto(prep.get("divipola"))
+    for catalogo, instancia in (("divipola", "B1"), ("iso", "B25")):
+        if catalogo not in ctx:
+            print(f"sin catalogo {catalogo}: {instancia} queda no evaluable y fuera del experimento")
 
     censo = censo_de_instancias(frame, registro, ctx, umbral_revision=float(prep["umbral_revision_nativa"]))
     trampas, conteo = seleccionar_trampas(

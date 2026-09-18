@@ -35,7 +35,7 @@ def test_identificadores_unicos_y_estables():
     assert len(ids) == len(set(ids))
     # El ledger de verdad-terreno del spike referencia estos identificadores.
     # Cambiar uno sin bumpear la version invalida los resultados publicados.
-    assert len({f.id for f in REG.formas}) == 11
+    assert len({f.id for f in REG.formas}) == 15
     heredados = {
         "A1_nulo_campo_obligatorio", "A2_valor_fuera_de_dominio",
         "A3_tipo_incorrecto", "A4_duplicado_exacto",
@@ -139,7 +139,7 @@ def test_solo_la_procedencia_P0_es_alcanzable_por_un_perfilador():
         "A1_nulo_campo_obligatorio", "A2_valor_fuera_de_dominio",
         "A3_tipo_incorrecto", "A4_duplicado_exacto",
     }
-    assert len(REG.instancias) - len(alcanzables) == 10
+    assert len(REG.instancias) - len(alcanzables) == 32
 
 
 def test_ningun_tipo_semantico_es_alcanzable_sin_documentacion():
@@ -166,13 +166,15 @@ def test_toda_celda_no_poblada_lleva_justificacion_escrita():
             assert len(celda.justificacion.split()) >= 8, f"{p.codigo}x{a.codigo}"
 
 
-def test_celdas_pobladas_son_exactamente_cinco():
+def test_celdas_pobladas_son_exactamente_siete():
     pobladas = {
         (p.codigo, a.codigo)
         for (p, a), c in REG.cierre.items()
         if c.estado is EstadoCelda.POBLADA
     }
-    assert pobladas == {("P0", "A0"), ("P0", "A2"), ("P1", "A1"), ("P2", "A3"), ("P3", "A1")}
+    assert pobladas == {
+        ("P0", "A0"), ("P0", "A2"), ("P1", "A0"), ("P1", "A1"), ("P2", "A0"), ("P2", "A3"), ("P3", "A1"),
+    }
 
 
 # --- Congelamiento ---------------------------------------------------------
@@ -229,7 +231,7 @@ def test_las_formas_agrupan_por_relacion_y_no_por_columnas():
 def test_los_identificadores_del_ledger_son_los_de_instancia():
     """El ledger referencia instancias, resueltas contra un registro explicito."""
     assert REG["B3_ges_doble_codificacion"].id == "B3_ges_doble_codificacion"
-    assert len(REG.instancias) == 14
+    assert len(REG.instancias) == 36
 
 
 def test_el_marco_no_expone_registro_global():
@@ -262,3 +264,30 @@ def test_una_forma_no_mezcla_procedencias():
 def test_b8_reformulada_respeta_la_multiplicidad(hijos, embarazos, multiplicidad, esperado):
     fila = {"n_hijosv": hijos, "n_emb": embarazos, "mul_parto": multiplicidad}
     assert eevv.B8.evaluar(fila) is esperado
+
+
+# --- Instancias de la sesion 3 ---------------------------------------------
+
+
+def test_b32_compara_contra_el_mes_de_ocurrencia():
+    assert eevv.B32.evaluar({"fecha_nacm": "01/06/2023", "ano": 2023, "mes": 5}) is True
+    assert eevv.B32.evaluar({"fecha_nacm": "31/05/2023", "ano": 2023, "mes": 5}) is False
+    assert eevv.B32.evaluar({"fecha_nacm": "15/01/2024", "ano": 2023, "mes": 12}) is True
+    assert eevv.B32.evaluar({"fecha_nacm": None, "ano": 2023, "mes": 5}) is None
+    assert eevv.B32.evaluar({"fecha_nacm": float("nan"), "ano": 2023, "mes": 5}) is None
+
+
+def test_b25_sin_catalogo_no_es_evaluable():
+    assert eevv.B25.evaluar({"codpres": 999}, {}) is None
+    assert eevv.B25.evaluar({"codpres": 999}, {"iso": {170}}) is True
+
+
+def test_dominio_declarado_admite_los_codigos_de_faltante():
+    """En F12 un 9 es un valor admitido: la regla es contra el catalogo entero."""
+    assert eevv.B11.evaluar({"areanac": 9}) is False
+    assert eevv.B11.evaluar({"areanac": None}) is None
+
+
+def test_presencia_condicional_trata_comillas_como_vacio():
+    """El DDI usa '"' como vacio en varias variables."""
+    assert eevv.B31.evaluar({"codpres": 862, "codptore": '"'}) is False

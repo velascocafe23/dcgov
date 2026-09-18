@@ -15,6 +15,8 @@ predicados devuelven None sobre ellos.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import replace
+from datetime import datetime
 
 from dcgov.taxonomy import (
     Alcance,
@@ -30,7 +32,7 @@ from dcgov.taxonomy import (
     registrar_contexto_prueba,
 )
 
-VERSION = "1.0.0rc1"
+VERSION = "1.1.0rc1"
 
 CODIGOS_FALTANTES: dict[str, set] = {
     # DDI COL-DANE-EEVV-2023. "Ignorado" y "Sin informacion" son categorias
@@ -42,7 +44,7 @@ CODIGOS_FALTANTES: dict[str, set] = {
     "apgar1": {99}, "apgar2": {99}, "numconsul": {99},
     "aten_par": {9}, "sit_parto": {9}, "areanac": {9},
     "tipo_parto": {4, 9}, "mul_parto": {9},
-    "seg_social": {9}, "idclasadmi": {9},
+    "seg_social": {9}, "idclasadmi": {9}, "idhemoclas": {9},
     "edad_padre": {999},
     # sexo NO declara codigo de faltante: su dominio es {1, 2, 3} y nada mas.
 }
@@ -653,7 +655,383 @@ F11 = FormaFallo(
     dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD), instancias=(B3,),
 )
 
-FORMAS: tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11)
+# --------------------------------------------------------------------------
+# Instancias registradas en la sesion 3 (B11-B32). Provienen de las 25 reglas
+# candidatas censadas en experiments/eevv_2023/candidatas.py; el autor aprobo
+# las 22 que superaron el censo. K15 se descarto (ver saturacion_F35.md) y
+# K16/K18 esperan el catalogo DIVIPOLA. Las cifras de cada nota son las del
+# censo de candidatas sobre la muestra de 50.001 registros.
+# --------------------------------------------------------------------------
+
+VACIOS_TEXTO = {"", '"'}
+
+# Dominios que el DDI enumera para variables categoricas. Incluyen los codigos
+# de "sin informacion": en esta forma un 9 es un valor admitido, no un faltante.
+DOMINIOS_DECLARADOS: dict[str, set] = {
+    "areanac": {1, 2, 3, 9},
+    "sit_parto": {1, 2, 3, 9},
+    "aten_par": {1, 2, 3, 4, 5, 6, 9},
+    "mul_parto": {1, 2, 3, 4, 9},
+    "apgar1": set(range(1, 11)) | {99},
+    "apgar2": set(range(1, 11)) | {99},
+    "numconsul": set(range(0, 26)) | {99},
+    "mes": set(range(1, 13)),
+    "ano": {2023},
+    "tipoformulario": {1, 2, 3},
+    "profesion": {1, 2, 3, 4, 5},
+    "idhemoclas": {1, 2, 3, 4, 9},
+}
+
+VAR_DDI = {
+    "areanac": "V1782", "sit_parto": "V1783", "otro_sit": "V1784", "ano": "V1788", "mes": "V1789",
+    "aten_par": "V1790", "numconsul": "V1793", "mul_parto": "V1795", "apgar1": "V1796",
+    "apgar2": "V1797", "idhemoclas": "V1798", "codpres": "V1805", "codptore": "V1806",
+    "n_hijosv": "V1809", "fecha_nacm": "V1810", "n_emb": "V1811", "seg_social": "V1812",
+    "idclasadmi": "V1813", "profesion": "V1817", "tipoformulario": "V1818",
+}
+
+
+def _presente(fila, campo) -> bool:
+    val = fila.get(campo)
+    if val is None or (isinstance(val, float) and val != val):
+        return False
+    return str(val).strip() not in VACIOS_TEXTO
+
+
+def _crudo(fila, campo) -> object | None:
+    """Valor sin tratar los codigos de faltante como ausencia."""
+    if not _presente(fila, campo):
+        return None
+    val = fila[campo]
+    try:
+        return int(float(val))
+    except (TypeError, ValueError):
+        return str(val)
+
+
+def _fuera_de_dominio(campo: str):
+    def pred(f, ctx) -> bool | None:
+        val = _crudo(f, campo)
+        return None if val is None else val not in DOMINIOS_DECLARADOS[campo]
+    return pred
+
+
+def _dominio(n: int, campo: str, ejemplo_fuera, dentro, nota: str = "") -> Instancia:
+    codigos = sorted(DOMINIOS_DECLARADOS[campo])
+    rango = f"{codigos[0]}-{codigos[-1]}" if len(codigos) > 4 else ",".join(map(str, codigos))
+    return Instancia(
+        id=f"B{n}_{campo}_dominio_declarado",
+        fuente=_f(f"var {VAR_DDI[campo]} {campo} catgry", f"categorias declaradas: {rango}"),
+        nombre=f"Valor de {campo} fuera del dominio declarado",
+        definicion=(
+            f"El valor de {campo} no pertenece al conjunto de categorias que el "
+            "instrumento enumera para la variable, incluidos sus codigos de "
+            "'sin informacion'."
+        ),
+        campos=(campo,),
+        predicado_fila=_fuera_de_dominio(campo),
+        ejemplo={campo: ejemplo_fuera},
+        contraejemplos=tuple({campo: v} for v in dentro),
+        nota=nota,
+    )
+
+
+_NOTA_DOMINIO = "Censo de candidatas: {n} evaluables, 0 violaciones nativas."
+
+B11 = _dominio(11, "areanac", 5, (1, 9), _NOTA_DOMINIO.format(n="50.001"))
+B12 = _dominio(12, "sit_parto", 4, (3, 9), _NOTA_DOMINIO.format(n="50.001"))
+B13 = _dominio(13, "aten_par", 7, (5, 9), _NOTA_DOMINIO.format(n="50.001"))
+B14 = _dominio(14, "mul_parto", 5, (4, 9), _NOTA_DOMINIO.format(n="50.001"))
+B15 = _dominio(15, "apgar1", 0, (1, 99), "El DDI no declara Apgar 0. " + _NOTA_DOMINIO.format(n="50.001"))
+B16 = _dominio(16, "apgar2", 11, (10, 99), _NOTA_DOMINIO.format(n="50.001"))
+B17 = _dominio(17, "numconsul", 26, (0, 25), _NOTA_DOMINIO.format(n="50.001"))
+B18 = _dominio(18, "mes", 13, (1, 12), _NOTA_DOMINIO.format(n="50.001"))
+B19 = _dominio(19, "ano", 2022, (2023,), _NOTA_DOMINIO.format(n="50.001"))
+B20 = _dominio(20, "tipoformulario", 4, (1, 3), _NOTA_DOMINIO.format(n="50.001"))
+B21 = _dominio(21, "profesion", 9, (1, 5),
+               "El DDI no declara codigo de faltante para esta variable. "
+               + _NOTA_DOMINIO.format(n="49.535"))
+B22 = _dominio(22, "idhemoclas", 5, (4, 9), _NOTA_DOMINIO.format(n="50.001"))
+
+
+def _minimo(campo: str):
+    def pred(f, ctx) -> bool | None:
+        val = _v(f, campo)
+        return None if val is None or not isinstance(val, int) else val < 1
+    return pred
+
+
+B23 = Instancia(
+    id="B23_n_hijosv_minimo_declarado",
+    fuente=_f("var V1809 n_hijosv", "numero de hijos nacidos vivos, incluido el presente"),
+    nombre="Hijos nacidos vivos menor que uno",
+    definicion="La variable cuenta el nacimiento presente, de modo que su valor minimo es 1.",
+    campos=("n_hijosv",),
+    predicado_fila=_minimo("n_hijosv"),
+    ejemplo={"n_hijosv": 0},
+    contraejemplos=({"n_hijosv": 1}, {"n_hijosv": 99}),
+    nota=_NOTA_DOMINIO.format(n="49.535"),
+)
+
+B24 = Instancia(
+    id="B24_n_emb_minimo_declarado",
+    fuente=_f("var V1811 n_emb", "numero de embarazos, incluido el presente"),
+    nombre="Embarazos menor que uno",
+    definicion="La variable cuenta el embarazo presente, de modo que su valor minimo es 1.",
+    campos=("n_emb",),
+    predicado_fila=_minimo("n_emb"),
+    ejemplo={"n_emb": 0},
+    contraejemplos=({"n_emb": 1}, {"n_emb": 99}),
+    nota=(
+        "El DDI solo etiqueta el codigo 99 de esta variable; el minimo se deriva "
+        "de su definicion, no de una enumeracion. " + _NOTA_DOMINIO.format(n="49.534")
+    ),
+)
+
+
+def _b25(f, ctx) -> bool | None:
+    catalogo = ctx.get("iso")
+    val = _crudo(f, "codpres")
+    if catalogo is None or not isinstance(val, int):
+        return None
+    return val not in catalogo
+
+
+B25 = Instancia(
+    id="B25_codpres_iso3166",
+    fuente=_f(
+        "var V1805 codpres",
+        "pais de residencia habitual en el extranjero; codigo numerico ISO 3166-1",
+    ),
+    nombre="Pais de residencia inexistente en ISO 3166-1",
+    definicion="El codigo de pais no corresponde a ninguna entrada del catalogo ISO 3166-1 numerico.",
+    campos=("codpres",),
+    predicado_fila=_b25,
+    requiere_contexto=("iso",),
+    ejemplo={"codpres": 999},
+    contraejemplos=({"codpres": 170}, {"codpres": 862}),
+    nota="Catalogo cargado de pycountry (iso-codes). " + _NOTA_DOMINIO.format(n="49.577"),
+)
+
+
+def _regimen(regimenes: set, clases: set):
+    def pred(f, ctx) -> bool | None:
+        par = _todos(f, "seg_social", "idclasadmi")
+        if par is None or not all(isinstance(x, int) for x in par):
+            return None
+        regimen, clase = par
+        return regimen in regimenes and clase in clases
+    return pred
+
+
+_F_REG = "var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5"
+_NOTA_REG = _NOTA_DOMINIO.format(n="47.234")
+
+B26 = Instancia(
+    id="B26_no_asegurada_con_administradora",
+    fuente=_f(_F_REG, "5 No asegurado frente a cualquier entidad administradora 1-5"),
+    nombre="Madre no asegurada con entidad administradora declarada",
+    definicion="Quien no esta asegurada no puede pertenecer a una entidad administradora.",
+    campos=("seg_social", "idclasadmi"),
+    predicado_fila=_regimen({5}, {1, 2, 3, 4, 5}),
+    ejemplo={"seg_social": 5, "idclasadmi": 1},
+    contraejemplos=({"seg_social": 1, "idclasadmi": 1}, {"seg_social": 5, "idclasadmi": 9}),
+    nota=_NOTA_REG,
+)
+
+B27 = Instancia(
+    id="B27_excepcion_o_especial_con_eps",
+    fuente=_f(_F_REG, "3 Excepcion, 4 Especial frente a 1 y 2 Entidad promotora de salud"),
+    nombre="Regimen de excepcion o especial afiliado a una EPS",
+    definicion="Los regimenes de excepcion y especial no se administran por entidades promotoras de salud.",
+    campos=("seg_social", "idclasadmi"),
+    predicado_fila=_regimen({3, 4}, {1, 2}),
+    ejemplo={"seg_social": 3, "idclasadmi": 2},
+    contraejemplos=({"seg_social": 3, "idclasadmi": 5}, {"seg_social": 4, "idclasadmi": 4}),
+    nota=_NOTA_REG,
+)
+
+B28 = Instancia(
+    id="B28_contributivo_con_entidad_especial",
+    fuente=_f(_F_REG, "1 Contributivo frente a 4 Entidad especial y 5 Entidad exceptuada"),
+    nombre="Regimen contributivo con entidad especial o exceptuada",
+    definicion="El regimen contributivo no se administra por entidades especiales ni exceptuadas.",
+    campos=("seg_social", "idclasadmi"),
+    predicado_fila=_regimen({1}, {4, 5}),
+    ejemplo={"seg_social": 1, "idclasadmi": 5},
+    contraejemplos=({"seg_social": 1, "idclasadmi": 1}, {"seg_social": 4, "idclasadmi": 4}),
+    nota=_NOTA_REG,
+)
+
+
+def _b29(f, ctx) -> bool | None:
+    sitio = _v(f, "sit_parto")
+    if sitio is None:
+        return None
+    return _presente(f, "otro_sit") and sitio != 3
+
+
+def _b30(f, ctx) -> bool | None:
+    hijos = _v(f, "n_hijosv")
+    if hijos is None:
+        return None
+    return hijos == 1 and _presente(f, "fecha_nacm")
+
+
+def _b31(f, ctx) -> bool | None:
+    pais = _crudo(f, "codpres")
+    if not isinstance(pais, int):
+        return None
+    return pais != 170 and _presente(f, "codptore")
+
+
+B29 = Instancia(
+    id="B29_otro_sitio_sin_sitio_otro",
+    fuente=_f("var V1783 sit_parto; var V1784 otro_sit", "3 Otro; 'Otro sitio, cual?'"),
+    nombre="Otro sitio diligenciado sin que el sitio sea 'Otro'",
+    definicion="El campo que precisa el sitio solo aplica cuando el sitio declarado es 'Otro'.",
+    campos=("sit_parto", "otro_sit"),
+    predicado_fila=_b29,
+    ejemplo={"sit_parto": 1, "otro_sit": "AMBULANCIA"},
+    contraejemplos=({"sit_parto": 3, "otro_sit": "AMBULANCIA"}, {"sit_parto": 1, "otro_sit": None}),
+    nota="Censo de candidatas: 49.578 evaluables, 0 violaciones; 88 registros con otro_sit.",
+)
+
+B30 = Instancia(
+    id="B30_fecha_anterior_con_hijo_unico",
+    fuente=_f("var V1809 n_hijosv; var V1810 fecha_nacm",
+              "hijos nacidos vivos incluido el presente; fecha del anterior hijo nacido vivo"),
+    nombre="Fecha del hijo anterior con un solo hijo nacido vivo",
+    definicion="Si el nacimiento presente es el unico hijo nacido vivo, no existe hijo anterior que fechar.",
+    campos=("n_hijosv", "fecha_nacm"),
+    predicado_fila=_b30,
+    ejemplo={"n_hijosv": 1, "fecha_nacm": "15/06/2020"},
+    contraejemplos=({"n_hijosv": 2, "fecha_nacm": "15/06/2020"}, {"n_hijosv": 1, "fecha_nacm": None}),
+    nota=_NOTA_DOMINIO.format(n="49.535"),
+)
+
+B31 = Instancia(
+    id="B31_residencia_extranjera_con_departamento",
+    fuente=_f("var V1805 codpres; var V1806 codptore",
+              "pais de residencia en el extranjero; departamento de residencia"),
+    nombre="Residencia en el extranjero con departamento colombiano",
+    definicion="Un pais de residencia distinto de Colombia excluye un departamento colombiano de residencia.",
+    campos=("codpres", "codptore"),
+    predicado_fila=_b31,
+    ejemplo={"codpres": 862, "codptore": 5},
+    contraejemplos=({"codpres": 170, "codptore": 5}, {"codpres": 862, "codptore": None}),
+    nota=_NOTA_DOMINIO.format(n="49.577"),
+)
+
+_FORMATOS_FECHA = ("%d/%m/%Y", "%Y-%m-%d")
+
+
+def _fecha(valor) -> datetime | None:
+    if valor is None or (isinstance(valor, float) and valor != valor):
+        return None
+    for fmt in _FORMATOS_FECHA:
+        try:
+            return datetime.strptime(str(valor).strip(), fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def _b32(f, ctx) -> bool | None:
+    anterior, ano, mes = _fecha(f.get("fecha_nacm")), _v(f, "ano"), _v(f, "mes")
+    if anterior is None or not isinstance(ano, int) or not isinstance(mes, int) or not 1 <= mes <= 12:
+        return None
+    siguiente = datetime(ano + (mes == 12), mes % 12 + 1, 1)
+    return anterior >= siguiente
+
+
+B32 = Instancia(
+    id="B32_hijo_anterior_posterior_al_actual",
+    fuente=_f("var V1810 fecha_nacm; var V1788 ano; var V1789 mes",
+              "fecha del anterior hijo nacido vivo; ano y mes de la ocurrencia"),
+    nombre="Hijo anterior nacido despues del nacimiento actual",
+    definicion=(
+        "La fecha del hijo anterior no puede ser posterior al mes de ocurrencia "
+        "del nacimiento presente."
+    ),
+    campos=("fecha_nacm", "ano", "mes"),
+    predicado_fila=_b32,
+    ejemplo={"fecha_nacm": "10/02/2024", "ano": 2023, "mes": 5},
+    contraejemplos=({"fecha_nacm": "05/03/2021", "ano": 2023, "mes": 5},
+                    {"fecha_nacm": "20/05/2023", "ano": 2023, "mes": 5}),
+    nota="Censo de candidatas: 26.084 evaluables (registros con fecha), 0 violaciones.",
+)
+
+F12 = FormaFallo(
+    id="F12_valor_fuera_del_dominio_declarado",
+    nombre="Valor fuera del dominio declarado por el instrumento",
+    definicion="El valor no pertenece al conjunto o rango que la documentacion del instrumento admite.",
+    criterio=(
+        "Pertenece a esta forma toda regla que confronte un valor con las "
+        "categorias o el rango que la documentacion declara para su propio "
+        "campo. Se distingue de F2 en la procedencia: F2 toma el dominio de los "
+        "valores observados, esta forma lo toma del instrumento. Ambos coinciden "
+        "solo cuando la ventana observada contiene todas las categorias validas."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.VALIDEZ,),
+    instancias=(B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24),
+    nota=(
+        "Prediccion que el experimento debe contrastar: un perfilador no puede "
+        "enunciar estas reglas desde el instrumento, pero puede coincidir con "
+        "ellas cuando el dominio observado es igual al declarado. Su acierto "
+        "sobre corrupciones fuera de ambos dominios no refuta el marco; su "
+        "falso positivo sobre categorias validas no observadas lo confirma."
+    ),
+)
+
+F13 = FormaFallo(
+    id="F13_presencia_condicional",
+    nombre="Presencia o ausencia indebida segun otro campo",
+    definicion="Un campo trae valor cuando la definicion de otro campo del registro lo excluye.",
+    criterio=(
+        "Pertenece a esta forma toda regla cuyo predicado es la presencia de un "
+        "valor, y no su contenido, condicionada al valor de otro campo. Se "
+        "distingue de F1 en que la exigencia depende de otro campo, y de F6 en "
+        "que no compara dos categorias sino la existencia de un dato."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA, Dimension.COMPLETITUD),
+    instancias=(B29, B30, B31),
+)
+
+F14 = FormaFallo(
+    id="F14_orden_temporal_inadmisible",
+    nombre="Orden temporal inadmisible entre fechas del registro",
+    definicion="Dos marcas de tiempo del mismo registro invierten una precedencia que su definicion impone.",
+    criterio=(
+        "Pertenece a esta forma toda regla que compare dos instantes del mismo "
+        "registro cuya precedencia fija la definicion de las variables. Se "
+        "distingue de F10 en que compara hechos distintos y no dos medidas del "
+        "mismo instrumento."
+    ),
+    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD),
+    instancias=(B32,),
+)
+
+F15 = FormaFallo(
+    id="F15_codigo_inexistente_en_catalogo",
+    nombre="Codigo inexistente en un catalogo de autoridad",
+    definicion="Un codigo aislado no corresponde a ninguna entrada de un catalogo externo a la fuente.",
+    criterio=(
+        "Pertenece a esta forma toda regla que contraste un unico campo contra "
+        "un catalogo mantenido por una autoridad externa. Se distingue de F5 en "
+        "que valida un codigo y no una combinacion."
+    ),
+    procedencia=Procedencia.CATALOGO_EXTERNO, alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.VALIDEZ,),
+    instancias=(B25,),
+)
+
+F6 = replace(F6, instancias=F6.instancias + (B26, B27, B28))
+
+FORMAS: tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15)
 
 # --------------------------------------------------------------------------
 # Bloque C: casos legitimos. Definen el falso positivo por tipo.
@@ -795,12 +1173,7 @@ CIERRE = {
         "(KS, Chi-cuadrado, PSI, Wasserstein) y no al arnes de inyeccion, porque "
         "no se manifiesta en una fila sino entre cargas.",
     ),
-    (P.DEFINICION_VARIABLE, A.UNIVARIADO): Celda(
-        VAC,
-        "Valor fuera del dominio declarado en el codebook, distinto del dominio "
-        "observado de A2. Pendiente de decision de granularidad: separarlo hace "
-        "visible el mecanismo del falso positivo del perfilador.",
-    ),
+    (P.DEFINICION_VARIABLE, A.UNIVARIADO): Celda(POB),
     (P.DEFINICION_VARIABLE, A.INTRAFILA): Celda(POB),
     (P.DEFINICION_VARIABLE, A.INTRATABLA): Celda(
         VAC,
@@ -819,11 +1192,7 @@ CIERRE = {
         "Variables que el instrumento declara monotonas o acumulativas entre "
         "periodos. No aplica a una carga anual unica.",
     ),
-    (P.CATALOGO_EXTERNO, A.UNIVARIADO): Celda(
-        VAC,
-        "Pertenencia de un solo campo a un catalogo. Subsumido por B1, que es "
-        "estrictamente mas exigente al validar el par.",
-    ),
+    (P.CATALOGO_EXTERNO, A.UNIVARIADO): Celda(POB),
     (P.CATALOGO_EXTERNO, A.INTRAFILA): Celda(
         VAC,
         "Consistencia entre campos donde el criterio proviene de un catalogo sin "
@@ -869,9 +1238,15 @@ CIERRE = {
 # que intervienen en algun tipo. Las 21 restantes del fichero F35 quedan
 # pendientes: la saturacion no esta completa y por eso la version sigue en rc.
 VARIABLES_REVISADAS = (
-    "cod_dpto", "cod_munic", "sit_parto", "sexo", "peso_nac", "aten_par",
-    "t_ges", "t_ges_agru_cie", "numconsul", "tipo_parto", "apgar1", "apgar2",
-    "edad_madre", "niv_edum", "n_hijosv", "n_emb", "seg_social", "idclasadmi",
+    # Las 39 variables del fichero F35. Las 18 de la sesion 2 y las 21 del
+    # inventario de la sesion 3 (docs/fuentes/saturacion_F35.md), cada una con
+    # decision registrada.
+    "cod_dpto", "cod_munic", "areanac", "sit_parto", "otro_sit", "sexo", "peso_nac",
+    "talla_nac", "ano", "mes", "aten_par", "t_ges", "t_ges_agru_cie", "numconsul",
+    "tipo_parto", "mul_parto", "apgar1", "apgar2", "idhemoclas", "idfactorrh", "idpertet",
+    "edad_madre", "est_civm", "niv_edum", "ultcurmad", "codpres", "codptore", "codmunre",
+    "area_res", "n_hijosv", "fecha_nacm", "n_emb", "seg_social", "idclasadmi", "edad_padre",
+    "niv_edup", "ultcurpad", "profesion", "tipoformulario",
 )
 
 REGISTRO = Registro(
@@ -882,9 +1257,13 @@ REGISTRO = Registro(
     cierre=CIERRE,
     variables_revisadas=VARIABLES_REVISADAS,
     fuentes_recorridas=(_f("fichero F35, 39 variables"),),
-    notas="Migracion de los tipos del spike al marco facetado. Procedencia documental pendiente.",
+    notas=(
+        "Migracion de los tipos del spike al marco facetado (sesion 2) y 22 "
+        "instancias censadas y aprobadas en la sesion 3. Procedencia pendiente en "
+        "B4, B5, B7 y B10."
+    ),
 )
 
 # Catalogo minimo para que la compuerta pueda ejecutar los predicados
 # referenciales sin descargar DIVIPOLA.
-registrar_contexto_prueba(divipola={(5, 1), (5, 88), (11, 1)})
+registrar_contexto_prueba(divipola={(5, 1), (5, 88), (11, 1)}, iso={170, 862, 218, 76})

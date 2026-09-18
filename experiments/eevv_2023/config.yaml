@@ -53,6 +53,40 @@ plan:
      column: niv_edum, condition_column: edad_madre, condition_value: "1",
      forbidden_value: ["11", "12"], n: 100}
 
+  # ---- Sesion 3: dominio declarado (F12). Valores fuera del catalogo del DDI.
+  - {strategy: E01_valor_fuera_de_dominio, instance: B11_areanac_dominio_declarado, column: areanac, sentinels: ["4", "5", "7"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B12_sit_parto_dominio_declarado, column: sit_parto, sentinels: ["4", "5"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B13_aten_par_dominio_declarado, column: aten_par, sentinels: ["7", "8"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B14_mul_parto_dominio_declarado, column: mul_parto, sentinels: ["5", "6"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B15_apgar1_dominio_declarado, column: apgar1, sentinels: ["0", "11"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B16_apgar2_dominio_declarado, column: apgar2, sentinels: ["0", "11"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B17_numconsul_dominio_declarado, column: numconsul, sentinels: ["26", "40"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B18_mes_dominio_declarado, column: mes, sentinels: ["0", "13"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B19_ano_dominio_declarado, column: ano, sentinels: ["2022", "2024"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B20_tipoformulario_dominio_declarado, column: tipoformulario, sentinels: ["4", "5"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B21_profesion_dominio_declarado, column: profesion, sentinels: ["6", "9"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B22_idhemoclas_dominio_declarado, column: idhemoclas, sentinels: ["5", "6"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B23_n_hijosv_minimo_declarado, column: n_hijosv, sentinels: ["0"], n: 100}
+  - {strategy: E01_valor_fuera_de_dominio, instance: B24_n_emb_minimo_declarado, column: n_emb, sentinels: ["0"], n: 100}
+
+  # ---- Sesion 3: catalogo externo (F15), excluyentes (F6), presencia (F13), orden (F14).
+  - {strategy: E04_codigo_invalido_estructura_valida, instance: B25_codpres_iso3166, column: codpres, pool: ["1", "3", "998", "999"], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B26_no_asegurada_con_administradora,
+     combinaciones: [{seg_social: "5", idclasadmi: "1"}, {seg_social: "5", idclasadmi: "2"}], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B27_excepcion_o_especial_con_eps,
+     combinaciones: [{seg_social: "3", idclasadmi: "1"}, {seg_social: "4", idclasadmi: "2"}], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B28_contributivo_con_entidad_especial,
+     combinaciones: [{seg_social: "1", idclasadmi: "4"}, {seg_social: "1", idclasadmi: "5"}], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B29_otro_sitio_sin_sitio_otro,
+     combinaciones: [{otro_sit: "AMBULANCIA"}, {otro_sit: "EN UN TAXI"}], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B30_fecha_anterior_con_hijo_unico,
+     combinaciones: [{fecha_nacm: "15/06/2020"}, {fecha_nacm: "02/11/2018"}], n: 100}
+  - {strategy: E02_contradiccion_entre_campos, instance: B31_residencia_extranjera_con_departamento,
+     combinaciones: [{codpres: "862"}, {codpres: "218"}], n: 100}
+  # E05 desplaza por dias y no alcanza a cruzar el ano; aqui se fija la fecha.
+  - {strategy: E02_contradiccion_entre_campos, instance: B32_hijo_anterior_posterior_al_actual,
+     combinaciones: [{fecha_nacm: "10/02/2024"}, {fecha_nacm: "20/11/2024"}], n: 100}
+
   # ---- Instancias sin procedencia: fuera del experimento hasta fundamentarse.
   - {strategy: E03_incoherencia_aritmetica, instance: B4_peso_vs_gestacion, excluir: sin_fuente}
   - {strategy: E03_incoherencia_aritmetica, instance: B5_controles_vs_gestacion, excluir: sin_fuente}

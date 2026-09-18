@@ -24,6 +24,8 @@ dane = [
     # pyreadstat no declara requires_python: sin marcador, pip intentaria 1.3 en 3.9 y fallaria.
     "pyreadstat<1.3; python_version < '3.10'",
     "pyreadstat>=1.3; python_version >= '3.10'",
+    # Catalogo ISO 3166-1 para B25 (codpres).
+    "pycountry>=22.3",
 ]
 databricks = ["databricks-sdk>=0.30", "databricks-labs-dqx>=0.9"]
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]

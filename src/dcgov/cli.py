@@ -19,6 +19,7 @@ from . import __version__
 from .evaluation.metrics import evaluate
 from .injection.injector import inject, registered
 from .injection.ledger import Ledger
+from .injection.preparacion import cargar_contexto
 from .seeds import GLOBAL_SEED
 from .taxonomy import VERSION_MARCO, Registro
 
@@ -84,12 +85,14 @@ def _cmd_inject(args: argparse.Namespace) -> int:
         nativas = pd.read_csv(config["nativas"], dtype=str)
         protegidas = {type(frame.index[0])(r) for r in nativas["row_id"]} if len(frame) else set()
 
+    ctx = cargar_contexto(config.get("preparacion", {}).get("divipola"))
     corrupted, ledger = inject(
         frame,
         plan=[b for b in config["plan"] if not b.get("excluir")],
         traps=traps,
         run_label=config.get("run_label", "default"),
         registro=registro,
+        ctx=ctx,
         protegidas=protegidas,
     )
 

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import Path
 
 import pandas as pd
 
@@ -167,3 +168,23 @@ def seleccionar_trampas(
         conteo.append(dict(caso=caso.id, poblacion=len(candidatas), seleccionadas=len(elegidas),
                            cupo=cupo, suficiente=len(elegidas) >= cupo))
     return entradas, pd.DataFrame(conteo)
+
+
+def cargar_contexto(divipola: str | Path | None = None) -> dict:
+    """Catalogos externos que exigen las instancias referenciales.
+
+    Devuelve solo lo que encuentra: una instancia cuyo catalogo falta queda no
+    evaluable y el censo lo reporta, en lugar de fallar o de inventarlo.
+    """
+    ctx: dict = {}
+    if divipola is not None and Path(divipola).exists():
+        tabla = pd.read_csv(divipola, dtype=str)
+        ctx["divipola"] = {(int(d), int(m)) for d, m in zip(tabla["cod_dpto"], tabla["cod_munic"])}
+        ctx["departamentos"] = {d for d, _ in ctx["divipola"]}
+    try:
+        import pycountry
+
+        ctx["iso"] = {int(c.numeric) for c in pycountry.countries}
+    except ImportError:
+        pass
+    return ctx

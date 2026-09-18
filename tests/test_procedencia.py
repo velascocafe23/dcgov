@@ -67,3 +67,16 @@ def test_normalizar_unifica_representacion():
     assert list(limpio.columns) == ["peso_nac", "cod_dpto"]
     assert limpio["peso_nac"].tolist() == ["5", None]
     assert limpio["cod_dpto"].tolist() == ["5", "11"]
+
+
+@pytest.mark.parametrize("var", sorted(eevv.DOMINIOS_DECLARADOS))
+def test_dominio_declarado_es_exactamente_el_del_ddi(var):
+    """F12 afirma leer el dominio del instrumento: debe ser el del instrumento, ni mas ni menos."""
+    assert eevv.DOMINIOS_DECLARADOS[var] == _codigos(var)
+
+
+def test_localizadores_de_dominio_apuntan_a_la_variable_correcta():
+    for inst in eevv.F12.instancias:
+        if inst.id.endswith("_dominio_declarado"):
+            campo = inst.campos[0]
+            assert F35[campo].id in inst.fuente.localizador, inst.id
