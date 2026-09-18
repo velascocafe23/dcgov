@@ -89,3 +89,18 @@ def test_varias_detecciones_de_la_misma_unidad_cuentan_una_vez():
 def test_sin_mapa_de_campos_el_criterio_es_por_celda():
     r = evaluate(B6, [(5, "aten_par")], "celda", n_rows=100)
     assert r.recall == 0.0
+
+
+def test_tasa_de_falsos_positivos_es_por_fila_y_no_supera_uno():
+    """Decision de la sesion 4. Antes: celdas / filas, y L3 dio 42,46."""
+    ledger = Ledger([Entry(row_id=1, column="sexo", strategy="E06_desplazamiento_de_categoria")])
+    muchas = [(r, c) for r in range(2, 12) for c in ("a", "b", "c", "d")]
+    r = evaluate(ledger, muchas, "ruidosa", n_rows=11)
+    assert r.false_positive_rate == 1.0
+
+
+def test_falso_positivo_en_fila_corrompida_no_cuenta_como_fila_limpia():
+    ledger = Ledger([Entry(row_id=1, column="sexo", strategy="E06_desplazamiento_de_categoria")])
+    r = evaluate(ledger, [(1, "sexo"), (1, "area")], "x", n_rows=100)
+    assert r.precision == 0.5
+    assert r.false_positive_rate == 0.0

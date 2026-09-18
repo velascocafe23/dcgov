@@ -143,8 +143,13 @@ def evaluate(
 
     recall = len(aciertos) / len(unidades) if unidades else 0.0
     precision = (len(detected) - len(false_positives)) / len(detected) if detected else 0.0
-    clean_cells = max(n_rows - len(fuera) - len(unidades), 1)
-    fp_rate = len(false_positives) / clean_cells
+    # Tasa de falsos positivos por fila (decision del autor, sesion 4): la
+    # proporcion de filas limpias con al menos una deteccion invalida. Antes
+    # se dividian celdas entre filas y la tasa podia superar 1.
+    filas_con_verdad = {row for row, _ in unidades}
+    filas_limpias = max(n_rows - len(fuera) - len(filas_con_verdad), 1)
+    filas_fp = {row for row, _ in false_positives if row not in filas_con_verdad}
+    fp_rate = len(filas_fp) / filas_limpias
     trap_rate = len(trap_hits) / len(trap_rows) if trap_rows else 0.0
 
     rows: list[dict] = []
@@ -186,7 +191,7 @@ def comparison_table(results: list[Result]) -> pd.DataFrame:
                 "Herramienta": r.tool,
                 "Recall": round(r.recall, 4),
                 "Precision": round(r.precision, 4),
-                "Falsos positivos": round(r.false_positive_rate, 4),
+                "FP (filas limpias)": round(r.false_positive_rate, 4),
                 "FP sobre trampas": round(r.trap_false_positive_rate, 4),
                 "Tipos cubiertos": f"{r.types_covered}/{r.types_total}",
                 "Detecciones": r.n_detections,
