@@ -97,7 +97,8 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     ledger = Ledger.load(args.ledger)
     detections = pd.read_csv(args.detections, dtype=str)
     pairs = list(zip(detections["row_id"], detections["column"]))
-    result = evaluate(ledger, pairs, tool=args.tool, n_rows=args.n_rows)
+    excluidas = pd.read_csv(args.nativas, dtype=str)["row_id"] if args.nativas else None
+    result = evaluate(ledger, pairs, tool=args.tool, n_rows=args.n_rows, excluidas=excluidas)
     print(result.summary())
     print()
     print(result.per_type.to_string(index=False))
@@ -121,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--detections", required=True)
     p_eval.add_argument("--tool", required=True)
     p_eval.add_argument("--n-rows", dest="n_rows", type=int, required=True)
+    p_eval.add_argument("--nativas", default=None, help="CSV con row_id de violaciones nativas a excluir")
     p_eval.set_defaults(func=_cmd_evaluate)
 
     args = parser.parse_args(argv)

@@ -73,6 +73,7 @@ def evaluate(
     tool: str,
     n_rows: int,
     coverage_threshold: float = 0.5,
+    excluidas: Iterable | None = None,
 ) -> Result:
     """Compara las detecciones de una herramienta contra el ledger.
 
@@ -84,8 +85,14 @@ def evaluate(
         coverage_threshold: fraccion de instancias de un tipo que deben
             detectarse para considerarlo cubierto. Con 0.0 basta un acierto,
             lo que sobreestima la cobertura de herramientas que aciertan por azar.
+        excluidas: filas que ya violaban alguna instancia en los datos
+            oficiales. Una deteccion sobre ellas no es acierto ni error: la
+            herramienta puede estar viendo un fallo real que el ledger no
+            anota. Se descartan antes de contar, y tambien salen del
+            denominador de celdas limpias.
     """
-    detected = _as_cells(detections)
+    fuera = {_key(r) for r in (() if excluidas is None else excluidas)}
+    detected = {c for c in _as_cells(detections) if c[0] not in fuera}
     detected_rows = {row for row, _ in detected}
 
     def acertada(cell: Cell) -> bool:
@@ -101,7 +108,7 @@ def evaluate(
 
     recall = len(true_positives) / len(truth) if truth else 0.0
     precision = (len(detected) - len(false_positives)) / len(detected) if detected else 0.0
-    clean_cells = max(n_rows - len(truth), 1)
+    clean_cells = max(n_rows - len(fuera) - len(truth), 1)
     fp_rate = len(false_positives) / clean_cells
     trap_rate = len(trap_hits) / len(trap_rows) if trap_rows else 0.0
 

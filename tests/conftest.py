@@ -31,8 +31,11 @@ def eevv_sintetico(n: int = 3000, etiqueta: str = "tests:eevv") -> pd.DataFrame:
             datos[var.nombre] = [None] * n
     frame = pd.DataFrame(datos)
     # Variables que el DDI solo documenta por su codigo de faltante.
-    hijos = frame["n_hijosv"].astype(int)
-    frame["n_emb"] = (hijos + g.integers(0, 3, size=n)).astype(str)
+    # La paridad real se concentra en 1 y 2; uniforme sobre 1-22 dejaria sin
+    # primeros embarazos a B8.
+    hijos = pd.Series(g.geometric(0.45, size=n)).clip(upper=22)
+    frame["n_hijosv"] = hijos.astype(str).to_numpy()
+    frame["n_emb"] = (hijos + g.integers(0, 3, size=n)).astype(str).to_numpy()
     frame.insert(0, "row_id", range(n))
     frame.index = frame["row_id"].to_numpy()
     return frame

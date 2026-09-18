@@ -246,3 +246,19 @@ def test_una_forma_no_mezcla_procedencias():
         pendientes = [i.id for i in f.instancias if not i.fundamentado]
         assert len(pendientes) in (0, len(f.instancias)) or f.id == (
             "F8_conteo_excede_la_ventana_temporal")
+
+
+@pytest.mark.parametrize(
+    "hijos,embarazos,multiplicidad,esperado",
+    [
+        (2, 1, 1, True),     # el patron de las 37 nativas
+        (2, 1, 2, False),    # gemelos primerizos: legitimo
+        (3, 1, 3, False),    # trillizos primerizos
+        (3, 2, 1, None),     # parto simple tras gemelos: no juzgable sin historia
+        (5, 1, 4, None),     # "cuadruple o mas" no acota
+        (2, 1, 9, None),     # multiplicidad sin informacion
+    ],
+)
+def test_b8_reformulada_respeta_la_multiplicidad(hijos, embarazos, multiplicidad, esperado):
+    fila = {"n_hijosv": hijos, "n_emb": embarazos, "mul_parto": multiplicidad}
+    assert eevv.B8.evaluar(fila) is esperado

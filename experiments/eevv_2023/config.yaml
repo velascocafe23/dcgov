@@ -14,6 +14,7 @@ preparacion:
     n: 50000
     estratos: [cod_dpto]
   cupo_trampas: 150                        # [DECIDIR] piso del spike
+  umbral_revision_nativa: 0.01             # [DECIDIR] tasa nativa que devuelve una instancia a revision
   salida_censo: data/processed/eevv_2023_censo.csv
   salida_conteo_trampas: data/processed/eevv_2023_trampas_conteo.csv
 
@@ -45,7 +46,7 @@ plan:
   - {strategy: E02_contradiccion_entre_campos, instance: B6_cesarea_partera_domicilio,
      combinaciones: [{tipo_parto: "2", aten_par: "5", sit_parto: "2"}], n: 100}
   - {strategy: E03_incoherencia_aritmetica, instance: B8_hijos_vs_embarazos,
-     column: n_hijosv, referencia: n_emb, sentido: mayor, n: 100}
+     column: n_hijosv, referencia: mul_parto, sentido: mayor, n: 100}
   - {strategy: E08_violacion_de_dependencia_condicional, instance: B9_educacion_vs_edad,
      column: niv_edum, condition_column: edad_madre, condition_value: "1",
      forbidden_value: ["11", "12"], n: 100}

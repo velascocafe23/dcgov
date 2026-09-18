@@ -73,6 +73,9 @@ def test_inject_y_evaluate_de_punta_a_punta(experimento, capsys):
     assert cli.main(["evaluate", "--ledger", config["output_ledger"], "--detections", str(ruta_det),
                      "--tool", "oraculo", "--n-rows", "800"]) == 0
     assert "recall 100.0%" in capsys.readouterr().out
+    assert cli.main(["evaluate", "--ledger", config["output_ledger"], "--detections", str(ruta_det),
+                     "--tool", "oraculo", "--n-rows", "800", "--nativas", config["nativas"]]) == 0
+    assert "precision 100.0%" in capsys.readouterr().out
 
 
 def test_inject_es_reproducible_por_cli(experimento):

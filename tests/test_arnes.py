@@ -8,7 +8,7 @@ from dcgov.injection import ROW_LEVEL, inject
 from dcgov.injection.preparacion import censo_de_instancias, seleccionar_trampas
 
 B8 = {"strategy": "E03_incoherencia_aritmetica", "instance": "B8_hijos_vs_embarazos",
-      "column": "n_hijosv", "referencia": "n_emb", "n": 40}
+      "column": "n_hijosv", "referencia": "mul_parto", "n": 40}
 B3 = {"strategy": "E06_desplazamiento_de_categoria", "instance": "B3_ges_doble_codificacion",
       "column": "t_ges_agru_cie", "domain": ["1", "2", "3", "4", "5"], "n": 40}
 B9 = {"strategy": "E08_violacion_de_dependencia_condicional", "instance": "B9_educacion_vs_edad",
@@ -148,3 +148,22 @@ def test_corpus_resultante_conserva_representacion(eevv, registro):
     corrupto, _ = inject(eevv, [B8], run_label="t", registro=registro)
     assert all(isinstance(v, str) for v in corrupto["n_hijosv"].dropna())
     assert isinstance(corrupto, pd.DataFrame)
+
+
+def test_b8_solo_se_inyecta_en_primeros_embarazos_con_multiplicidad_exacta(eevv, registro):
+    corrupto, ledger = inject(eevv, [B8], run_label="t", registro=registro)
+    assert len(ledger.corruptions) == 40
+    for e in ledger.corruptions:
+        fila = corrupto.loc[e.row_id]
+        assert fila["n_emb"] == "1" and fila["mul_parto"] in {"1", "2", "3"}
+        assert int(fila["n_hijosv"]) > int(fila["mul_parto"])
+
+
+def test_el_censo_marca_para_revision_una_fundamentada_con_tasa_alta(eevv, registro):
+    censo = censo_de_instancias(eevv, registro, umbral_revision=0.0)
+    tabla = censo.resumen.set_index("instance")
+    con_nativas = tabla[(tabla["violaciones_nativas"] > 0) & tabla["fundamentada"]]
+    assert not con_nativas.empty and con_nativas["revisar"].all()
+    assert not tabla.loc[~tabla["fundamentada"], "revisar"].any(), "las pendientes ya estan en revision"
+    holgado = censo_de_instancias(eevv, registro, umbral_revision=1.0)
+    assert not holgado.resumen["revisar"].any()

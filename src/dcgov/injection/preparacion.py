@@ -10,6 +10,9 @@ Tres operaciones que el experimento necesita y que no son inyeccion:
    cuantas ya la violan en los datos oficiales. Las que ya violan se retiran
    del experimento: si entraran, la deteccion de un fallo real se contaria
    como falso positivo. Se reportan aparte, como hallazgo.
+   Una instancia fundamentada con demasiadas violaciones nativas se marca
+   para revision: tener localizador no prueba que la regla sea cierta. Es lo
+   que ocurrio con B8 en la sesion 3.
 3. `seleccionar_trampas`: el bloque C. Registros reales, raros y legitimos,
    que ninguna instancia debe marcar.
 """
@@ -24,6 +27,10 @@ import pandas as pd
 from ..seeds import rng
 from ..taxonomy import Registro
 from .ledger import ROW_LEVEL, Entry
+
+UMBRAL_REVISION_NATIVA = 0.01
+"""Fraccion de filas evaluables que ya violan una instancia fundamentada a partir
+de la cual la instancia vuelve a revision. Provisional: lo fija el autor."""
 
 
 def verificar_campos(registro: Registro, columnas: Iterable[str]) -> list[str]:
@@ -81,7 +88,12 @@ class Censo:
         return set(self.nativas["row_id"])
 
 
-def censo_de_instancias(frame: pd.DataFrame, registro: Registro, ctx: dict | None = None) -> Censo:
+def censo_de_instancias(
+    frame: pd.DataFrame,
+    registro: Registro,
+    ctx: dict | None = None,
+    umbral_revision: float = UMBRAL_REVISION_NATIVA,
+) -> Censo:
     ctx = dict(ctx or {})
     resumen, nativas = [], []
     for inst in registro.instancias:
@@ -111,7 +123,11 @@ def censo_de_instancias(frame: pd.DataFrame, registro: Registro, ctx: dict | Non
         resumen.append(dict(instance=inst.id, fundamentada=inst.fundamentado, evaluables=evaluables,
                             conformes=evaluables - len(violan), violaciones_nativas=len(violan),
                             no_evaluables=no_eval, nota=""))
-    return Censo(pd.DataFrame(resumen), pd.DataFrame(nativas, columns=["row_id", "instance"]))
+    tabla = pd.DataFrame(resumen)
+    evaluables = tabla["evaluables"].where(tabla["evaluables"] > 0)
+    tabla["tasa_nativa"] = (tabla["violaciones_nativas"] / evaluables).fillna(0.0)
+    tabla["revisar"] = tabla["fundamentada"] & (tabla["tasa_nativa"] > umbral_revision)
+    return Censo(tabla, pd.DataFrame(nativas, columns=["row_id", "instance"]))
 
 
 def seleccionar_trampas(

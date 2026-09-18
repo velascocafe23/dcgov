@@ -54,6 +54,29 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [x] **CI en rojo desde la sesión 2.** `ruff check` reportaba 94 errores
       sobre `main`. Corregidos sin cambiar la huella del registro.
 
+- [x] **B8 reformulada.** Ver hallazgos. Huella del registro
+      `ccfc41b5` → `410cbc1d`.
+- [x] **Filas nativas fuera de la evaluación.** `evaluate(excluidas=...)` y
+      `dcgov evaluate --nativas`. Adelantado de la sesión 4.
+
+### Hallazgos de la sesión 3 (censo sobre 50.001 registros de EEVV 2023)
+
+1. **B8 era falsa con procedencia documentada.** Afirmaba `n_hijosv <= n_emb`
+   por definición. 615 violaciones nativas (1,2 %): 438 partos múltiples y
+   177 partos simples compatibles con embarazos múltiples anteriores. Pasaba
+   la compuerta porque la compuerta verifica que exista un localizador, no que
+   la regla sea cierta. Reformulada: con `n_emb = 1`, `n_hijosv <= mul_parto`.
+   Quedan 37 violaciones nativas en 20.674 evaluables, todas (2, 1, 1): errores
+   de los datos oficiales respecto de sus propias definiciones.
+2. **A4 no mide entidades repetidas en esta fuente.** 22 duplicados exactos
+   nativos con 24,7 campos sin información en promedio (3,6 en la muestra).
+3. **B2, B3, B6 y B9 no tienen violaciones nativas.** Los datos oficiales
+   cumplen siempre esas combinaciones.
+4. **`n_emb` sí trae datos** aunque el DDI solo documente su código 99.
+5. **Principio de diseño derivado:** el censo contra datos reales es parte de
+   la fundamentación. Una instancia fundamentada con tasa nativa alta vuelve a
+   revisión (`revisar` en el censo).
+
 ### Abierta
 
 - [ ] **Selectores de los casos legítimos (bloque C).** Con el selector por
@@ -65,11 +88,11 @@ evidencia del fenómeno, no como variables dependientes del experimento.
       de ellos se decide antes de la sesión 5 y se fija en el preregistro.
 - [ ] **`A1` inalcanzable.** Ninguna de las diez estrategias anula un valor.
       O se añade una estrategia, o `A1` se reporta como fuera del arnés.
-- [ ] **`n_emb` puede no ser evaluable.** El DDI solo documenta su código 99.
-      Si en el `.sav` es casi todo 99, `B8` queda sin población. Lo dirá el
-      censo de `make prepare-eevv`.
 - [ ] **Catálogo DIVIPOLA oficial** en `data/raw/divipola.csv`. Sin él, `B1`
       sale del experimento.
+- [ ] **Fijar el umbral de revisión nativa.** Provisional en 1 % en
+      `config.yaml`. Con ese valor, B8 original (1,24 %) dispara y la
+      reformulada (0,18 %) no.
 - [ ] **Unidad de detección para instancias multicampo.** `B6` abarca tres
       columnas y el acierto se cuenta por celda. Si el detector marca la fila
       por otra de las tres, hoy cuenta como fallo. Resolver en la sesión 4.

@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print("sin catalogo DIVIPOLA: B1 queda no evaluable y fuera del experimento")
 
-    censo = censo_de_instancias(frame, registro, ctx)
+    censo = censo_de_instancias(frame, registro, ctx, umbral_revision=float(prep["umbral_revision_nativa"]))
     trampas, conteo = seleccionar_trampas(
         frame, registro, cupo=int(prep["cupo_trampas"]), run_label=cfg["run_label"],
         excluir=censo.filas_nativas,
@@ -113,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
 
     print("\nCenso por instancia")
     print(censo.resumen.to_string(index=False))
+    a_revisar = censo.resumen.loc[censo.resumen["revisar"], "instance"].tolist()
+    if a_revisar:
+        print(f"\nREVISAR: fundamentadas con tasa nativa > {prep['umbral_revision_nativa']:.1%}: {a_revisar}")
     print("\nBloque de trampas")
     print(conteo.to_string(index=False))
     return 0

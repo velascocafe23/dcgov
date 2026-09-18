@@ -182,6 +182,15 @@ A4 = Instancia(
     predicado_tabla=_duplicados_exactos,
     ejemplo={"_filas": [{"sexo": 1, "peso_nac": 5}, {"sexo": 1, "peso_nac": 5}]},
     contraejemplos=({"_filas": [{"sexo": 1, "peso_nac": 5}, {"sexo": 2, "peso_nac": 5}]},),
+    nota=(
+        "En esta fuente la instancia sirve como control del arnes, no como "
+        "evidencia de entidades repetidas. Sin identificador, dos nacimientos "
+        "distintos pueden coincidir en las 39 variables categoricas. El censo de "
+        "la sesion 3 hallo 22 duplicados nativos en 50.001 registros con 24,7 "
+        "campos sin informacion en promedio, frente a 3,6 en la muestra: son "
+        "registros casi vacios que coinciden por escasez de contenido. Las copias "
+        "que inyecta E09 si son duplicados verdaderos."
+    ),
 )
 
 # --------------------------------------------------------------------------
@@ -370,30 +379,53 @@ B7 = Instancia(
 )
 
 
+MUL_PARTO_ACOTADO = {1, 2, 3}
+"""Codigos de `mul_parto` con numero exacto de nacidos. El 4 es "Cuadruple o mas": no acota."""
+
+
 def _b8(f, ctx) -> bool | None:
-    par = _todos(f, "n_hijosv", "n_emb")
-    if par is None:
+    vals = _todos(f, "n_hijosv", "n_emb", "mul_parto")
+    if vals is None:
         return None
-    hijos, embarazos = par
-    return hijos > embarazos
+    hijos, embarazos, multiplicidad = vals
+    if embarazos != 1 or multiplicidad not in MUL_PARTO_ACOTADO:
+        return None
+    return hijos > multiplicidad
 
 
 B8 = Instancia(
     id="B8_hijos_vs_embarazos",
     fuente=_f(
-        'var V1809 n_hijosv; var V1811 n_emb',
-        'hijos nacidos vivos incluido el presente frente a embarazos incluido el presente',
+        "var V1809 n_hijosv; var V1811 n_emb; var V1795 mul_parto catgry 1-4",
+        "hijos nacidos vivos incluido el presente; embarazos incluido el presente; "
+        "1 Simple, 2 Doble, 3 Triple, 4 Cuadruple o mas",
     ),
-    nombre="Hijos nacidos vivos superan el numero de embarazos",
+    nombre="Hijos nacidos vivos exceden los nacidos del unico embarazo",
     definicion=(
-        "El conteo de hijos nacidos vivos excede el de embarazos, relacion "
-        "imposible por la definicion misma de ambas variables."
+        "En un primer embarazo todos los hijos nacidos vivos provienen del parto "
+        "presente, de modo que su numero no puede superar la multiplicidad de ese "
+        "parto. Solo es evaluable con n_emb = 1 y multiplicidad exacta (1 a 3)."
     ),
-    campos=("n_hijosv", "n_emb"),
+    campos=("n_hijosv", "n_emb", "mul_parto"),
     predicado_fila=_b8,
-    ejemplo={"n_hijosv": 5, "n_emb": 2},
-    contraejemplos=({"n_hijosv": 2, "n_emb": 5}, {"n_hijosv": 3, "n_emb": 3}),
-    nota="Caso minimo de P1: la regla se deriva de la definicion, sin conocimiento clinico.",
+    ejemplo={"n_hijosv": 2, "n_emb": 1, "mul_parto": 1},
+    contraejemplos=(
+        {"n_hijosv": 2, "n_emb": 1, "mul_parto": 2},
+        {"n_hijosv": 3, "n_emb": 2, "mul_parto": 1},
+        {"n_hijosv": 5, "n_emb": 1, "mul_parto": 4},
+    ),
+    nota=(
+        "Reformulada en la sesion 3. La version 1.0.0rc1 afirmaba n_hijosv <= n_emb "
+        "'por definicion' y el censo sobre la muestra de 50.001 registros la "
+        "desmintio en 615 filas (1,2 %): 438 eran partos multiples y 177 partos "
+        "simples no clasificables, compatibles con embarazos multiples anteriores "
+        "que el certificado no registra. La regla tenia localizador y pasaba la "
+        "compuerta; era falsa porque ignoraba la multiplicidad. La version vigente "
+        "solo juzga primeros embarazos, donde no hay historia previa: 37 "
+        "violaciones nativas (0,18 % de 20.674 evaluables), todas (2, 1, 1). "
+        "Contraejemplos: gemelos primerizos; parto simple tras gemelos; "
+        "multiplicidad 4 o mas, que no acota."
+    ),
 )
 
 

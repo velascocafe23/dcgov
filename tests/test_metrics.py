@@ -49,3 +49,13 @@ def test_identificadores_normalizados_entre_formatos():
     """El mismo id llegando como int, str o float debe contar igual."""
     r = evaluate(LEDGER, [("1", "sexo"), (2.0, "sexo")], "csv", n_rows=100)
     assert r.recall == 2 / 3
+
+
+def test_detecciones_sobre_filas_nativas_no_cuentan():
+    """La fila 50 ya violaba algo en los datos oficiales: marcarla no es error."""
+    r = evaluate(LEDGER, [(3, "area"), (50, "sexo")], "atento", n_rows=100, excluidas=["50"])
+    assert r.precision == 1.0
+    assert r.false_positive_rate == 0.0
+    assert r.n_detections == 1
+    sin = evaluate(LEDGER, [(3, "area"), (50, "sexo")], "atento", n_rows=100)
+    assert sin.precision == 0.5
