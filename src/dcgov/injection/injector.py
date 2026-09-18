@@ -373,7 +373,10 @@ def inject(
     ctx = dict(ctx or {})
     corrupted = frame.copy()
     trap_entries = [_como_entry_trampa(t) for t in (traps or [])]
-    touched: set = set(protegidas or set()) | {e.row_id for e in trap_entries}
+    # Los identificadores se comparan como texto. Las trampas llegan de un CSV
+    # (row_id "123") y el indice del corpus es numerico (123): comparados en
+    # crudo nunca coincidian y las trampas quedaban sin proteccion.
+    touched: set = {str(r) for r in (protegidas or set())} | {str(e.row_id) for e in trap_entries}
     ledger = Ledger(metadata={"run_label": run_label, "n_rows": len(frame), "bloques": []})
     nuevas: list[dict] = []
 
@@ -394,7 +397,7 @@ def inject(
                      aplicadas=0, examinadas=0, no_evaluables=0, ya_violaban=0,
                      no_aplica=0, rechazos_oraculo=0)
 
-        candidatas = np.array([i for i in corrupted.index if i not in touched], dtype=object)
+        candidatas = np.array([i for i in corrupted.index if str(i) not in touched], dtype=object)
         orden = generator.permutation(len(candidatas)) if len(candidatas) else []
         for pos in orden:
             if stats["aplicadas"] >= objetivo:
@@ -443,7 +446,7 @@ def inject(
                 nuevas.append({"_row_id": nuevo, **aceptada})
                 ledger.add(Entry(row_id=nuevo, column=ROW_LEVEL, strategy=sid,
                                  instance=block.get("instance", ""), rationale=f"copia de {row_id}"))
-                touched.add(row_id)
+                touched.add(str(row_id))
             else:
                 for col, valor in aceptada.items():
                     if corrupted[col].dtype != object:
@@ -453,7 +456,7 @@ def inject(
                                      original_value=fila.get(col), injected_value=valor,
                                      rationale=_rationale(block)))
                     corrupted.at[row_id, col] = valor
-                touched.add(row_id)
+                touched.add(str(row_id))
             stats["aplicadas"] += 1
 
         ledger.metadata["bloques"].append(stats)

@@ -199,3 +199,13 @@ def test_la_copia_inyectada_lleva_su_propio_row_id(eevv, registro):
     copias = corrupto.loc[list(nuevas)]
     assert set(copias["row_id"]) == nuevas
     assert corrupto["row_id"].is_unique
+
+
+def test_trampas_con_row_id_de_texto_quedan_protegidas(eevv, registro):
+    """Las trampas se leen de CSV como texto; el indice del corpus es numerico."""
+    trampas = [{"row_id": str(r), "instance": "C3"} for r in range(0, 3000, 2)]
+    protegidas = {str(r) for r in range(1, 400, 2)}
+    _, ledger = inject(eevv, [B8, B3], traps=trampas, run_label="t", registro=registro, protegidas=protegidas)
+    tocadas = {str(e.row_id) for e in ledger.corruptions}
+    assert tocadas.isdisjoint({t["row_id"] for t in trampas})
+    assert tocadas.isdisjoint(protegidas)
