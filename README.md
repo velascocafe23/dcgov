@@ -20,7 +20,7 @@ La idea que lo orienta cabe en una línea: **la documentación propone las regla
 
 Los datos llegan tal cual a Bronze. Antes de pasar a Silver, cada carga se valida contra el contrato de su fuente, y hay dos caminos: las filas conformes siguen a Silver y las no conformes van a cuarentena, con la regla que incumplieron y su fuente documental. Las reglas las propone un modelo de lenguaje a partir de la documentación de la fuente, se contrastan con los datos y las decide el responsable de gobierno de datos.
 
-![Contenedores del sistema](docs/arquitectura/c4_contenedores.png)
+![Contenedores del sistema](docs/arquitectura/arquitectura_dcgov.png)
 
 Detalle en el capítulo 6 del informe, en [ADR-005](docs/adr/ADR-005-arquitectura-de-operacion.md) y en [`docs/arquitectura/`](docs/arquitectura/).
 

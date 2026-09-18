@@ -266,7 +266,7 @@ def arquitectura():
     s.append(flecha([(1340, 350), (1420, 350)], "#2F7D63"))
     s.append(flecha([(dx + dw, 627), (1330, 627), (1330, 548), (1428, 548)], "#C4553A"))
     s.append(flecha([(ox + ow, oy + 50), (1345, oy + 50), (1345, 572), (1428, 572)], TEXTO_SUAVE, discontinua=True))
-    guardar("c4_contenedores", lienzo(W, H, "".join(s)))
+    guardar("arquitectura_dcgov", lienzo(W, H, "".join(s)))
 
 
 # ------------------------------------------------------------------ figura 1: contexto
@@ -310,7 +310,7 @@ def contexto():
     s.append(actor(der, 450, "grafico", "Consumidores analíticos", "reciben solo datos\nconformes (Silver)"))
     s.append(flecha([(PX + PW, 510), (der, 510)], "#2F7D63"))
     s.append(rotulo((PX + PW + der) / 2, 496, "datos conformes", "#2F7D63"))
-    guardar("c4_contexto", lienzo(W, H, "".join(s)))
+    guardar("contexto_dcgov", lienzo(W, H, "".join(s)))
 
 
 # ------------------------------------------------------------------ figura 3: ciclo de vida
@@ -352,7 +352,7 @@ def ciclo():
     s.append(flecha([(centros[5] - 40, y + 230), (centros[5] - 40, 420), (centros[2], 420), (centros[2], y + 230)],
                     TEXTO_SUAVE, True))
     s.append(texto((centros[2] + centros[5]) / 2, 405, "reglas a retirar o ajustar", 13, 500, TEXTO_SUAVE, media=True))
-    guardar("ciclo_contrato", lienzo(W, H, "".join(s)))
+    guardar("ciclo_vida_contrato", lienzo(W, H, "".join(s)))
 
 
 if __name__ == "__main__":
