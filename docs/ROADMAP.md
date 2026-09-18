@@ -11,7 +11,7 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 |---|---|---|---|---|
 | 1 | Repositorio y entorno reproducible | paquete, semillas, ledger, métricas, CI, DAB | Anexo de reproducibilidad, ADR-000 | hecho |
 | 2 | Taxonomía formal de fallos semánticos | `taxonomy.py` v1.0rc1 + registro EEVV | Marco conceptual | hecho |
-| 3 | Arnés completo de inyección | 10 estrategias, preparación EEVV, trampas | Diseño experimental | código hecho · documento pendiente |
+| 3 | Arnés completo de inyección | 10 estrategias, preparación EEVV, trampas | Diseño experimental | hecho |
 | 4 | Líneas base comparativas | runners DQX, GX, datacontract-cli, monitoreo agéntico | Estado del arte con cifras | |
 | 5 | Especificación del contrato | perfil ODCS con procedencia documental, JSON Schema | Capítulo de diseño, ADR-001 | |
 | 6 | Compilador contrato → checks | backends DQX y GX | Arquitectura C4 | |
