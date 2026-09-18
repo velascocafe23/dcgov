@@ -1,0 +1,24 @@
+{
+  "ledger_checksum": "09c89895cac26477ee11a33e6edb97da43a633b5d41bff37cec9d32acf828239",
+  "n_filas": 50101,
+  "perfilador": {
+    "sample_fraction": 1.0,
+    "limit": 50001,
+    "llm_primary_key_detection": false
+  },
+  "modelo_l2": "databricks/databricks-claude-sonnet-4-5",
+  "L4": "sin contrato_l4.yaml: se construye en las sesiones 5 y 10",
+  "L5": "gx_manual.yaml vacio",
+  "L1_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0
+  },
+  "L2_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0
+  },
+  "L3_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0
+  }
+}

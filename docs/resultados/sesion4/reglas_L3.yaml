@@ -1,0 +1,21 @@
+- check:
+    function: has_valid_schema
+    arguments:
+      expected_schema: row_id STRING, cod_dpto STRING, cod_munic STRING, areanac STRING,
+        sit_parto STRING, otro_sit STRING, sexo STRING, peso_nac STRING, talla_nac
+        STRING, ano STRING, mes STRING, aten_par STRING, t_ges STRING, t_ges_agru_cie
+        STRING, numconsul STRING, tipo_parto STRING, mul_parto STRING, apgar1 STRING,
+        apgar2 STRING, idhemoclas STRING, idfactorrh STRING, idpertet STRING, edad_madre
+        STRING, est_civm STRING, niv_edum STRING, ultcurmad STRING, codpres STRING,
+        codptore STRING, codmunre STRING, area_res STRING, n_hijosv STRING, fecha_nacm
+        STRING, n_emb STRING, seg_social STRING, idclasadmi STRING, edad_padre STRING,
+        niv_edup STRING, ultcurpad STRING, profesion STRING, tipoformulario STRING
+      strict: true
+  name: eevv_2023_schema_validation
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:esquema
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: schema_validation

@@ -73,21 +73,29 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 - [x] **Saturación documental completa:** 39 de 39 variables recorridas, cada
       una con decisión en `docs/fuentes/saturacion_F35.md`.
 
-### Primeros resultados de líneas base (sesión 4, EEVV 2023, 50.001 registros)
+### Resultados de líneas base (sesión 4, EEVV 2023, 50.001 registros, 31 instancias)
 
-1. **L1, perfilador de DQX:** 11/31 instancias, recall 35 %, precisión 56 %,
-   2,2 % de trampas marcadas. Cubre A1, A2, B25 y ocho de las catorce de F12,
-   por coincidencia entre dominio declarado y observado. No cubre ninguna
-   relación entre campos. Todos sus falsos positivos salen de dos reglas de
-   no-nulo (`profesion`, `codpres`) que el perfilador genera aunque el corpus
-   limpio tenga vacíos legítimos (466 y 424).
-2. **F12 depende de la cardinalidad.** L1 no cubre `apgar1`, `apgar2`,
-   `numconsul` ni `mes` (11 a 27 categorías).
-3. **L2, IA de DQX con estadísticas:** 3/31 (A1, `mes`, `ano`), precisión
-   100 %. Acierta `mes` por conocimiento del mundo, no por documentación.
-4. **L3 inicial inválida:** el contrato de solo esquema excluía `row_id`.
-   Corregido; pendiente repetir.
-5. **Tasa de falsos positivos redefinida por fila** (decisión del autor).
+Corrida limpia: ledger `09c89895`, trampas sin corrupciones. Salidas en
+`docs/resultados/sesion4/`.
+
+| Línea | Cobertura | Recall | Precisión | FP filas limpias | FP trampas |
+|---|---|---|---|---|---|
+| L1 perfilador DQX | 11/31 | 35,5 % | 56,4 % | 0,92 % | 0 |
+| L2 IA de DQX con estadísticas | 3/31 | 9,7 % | 100 % | 0 | 0 |
+| L3 contrato de solo esquema | 0/31 | 0 | — | 0 | 0 |
+
+1. **Ninguna línea cubre una relación entre campos** (B2, B3, B6, B8, B9,
+   B26–B32). Predicción central de la taxonomía, medida.
+2. **L1 cubre por coincidencia** A1, A2, B25 y ocho de las catorce de F12. No
+   cubre las de mayor cardinalidad (`apgar1`, `apgar2`, `numconsul`, `mes`).
+3. **Los falsos positivos de L1 son reglas de no-nulo** sobre `profesion` y
+   `codpres`, generadas aunque el corpus limpio tenía vacíos legítimos (466
+   y 424). L1 no marca ninguna trampa.
+4. **L2 acierta `mes` por conocimiento del mundo**, no por documentación.
+5. **Bugs detectados y corregidos antes de la corrida limpia:** trampas sin
+   protección por comparar `row_id` texto contra numérico (40 de 900
+   corrompidas, 4,4 %), `row_id` heredado en duplicados E09, `row_id`
+   ausente del contrato L3, y tasa de FP que dividía celdas entre filas.
 
 ### Hallazgos de la sesión 3 (censo sobre 50.001 registros de EEVV 2023)
 
