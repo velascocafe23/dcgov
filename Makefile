@@ -56,7 +56,7 @@ inject-eevv: install ## Inyectar segun el plan de EEVV 2023
 reproduce-eevv: prepare-eevv inject-eevv ## Preparar e inyectar EEVV 2023
 
 # --- Databricks (sesion 4). Requiere la CLI de Databricks autenticada.
-CATALOGO ?= sva_dev
+CATALOGO ?= az_dbk_sva
 ESQUEMA  ?= dcgov
 VOLUMEN  ?= eevv
 VOL      := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/$(VOLUMEN)

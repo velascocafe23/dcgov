@@ -8,7 +8,7 @@ bundle:
 variables:
   catalog:
     description: Catalogo de Unity Catalog para los artefactos del experimento
-    default: sva_dev
+    default: az_dbk_sva
   schema:
     default: dcgov
 
@@ -17,11 +17,11 @@ targets:
     mode: development
     default: true
     workspace:
-      host: https://adb-REEMPLAZAR.azuredatabricks.net
+      host: https://adb-7405613082761295.15.azuredatabricks.net
   prod:
     mode: production
     workspace:
-      host: https://adb-REEMPLAZAR.azuredatabricks.net
+      host: https://adb-7405613082761295.15.azuredatabricks.net
 
 resources:
   jobs:
