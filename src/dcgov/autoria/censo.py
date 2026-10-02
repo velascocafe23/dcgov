@@ -1,0 +1,168 @@
+"""Censo de una propuesta contra datos reales.
+
+La compuerta del proceso. La sesion 3 mostro que una regla puede tener
+localizador en el documento y aun asi ser falsa: la version original de B8
+fallaba en 615 registros oficiales porque ignoraba los partos multiples, y la
+candidata K15 leia el DDI literalmente y la muestra la contradecia en el 96 %.
+De ahi la regla de trabajo: el documento propone y los datos refutan.
+
+El censo ejecuta la expresion de la propuesta sobre el corpus limpio con la
+misma semantica de tres valores que DQX usa en Spark (una fila pasa si la
+expresion es TRUE, falla si es FALSE y no es evaluable si es NULL), y mide que
+proporcion de los registros evaluables ya la violan antes de inyectar nada.
+Una tasa por encima del umbral no prueba que los datos esten mal: casi siempre
+senala que la regla esta mal formulada, y por eso vuelve a revision.
+"""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+UMBRAL = 0.01
+"""Proporcion de violaciones nativas por encima de la cual una propuesta vuelve
+a revision. Con 1 %, la version original de B8 (1,24 %) dispara y la
+reformulada (0,18 %) no. Provisional hasta el preregistro."""
+
+
+class Aplicador(Protocol):
+    """Cuenta filas evaluables y violaciones de una expresion sobre el corpus limpio."""
+
+    def __call__(self, expresion: str) -> tuple[int, int]: ...
+
+
+def aplicador_duckdb(frame) -> Aplicador:
+    """Aplicador local sobre un DataFrame de pandas, con SQL real.
+
+    DuckDB y Spark comparten la logica de tres valores del SQL estandar, pero no
+    todo: ante una division por cero DuckDB devuelve infinito y Spark devuelve
+    nulo o lanza un error segun su modo ANSI. Por eso el censo local exige que la
+    expresion sea booleana y envuelve su evaluacion, de modo que lo que aqui no
+    se puede juzgar quede como no evaluable en vez de contarse como cumplido. El
+    censo que entra al contrato es el que corre sobre Spark con el corpus
+    completo; este sostiene las pruebas y el trabajo local.
+    """
+    import duckdb
+
+    conexion = duckdb.connect()
+    conexion.register("corpus", frame)
+
+    def aplicar(expresion: str) -> tuple[int, int]:
+        tipo = conexion.execute(f"SELECT typeof(TRY(({expresion}))) FROM corpus LIMIT 1").fetchone()
+        if tipo and tipo[0] != "BOOLEAN":
+            raise TypeError(f"la expresion no es una condicion booleana sino {tipo[0]}")
+        consulta = (
+            "SELECT count(*) FILTER (WHERE c IS NOT NULL), count(*) FILTER (WHERE c IS FALSE) "
+            f"FROM (SELECT TRY(({expresion})) AS c FROM corpus)"
+        )
+        evaluables, violaciones = conexion.execute(consulta).fetchone()
+        return int(evaluables), int(violaciones)
+
+    return aplicar
+
+
+def aplicador_spark(df) -> Aplicador:
+    """Aplicador sobre un DataFrame de Spark, para el corpus completo en Databricks.
+
+    Es el censo que vale: el contrato se publica con lo que cuenta aqui. Exige
+    tambien una condicion booleana, de modo que una expresion que el motor
+    acepta pero que no decide nada no pueda colarse como regla.
+    """
+    from pyspark.sql import functions as F
+    from pyspark.sql.types import BooleanType
+
+    def aplicar(expresion: str) -> tuple[int, int]:
+        condicion = F.expr(expresion)
+        tipo = df.select(condicion.alias("c")).schema["c"].dataType
+        if not isinstance(tipo, BooleanType):
+            raise TypeError(f"la expresion no es una condicion booleana sino {tipo.simpleString()}")
+        fila = df.select(
+            F.count(F.when(condicion.isNotNull(), 1)).alias("ev"),
+            F.count(F.when(condicion == F.lit(False), 1)).alias("vi"),
+        ).first()
+        return int(fila["ev"]), int(fila["vi"])
+
+    return aplicar
+
+
+def censar(
+    propuesta,
+    aplicar: Aplicador,
+    muestra: str,
+    umbral: float = UMBRAL,
+) -> dict:
+    """Contrasta una propuesta con los datos y devuelve su censo.
+
+    El veredicto `revisar` no rechaza la regla: la devuelve a la persona que
+    gobierna, con la evidencia a la vista.
+    """
+    try:
+        evaluables, violaciones = aplicar(propuesta.expresion)
+    except Exception as exc:  # noqa: BLE001 - el motor SQL rechaza la expresion
+        propuesta.descarte = f"la expresion no se puede ejecutar: {type(exc).__name__}: {str(exc)[:160]}"
+        return {}
+
+    tasa = round(violaciones / evaluables, 6) if evaluables else 0.0
+    if not evaluables:
+        propuesta.descarte = "ningun registro de la muestra es evaluable para esta regla"
+        veredicto = "revisar"
+    else:
+        veredicto = "revisar" if tasa > umbral else "aceptada"
+    propuesta.censo = {
+        "muestra": muestra,
+        "evaluables": evaluables,
+        "violacionesNativas": violaciones,
+        "tasa": tasa,
+        "umbral": umbral,
+        "veredicto": veredicto,
+    }
+    return propuesta.censo
+
+
+def censar_todas(propuestas, aplicar: Aplicador, muestra: str, umbral: float = UMBRAL) -> list:
+    """Censa las propuestas que superaron el filtro de forma."""
+    for p in propuestas:
+        if p.viable:
+            censar(p, aplicar, muestra, umbral)
+    return propuestas
+
+
+def resumen(propuestas) -> list[dict]:
+    """Tabla de la cola de revision: una fila por propuesta, con su evidencia."""
+    filas = []
+    for i, p in enumerate(propuestas, 1):
+        censo = p.censo or {}
+        filas.append(
+            {
+                "n": i,
+                "descripcion": p.descripcion,
+                "columnas": ",".join(p.columnas),
+                "localizadores": ",".join(p.localizadores),
+                "evaluables": censo.get("evaluables", 0),
+                "violaciones": censo.get("violacionesNativas", 0),
+                "tasa": censo.get("tasa", 0.0),
+                "veredicto": p.descarte or censo.get("veredicto", "sin censar"),
+            }
+        )
+    return filas
+
+
+def contar(propuestas) -> dict[str, int]:
+    estados = {"aceptada": 0, "revisar": 0, "descartada": 0}
+    for p in propuestas:
+        if not p.viable:
+            estados["descartada"] += 1
+        else:
+            estados[(p.censo or {}).get("veredicto", "revisar")] += 1
+    return estados
+
+
+__all__ = [
+    "UMBRAL",
+    "Aplicador",
+    "aplicador_duckdb",
+    "aplicador_spark",
+    "censar",
+    "censar_todas",
+    "contar",
+    "resumen",
+]

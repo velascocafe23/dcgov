@@ -36,3 +36,31 @@ resources:
               volumen: /Volumes/${var.catalog}/${var.schema}/eevv
               modelo_llm: databricks/databricks-claude-sonnet-4-5
               lineas: "L1,L2,L3,L4,L5"
+
+    autoria:
+      name: "[dcgov] Superficie de autoria: produce el contrato L4 (sesion 7)"
+      tasks:
+        - task_key: autoria
+          notebook_task:
+            notebook_path: ./notebooks/autoria.py
+            base_parameters:
+              volumen: /Volumes/${var.catalog}/${var.schema}/eevv
+              modelo: databricks-claude-sonnet-4-5
+              ddi: ../docs/fuentes/COL-DANE-EEVV-2023.xml
+              fichero: F35
+              revisor: Sebastián Velasco Ardila
+              modo: evaluacion
+              umbral: "0.01"
+
+    pipeline:
+      name: "[dcgov] Pipeline Bronze-Silver con validacion por contrato (sesion 7)"
+      tasks:
+        - task_key: pipeline
+          notebook_task:
+            notebook_path: ./notebooks/pipeline_bronze_silver.py
+            base_parameters:
+              catalogo: ${var.catalog}
+              esquema: ${var.schema}
+              fuente: eevv_2023
+              contrato: /Volumes/${var.catalog}/${var.schema}/eevv/contrato_l4.yaml
+              origen: /Volumes/${var.catalog}/${var.schema}/eevv/corrupto.parquet

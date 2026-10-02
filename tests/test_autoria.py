@@ -1,0 +1,380 @@
+"""La superficie de autoria: contexto, filtro de forma, censo, revision y contrato.
+
+Las pruebas que importan son las negativas. El valor del proceso esta en lo que
+rechaza, asi que cada forma conocida de colar una regla sin procedencia tiene su
+caso: citas inventadas, columnas que no existen, expresiones que no son
+condiciones, reglas que el censo refuta y aceptaciones que se saltan el censo.
+"""
+
+import textwrap
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from dcgov.autoria import (
+    EXIGENCIA_PROCEDENCIA,
+    INSTRUCCION_BASE,
+    ProponenteFijo,
+    Superficie,
+    aplicador_duckdb,
+    censar,
+    contexto_desde_ddi,
+    decidir,
+    parsear,
+)
+from dcgov.contrato import cargar, reglas_dqx, validar
+from dcgov.lineas_base.spark import INSTRUCCION_L5
+
+RAIZ = Path(__file__).resolve().parents[1]
+DDI = RAIZ / "docs/fuentes/COL-DANE-EEVV-2023.xml"
+COLUMNAS = ("tipo_parto", "aten_par", "sit_parto", "n_hijosv", "n_emb", "mul_parto", "mes", "sexo")
+LOCALIZADORES = {"V1794", "V1790", "V1783", "V1809", "V1811", "V1795", "V1789"}
+
+BUENA = """
+- descripcion: Un parto por cesarea no puede haber sido atendido por una partera en un domicilio.
+  dimension: consistency
+  columnas: [tipo_parto, aten_par, sit_parto]
+  citas:
+    - localizador: V1794
+      texto: "Tipo de parto de este nacimiento: 2 = Cesarea"
+    - localizador: V1790
+      texto: "El parto fue atendido por: 5 = Partera"
+    - localizador: V1783
+      texto: "Sitio de la Parto: 2 = Domicilio"
+  expresion: "NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')"
+"""
+
+
+@pytest.fixture
+def corpus():
+    """Corpus limpio en miniatura: ninguna fila viola la regla buena."""
+    return pd.DataFrame(
+        {
+            "tipo_parto": ["1", "2", "1", "2", "1"],
+            "aten_par": ["1", "1", "5", "1", "5"],
+            "sit_parto": ["1", "1", "2", "1", "2"],
+            "n_hijosv": ["1", "2", "1", "3", "1"],
+            "n_emb": ["1", "2", "1", "3", "1"],
+            "mul_parto": ["1", "1", "1", "1", "1"],
+            "mes": ["1", "6", "12", "3", "9"],
+            "sexo": ["1", "2", "1", "2", "1"],
+        }
+    )
+
+
+@pytest.fixture
+def contexto():
+    return contexto_desde_ddi(DDI, "F35", COLUMNAS)
+
+
+def _una(texto, columnas=COLUMNAS, locs=LOCALIZADORES):
+    return parsear(textwrap.dedent(texto), columnas, locs)[0]
+
+
+# -- el contexto base: lo unico que ve el proponente -------------------------------
+
+
+def test_el_contexto_entrega_la_documentacion_y_el_esquema_y_nada_mas(contexto):
+    prompt = contexto.prompt()
+    assert "n_hijosv" in prompt and "Numero de hijos nacidos vivos" in prompt.replace("ú", "u")
+    assert len(contexto.huella_entrada) == 64
+    prohibidas = ("taxonom", "instancia", "ledger", "inyec", "corromp", "trampa", "oracul", "B8", "F12")
+    assert not any(p in prompt.lower() for p in prohibidas)
+
+
+def test_l4_y_l5_comparten_el_enunciado_del_problema(contexto):
+    """Si el encabezado difiere, la diferencia medida podria venir del enunciado."""
+    assert INSTRUCCION_L5 == INSTRUCCION_BASE
+    assert contexto.prompt(con_procedencia=False).startswith(INSTRUCCION_BASE)
+    solo_en_l4 = contexto.prompt().replace(contexto.prompt(con_procedencia=False), "")
+    assert solo_en_l4.strip() == EXIGENCIA_PROCEDENCIA.strip()
+
+
+def test_la_huella_cambia_si_cambia_lo_que_recibe_el_modelo(contexto):
+    otro = contexto_desde_ddi(DDI, "F35", (*COLUMNAS, "peso_nac"))
+    assert contexto.huella_entrada != otro.huella_entrada
+    assert contexto.huella_documento == otro.huella_documento
+
+
+# -- filtro de forma: se descarta, no se enmienda -----------------------------------
+
+
+def test_una_propuesta_bien_formada_pasa_el_filtro():
+    p = _una(BUENA)
+    assert p.viable and p.multicampo
+    assert p.localizadores == ["V1794", "V1790", "V1783"]
+
+
+@pytest.mark.parametrize(
+    "viejo,nuevo,motivo",
+    [
+        ("localizador: V1794", "localizador: V9999", "localizadores inexistentes"),
+        ("columnas: [tipo_parto, aten_par, sit_parto]", "columnas: [no_existe]", "columnas inexistentes"),
+        ("dimension: consistency", "dimension: exactitud", "fuera del estandar"),
+        ('texto: "Tipo de parto de este nacimiento: 2 = Cesarea"', 'texto: "x"', "cita sin texto"),
+        ("citas:", "citas_omitidas:", "sin cita del documento"),
+    ],
+)
+def test_una_propuesta_sin_procedencia_se_descarta(viejo, nuevo, motivo):
+    p = _una(BUENA.replace(viejo, nuevo))
+    assert not p.viable
+    assert motivo in p.descarte
+
+
+def test_la_expresion_debe_ser_una_condicion_sobre_la_fila():
+    """Una expresion que consulta o modifica no es una regla de calidad."""
+    p = _una(BUENA.replace('"NOT (tipo_parto', '"(SELECT 1) = 1 OR NOT (tipo_parto'))
+    assert not p.viable and "condicion sobre la fila" in p.descarte
+
+
+def test_la_expresion_no_puede_usar_columnas_que_no_declara():
+    """Sin esto, la evaluacion por fila no sabria que columnas mira la regla."""
+    p = _una(BUENA.replace("columnas: [tipo_parto, aten_par, sit_parto]", "columnas: [tipo_parto]"))
+    assert not p.viable and "no declaradas" in p.descarte
+
+
+def test_el_yaml_envuelto_en_una_valla_de_codigo_se_entiende():
+    assert parsear(f"Aqui van:\n```yaml\n{BUENA}```\n", COLUMNAS, LOCALIZADORES)[0].viable
+
+
+def test_una_respuesta_que_no_es_yaml_falla_con_su_motivo():
+    with pytest.raises(ValueError, match="no es YAML|no es una lista"):
+        parsear("lo siento, no puedo ayudarte con eso", COLUMNAS, LOCALIZADORES)
+
+
+# -- el censo: el documento propone y los datos refutan -----------------------------
+
+
+def test_el_censo_avala_una_regla_que_los_datos_sostienen(corpus):
+    p = _una(BUENA)
+    c = censar(p, aplicador_duckdb(corpus), "corpus de prueba")
+    assert (c["evaluables"], c["violacionesNativas"], c["veredicto"]) == (5, 0, "aceptada")
+
+
+def test_el_censo_devuelve_a_revision_la_regla_que_los_datos_refutan(corpus):
+    """El caso B8: la regla parece obvia, cita el documento y es falsa."""
+    p = _una(
+        """
+        - descripcion: Los hijos nacidos vivos no pueden superar al numero de embarazos.
+          dimension: consistency
+          columnas: [n_hijosv, n_emb]
+          citas:
+            - localizador: V1809
+              texto: "Numero de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+            - localizador: V1811
+              texto: "Numero de embarazos, incluido el presente"
+          expresion: "CAST(n_hijosv AS INT) <= CAST(n_emb AS INT)"
+        """
+    )
+    gemelos = corpus.copy()
+    gemelos.loc[0, ["n_hijosv", "n_emb", "mul_parto"]] = ["2", "1", "2"]
+    c = censar(p, aplicador_duckdb(gemelos), "corpus con un parto multiple")
+    assert c["violacionesNativas"] == 1 and c["veredicto"] == "revisar"
+
+
+def test_una_expresion_que_el_motor_rechaza_descarta_la_propuesta(corpus):
+    p = _una(BUENA.replace('"NOT (tipo_parto', '"NOT (tipo_parto ?? '))
+    censar(p, aplicador_duckdb(corpus), "m")
+    assert not p.viable and "no se puede ejecutar" in p.descarte
+
+
+def test_una_regla_que_ningun_registro_puede_evaluar_no_sirve(corpus):
+    p = _una(BUENA.replace('"NOT (tipo_parto', '"NULL IS NULL AND NULL AND NOT (tipo_parto'))
+    c = censar(p, aplicador_duckdb(corpus), "m")
+    assert c["evaluables"] == 0 and not p.viable
+
+
+def test_el_censo_cuenta_como_dqx_marca(corpus):
+    """DQX falla la fila cuando la expresion es FALSE y la ignora cuando es NULL.
+
+    El corpus tiene tres filas con sexo 1 y dos con sexo 2: la expresion es nula
+    en las primeras, que no son evaluables, y falsa en las segundas, que violan.
+    """
+    p = _una(
+        """
+        - descripcion: Expresion de prueba de la logica de tres valores del censo.
+          dimension: consistency
+          columnas: [sexo]
+          citas:
+            - localizador: V1789
+              texto: "Mes de la ocurrencia"
+          expresion: "CASE WHEN sexo = '1' THEN NULL ELSE false END"
+        """
+    )
+    c = censar(p, aplicador_duckdb(corpus), "m")
+    assert (c["evaluables"], c["violacionesNativas"]) == (2, 2)
+
+
+# -- la revision: nada entra sin decision ------------------------------------------
+
+
+def test_no_se_acepta_una_propuesta_que_el_censo_devuelve_a_revision(corpus):
+    p = _una(BUENA)
+    censar(p, aplicador_duckdb(corpus), "m")
+    p.censo["veredicto"] = "revisar"
+    with pytest.raises(ValueError, match="devuelve a revision"):
+        decidir(p, "aceptada", "r", "la quiero igual")
+
+
+def test_no_se_acepta_una_propuesta_descartada_por_forma():
+    p = _una(BUENA.replace("localizador: V1794", "localizador: V9999"))
+    with pytest.raises(ValueError, match="descartada"):
+        decidir(p, "aceptada", "r", "la quiero igual")
+
+
+def test_la_revision_exige_justificacion_escrita(corpus):
+    p = _una(BUENA)
+    censar(p, aplicador_duckdb(corpus), "m")
+    with pytest.raises(ValueError, match="justificacion"):
+        decidir(p, "aceptada", "r", "ok")
+
+
+# -- el recorrido completo ----------------------------------------------------------
+
+
+def _superficie(contexto, corpus, respuesta=BUENA):
+    s = Superficie(
+        contexto, ProponenteFijo(textwrap.dedent(respuesta)), aplicador_duckdb(corpus), muestra="prueba"
+    )
+    return s.proponer(localizadores=LOCALIZADORES).censar()
+
+
+def test_el_recorrido_completo_produce_un_contrato_valido(contexto, corpus, tmp_path):
+    s = _superficie(contexto, corpus).revisar_automatico(
+        "Sebastián Velasco Ardila", "Censo sin violaciones nativas."
+    )
+    contrato = s.publicar("eevv_2023", "urn-dcgov-prueba", "Prueba")
+    assert validar(contrato, DDI) == []
+
+    regla = contrato["schema"][0]["quality"][0]
+    assert regla["id"] == "dcgov-R001"
+    citas = {c["url"].split("#")[-1] for c in regla["authoritativeDefinitions"]}
+    assert citas == {"V1794", "V1790", "V1783"}
+    autoria = next(c for c in regla["customProperties"] if c["property"] == "dcgovAutoria")
+    assert autoria["value"]["huellaEntrada"] == contexto.huella_entrada
+
+    compiladas = reglas_dqx(contrato)
+    assert compiladas[0]["check"]["arguments"]["columns"] == ["tipo_parto", "aten_par", "sit_parto"]
+
+
+def test_el_contrato_publicado_se_relee_igual(contexto, corpus, tmp_path):
+    from dcgov.autoria import escribir
+
+    s = _superficie(contexto, corpus).revisar_automatico("r", "Censo sin violaciones nativas.")
+    ruta = escribir(s.publicar("eevv_2023", "urn-dcgov-prueba", "Prueba"), tmp_path / "c.yaml")
+    assert validar(cargar(ruta), DDI) == []
+
+
+def test_una_regla_de_una_sola_columna_va_al_nivel_de_la_columna(contexto, corpus):
+    s = _superficie(
+        contexto,
+        corpus,
+        """
+        - descripcion: El mes de ocurrencia debe ser uno de los doce meses del instrumento.
+          dimension: conformity
+          columnas: [mes]
+          citas:
+            - localizador: V1789
+              texto: "Mes de la ocurrencia"
+          expresion: "CAST(mes AS INT) BETWEEN 1 AND 12"
+        """,
+    ).revisar_automatico("r", "Dominio declarado por el instrumento.")
+    contrato = s.publicar("eevv_2023", "urn-dcgov-prueba", "Prueba")
+    assert "quality" not in contrato["schema"][0]
+    mes = next(p for p in contrato["schema"][0]["properties"] if p["name"] == "mes")
+    assert mes["quality"][0]["id"] == "dcgov-R001"
+    assert validar(contrato, DDI) == []
+
+
+def test_lo_rechazado_queda_en_el_acta_y_fuera_del_contrato(contexto, corpus):
+    respuesta = BUENA + BUENA.replace("localizador: V1794", "localizador: V9999")
+    s = _superficie(contexto, corpus, respuesta).revisar_automatico("r", "Revision automatica por censo.")
+    assert s.conteo() == {"aceptada": 1, "revisar": 0, "descartada": 1}
+    contrato = s.publicar("eevv_2023", "urn-dcgov-prueba", "Prueba")
+    assert len(contrato["schema"][0]["quality"]) == 1
+
+    acta = s.acta()
+    assert len(acta["propuestas"]) == 2
+    rechazada = acta["propuestas"][1]
+    assert rechazada["revision"]["decision"] == "rechazada"
+    assert "V9999" in rechazada["descarte"]
+    assert acta["corrida"]["huella_entrada"] == contexto.huella_entrada
+
+
+def test_el_proponente_recibe_el_contexto_base_y_nada_mas(contexto, corpus):
+    s = _superficie(contexto, corpus)
+    assert s.proponente.recibido == contexto.prompt()
+
+
+def test_sin_datos_no_hay_compuerta(contexto):
+    """El censo no es opcional: sin aplicador, el proceso se detiene."""
+    s = Superficie(contexto, ProponenteFijo(BUENA), muestra="m")
+    s.proponer(localizadores=LOCALIZADORES)
+    with pytest.raises(ValueError, match="sin datos reales"):
+        s.censar()
+
+
+# -- procedencia real: la cita tiene que estar en el documento ----------------------
+
+
+def test_una_cita_que_el_documento_no_dice_descarta_la_propuesta(contexto):
+    """El fallo que dejaria sin sentido al proceso: procedencia bien formada e inventada."""
+    inventada = BUENA.replace(
+        '"Tipo de parto de este nacimiento: 2 = Cesarea"',
+        '"El DANE prohibe expresamente los partos en domicilio desde 1998"',
+    )
+    p = parsear(textwrap.dedent(inventada), COLUMNAS, LOCALIZADORES, contexto.texto_ddi)[0]
+    assert not p.viable and "no aparece en el documento" in p.descarte
+
+
+def test_una_cita_literal_del_documento_pasa(contexto):
+    p = parsear(textwrap.dedent(BUENA), COLUMNAS, LOCALIZADORES, contexto.texto_ddi)[0]
+    assert p.viable, p.descarte
+
+
+def test_la_cita_tolera_tildes_y_puntuacion_pero_no_contenido(contexto):
+    """Una tilde cambiada no invalida una cita; una afirmacion distinta si."""
+    sin_tildes = BUENA.replace(
+        '"El parto fue atendido por: 5 = Partera"', '"el parto fue atendido por, 5 = partera"'
+    )
+    assert parsear(textwrap.dedent(sin_tildes), COLUMNAS, LOCALIZADORES, contexto.texto_ddi)[0].viable
+
+
+def test_cada_columna_que_la_regla_relaciona_necesita_su_sustento():
+    """Tres columnas y una sola cita: dos variables entrarian sin procedencia."""
+    una_sola = (
+        BUENA.split("    - localizador: V1790")[0]
+        + "  expresion: \"NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')\""
+    )
+    p = _una(una_sola)
+    assert not p.viable and "cada una necesita su sustento" in p.descarte
+
+
+def test_la_columna_no_declarada_se_detecta_sin_importar_mayusculas():
+    """Los motores SQL no distinguen mayusculas; el filtro tampoco puede."""
+    p = _una(BUENA.replace('"NOT (tipo_parto', "\"SEXO = '1' AND NOT (tipo_parto"))
+    assert not p.viable and "sexo" in p.descarte
+
+
+def test_un_valor_entre_comillas_no_es_una_columna():
+    """Sin esto, comparar contra el literal 'mes' se leeria como usar la columna mes."""
+    p = _una(BUENA.replace('"NOT (tipo_parto', "\"sit_parto <> 'mes' AND NOT (tipo_parto"))
+    assert p.viable, p.descarte
+
+
+def test_el_censo_exige_una_condicion_booleana(corpus):
+    """Una expresion que no decide nada no es una regla."""
+    p = _una(
+        """
+        - descripcion: Expresion que devuelve un numero en vez de una condicion.
+          dimension: conformity
+          columnas: [mes]
+          citas:
+            - localizador: V1789
+              texto: "Mes de la ocurrencia"
+          expresion: "CAST(mes AS INT)"
+        """
+    )
+    censar(p, aplicador_duckdb(corpus), "m")
+    assert not p.viable and "booleana" in p.descarte

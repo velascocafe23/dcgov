@@ -45,7 +45,13 @@ LEDGER_COLUMNS = [
 ]
 
 _COLUMNAS_V1 = [
-    "row_id", "column", "error_type", "original_value", "injected_value", "is_trap", "rationale",
+    "row_id",
+    "column",
+    "error_type",
+    "original_value",
+    "injected_value",
+    "is_trap",
+    "rationale",
 ]
 
 ROW_LEVEL = "*"

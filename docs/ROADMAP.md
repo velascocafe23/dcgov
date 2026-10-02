@@ -138,13 +138,36 @@ Corrida limpia: ledger `09c89895`, trampas sin corrupciones. Salidas en
 - [x] **ADR-005**: cuarentena por fuente, enrutamiento por criticidad, Unity
       Catalog con linaje, tablas por nombre, Airflow, versionado semántico.
 
+### Cerrada en la sesión 7 (el artefacto)
+
+- [x] **Superficie de autoría** (ADR-006): contexto base con huella, filtro de
+      forma que descarta sin enmendar, censo con la semántica de tres valores de
+      DQX y revisión que decide. `dcgov censar` y `make demo-autoria`.
+- [x] **Protocolo de L5 resuelto por construcción**: L4 y L5 comparten
+      `INSTRUCCION_BASE` palabra por palabra, con una prueba que lo verifica; lo
+      único que L4 añade es la exigencia de procedencia.
+- [x] **Cuarentena por fuente, métricas y enrutamiento por criticidad**
+      (ADR-005), probados de extremo a extremo con Spark y DQX reales.
+- [x] **Unity Catalog**: propiedades del contrato, etiquetas por columna y
+      linaje por leer y escribir por nombre de tabla.
+- [x] **DAG de Airflow** por fuente, que detiene la carga si el contrato no es
+      válido (`orquestacion/`).
+- [x] **Notebooks** de autoría y de pipeline, con sus jobs en el bundle.
+- [x] **Tablero de observabilidad**: seis vistas sobre las tablas de métricas,
+      con la versión del contrato como dimensión central (`observabilidad/`).
+- [x] **Preregistro** (`docs/preregistro.md`): hipótesis, predicciones P1 a P7 y
+      parámetros fijados antes de medir L4 y L5. P4 es la central.
+- [x] **Informe V0.7**: apartado 6.4.2 reescrito con la autoría implementada y
+      estado de la fase 3 actualizado.
+
 ### Abierta
 
-- [ ] **Protocolo de L5** (reglas manuales en Great Expectations): autor,
-      fuentes permitidas y límite de tiempo. Ver `experiments/eevv_2023/gx_manual.yaml`.
 - [ ] **Reformular el objetivo específico del informe** que menciona el
       compilador: la compilación se delega a DQX (ADR-003).
 
+- [ ] **Correr L5 y luego L4** en Databricks, en ese orden (preregistro §5), y
+      cerrar la comparación de las cinco líneas. Es lo único que falta para la
+      tesis empírica.
 - [ ] **Circularidad del oráculo.** El oráculo usa los predicados de las
       instancias. Cómo se garantiza que el contrato evaluado sea independiente
       de ellos se decide antes de la sesión 5 y se fija en el preregistro.

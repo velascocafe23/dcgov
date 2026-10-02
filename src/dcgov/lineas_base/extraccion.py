@@ -75,8 +75,13 @@ def detecciones_gx(resultados: Iterable[Mapping], id_col: str = "row_id") -> Ext
     for r in resultados:
         config = r.get("expectation_config") or {}
         kwargs = config.get("kwargs") or {}
-        columnas = [kwargs["column"]] if kwargs.get("column") else list(
-            kwargs.get("column_list") or [c for c in (kwargs.get("column_A"), kwargs.get("column_B")) if c]
+        columnas = (
+            [kwargs["column"]]
+            if kwargs.get("column")
+            else list(
+                kwargs.get("column_list")
+                or [c for c in (kwargs.get("column_A"), kwargs.get("column_B")) if c]
+            )
         )
         nombre = config.get("type") or config.get("expectation_type") or "?"
         if (r.get("exception_info") or {}).get("raised_exception"):

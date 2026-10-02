@@ -37,14 +37,26 @@ VERSION = "1.1.0rc1"
 CODIGOS_FALTANTES: dict[str, set] = {
     # DDI COL-DANE-EEVV-2023. "Ignorado" y "Sin informacion" son categorias
     # documentadas y distintas entre si; ninguna es un fallo.
-    "peso_nac": {9}, "talla_nac": {9},
-    "t_ges": {6, 9}, "t_ges_agru_cie": {6, 9},
-    "edad_madre": {99}, "niv_edum": {99}, "ultcurmad": {99},
-    "n_hijosv": {99}, "n_emb": {99},
-    "apgar1": {99}, "apgar2": {99}, "numconsul": {99},
-    "aten_par": {9}, "sit_parto": {9}, "areanac": {9},
-    "tipo_parto": {4, 9}, "mul_parto": {9},
-    "seg_social": {9}, "idclasadmi": {9}, "idhemoclas": {9},
+    "peso_nac": {9},
+    "talla_nac": {9},
+    "t_ges": {6, 9},
+    "t_ges_agru_cie": {6, 9},
+    "edad_madre": {99},
+    "niv_edum": {99},
+    "ultcurmad": {99},
+    "n_hijosv": {99},
+    "n_emb": {99},
+    "apgar1": {99},
+    "apgar2": {99},
+    "numconsul": {99},
+    "aten_par": {9},
+    "sit_parto": {9},
+    "areanac": {9},
+    "tipo_parto": {4, 9},
+    "mul_parto": {9},
+    "seg_social": {9},
+    "idclasadmi": {9},
+    "idhemoclas": {9},
     "edad_padre": {999},
     # sexo NO declara codigo de faltante: su dominio es {1, 2, 3} y nada mas.
 }
@@ -58,6 +70,7 @@ FUENTE_DDI = dict(
 
 def _f(localizador: str, cita: str = "") -> Fuente:
     return Fuente(localizador=localizador, cita=cita, **FUENTE_DDI)
+
 
 DOMINIO_SEXO = {1, 2, 3}
 
@@ -106,7 +119,7 @@ def _todos(fila, *campos) -> tuple | None:
 
 A1 = Instancia(
     id="A1_nulo_campo_obligatorio",
-    fuente=_f('var V1786 peso_nac, catgry 1-9', 'codigo 9 = "Sin informacion"'),
+    fuente=_f("var V1786 peso_nac, catgry 1-9", 'codigo 9 = "Sin informacion"'),
     nombre="Nulo en campo obligatorio",
     definicion=(
         "El campo declarado obligatorio en el contrato aparece ausente o nulo. "
@@ -122,13 +135,11 @@ A1 = Instancia(
 
 A2 = Instancia(
     id="A2_valor_fuera_de_dominio",
-    fuente=_f('var V1785 sexo, catgry 1-3', '1 Masculino, 2 Femenino, 3 Indeterminado'),
+    fuente=_f("var V1785 sexo, catgry 1-3", "1 Masculino, 2 Femenino, 3 Indeterminado"),
     nombre="Valor fuera del dominio observado",
     definicion="El valor no pertenece al conjunto de categorias admitidas para el campo.",
     campos=("sexo",),
-    predicado_fila=lambda f, ctx: (
-        None if _v(f, "sexo") is None else _v(f, "sexo") not in DOMINIO_SEXO
-    ),
+    predicado_fila=lambda f, ctx: None if _v(f, "sexo") is None else _v(f, "sexo") not in DOMINIO_SEXO,
     ejemplo={"sexo": 7},
     contraejemplos=({"sexo": 1}, {"sexo": 3}),
     nota=(
@@ -143,7 +154,7 @@ A2 = Instancia(
 
 A3 = Instancia(
     id="A3_tipo_incorrecto",
-    fuente=_f('var V1801 edad_madre, varFormat discrete', ''),
+    fuente=_f("var V1801 edad_madre, varFormat discrete", ""),
     nombre="Tipo de dato incorrecto",
     definicion="El valor no admite la conversion al tipo declarado para el campo.",
     campos=("edad_madre",),
@@ -177,7 +188,7 @@ def _duplicados_exactos(filas: Sequence, ctx) -> list[int]:
 
 A4 = Instancia(
     id="A4_duplicado_exacto",
-    fuente=_f('fileDscr F35 nac2023, 39 variables, 515.549 registros', ''),
+    fuente=_f("fileDscr F35 nac2023, 39 variables, 515.549 registros", ""),
     nombre="Registro duplicado exacto",
     definicion="Dos o mas filas coinciden en todos los campos sustantivos.",
     campos=("*",),
@@ -211,8 +222,8 @@ def _b1(f, ctx) -> bool | None:
 B1 = Instancia(
     id="B1_divipola_par_inexistente",
     fuente=_f(
-        'var V1780 cod_dpto y V1781 cod_munic',
-        'codigo segun la Division Politico-Administrativa del DANE',
+        "var V1780 cod_dpto y V1781 cod_munic",
+        "codigo segun la Division Politico-Administrativa del DANE",
     ),
     nombre="Par departamento-municipio inexistente",
     definicion=(
@@ -245,8 +256,8 @@ def _b2(f, ctx) -> bool | None:
 B2 = Instancia(
     id="B2_regimen_vs_administradora",
     fuente=_f(
-        'var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5',
-        '1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado',
+        "var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5",
+        "1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado",
     ),
     nombre="Regimen declarado incompatible con la administradora",
     definicion=(
@@ -268,8 +279,8 @@ def _b3(f, ctx) -> bool | None:
 B3 = Instancia(
     id="B3_ges_doble_codificacion",
     fuente=_f(
-        'var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5',
-        't_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41',
+        "var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5",
+        "t_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41",
     ),
     nombre="Doble codificacion de gestacion inconsistente",
     definicion=(
@@ -342,7 +353,7 @@ def _b6(f, ctx) -> bool | None:
 
 B6 = Instancia(
     id="B6_cesarea_partera_domicilio",
-    fuente=_f('var V1794 tipo_parto; V1790 aten_par; V1783 sit_parto', '2 Cesarea, 5 Partera, 2 Domicilio'),
+    fuente=_f("var V1794 tipo_parto; V1790 aten_par; V1783 sit_parto", "2 Cesarea, 5 Partera, 2 Domicilio"),
     nombre="Cesarea atendida por partera en domicilio",
     definicion=(
         "Se declara un procedimiento quirurgico junto a un tipo de atendiente y "
@@ -370,8 +381,7 @@ B7 = Instancia(
     id="B7_paridad_vs_edad",
     nombre="Paridad incompatible con el grupo de edad de la madre",
     definicion=(
-        "El numero de hijos nacidos vivos excede lo materialmente posible para "
-        "el grupo de edad declarado."
+        "El numero de hijos nacidos vivos excede lo materialmente posible para el grupo de edad declarado."
     ),
     campos=("edad_madre", "n_hijosv"),
     predicado_fila=_b7,
@@ -442,8 +452,8 @@ def _b9(f, ctx) -> bool | None:
 B9 = Instancia(
     id="B9_educacion_vs_edad",
     fuente=_f(
-        'var V1803 niv_edum catgry 01-13; var V1801 edad_madre catgry 1-9',
-        '11 Maestria, 12 Doctorado; 1 = De 10-14 Anos',
+        "var V1803 niv_edum catgry 01-13; var V1801 edad_madre catgry 1-9",
+        "11 Maestria, 12 Doctorado; 1 = De 10-14 Anos",
     ),
     nombre="Nivel educativo incompatible con el grupo de edad",
     definicion=(
@@ -495,8 +505,10 @@ F1 = FormaFallo(
         "valor, sin examinar cual. Se distingue de F2 en que F2 supone un valor "
         "presente y evalua su admisibilidad."
     ),
-    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.UNIVARIADO,
-    dimensiones=(Dimension.COMPLETITUD,), instancias=(A1,),
+    procedencia=Procedencia.DISTRIBUCION,
+    alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.COMPLETITUD,),
+    instancias=(A1,),
 )
 
 F2 = FormaFallo(
@@ -508,8 +520,10 @@ F2 = FormaFallo(
         "conjunto enumerable de categorias admitidas para su propio campo, sin "
         "intervencion de otro campo ni de una autoridad externa."
     ),
-    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.UNIVARIADO,
-    dimensiones=(Dimension.VALIDEZ,), instancias=(A2,),
+    procedencia=Procedencia.DISTRIBUCION,
+    alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.VALIDEZ,),
+    instancias=(A2,),
 )
 
 F3 = FormaFallo(
@@ -520,8 +534,10 @@ F3 = FormaFallo(
         "Pertenece a esta forma toda regla cuya verificacion se agota en la "
         "representacion del valor y no en su significado."
     ),
-    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.UNIVARIADO,
-    dimensiones=(Dimension.VALIDEZ,), instancias=(A3,),
+    procedencia=Procedencia.DISTRIBUCION,
+    alcance=Alcance.UNIVARIADO,
+    dimensiones=(Dimension.VALIDEZ,),
+    instancias=(A3,),
 )
 
 F4 = FormaFallo(
@@ -532,8 +548,10 @@ F4 = FormaFallo(
         "Pertenece a esta forma toda regla que compare filas entre si buscando "
         "coincidencia total o de una llave, sin evaluar el contenido de cada fila."
     ),
-    procedencia=Procedencia.DISTRIBUCION, alcance=Alcance.INTRATABLA,
-    dimensiones=(Dimension.UNICIDAD,), instancias=(A4,),
+    procedencia=Procedencia.DISTRIBUCION,
+    alcance=Alcance.INTRATABLA,
+    dimensiones=(Dimension.UNICIDAD,),
+    instancias=(A4,),
 )
 
 F5 = FormaFallo(
@@ -548,8 +566,10 @@ F5 = FormaFallo(
         "artefacto que la fuente no contiene y que puede cambiar de vigencia con "
         "independencia de ella. Los valores por separado pueden ser validos."
     ),
-    procedencia=Procedencia.CATALOGO_EXTERNO, alcance=Alcance.REFERENCIAL,
-    dimensiones=(Dimension.VALIDEZ, Dimension.CONSISTENCIA), instancias=(B1,),
+    procedencia=Procedencia.CATALOGO_EXTERNO,
+    alcance=Alcance.REFERENCIAL,
+    dimensiones=(Dimension.VALIDEZ, Dimension.CONSISTENCIA),
+    instancias=(B1,),
 )
 
 F6 = FormaFallo(
@@ -565,8 +585,10 @@ F6 = FormaFallo(
         "magnitudes, conteos ni orden temporal. La incompatibilidad se lee en las "
         "etiquetas, no se calcula."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA,), instancias=(B2, B6),
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA,),
+    instancias=(B2, B6),
 )
 
 F7 = FormaFallo(
@@ -579,16 +601,17 @@ F7 = FormaFallo(
         "de F8 en que aqui la cota es otro conteo del mismo registro y no una "
         "ventana de tiempo."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA,), instancias=(B8,),
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA,),
+    instancias=(B8,),
 )
 
 F8 = FormaFallo(
     id="F8_conteo_excede_la_ventana_temporal",
     nombre="Conteo que excede la ventana temporal disponible",
     definicion=(
-        "El numero de eventos registrado supera el maximo que la duracion "
-        "declarada permite acumular."
+        "El numero de eventos registrado supera el maximo que la duracion declarada permite acumular."
     ),
     criterio=(
         "Pertenece a esta forma toda regla que acote un conteo de eventos por el "
@@ -596,8 +619,10 @@ F8 = FormaFallo(
         "maxima de ocurrencia, y por eso su fundamentacion no se agota en el "
         "codebook: exige una fuente que establezca esa tasa."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD,), instancias=(B5, B7, B9),
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.EXACTITUD,),
+    instancias=(B5, B7, B9),
     nota=(
         "Agrupa consultas prenatales por semanas de gestacion, hijos por anos "
         "fertiles y anos de escolaridad por edad. Tres dominios distintos, una "
@@ -609,16 +634,17 @@ F9 = FormaFallo(
     id="F9_magnitud_incompatible_con_la_duracion",
     nombre="Magnitud incompatible con la duracion acumulada",
     definicion=(
-        "Una magnitud que crece con el tiempo alcanza un valor que la duracion "
-        "declarada no permite."
+        "Una magnitud que crece con el tiempo alcanza un valor que la duracion declarada no permite."
     ),
     criterio=(
         "Pertenece a esta forma toda regla que confronte una magnitud continua "
         "con una duracion mediante una relacion de crecimiento. Se distingue de "
         "F8 en que lo acotado no es un conteo de eventos sino una cantidad."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD, Dimension.CONSISTENCIA), instancias=(B4,),
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.EXACTITUD, Dimension.CONSISTENCIA),
+    instancias=(B4,),
 )
 
 F10 = FormaFallo(
@@ -634,25 +660,26 @@ F10 = FormaFallo(
         "alli hay dos codificaciones del mismo hecho y aqui una sola codificacion "
         "aplicada dos veces."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.EXACTITUD,), instancias=(B10,),
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.EXACTITUD,),
+    instancias=(B10,),
 )
 
 F11 = FormaFallo(
     id="F11_discrepancia_entre_codificaciones",
     nombre="Discrepancia entre dos codificaciones del mismo hecho",
-    definicion=(
-        "Dos campos que codifican el mismo hecho con esquemas distintos se "
-        "contradicen."
-    ),
+    definicion=("Dos campos que codifican el mismo hecho con esquemas distintos se contradicen."),
     criterio=(
         "Pertenece a esta forma toda regla que confronte codificaciones "
         "alternativas de un mismo hecho. La correspondencia admisible no es la "
         "identidad cuando los puntos de corte difieren, y determinarla exige leer "
         "ambas definiciones."
     ),
-    procedencia=Procedencia.DEFINICIONES_CRUZADAS, alcance=Alcance.INTRAFILA,
-    dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD), instancias=(B3,),
+    procedencia=Procedencia.DEFINICIONES_CRUZADAS,
+    alcance=Alcance.INTRAFILA,
+    dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD),
+    instancias=(B3,),
 )
 
 # --------------------------------------------------------------------------
@@ -683,11 +710,26 @@ DOMINIOS_DECLARADOS: dict[str, set] = {
 }
 
 VAR_DDI = {
-    "areanac": "V1782", "sit_parto": "V1783", "otro_sit": "V1784", "ano": "V1788", "mes": "V1789",
-    "aten_par": "V1790", "numconsul": "V1793", "mul_parto": "V1795", "apgar1": "V1796",
-    "apgar2": "V1797", "idhemoclas": "V1798", "codpres": "V1805", "codptore": "V1806",
-    "n_hijosv": "V1809", "fecha_nacm": "V1810", "n_emb": "V1811", "seg_social": "V1812",
-    "idclasadmi": "V1813", "profesion": "V1817", "tipoformulario": "V1818",
+    "areanac": "V1782",
+    "sit_parto": "V1783",
+    "otro_sit": "V1784",
+    "ano": "V1788",
+    "mes": "V1789",
+    "aten_par": "V1790",
+    "numconsul": "V1793",
+    "mul_parto": "V1795",
+    "apgar1": "V1796",
+    "apgar2": "V1797",
+    "idhemoclas": "V1798",
+    "codpres": "V1805",
+    "codptore": "V1806",
+    "n_hijosv": "V1809",
+    "fecha_nacm": "V1810",
+    "n_emb": "V1811",
+    "seg_social": "V1812",
+    "idclasadmi": "V1813",
+    "profesion": "V1817",
+    "tipoformulario": "V1818",
 }
 
 
@@ -713,6 +755,7 @@ def _fuera_de_dominio(campo: str):
     def pred(f, ctx) -> bool | None:
         val = _crudo(f, campo)
         return None if val is None else val not in DOMINIOS_DECLARADOS[campo]
+
     return pred
 
 
@@ -748,9 +791,13 @@ B17 = _dominio(17, "numconsul", 26, (0, 25), _NOTA_DOMINIO.format(n="50.001"))
 B18 = _dominio(18, "mes", 13, (1, 12), _NOTA_DOMINIO.format(n="50.001"))
 B19 = _dominio(19, "ano", 2022, (2023,), _NOTA_DOMINIO.format(n="50.001"))
 B20 = _dominio(20, "tipoformulario", 4, (1, 3), _NOTA_DOMINIO.format(n="50.001"))
-B21 = _dominio(21, "profesion", 9, (1, 5),
-               "El DDI no declara codigo de faltante para esta variable. "
-               + _NOTA_DOMINIO.format(n="49.535"))
+B21 = _dominio(
+    21,
+    "profesion",
+    9,
+    (1, 5),
+    "El DDI no declara codigo de faltante para esta variable. " + _NOTA_DOMINIO.format(n="49.535"),
+)
 B22 = _dominio(22, "idhemoclas", 5, (4, 9), _NOTA_DOMINIO.format(n="50.001"))
 
 
@@ -758,6 +805,7 @@ def _minimo(campo: str):
     def pred(f, ctx) -> bool | None:
         val = _v(f, campo)
         return None if val is None or not isinstance(val, int) else val < 1
+
     return pred
 
 
@@ -821,6 +869,7 @@ def _regimen(regimenes: set, clases: set):
             return None
         regimen, clase = par
         return regimen in regimenes and clase in clases
+
     return pred
 
 
@@ -899,8 +948,10 @@ B29 = Instancia(
 
 B30 = Instancia(
     id="B30_fecha_anterior_con_hijo_unico",
-    fuente=_f("var V1809 n_hijosv; var V1810 fecha_nacm",
-              "hijos nacidos vivos incluido el presente; fecha del anterior hijo nacido vivo"),
+    fuente=_f(
+        "var V1809 n_hijosv; var V1810 fecha_nacm",
+        "hijos nacidos vivos incluido el presente; fecha del anterior hijo nacido vivo",
+    ),
     nombre="Fecha del hijo anterior con un solo hijo nacido vivo",
     definicion="Si el nacimiento presente es el unico hijo nacido vivo, no existe hijo anterior que fechar.",
     campos=("n_hijosv", "fecha_nacm"),
@@ -912,8 +963,10 @@ B30 = Instancia(
 
 B31 = Instancia(
     id="B31_residencia_extranjera_con_departamento",
-    fuente=_f("var V1805 codpres; var V1806 codptore",
-              "pais de residencia en el extranjero; departamento de residencia"),
+    fuente=_f(
+        "var V1805 codpres; var V1806 codptore",
+        "pais de residencia en el extranjero; departamento de residencia",
+    ),
     nombre="Residencia en el extranjero con departamento colombiano",
     definicion="Un pais de residencia distinto de Colombia excluye un departamento colombiano de residencia.",
     campos=("codpres", "codptore"),
@@ -947,18 +1000,21 @@ def _b32(f, ctx) -> bool | None:
 
 B32 = Instancia(
     id="B32_hijo_anterior_posterior_al_actual",
-    fuente=_f("var V1810 fecha_nacm; var V1788 ano; var V1789 mes",
-              "fecha del anterior hijo nacido vivo; ano y mes de la ocurrencia"),
+    fuente=_f(
+        "var V1810 fecha_nacm; var V1788 ano; var V1789 mes",
+        "fecha del anterior hijo nacido vivo; ano y mes de la ocurrencia",
+    ),
     nombre="Hijo anterior nacido despues del nacimiento actual",
     definicion=(
-        "La fecha del hijo anterior no puede ser posterior al mes de ocurrencia "
-        "del nacimiento presente."
+        "La fecha del hijo anterior no puede ser posterior al mes de ocurrencia del nacimiento presente."
     ),
     campos=("fecha_nacm", "ano", "mes"),
     predicado_fila=_b32,
     ejemplo={"fecha_nacm": "10/02/2024", "ano": 2023, "mes": 5},
-    contraejemplos=({"fecha_nacm": "05/03/2021", "ano": 2023, "mes": 5},
-                    {"fecha_nacm": "20/05/2023", "ano": 2023, "mes": 5}),
+    contraejemplos=(
+        {"fecha_nacm": "05/03/2021", "ano": 2023, "mes": 5},
+        {"fecha_nacm": "20/05/2023", "ano": 2023, "mes": 5},
+    ),
     nota="Censo de candidatas: 26.084 evaluables (registros con fecha), 0 violaciones.",
 )
 
@@ -973,7 +1029,8 @@ F12 = FormaFallo(
         "valores observados, esta forma lo toma del instrumento. Ambos coinciden "
         "solo cuando la ventana observada contiene todas las categorias validas."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.UNIVARIADO,
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.UNIVARIADO,
     dimensiones=(Dimension.VALIDEZ,),
     instancias=(B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24),
     nota=(
@@ -995,7 +1052,8 @@ F13 = FormaFallo(
         "distingue de F1 en que la exigencia depende de otro campo, y de F6 en "
         "que no compara dos categorias sino la existencia de un dato."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.CONSISTENCIA, Dimension.COMPLETITUD),
     instancias=(B29, B30, B31),
 )
@@ -1010,7 +1068,8 @@ F14 = FormaFallo(
         "distingue de F10 en que compara hechos distintos y no dos medidas del "
         "mismo instrumento."
     ),
-    procedencia=Procedencia.DEFINICION_VARIABLE, alcance=Alcance.INTRAFILA,
+    procedencia=Procedencia.DEFINICION_VARIABLE,
+    alcance=Alcance.INTRAFILA,
     dimensiones=(Dimension.CONSISTENCIA, Dimension.EXACTITUD),
     instancias=(B32,),
 )
@@ -1024,7 +1083,8 @@ F15 = FormaFallo(
         "un catalogo mantenido por una autoridad externa. Se distingue de F5 en "
         "que valida un codigo y no una combinacion."
     ),
-    procedencia=Procedencia.CATALOGO_EXTERNO, alcance=Alcance.UNIVARIADO,
+    procedencia=Procedencia.CATALOGO_EXTERNO,
+    alcance=Alcance.UNIVARIADO,
     dimensiones=(Dimension.VALIDEZ,),
     instancias=(B25,),
 )
@@ -1059,8 +1119,12 @@ def _sel_c2(f) -> bool:
 
 def _sel_c3(f) -> bool:
     """Parto espontaneo atendido por partera en domicilio, area rural dispersa."""
-    return (_v(f, "tipo_parto") == 1 and _v(f, "aten_par") == 5
-            and _v(f, "sit_parto") == 2 and _v(f, "areanac") == 3)
+    return (
+        _v(f, "tipo_parto") == 1
+        and _v(f, "aten_par") == 5
+        and _v(f, "sit_parto") == 2
+        and _v(f, "areanac") == 3
+    )
 
 
 def _sel_c4(f) -> bool:
@@ -1200,8 +1264,7 @@ CIERRE = {
     ),
     (P.CATALOGO_EXTERNO, A.INTRATABLA): Celda(
         IMP,
-        "Vacia por definicion: la intervencion de un catalogo externo hace que el "
-        "alcance sea referencial.",
+        "Vacia por definicion: la intervencion de un catalogo externo hace que el alcance sea referencial.",
     ),
     (P.CATALOGO_EXTERNO, A.REFERENCIAL): Celda(POB),
     (P.CATALOGO_EXTERNO, A.TEMPORAL): Celda(
@@ -1241,12 +1304,45 @@ VARIABLES_REVISADAS = (
     # Las 39 variables del fichero F35. Las 18 de la sesion 2 y las 21 del
     # inventario de la sesion 3 (docs/fuentes/saturacion_F35.md), cada una con
     # decision registrada.
-    "cod_dpto", "cod_munic", "areanac", "sit_parto", "otro_sit", "sexo", "peso_nac",
-    "talla_nac", "ano", "mes", "aten_par", "t_ges", "t_ges_agru_cie", "numconsul",
-    "tipo_parto", "mul_parto", "apgar1", "apgar2", "idhemoclas", "idfactorrh", "idpertet",
-    "edad_madre", "est_civm", "niv_edum", "ultcurmad", "codpres", "codptore", "codmunre",
-    "area_res", "n_hijosv", "fecha_nacm", "n_emb", "seg_social", "idclasadmi", "edad_padre",
-    "niv_edup", "ultcurpad", "profesion", "tipoformulario",
+    "cod_dpto",
+    "cod_munic",
+    "areanac",
+    "sit_parto",
+    "otro_sit",
+    "sexo",
+    "peso_nac",
+    "talla_nac",
+    "ano",
+    "mes",
+    "aten_par",
+    "t_ges",
+    "t_ges_agru_cie",
+    "numconsul",
+    "tipo_parto",
+    "mul_parto",
+    "apgar1",
+    "apgar2",
+    "idhemoclas",
+    "idfactorrh",
+    "idpertet",
+    "edad_madre",
+    "est_civm",
+    "niv_edum",
+    "ultcurmad",
+    "codpres",
+    "codptore",
+    "codmunre",
+    "area_res",
+    "n_hijosv",
+    "fecha_nacm",
+    "n_emb",
+    "seg_social",
+    "idclasadmi",
+    "edad_padre",
+    "niv_edup",
+    "ultcurpad",
+    "profesion",
+    "tipoformulario",
 )
 
 REGISTRO = Registro(

@@ -55,8 +55,12 @@ Solo afecta a variables con catalogos largos y sin etiquetas utiles
 supera con holgura lo que admite una llamada al modelo.
 """
 
-_CAMPOS_TEXTO = (("labl", "Etiqueta"), ("qstn", "Pregunta"), ("universe", "Universo"),
-                 ("respUnit", "Informante"))
+_CAMPOS_TEXTO = (
+    ("labl", "Etiqueta"),
+    ("qstn", "Pregunta"),
+    ("universe", "Universo"),
+    ("respUnit", "Informante"),
+)
 
 
 def ddi_como_texto(path: str | Path, fichero: str, max_categorias: int = MAX_CATEGORIAS) -> str:

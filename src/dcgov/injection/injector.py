@@ -393,9 +393,17 @@ def inject(
         generator = rng(etiqueta)
         objetivo = _n_objetivo(block, len(frame))
         intentos = int(block.get("intentos", INTENTOS_POR_DEFECTO if inst else 1))
-        stats = dict(strategy=sid, instance=block.get("instance", ""), solicitadas=objetivo,
-                     aplicadas=0, examinadas=0, no_evaluables=0, ya_violaban=0,
-                     no_aplica=0, rechazos_oraculo=0)
+        stats = dict(
+            strategy=sid,
+            instance=block.get("instance", ""),
+            solicitadas=objetivo,
+            aplicadas=0,
+            examinadas=0,
+            no_evaluables=0,
+            ya_violaban=0,
+            no_aplica=0,
+            rechazos_oraculo=0,
+        )
 
         candidatas = np.array([i for i in corrupted.index if str(i) not in touched], dtype=object)
         orden = generator.permutation(len(candidatas)) if len(candidatas) else []
@@ -444,17 +452,31 @@ def inject(
                     # fila original y A4 se mide contra el identificador errado.
                     aceptada = {**aceptada, "row_id": nuevo}
                 nuevas.append({"_row_id": nuevo, **aceptada})
-                ledger.add(Entry(row_id=nuevo, column=ROW_LEVEL, strategy=sid,
-                                 instance=block.get("instance", ""), rationale=f"copia de {row_id}"))
+                ledger.add(
+                    Entry(
+                        row_id=nuevo,
+                        column=ROW_LEVEL,
+                        strategy=sid,
+                        instance=block.get("instance", ""),
+                        rationale=f"copia de {row_id}",
+                    )
+                )
                 touched.add(str(row_id))
             else:
                 for col, valor in aceptada.items():
                     if corrupted[col].dtype != object:
                         corrupted[col] = corrupted[col].astype(object)
-                    ledger.add(Entry(row_id=row_id, column=col, strategy=sid,
-                                     instance=block.get("instance", ""),
-                                     original_value=fila.get(col), injected_value=valor,
-                                     rationale=_rationale(block)))
+                    ledger.add(
+                        Entry(
+                            row_id=row_id,
+                            column=col,
+                            strategy=sid,
+                            instance=block.get("instance", ""),
+                            original_value=fila.get(col),
+                            injected_value=valor,
+                            rationale=_rationale(block),
+                        )
+                    )
                     corrupted.at[row_id, col] = valor
                 touched.add(str(row_id))
             stats["aplicadas"] += 1
@@ -497,6 +519,10 @@ def _como_entry_trampa(t: Entry | dict) -> Entry:
     if isinstance(t, Entry):
         return t
     return Entry(
-        row_id=t["row_id"], column=t.get("column", ROW_LEVEL), strategy="",
-        instance=t.get("instance", t.get("caso", "")), is_trap=True, rationale=t.get("rationale", ""),
+        row_id=t["row_id"],
+        column=t.get("column", ROW_LEVEL),
+        strategy="",
+        instance=t.get("instance", t.get("caso", "")),
+        is_trap=True,
+        rationale=t.get("rationale", ""),
     )

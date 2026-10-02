@@ -230,9 +230,13 @@ class Instancia:
 
     def a_dict(self) -> dict[str, object]:
         return {
-            "id": self.id, "nombre": self.nombre, "definicion": self.definicion,
+            "id": self.id,
+            "nombre": self.nombre,
+            "definicion": self.definicion,
             "campos": list(self.campos),
-            "fuente": None if self.fuente is None else {
+            "fuente": None
+            if self.fuente is None
+            else {
                 "documento": self.fuente.documento,
                 "version": self.fuente.version,
                 "localizador": self.fuente.localizador,
@@ -344,15 +348,13 @@ class Registro:
 
     def alcanzables_por_perfilador(self) -> list[Instancia]:
         """Prediccion del marco: lo maximo que puede ver un inductor de reglas."""
-        return [i for f in self.formas if f.procedencia.alcanzable_por_perfilador
-                for i in f.instancias]
+        return [i for f in self.formas if f.procedencia.alcanzable_por_perfilador for i in f.instancias]
 
     def pendientes_de_fuente(self) -> list[str]:
         return [i.id for i in self.instancias if not i.fundamentado]
 
     def celdas_sin_declarar(self) -> list[tuple[str, str]]:
-        return [(p.codigo, a.codigo) for p, a in product(Procedencia, Alcance)
-                if (p, a) not in self.cierre]
+        return [(p.codigo, a.codigo) for p, a in product(Procedencia, Alcance) if (p, a) not in self.cierre]
 
     def incoherencias_de_cierre(self) -> list[str]:
         ocupadas = {(f.procedencia, f.alcance) for f in self.formas}
@@ -376,8 +378,9 @@ class Registro:
                 if celda is None:
                     fila.append("?")
                 elif celda.estado is EstadoCelda.POBLADA:
-                    fila.append(",".join(sorted(
-                        f.id for f in self.formas if f.procedencia is p and f.alcance is a)))
+                    fila.append(
+                        ",".join(sorted(f.id for f in self.formas if f.procedencia is p and f.alcance is a))
+                    )
                 elif celda.estado is EstadoCelda.IMPOSIBLE:
                     fila.append("--")
                 else:
@@ -395,9 +398,12 @@ class Registro:
                 {"id": c.id, "nombre": c.nombre, "no_dispara": list(c.tipos_que_no_debe_disparar)}
                 for c in self.casos_legitimos
             ],
-            "cierre": {f"{p.codigo}x{a.codigo}": c.estado.value
-                       for (p, a), c in sorted(self.cierre.items(),
-                                               key=lambda kv: (kv[0][0].codigo, kv[0][1].codigo))},
+            "cierre": {
+                f"{p.codigo}x{a.codigo}": c.estado.value
+                for (p, a), c in sorted(
+                    self.cierre.items(), key=lambda kv: (kv[0][0].codigo, kv[0][1].codigo)
+                )
+            },
             "variables_revisadas": list(self.variables_revisadas),
         }
 

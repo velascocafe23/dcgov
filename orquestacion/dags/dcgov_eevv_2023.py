@@ -1,0 +1,111 @@
+"""DAG de Airflow: un DAG por fuente, cuatro tareas (ADR-005).
+
+    detectar carga ─> validar contrato ─> ejecutar en Databricks ─> publicar metricas
+
+La validacion del contrato va **antes** de tocar los datos y detiene el DAG si
+falla: un contrato con una regla sin procedencia no puede gobernar una carga. La
+version del contrato queda fijada al inicio de la ejecucion, de modo que una
+carga nunca se valida con dos versiones distintas.
+
+El DAG no transforma datos: invoca el trabajo de Databricks que lo hace. Asi la
+unidad de ejecucion sigue siendo el Lakehouse y Airflow solo decide cuando y en
+que orden, que es la division de responsabilidades que fija el capitulo 6.
+"""
+
+from __future__ import annotations
+
+import os
+
+import pendulum
+from airflow.decorators import dag, task
+from airflow.exceptions import AirflowFailException
+from airflow.providers.databricks.operators.databricks import DatabricksRunNowOperator
+
+FUENTE = os.environ.get("DCGOV_FUENTE", "eevv_2023")
+VOLUMEN = os.environ.get("DCGOV_VOLUMEN", "/Volumes/az_dbk_sva/dcgov/eevv")
+CONTRATO = f"{VOLUMEN}/contrato_l4.yaml"
+CONEXION = os.environ.get("DCGOV_CONEXION_DATABRICKS", "databricks_default")
+JOB_PIPELINE = os.environ.get("DCGOV_JOB_PIPELINE", "")
+UMBRAL_ALERTA = float(os.environ.get("DCGOV_UMBRAL_CUARENTENA", "0.05"))
+NOMBRE_JOB = "[dcgov] Pipeline Bronze-Silver con validacion por contrato (sesion 7)"
+
+
+@dag(
+    dag_id=f"dcgov_{FUENTE}",
+    description=f"Validacion Bronze-Silver de {FUENTE} contra su contrato de datos",
+    schedule="@daily",
+    start_date=pendulum.datetime(2026, 1, 1, tz="America/Bogota"),
+    catchup=False,
+    max_active_runs=1,
+    tags=["dcgov", "calidad", FUENTE],
+)
+def pipeline_dcgov():
+    @task
+    def detectar_carga() -> str:
+        """Hay una carga nueva en Bronze? Sin ella el DAG no sigue."""
+        from pathlib import Path
+
+        entrada = Path(VOLUMEN) / "corrupto.parquet"
+        if not entrada.exists():
+            raise AirflowFailException(f"no hay carga nueva en {entrada}")
+        return str(entrada)
+
+    @task
+    def validar_contrato() -> dict:
+        """El contrato vigente, validado contra ODCS y el perfil de procedencia.
+
+        Si no es valido, el DAG se detiene aqui y los datos no se tocan. Devuelve
+        la version y la huella, que fijan el contrato para toda la ejecucion.
+        """
+        import hashlib
+
+        from dcgov.contrato import cargar, validar
+
+        contrato = cargar(CONTRATO)
+        defectos = validar(contrato)
+        if defectos:
+            raise AirflowFailException(
+                f"el contrato {CONTRATO} tiene {len(defectos)} defectos: " + "; ".join(defectos[:5])
+            )
+        huella = hashlib.sha256(open(CONTRATO, "rb").read()).hexdigest()
+        return {"id": contrato["id"], "version": contrato["version"], "huella": huella}
+
+    validado = validar_contrato()
+
+    ejecutar = DatabricksRunNowOperator(
+        task_id="validar_y_enrutar",
+        databricks_conn_id=CONEXION,
+        job_id=JOB_PIPELINE or None,
+        job_name=None if JOB_PIPELINE else NOMBRE_JOB,
+        notebook_params={"fuente": FUENTE, "contrato": CONTRATO},
+    )
+
+    @task
+    def publicar_metricas(contrato: dict) -> dict:
+        """Publica el resumen y alerta si la tasa de cuarentena supera el umbral.
+
+        La alerta no detiene nada: senala que la fuente cambio o que el contrato
+        quedo desactualizado, y abre el paso siguiente del ciclo de vida.
+        """
+        from databricks.sdk import WorkspaceClient
+
+        ws = WorkspaceClient()
+        consulta = (
+            "SELECT tasa_cuarentena, filas_cuarentena, filas_entrada "
+            f"FROM dcgov.validaciones WHERE fuente = '{FUENTE}' ORDER BY momento DESC LIMIT 1"
+        )
+        filas = ws.statement_execution.execute_statement(
+            statement=consulta, warehouse_id=os.environ["DCGOV_WAREHOUSE_ID"]
+        ).result.data_array
+        if not filas:
+            raise AirflowFailException("la ejecucion no dejo metricas")
+        tasa = float(filas[0][0])
+        resumen = {"contrato": contrato["version"], "tasa_cuarentena": tasa, "alerta": tasa > UMBRAL_ALERTA}
+        if resumen["alerta"]:
+            print(f"ALERTA · {FUENTE}: {tasa:.2%} de la carga fue a cuarentena (umbral {UMBRAL_ALERTA:.0%})")
+        return resumen
+
+    detectar_carga() >> validado >> ejecutar >> publicar_metricas(validado)
+
+
+dcgov_dag = pipeline_dcgov()

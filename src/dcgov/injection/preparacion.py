@@ -105,9 +105,17 @@ def censo_de_instancias(
             evaluables, violan = len(frame), list(repetidas)
             no_eval = 0
         elif faltan:
-            resumen.append(dict(instance=inst.id, fundamentada=inst.fundamentado, evaluables=0,
-                                conformes=0, violaciones_nativas=0, no_evaluables=len(frame),
-                                nota=f"falta contexto: {','.join(faltan)}"))
+            resumen.append(
+                dict(
+                    instance=inst.id,
+                    fundamentada=inst.fundamentado,
+                    evaluables=0,
+                    conformes=0,
+                    violaciones_nativas=0,
+                    no_evaluables=len(frame),
+                    nota=f"falta contexto: {','.join(faltan)}",
+                )
+            )
             continue
         else:
             campos = list(inst.campos)
@@ -121,9 +129,17 @@ def censo_de_instancias(
                 if estado is True:
                     violan.append(row_id)
         nativas.extend((r, inst.id) for r in violan)
-        resumen.append(dict(instance=inst.id, fundamentada=inst.fundamentado, evaluables=evaluables,
-                            conformes=evaluables - len(violan), violaciones_nativas=len(violan),
-                            no_evaluables=no_eval, nota=""))
+        resumen.append(
+            dict(
+                instance=inst.id,
+                fundamentada=inst.fundamentado,
+                evaluables=evaluables,
+                conformes=evaluables - len(violan),
+                violaciones_nativas=len(violan),
+                no_evaluables=no_eval,
+                nota="",
+            )
+        )
     tabla = pd.DataFrame(resumen)
     evaluables = tabla["evaluables"].where(tabla["evaluables"] > 0)
     tabla["tasa_nativa"] = (tabla["violaciones_nativas"] / evaluables).fillna(0.0)
@@ -161,12 +177,25 @@ def seleccionar_trampas(
         elegidas = [candidatas[i] for i in orden]
         usadas |= set(elegidas)
         entradas.extend(
-            Entry(row_id=r, column=ROW_LEVEL, strategy="", instance=caso.id, is_trap=True,
-                  rationale="no debe disparar: " + ",".join(caso.tipos_que_no_debe_disparar))
+            Entry(
+                row_id=r,
+                column=ROW_LEVEL,
+                strategy="",
+                instance=caso.id,
+                is_trap=True,
+                rationale="no debe disparar: " + ",".join(caso.tipos_que_no_debe_disparar),
+            )
             for r in elegidas
         )
-        conteo.append(dict(caso=caso.id, poblacion=len(candidatas), seleccionadas=len(elegidas),
-                           cupo=cupo, suficiente=len(elegidas) >= cupo))
+        conteo.append(
+            dict(
+                caso=caso.id,
+                poblacion=len(candidatas),
+                seleccionadas=len(elegidas),
+                cupo=cupo,
+                suficiente=len(elegidas) >= cupo,
+            )
+        )
     return entradas, pd.DataFrame(conteo)
 
 

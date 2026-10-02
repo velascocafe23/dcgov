@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo diagramas validar-contratos prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -38,6 +38,9 @@ fmt: install ## Formatear
 
 demo: install ## Demo del arnes en 20 segundos, sin descargar datos
 	$(BIN)/python experiments/demo/run_demo.py
+
+demo-autoria: install ## La superficie de autoria en 20 segundos: el caso B8 en miniatura
+	$(BIN)/python experiments/demo/run_autoria.py
 
 diagramas: ## Regenerar las figuras de arquitectura (SVG y PNG) en docs/arquitectura
 	$(BIN)/pip install -q cairosvg
@@ -81,6 +84,12 @@ subir-eevv: ## Subir corpus limpio y corrompido, ledger y nativas
 
 desplegar: ## Desplegar el bundle (job de lineas base)
 	databricks bundle deploy -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+
+autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce el contrato L4
+	databricks bundle run autoria -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+
+pipeline: desplegar ## Ejecutar el pipeline Bronze-Silver con validacion por contrato
+	databricks bundle run pipeline -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
 lineas-base: desplegar ## Ejecutar L1-L5 en Databricks
 	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"

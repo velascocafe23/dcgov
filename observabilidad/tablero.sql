@@ -1,0 +1,126 @@
+-- Tablero de observabilidad de dcgov
+--
+-- Las consultas que alimentan el tablero de Databricks SQL (ADR-005). Dos
+-- tablas las sostienen, y las escribe cada ejecucion del pipeline:
+--
+--   <catalogo>.<esquema>.validaciones     una fila por ejecucion
+--   <catalogo>.<esquema>.incumplimientos  una fila por regla incumplida
+--
+-- La version del contrato es la dimension central de todas ellas. Sin esa
+-- columna, un cambio en los datos y un cambio en las reglas producen la misma
+-- curva y no hay forma de distinguirlos: es la pregunta que el responsable de
+-- gobierno necesita responder antes que ninguna otra.
+--
+-- Sustituya ${catalogo} y ${esquema} al crear el tablero, o use los parametros
+-- del mismo nombre en Databricks SQL.
+
+-- ---------------------------------------------------------------- 1. Estado actual
+-- Una tarjeta por fuente con su ultima ejecucion. Es lo primero que se mira.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_estado_actual AS
+SELECT
+    fuente,
+    contrato_version,
+    filas_entrada,
+    filas_conformes,
+    filas_cuarentena,
+    filas_con_advertencia,
+    tasa_cuarentena,
+    momento AS ultima_ejecucion
+FROM (
+    SELECT *, row_number() OVER (PARTITION BY fuente ORDER BY momento DESC) AS reciente
+    FROM ${catalogo}.${esquema}.validaciones
+)
+WHERE reciente = 1;
+
+-- ------------------------------------------------- 2. Tasa de cuarentena en el tiempo
+-- La serie por fuente, con la version del contrato que la produjo. Un escalon
+-- que coincide con un cambio de version señala al contrato; uno que ocurre
+-- dentro de la misma version señala a los datos.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_tasa_en_el_tiempo AS
+SELECT
+    date_trunc('DAY', momento) AS dia,
+    fuente,
+    contrato_version,
+    avg(tasa_cuarentena) AS tasa_media,
+    sum(filas_entrada) AS filas,
+    sum(filas_cuarentena) AS desviadas
+FROM ${catalogo}.${esquema}.validaciones
+GROUP BY 1, 2, 3
+ORDER BY 1 DESC;
+
+-- -------------------------------------------------------- 3. Reglas que mas incumplen
+-- Con sus localizadores, para pasar de la regla al documento que la sustenta
+-- sin salir del tablero.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_reglas_mas_incumplidas AS
+SELECT
+    fuente,
+    contrato_version,
+    dcgov_regla AS regla,
+    dcgov_localizadores AS localizadores,
+    sum(incumplimientos) AS incumplimientos,
+    sum(filas) AS filas_afectadas,
+    count(DISTINCT ejecucion) AS ejecuciones
+FROM ${catalogo}.${esquema}.incumplimientos
+GROUP BY 1, 2, 3, 4
+ORDER BY incumplimientos DESC;
+
+-- ------------------------------------------------ 4. Efecto de cambiar el contrato
+-- Compara cada version con la anterior sobre la misma fuente. Responde la
+-- pregunta del ciclo de vida: la version nueva, ¿detecto mas o solo molesto mas?
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_efecto_de_version AS
+WITH por_version AS (
+    SELECT
+        fuente,
+        contrato_version,
+        min(momento) AS desde,
+        count(*) AS ejecuciones,
+        sum(filas_entrada) AS filas,
+        avg(tasa_cuarentena) AS tasa_media
+    FROM ${catalogo}.${esquema}.validaciones
+    GROUP BY 1, 2
+)
+SELECT
+    fuente,
+    contrato_version,
+    desde,
+    ejecuciones,
+    filas,
+    tasa_media,
+    lag(tasa_media) OVER (PARTITION BY fuente ORDER BY desde) AS tasa_version_anterior,
+    tasa_media - lag(tasa_media) OVER (PARTITION BY fuente ORDER BY desde) AS variacion
+FROM por_version
+ORDER BY fuente, desde DESC;
+
+-- ------------------------------------------- 5. Cola de remediacion por fuente
+-- Lo que espera decision humana. La cuarentena no se vacia sola: su remediacion
+-- es una decision, y esta es su cola de trabajo.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_cola_de_remediacion AS
+SELECT
+    dcgov_regla AS regla,
+    dcgov_localizadores AS localizadores,
+    dcgov_version_contrato AS contrato_version,
+    count(DISTINCT row_id) AS filas_en_cuarentena,
+    min(dcgov_ejecucion) AS desde_ejecucion,
+    max(dcgov_mensaje) AS ejemplo_del_mensaje
+FROM ${catalogo}.${esquema}.eevv_2023_cuarentena
+GROUP BY 1, 2, 3
+ORDER BY filas_en_cuarentena DESC;
+
+-- -------------------------------------------- 6. Columnas gobernadas del catalogo
+-- Que columnas cubre el contrato y cuales no. Una columna sin regla no es un
+-- error, pero conviene que la ausencia sea visible y deliberada.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_cobertura_de_columnas AS
+SELECT
+    c.table_name AS tabla,
+    c.column_name AS columna,
+    t.tag_value AS reglas,
+    CASE WHEN t.tag_value IS NULL THEN 'sin regla' ELSE 'gobernada' END AS estado
+FROM ${catalogo}.information_schema.columns c
+LEFT JOIN ${catalogo}.information_schema.column_tags t
+    ON t.schema_name = c.table_schema
+   AND t.table_name = c.table_name
+   AND t.column_name = c.column_name
+   AND t.tag_name = 'dcgov.reglas'
+WHERE c.table_schema = '${esquema}'
+  AND c.table_name LIKE '%_silver'
+ORDER BY estado, tabla, columna;

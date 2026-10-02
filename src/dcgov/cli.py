@@ -71,7 +71,8 @@ def _como_texto(frame: pd.DataFrame) -> pd.DataFrame:
     for col in salida.columns:
         salida[col] = pd.Series(
             [None if v is None or (isinstance(v, float) and pd.isna(v)) else str(v) for v in salida[col]],
-            index=salida.index, dtype=object,
+            index=salida.index,
+            dtype=object,
         )
     return salida
 
@@ -138,6 +139,43 @@ def _cmd_validar_contrato(args: argparse.Namespace) -> int:
     return 0 if not errores else 1
 
 
+def _cmd_censar(args: argparse.Namespace) -> int:
+    """Censa propuestas de regla contra el corpus limpio, sin llamar a ningun modelo.
+
+    Es la compuerta del proceso de autoria, aislada para poder ejercerla sobre
+    reglas escritas a mano: la pregunta que responde es si los datos sostienen la
+    regla, y esa pregunta no depende de quien la haya escrito.
+    """
+    import pandas as pd
+
+    from .autoria import aplicador_duckdb, censar_todas, contexto_desde_ddi, parsear
+    from .autoria.censo import resumen
+    from .fuentes import variables_ddi
+
+    limpio = pd.read_parquet(args.corpus)
+    contexto = contexto_desde_ddi(args.ddi, args.fichero, limpio.columns)
+    localizadores = {v.id for v in variables_ddi(args.ddi, args.fichero)}
+    propuestas = parsear(
+        Path(args.propuestas).read_text(encoding="utf-8"),
+        contexto.columnas,
+        localizadores,
+        contexto.texto_ddi,
+    )
+    censar_todas(propuestas, aplicador_duckdb(limpio), muestra=Path(args.corpus).name, umbral=args.umbral)
+
+    tabla = pd.DataFrame(resumen(propuestas))
+    print(tabla.to_string(index=False, max_colwidth=46))
+    if args.salida:
+        tabla.to_csv(args.salida, index=False)
+        print(f"\n-> {args.salida}")
+    # Codigo de salida: la compuerta es el censo, no solo el filtro de forma. Un
+    # paso de CI que use `dcgov censar` falla si alguna regla queda refutada.
+    pendientes = [p for p in propuestas if not p.viable or (p.censo or {}).get("veredicto") != "aceptada"]
+    if pendientes:
+        print(f"\n{len(pendientes)} de {len(propuestas)} propuestas no pasan la compuerta del censo")
+    return 0 if not pendientes else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="dcgov", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -163,6 +201,15 @@ def main(argv: list[str] | None = None) -> int:
     p_val.add_argument("contrato")
     p_val.add_argument("--ddi", default=None, help="documento fuente para verificar localizadores y huella")
     p_val.set_defaults(func=_cmd_validar_contrato)
+
+    p_censo = sub.add_parser("censar", help="contrastar propuestas de regla con el corpus limpio")
+    p_censo.add_argument("propuestas", help="YAML de propuestas en el formato de la superficie de autoria")
+    p_censo.add_argument("--corpus", required=True, help="parquet del corpus limpio")
+    p_censo.add_argument("--ddi", required=True)
+    p_censo.add_argument("--fichero", default="F35")
+    p_censo.add_argument("--umbral", type=float, default=0.01)
+    p_censo.add_argument("--salida", default=None)
+    p_censo.set_defaults(func=_cmd_censar)
 
     args = parser.parse_args(argv)
     return args.func(args)

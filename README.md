@@ -31,9 +31,12 @@ make install             # entorno reproducible
 make test                # suite de pruebas
 make demo                # el arnés de medición en 20 segundos, sin descargar datos
 make validar-contratos   # valida los contratos contra ODCS v3.1.0 y el perfil de procedencia
+make demo-autoria        # la superficie de autoría en 20 segundos: el caso que dio forma al framework
 ```
 
 `make demo` genera un corpus sintético, le inyecta un fallo estructural y uno semántico, y evalúa dos líneas base contra la misma verdad-terreno. El perfilador ve uno de los dos tipos; el contrato ve los dos. Es la tesis entera en miniatura.
+
+`make demo-autoria` muestra el proceso que produce el contrato. Un proponente escribe dos reglas sobre partos, las dos citando el documento del instrumento. El censo las separa: una la sostienen los datos, la otra la refutan 116 registros que no tienen nada de malo —son partos múltiples—. Reformulada con la tercera definición del documento, pasa. **Las dos citaban el documento; solo los datos las distinguieron.**
 
 ## Avance por objetivo
 
@@ -41,10 +44,10 @@ make validar-contratos   # valida los contratos contra ODCS v3.1.0 y el perfil d
 |---|---|---|
 | OE1 · Caracterizar el estado del arte | **completo** | Estado del arte con seis líneas de trabajo y la brecha (4.2), taxonomía (4.1.9), síntesis de fases 1–2 (7.1.1) |
 | OE2 · Diseñar la arquitectura y el lenguaje de contratos | **completo** | Lenguaje ODCS con perfil de procedencia (ADR-004), arquitectura C4 y componentes (ADR-005), capítulo 6 |
-| OE3 · Implementar el framework en Databricks | en curso | Lenguaje y validación de contratos, arnés, censo y runners de líneas base · faltan superficie de autoría, cuarentena, observabilidad, Unity Catalog y DAG de Airflow |
-| OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas · faltan L4, L5, USAFacts y preregistro |
+| OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
+| OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas, preregistro escrito, L4 y L5 listas para correr · falta ejecutarlas y el segundo caso |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V0_6.docx`](docs/tesis/).
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V0_7.docx`](docs/tesis/).
 
 ## El lenguaje de contratos
 
@@ -59,6 +62,32 @@ El validador rechaza toda regla aceptada con un censo que la devuelve a revisió
 
 Verificado con el JSON Schema oficial de ODCS, con `datacontract lint` y con el generador nativo de DQX 0.16. Especificación en [`docs/contratos/perfil-procedencia.md`](docs/contratos/perfil-procedencia.md); ejemplo en [`contratos/eevv_2023/`](contratos/eevv_2023/).
 
+## La superficie de autoría
+
+El componente que produce el contrato, y la contribución central del trabajo ([ADR-006](docs/adr/ADR-006-superficie-de-autoria.md)):
+
+```
+contexto base ──> el proponente escribe ──> censo contra datos ──> revisión ──> contrato
+```
+
+- **El contexto base** es la documentación de la fuente y el esquema de la tabla. Nada más: ni la taxonomía, ni el ledger, ni el corpus corrompido. Lo que recibe el modelo queda guardado con su huella SHA-256.
+- **El filtro de forma descarta, no enmienda.** Sin cita del documento, con localizadores inventados o con una expresión que no es una condición sobre la fila, la propuesta se cae con su motivo.
+- **El censo es la compuerta.** Ejecuta cada propuesta sobre el corpus limpio con la misma semántica de tres valores que DQX usa en Spark, y devuelve a revisión la que los datos refutan.
+- **La revisión decide**, y la decisión se escribe en el contrato junto a la regla. Lo rechazado queda en el acta de la corrida.
+
+La línea base **L4** es el contrato que produce este recorrido. **L5** es el mismo modelo con el mismo documento sin recorrerlo: las dos comparten el enunciado del problema palabra por palabra, y una prueba lo verifica.
+
+## Operación
+
+El paso de Bronze a Silver ([ADR-005](docs/adr/ADR-005-arquitectura-de-operacion.md)), probado de extremo a extremo con Spark y DQX reales:
+
+- enrutamiento por criticidad: una regla `error` desvía la fila, una `warn` la deja pasar y queda en las métricas;
+- **cuarentena por fuente**, donde cada fila lleva la regla que incumplió, sus localizadores documentales y la versión del contrato;
+- métricas por ejecución y detalle por regla, con la versión del contrato como dimensión;
+- propiedades y etiquetas en Unity Catalog, y linaje a nivel de columna por leer y escribir **por nombre de tabla, nunca por ruta**;
+- un DAG de Airflow por fuente ([`orquestacion/`](orquestacion/)) que detiene la carga si el contrato no es válido;
+- un tablero de seis vistas ([`observabilidad/`](observabilidad/)) que responde, entre otras, la pregunta del ciclo de vida: la versión nueva del contrato, ¿detectó más o solo molestó más?
+
 ## Estructura
 
 ```
@@ -68,6 +97,8 @@ src/dcgov/
   taxonomies/       Registros por dominio. El primero es EEVV Nacimientos 2023.
   fuentes.py        Lectura del DDI y su presentación canónica para modelos de lenguaje.
   contrato/         Lenguaje de contratos: perfil de procedencia, validación, enriquecimiento.
+  autoria/          Superficie de autoría: contexto, propuestas, censo, revisión (ADR-006).
+  operacion/        Cuarentena, métricas y enrutamiento Bronze→Silver (ADR-005).
   injection/        Motor de inyección (11 estrategias, oráculo), censo y ledger.
   evaluation/       Métricas comunes a todas las líneas base.
   lineas_base/      Líneas base L1–L5: extracción probada y ejecución en Databricks.
@@ -75,13 +106,18 @@ contratos/          Contratos ODCS por fuente.
 experiments/
   demo/             Demo autocontenida.
   eevv_2023/        Preparación, reglas candidatas, plan de inyección y contrato de ejemplo.
+orquestacion/       DAG de Airflow por fuente.
+observabilidad/     Vistas SQL del tablero de Databricks.
 notebooks/
-  lineas_base.py    Ejecución de L1–L5 en Databricks (job del bundle).
+  autoria.py        Produce el contrato de L4 con la superficie de autoría.
+  pipeline_bronze_silver.py   Validación, enrutamiento y métricas en Databricks.
+  lineas_base.py    Ejecución de L1–L5 contra la verdad-terreno.
 docs/
-  adr/              Registros de decisión arquitectónica (ADR-000 a ADR-005).
+  adr/              Registros de decisión arquitectónica (ADR-000 a ADR-006).
   arquitectura/     Diagramas C4 y ciclo de vida del contrato (.dot, .png, .svg).
   contratos/        Especificación del lenguaje de contratos.
   fuentes/          Documentación instrumental de las fuentes (DDI) e inventario de saturación.
+  preregistro.md    Qué se compara y qué resultado refutaría la hipótesis, fijado antes de medir.
   resultados/       Resultados versionados de cada corrida citada en el informe.
   tesis/            Informe, presentaciones y discurso de avance.
   reproducibilidad.md
@@ -94,6 +130,8 @@ docs/
 make prepare-eevv       # verifica el .sav, censa instancias y selecciona trampas
 make inject-eevv        # aplica el plan de inyección y firma el ledger
 make subir-eevv         # sube corpus, ledger y nativas al volumen de Unity Catalog
+make autoria            # produce el contrato de L4 con la superficie de autoría
+make pipeline           # valida una carga y la enruta a Silver o a cuarentena
 make lineas-base        # despliega el bundle y ejecuta las líneas base en serverless
 ```
 
@@ -123,17 +161,18 @@ Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 287 pruebas, Python 3.9–3.12 |
+| Entorno reproducible y CI | listo · 321 pruebas, Python 3.9–3.12 |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
-| Líneas base | L1–L3 medidas · L5 implementada, sin correr · L4 pendiente |
+| Líneas base | L1–L3 medidas · L4 y L5 implementadas, pendientes de correr |
 | Lenguaje de contratos | listo · ODCS v3.1.0 con perfil de procedencia 1.0 (ADR-004) |
 | Compilación contrato → verificaciones | delegada al generador nativo de DQX (ADR-003), con enriquecimiento de procedencia |
 | Arquitectura | diseñada · C4, cuarentena por fuente, Unity Catalog con linaje, Airflow (ADR-005) |
-| Superficie de autoría | pendiente |
-| Cuarentena y observabilidad | pendiente |
-| Integración con Unity Catalog y DAG de Airflow | pendiente |
+| Superficie de autoría | listo · contexto, filtro de forma, censo y revisión (ADR-006) |
+| Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
+| Tablero de observabilidad | listo · seis vistas sobre las tablas de métricas (`observabilidad/`) |
+| Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Segundo caso de estudio (USAFacts) | pendiente |
 
 ## Reproducibilidad
