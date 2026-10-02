@@ -32,11 +32,19 @@ make test                # suite de pruebas
 make demo                # el arnés de medición en 20 segundos, sin descargar datos
 make validar-contratos   # valida los contratos contra ODCS v3.1.0 y el perfil de procedencia
 make demo-autoria        # la superficie de autoría en 20 segundos: el caso que dio forma al framework
+make demo-pipeline       # el paso Bronze–Silver de verdad, con Spark y DQX en local
+make compuerta           # la compuerta de forma frente al banco adversario, con veredicto
+make paleta              # verifica la paleta de las figuras bajo las tres dicromacias
+make catalogo            # regenera las 37 figuras del informe desde los datos de las corridas
 ```
 
 `make demo` genera un corpus sintético, le inyecta un fallo estructural y uno semántico, y evalúa dos líneas base contra la misma verdad-terreno. El perfilador ve uno de los dos tipos; el contrato ve los dos. Es la tesis entera en miniatura.
 
 `make demo-autoria` muestra el proceso que produce el contrato. Un proponente escribe dos reglas sobre partos, las dos citando el documento del instrumento. El censo las separa: una la sostienen los datos, la otra la refutan 116 registros que no tienen nada de malo —son partos múltiples—. Reformulada con la tercera definición del documento, pasa. **Las dos citaban el documento; solo los datos las distinguieron.**
+
+`make demo-pipeline` levanta Spark en local y aplica el contrato con DQX sobre 50.000 filas. El corpus se construye limpio y se corrompe con un ledger que anota qué fila incumple qué regla; al final la cuarentena se compara contra ese ledger. La corrida no termina si la comparación no es exacta.
+
+`make compuerta` enfrenta la compuerta de forma a 18 propuestas, 16 de ellas inadmisibles, cada una con el motivo de rechazo que debe producir. Dos de esas formas de fallo —una cita bien formada pero inventada, y una regla de tres columnas sustentada por una sola— atravesaban la compuerta hasta la sesión 7.
 
 ## Avance por objetivo
 
@@ -155,13 +163,15 @@ Primera corrida limpia sobre EEVV Nacimientos 2023: 50.001 registros, 31 instanc
 | L2 | 3/31 | 9,7 % | 100 % | 0 | 0 |
 | L3 | 0/31 | 0 | — | 0 | 0 |
 
-Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
+Ninguna de las tres cubre una relación entre campos: **0 de las 12 instancias que relacionan dos o más campos**. L4 y L5 están pendientes, y son las que ponen a prueba la contribución propia.
+
+Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/resultados/catalogo/`](docs/resultados/catalogo/), con su índice. Ninguna lleva cifras escritas a mano: todas se construyen desde lo que dejaron las corridas, de modo que repetir el experimento repite las figuras.
 
 ## Estado de los componentes
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 321 pruebas, Python 3.9–3.12 |
+| Entorno reproducible y CI | listo · 395 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
@@ -171,9 +181,17 @@ Ninguna de las tres cubre una relación entre campos. L4 y L5 están pendientes.
 | Arquitectura | diseñada · C4, cuarentena por fuente, Unity Catalog con linaje, Airflow (ADR-005) |
 | Superficie de autoría | listo · contexto, filtro de forma, censo y revisión (ADR-006) |
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
-| Tablero de observabilidad | listo · seis vistas sobre las tablas de métricas (`observabilidad/`) |
+| Tablero de observabilidad | listo · siete vistas sobre las tablas de métricas (`observabilidad/`) |
+| Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas (`docs/resultados/catalogo/`) |
+| Comité de revisión | dos rondas cerradas · 19 hallazgos corregidos con prueba (`revision/`) |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Segundo caso de estudio (USAFacts) | pendiente |
+
+## El comité de revisión
+
+Antes de que el trabajo llegue al jurado lo leen dos revisores, cada uno desde el sitio por el que más fácil se rompe: uno juzga que lo que se afirma sobre la plataforma sea cierto, el otro que el diseño experimental sostenga la conclusión. Los briefs están en [`revision/comite/`](revision/comite/) y las actas de cada ronda en [`revision/actas/`](revision/actas/), con la disposición de cada hallazgo: qué se aceptó, qué se discutió y con qué prueba quedó cerrado.
+
+La segunda ronda verificó las correcciones de la primera y encontró **seis defectos que esas correcciones habían introducido**, tres de ellos bloqueantes. Es la parte del proceso que más valor tiene y la que conviene no saltarse.
 
 ## Reproducibilidad
 
