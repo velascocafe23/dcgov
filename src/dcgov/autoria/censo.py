@@ -18,6 +18,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from ..contrato.perfil import veredicto_de_censo
+
 UMBRAL = 0.01
 """Proporcion de violaciones nativas por encima de la cual una propuesta vuelve
 a revision. Con 1 %, la version original de B8 (1,24 %) dispara y la
@@ -127,14 +129,17 @@ def censar(
     cobertura = round(evaluables / filas, 6) if filas else 0.0
     if not evaluables:
         propuesta.descarte = "ningun registro de la muestra es evaluable para esta regla"
-        veredicto, motivo = "revisar", "sin registros evaluables"
-    elif cobertura < cobertura_minima:
-        veredicto = "revisar"
-        motivo = f"decide sobre el {cobertura:.1%} del corpus; el resto pasaria sin ser mirado"
-    elif tasa > umbral:
-        veredicto, motivo = "revisar", f"viola el {tasa:.2%} de los registros oficiales"
-    else:
-        veredicto, motivo = "aceptada", ""
+    # El veredicto lo decide una sola funcion, compartida con el validador del
+    # contrato: tenerlo dos veces los hacia contradecirse (N-02, ronda 2).
+    veredicto, motivo = veredicto_de_censo(
+        {
+            "evaluables": evaluables,
+            "violacionesNativas": violaciones,
+            "coberturaEvaluable": cobertura,
+            "coberturaMinima": cobertura_minima,
+            "umbral": umbral,
+        }
+    )
     propuesta.censo = {
         "muestra": muestra,
         "filas": filas,

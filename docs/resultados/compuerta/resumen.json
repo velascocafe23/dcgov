@@ -1,10 +1,10 @@
 {
-  "casos": 17,
+  "casos": 18,
   "admisibles": 2,
-  "adversarias": 15,
+  "adversarias": 16,
   "admisibles_aceptadas": 2,
-  "adversarias_rechazadas": 15,
-  "motivo_exacto": 15,
+  "adversarias_rechazadas": 16,
+  "motivo_exacto": 16,
   "familias": [
     "Alcance inválido",
     "Alcance oculto",

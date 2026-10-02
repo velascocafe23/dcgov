@@ -19,7 +19,9 @@ from dcgov.operacion import (
     comprobar_esquema,
     detalle_por_regla,
     escribir_tabla,
+    fusionar,
     metricas,
+    no_evaluables_por_regla,
     separar,
 )
 
@@ -222,3 +224,55 @@ def test_el_cambio_de_esquema_se_detecta_en_vez_de_absorberse(spark, contrato):
     avisos = comprobar_esquema(df, contrato, tabla="eevv_2023")
     assert any("no declara" in a and "columna_nueva" in a for a in avisos)
     assert any("no trae" in a for a in avisos)
+
+
+# -- lo que la ronda 2 del comite encontro en las correcciones de la ronda 1 --------
+
+
+def test_dos_corridas_de_la_misma_carga_comparten_identificador():
+    """Hallazgo N-01: el MERGE no emparejaba porque el identificador cambiaba.
+
+    El identificador salia del reloj, de modo que un reintento producia otro y la
+    condicion del MERGE no casaba nunca: la escritura que se habia anadido para
+    no duplicar se comportaba exactamente como un append.
+    """
+    comun = dict(fuente="f", contrato_id="x", contrato_version="1.0.0", contrato_huella="a" * 64)
+    a = Ejecucion(**comun, carga="corrupto.parquet@v7")
+    b = Ejecucion(**comun, carga="corrupto.parquet@v7")
+    assert a.id == b.id and a.reproducible
+    assert Ejecucion(**comun, carga="corrupto.parquet@v8").id != a.id
+
+
+def test_una_ejecucion_sin_carga_declarada_no_puede_fusionar(spark):
+    """Si el identificador sale del reloj, fusionar mentiria: se niega."""
+    e = Ejecucion(fuente="f", contrato_id="x", contrato_version="1.0.0", contrato_huella="a" * 64)
+    assert not e.reproducible
+    with pytest.raises(ValueError, match="que carga"):
+        fusionar(spark.createDataFrame([("1",)], "row_id string"), "t", e)
+
+
+def test_la_llave_de_fusion_no_lleva_el_identificador_de_la_ejecucion(resultado, ejecucion):
+    """Lo que identifica una fila es la fila, no la corrida que la produjo."""
+    import inspect
+
+    from dcgov.operacion import pipeline
+
+    fuente = inspect.getsource(pipeline.fusionar)
+    assert '"dcgov_ejecucion"' not in fuente
+
+
+def test_se_cuentan_las_filas_sobre_las_que_una_regla_no_decide(spark):
+    """Hallazgo N-01/T-07: una fila no evaluable pasa a Silver sin que nada la cuente."""
+    df = spark.createDataFrame(
+        [("1", "1"), ("2", "1"), ("3", "2"), ("4", "2"), ("5", "2")], "row_id string, sexo string"
+    )
+    reglas = [
+        {
+            "name": "regla_parcial",
+            "check": {
+                "function": "sql_expression",
+                "arguments": {"expression": "CASE WHEN sexo = '1' THEN NULL ELSE true END"},
+            },
+        }
+    ]
+    assert no_evaluables_por_regla(df, reglas) == {"regla_parcial": 2}

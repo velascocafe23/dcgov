@@ -37,9 +37,11 @@ midiera contra registros reales y no contra un ejemplo inventado.
 
 ## RESUMEN
 
-Las plataformas de datos modernas verifican la calidad de sus tablas columna por
-columna: que un valor no esté vacío, que pertenezca a un dominio, que tenga el tipo
-declarado. Ese modo de verificar deja fuera una clase entera de fallos —los que solo
+Las herramientas que **derivan automáticamente** sus reglas de calidad a partir de
+los datos las formulan columna por columna: que un valor no esté vacío, que
+pertenezca a un dominio, que tenga el tipo declarado. Expresar una regla que
+relacione varias columnas es posible en todas ellas; lo que ninguna sabe hacer es
+proponerla. Ese modo de derivar reglas deja fuera una clase entera de fallos —los que solo
 existen en la relación entre varias variables— y los deja fuera por construcción, no
 por descuido: una herramienta que induce sus reglas de la distribución observada no
 puede detectar que un parto por cesárea fue atendido por una partera en un
@@ -74,13 +76,15 @@ función de medida. Las tres primeras ya están medidas: el perfilador de la
 biblioteca cubre once de treinta y una instancias, la generación asistida por un
 modelo a partir de estadísticas cubre tres y el contrato de solo esquema ninguna.
 **Ninguna de las tres alcanza una sola de las doce instancias que relacionan dos o
-más campos**, que es la predicción que la taxonomía registró antes de medir. Las dos
+más campos**, que es la predicción que la taxonomía deriva de su faceta de procedencia y que el
+preregistro recoge como ya confirmada. Las dos
 líneas que ponen a prueba la contribución propia —el contrato producido por el
 proceso y su ablación sin el proceso— están especificadas y preregistradas, y su
 medición queda pendiente.
 
 El resultado disponible no demuestra todavía que el proceso aporte: demuestra que el
-hueco existe, que es sistemático y que coincide con lo que la taxonomía predijo. El
+hueco existe, que es consistente en las seis relaciones distintas evaluadas y que
+coincide con lo que la taxonomía predijo. El
 trabajo entrega además un instrumento de medida reproducible —corpus con huella,
 inyección determinista y oráculo versionado— que permite que la pregunta se responda
 con evidencia y no con argumento.
@@ -93,9 +97,11 @@ Estadísticas Vitales.
 
 ## ABSTRACT
 
-Modern data platforms check table quality one column at a time: that a value is not
-null, that it belongs to a domain, that it has the declared type. This leaves out an
-entire class of failures — those that exist only in the relationship between several
+Tools that **automatically derive** their quality rules from the data state them one
+column at a time: that a value is not null, that it belongs to a domain, that it has
+the declared type. Expressing a rule that relates several columns is possible in all
+of them; what none of them can do is propose one. This way of deriving rules leaves
+out an entire class of failures — those that exist only in the relationship between several
 variables — and it leaves them out by construction rather than by oversight. A tool
 that induces its rules from the observed distribution cannot detect that a caesarean
 birth was attended by a midwife at home, because each of the three values is, on its
@@ -128,14 +134,15 @@ measurement function. The first three have been measured: the library's profiler
 covers eleven of thirty-one instances, model-assisted generation from profile
 statistics covers three, and the schema-only contract covers none. **None of the
 three reaches a single one of the twelve instances that relate two or more fields**,
-which is the prediction the taxonomy registered before measuring. The two baselines
+which is the prediction the taxonomy derives from its provenance facet and that the
+preregistration records as already confirmed. The two baselines
 that test the work's own contribution — the contract produced by the process, and its
 ablation without the process — are specified and preregistered, and their measurement
 remains pending.
 
 The available result does not yet demonstrate that the process contributes: it
-demonstrates that the gap exists, that it is systematic, and that it matches what the
-taxonomy predicted. The work further delivers a reproducible measurement instrument —
+demonstrates that the gap exists, that it is consistent across the six distinct
+relationships evaluated, and that it matches what the taxonomy predicted. The work further delivers a reproducible measurement instrument —
 a fingerprinted corpus, deterministic fault injection and a versioned oracle — that
 allows the question to be answered with evidence rather than argument.
 
@@ -175,8 +182,9 @@ el estándar abierto ODCS da un lenguaje para declarar lo que una tabla promete;
 catálogos registran el linaje de columna a columna. Lo que falta no es dónde escribir
 la regla ni cómo ejecutarla: falta de dónde sacarla. Un perfilador aprende de la
 distribución que observa, de modo que solo puede proponer reglas que esa distribución
-ya contiene; y una regla que relaciona tres variables no está en la distribución de
-ninguna de las tres. Una exploración propia sobre los microdatos de Estadísticas
+ya contiene; y una regla que relaciona tres variables no está en la distribución
+marginal de ninguna de las tres, y los perfiladores evaluados solo examinan
+marginales. Una exploración propia sobre los microdatos de Estadísticas
 Vitales de Colombia lo mostró sin ambigüedad: el perfilador produjo noventa y una
 reglas, todas sobre una sola columna, y ninguna detectó las inconsistencias entre
 campos que el instrumento del productor excluye explícitamente.

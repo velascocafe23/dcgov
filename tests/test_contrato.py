@@ -163,7 +163,23 @@ def test_una_regla_con_cast_desnudo_no_pasa_la_validacion(contrato):
         "CAST(n_hijosv AS INT) <= CAST(n_emb AS INT)"
     )
     defectos = validar(roto)
-    assert any("CAST sin TRY_" in d for d in defectos)
+    assert any("sin TRY_CAST" in d for d in defectos)
+
+
+@pytest.mark.parametrize(
+    "expresion",
+    [
+        "CAST(n_hijosv AS INT) <= CAST(n_emb AS INT)",
+        "n_hijosv::INT <= n_emb::INT",
+        "int(n_hijosv) <= int(n_emb)",
+        "double(n_hijosv) <= double(n_emb)",
+    ],
+)
+def test_la_guarda_no_se_evita_cambiando_la_sintaxis_de_conversion(contrato, expresion):
+    """Hallazgo de la ronda 2: la guarda solo miraba CAST(, y hay tres formas mas."""
+    roto = copy.deepcopy(contrato)
+    _regla(roto, "dcgov-R002")["implementation"]["check"]["arguments"]["expression"] = expresion
+    assert any("sin TRY_CAST" in d for d in validar(roto))
 
 
 def test_el_ejemplo_usa_try_cast(contrato):

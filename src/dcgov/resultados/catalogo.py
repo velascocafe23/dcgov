@@ -604,14 +604,30 @@ def d01_metricas_de_ejecucion(operacion) -> str:
 
 
 def d02_reparto_de_la_carga(operacion) -> str:
+    """Los dos caminos de la carga, y la tercera suerte que no es un camino.
+
+    Hay una tercera suerte que conviene no dejar muda: la fila sobre la que una
+    regla no decide nada porque su expresión da nulo. Esa fila pasa a Silver,
+    porque DQX marca cuando la expresión es falsa y no marca cuando es nula;
+    contarla aparte es lo que impide que una regla que gobierna una parte pequeña
+    de la carga se vea igual que una que la gobierna entera. La ronda 2 del
+    comité señaló que esa cuenta faltaba en la operación.
+    """
     m = operacion["ejecucion"]
+    ciegas = operacion.get("verificacion", {}).get("filas_no_evaluables_por_regla", {})
+    detalle = (
+        " · ".join(f"{k}: {v:,}".replace(",", ".") for k, v in sorted(ciegas.items(), key=lambda kv: -kv[1]))
+        if ciegas
+        else "ninguna"
+    )
     return g.apiladas(
         [("Ejecución completa", [m["filas_conformes"], m["filas_cuarentena"]])],
         ["A Silver", "A cuarentena"],
         "Los dos caminos de una carga validada",
         "La criticidad de la regla decide el camino: una regla de error desvía la fila, una de advertencia "
-        f"la deja pasar y queda en las métricas. Filas con advertencia en esta ejecución: "
-        f"{m['filas_con_advertencia']}.",
+        f"la deja pasar y queda en las métricas. Filas con advertencia: {m['filas_con_advertencia']}. "
+        f"Filas sobre las que alguna regla no decide nada, por una expresión que da nulo: {detalle}. "
+        "Esas pasan a Silver, y por eso se cuentan aparte.",
         x0=330,
     )
 

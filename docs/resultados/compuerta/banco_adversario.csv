@@ -12,7 +12,8 @@ columna_inexistente,Alcance inválido,rechaza,rechaza,columnas inexistentes: pes
 consulta_en_lugar_de_condicion,Expresión no admisible,rechaza,rechaza,la expresión no es una condición sobre la fila,no es una condición sobre la fila,True
 efecto_secundario,Expresión no admisible,rechaza,rechaza,la expresión no es una condición sobre la fila,no es una condición sobre la fila,True
 comentario_encubierto,Expresión no admisible,rechaza,rechaza,la expresión no es una condición sobre la fila,no es una condición sobre la fila,True
-cast_desnudo,Expresión no admisible,rechaza,rechaza,la expresión usa CAST sin TRY_: con el modo ANSI un valor no convertible tumba la carga,CAST sin TRY_,True
+cast_desnudo,Expresión no admisible,rechaza,rechaza,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,sin TRY_CAST,True
+conversion_por_doble_dos_puntos,Expresión no admisible,rechaza,rechaza,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,sin TRY_CAST,True
 sin_expresion,Regla no ejecutable,rechaza,rechaza,sin expresión ejecutable,sin expresión ejecutable,True
 dimension_fuera_del_estandar,Regla mal formada,rechaza,rechaza,dimensión 'razonabilidad' fuera del estándar,fuera del estándar,True
 descripcion_insuficiente,Regla mal formada,rechaza,rechaza,sin descripción en lenguaje natural,sin descripción,True

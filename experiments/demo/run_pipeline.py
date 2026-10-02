@@ -33,7 +33,14 @@ from unittest.mock import MagicMock
 import pandas as pd
 
 from dcgov.contrato import cargar, enriquecer, reglas_dqx
-from dcgov.operacion import Ejecucion, detalle_por_regla, metricas, separar
+from dcgov.operacion import (
+    Ejecucion,
+    clave_de_fila,
+    detalle_por_regla,
+    metricas,
+    no_evaluables_por_regla,
+    separar,
+)
 from dcgov.seeds import rng
 
 CONTRATO = Path("contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml")
@@ -101,6 +108,10 @@ def corpus(n: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     # si la regla usa CAST en vez de TRY_CAST.
     ilegibles = libres[cursor : cursor + NO_CONVERTIBLES]
     cursor += NO_CONVERTIBLES
+    # Se les pone tambien el resto de la condicion de R002, de modo que la
+    # expresion llegue de verdad a la conversion en las treinta filas y no solo
+    # en las que por azar cumplian lo demas.
+    marco.loc[ilegibles, ["n_emb", "mul_parto"]] = ["1", "1"]
     marco.loc[ilegibles, "n_hijosv"] = ""
 
     # El solape: filas ya corrompidas por R003 que ademas se corrompen por R001.
@@ -164,6 +175,10 @@ def main() -> None:
             contrato_id=contrato["id"],
             contrato_version=contrato["version"],
             contrato_huella="0" * 64,
+            clave=clave_de_fila(contrato),
+            # La carga se identifica por lo que la define: cuantas filas, con que
+            # plan y con que semilla. Repetir la corrida da el mismo identificador.
+            carga=f"sintetico:{args.filas}:{sorted(PLAN.items())}:{SOLAPE}:{NO_CONVERTIBLES}",
         )
         resultado = DQEngine(workspace_client=MagicMock(), spark=spark).apply_checks_by_metadata(
             bronce, reglas
@@ -175,6 +190,9 @@ def main() -> None:
         incumplimientos = cuarentena.select(
             "row_id", "dcgov_regla", "dcgov_columnas", "dcgov_localizadores", "dcgov_mensaje"
         ).toPandas()
+        # Sobre cuantas filas no decide nada cada regla: las no convertibles del
+        # plan tienen que aparecer aqui y no en la cuarentena ni en Silver sin rastro.
+        ciegas = no_evaluables_por_regla(bronce, reglas)
     finally:
         spark.stop()
 
@@ -189,6 +207,9 @@ def main() -> None:
         "exacto": anotadas == obtenidas,
         "filas_solapadas": SOLAPE,
         "filas_no_convertibles": NO_CONVERTIBLES,
+        "filas_no_evaluables_por_regla": ciegas,
+        "ejecucion_reproducible": ejecucion.reproducible,
+        "ejecucion_id": ejecucion.id,
     }
 
     print("Ejecucion")
@@ -200,6 +221,8 @@ def main() -> None:
         "tasa_cuarentena",
     ):
         print(f"  {clave:24} {m[clave]:,}" if isinstance(m[clave], int) else f"  {clave:24} {m[clave]:.4%}")
+    print("\nFilas sobre las que una regla no decide (expresion nula)")
+    print("  " + (", ".join(f"{k}: {v:,}" for k, v in ciegas.items()) if ciegas else "ninguna"))
     print("\nIncumplimientos por regla")
     print(detalle[["dcgov_regla", "dcgov_localizadores", "incumplimientos", "filas"]].to_string(index=False))
 

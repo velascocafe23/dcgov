@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -e ".[dev]" "databricks-labs-dqx[datacontract]>=0.16" "pyspark>=3.5,<4.1"
+      - run: pip install -e ".[dev]" "databricks-labs-dqx[datacontract]==0.16.0" "pyspark==4.0.*"
       - run: pytest -m spark --no-cov
 
   determinismo:

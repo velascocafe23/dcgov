@@ -23,7 +23,10 @@ DIMENSIONES = {
     "uniqueness",
 }
 
-_CAST_DESNUDO = re.compile(r"(?<!try_)\bcast\s*\(", re.I)
+_CAST_DESNUDO = re.compile(
+    r"(?<!try_)\bcast\s*\(|::\s*\w|\b(?:int|bigint|smallint|tinyint|double|float|decimal|numeric)\s*\(",
+    re.I,
+)
 """`CAST` sin `TRY_`. Con el modo ANSI que Spark 4 y DBR 17 traen activo, un
 valor que no se puede convertir no da nulo: lanza `CAST_INVALID_INPUT` y tumba la
 carga entera. Sobre un microdato administrativo, donde los codigos llegan como
@@ -117,7 +120,10 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
     if _PROHIBIDO.search(p.expresion):
         return "la expresión no es una condición sobre la fila"
     if _CAST_DESNUDO.search(p.expresion):
-        return "la expresión usa CAST sin TRY_: con el modo ANSI un valor no convertible tumba la carga"
+        return (
+            "la expresión convierte tipos sin TRY_CAST: con el modo ANSI "
+            "un valor no convertible tumba la carga"
+        )
     if len(p.descripcion) < 20:
         return "sin descripción en lenguaje natural"
     if p.dimension not in DIMENSIONES:

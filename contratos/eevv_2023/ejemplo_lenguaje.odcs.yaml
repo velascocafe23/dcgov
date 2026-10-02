@@ -13,6 +13,8 @@ description:
 customProperties:
 - property: dcgovPerfil
   value: procedencia/1.0
+- property: dcgovClaveFila
+  value: row_id
 - property: dcgovFuente
   value:
     documento: DDI COL-DANE-EEVV-2023 (catálogo ANDA 843)

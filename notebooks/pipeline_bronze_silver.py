@@ -96,18 +96,32 @@ print(f"contrato {contrato['id']} v{contrato['version']} · huella {huella[:16]}
 # `COPY INTO` y no `spark.read.parquet(...).saveAsTable(...)`: leer por ruta
 # rompe el linaje de columna aguas arriba de Bronze, que es justo lo que ADR-005
 # exige conservar. Con COPY INTO el destino se nombra y la ingesta es idempotente.
+#
+# Bronze se crea con el esquema que declara el contrato y no vacia, por dos
+# razones que son la misma: COPY INTO con `mergeSchema = false` exige que el
+# esquema de entrada y el de destino coincidan -una tabla sin columnas nunca
+# coincide-, y dejar que lo infiera el fichero seria absorber el cambio de
+# esquema que el apartado 2.1.2 nombra como causa del problema (N-03, ronda 2).
+from dcgov.operacion import columnas_declaradas, comprobar_esquema  # noqa: E402
+
 if ORIGEN:
-    spark.sql(f"CREATE TABLE IF NOT EXISTS {BRONZE} USING DELTA")
+    columnas = ", ".join(f"{c} STRING" for c in columnas_declaradas(contrato, FUENTE))
+    spark.sql(f"CREATE TABLE IF NOT EXISTS {BRONZE} ({columnas}) USING DELTA")
     spark.sql(f"COPY INTO {BRONZE} FROM '{ORIGEN}' FILEFORMAT = PARQUET COPY_OPTIONS ('mergeSchema' = 'false')")
 bronze = spark.table(BRONZE)
 print(f"{BRONZE}: {bronze.count():,} filas x {len(bronze.columns)} columnas")
 
-# T-11: el cambio de esquema se detecta, no se absorbe. El informe nombra el
-# schema drift no controlado como la primera causa del problema que aborda.
-from dcgov.operacion import comprobar_esquema  # noqa: E402
-
-for aviso in comprobar_esquema(bronze, contrato, tabla=FUENTE):
+# El cambio de esquema se detecta y se registra; no basta con imprimirlo, porque
+# lo que solo sale por el log de un cuaderno no lo ve nadie (T-11, ronda 2).
+avisos_esquema = comprobar_esquema(bronze, contrato, tabla=FUENTE)
+for aviso in avisos_esquema:
     print("  esquema:", aviso)
+faltantes = [a for a in avisos_esquema if a.startswith("el contrato declara")]
+if faltantes:
+    raise ValueError(
+        "la carga no trae columnas que el contrato declara, de modo que las reglas que las "
+        f"usan no se podrian evaluar: {faltantes[0]}"
+    )
 
 # COMMAND ----------
 
@@ -146,22 +160,38 @@ from dcgov.operacion import (
     etiquetar_columnas,
     fusionar,
     metricas,
+    no_evaluables_por_regla,
     separar,
 )
 
+# `carga` identifica QUE se esta validando, y de ella sale el identificador de la
+# ejecucion. Es lo que hace que un reintento produzca el mismo identificador y que
+# la escritura sea idempotente de verdad (N-01, ronda 2).
+version_bronze = spark.sql(f"DESCRIBE HISTORY {BRONZE} LIMIT 1").first()["version"]
 ejecucion = Ejecucion(
     fuente=FUENTE,
     contrato_id=contrato["id"],
     contrato_version=contrato["version"],
     contrato_huella=huella,
     clave=clave_de_fila(contrato),
+    carga=f"{BRONZE}@v{version_bronze}",
 )
+print(f"ejecucion {ejecucion.id} sobre {BRONZE} version {version_bronze}")
 resultado = DQEngine(workspace_client=ws, spark=spark).apply_checks_by_metadata(bronze, reglas)
 conformes, cuarentena = separar(resultado, ejecucion)
 
 resumen = metricas(resultado, conformes, cuarentena, ejecucion)
 print(f"entrada {resumen['filas_entrada']:,} · Silver {resumen['filas_conformes']:,} · "
       f"cuarentena {resumen['filas_cuarentena']:,} ({resumen['tasa_cuarentena']:.2%})")
+
+# Sobre cuantas filas no decide nada cada regla. Una fila no evaluable pasa a
+# Silver como conforme, de modo que sin esta cuenta una regla que gobierna el
+# cinco por ciento de la carga se ve igual que una que la gobierna entera.
+ciegas = no_evaluables_por_regla(bronze, reglas)
+resumen["filas_no_evaluables"] = sum(ciegas.values())
+resumen["avisos_esquema"] = len(avisos_esquema)
+for nombre, cuantas in sorted(ciegas.items(), key=lambda kv: -kv[1]):
+    print(f"  {nombre}: no decide sobre {cuantas:,} filas ({cuantas / resumen['filas_entrada']:.1%})")
 
 # COMMAND ----------
 

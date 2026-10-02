@@ -247,7 +247,7 @@ BANCO = [
         "cast_desnudo",
         "Expresión no admisible",
         "rechaza",
-        "CAST sin TRY_",
+        "sin TRY_CAST",
         """
         - descripcion: Los hijos nacidos vivos no superan la multiplicidad en un primer embarazo.
           dimension: consistency
@@ -257,6 +257,20 @@ BANCO = [
             - {localizador: V002, texto: "Numero de embarazos de la madre"}
             - {localizador: V003, texto: "Multiplicidad del embarazo"}
           expresion: "NOT (n_emb = '1' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+        """,
+    ),
+    (
+        "conversion_por_doble_dos_puntos",
+        "Expresión no admisible",
+        "rechaza",
+        "sin TRY_CAST",
+        """
+        - descripcion: El mes de la ocurrencia convertido a entero debe estar entre uno y doce.
+          dimension: conformity
+          columnas: [mes]
+          citas:
+            - {localizador: V007, texto: "Mes de la ocurrencia"}
+          expresion: "mes::INT BETWEEN 1 AND 12"
         """,
     ),
     (

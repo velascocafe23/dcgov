@@ -78,14 +78,55 @@ El comite de revision lo encontro en la ronda 1 (T-05) y se comprobo sobre la
 version local de Spark antes de corregirlo."""
 
 
+UMBRAL_CENSO = 0.01
+COBERTURA_MINIMA_CENSO = 0.5
+
+
+def veredicto_de_censo(censo: dict) -> tuple[str, str]:
+    """El veredicto que corresponde a un censo, y el motivo.
+
+    Vive aqui y no en `dcgov.autoria.censo` porque lo necesitan los dos lados: el
+    censo lo calcula al proponer y el validador lo vuelve a calcular al admitir el
+    contrato. Tenerlo dos veces fue justo el defecto que la ronda 2 del comite
+    encontro (N-02): el censo empezo a devolver a revision por cobertura
+    insuficiente y el validador, que seguia mirando solo la tasa, declaraba que
+    esa propuesta correspondia aceptarla. Dos mitades de la misma regla que se
+    contradecian, y un contrato legitimo que dejaba de validar.
+    """
+    evaluables = censo.get("evaluables", 0)
+    if not evaluables:
+        return "revisar", "sin registros evaluables"
+    cobertura = censo.get("coberturaEvaluable")
+    minima = censo.get("coberturaMinima", COBERTURA_MINIMA_CENSO)
+    if cobertura is not None and cobertura < minima:
+        return "revisar", f"decide sobre el {cobertura:.1%} del corpus; el resto pasaria sin ser mirado"
+    tasa = censo.get("violacionesNativas", 0) / evaluables
+    umbral = censo.get("umbral", UMBRAL_CENSO)
+    if tasa > umbral:
+        return "revisar", f"viola el {tasa:.2%} de los registros oficiales"
+    return "aceptada", ""
+
+
+_CONVERSION_INSEGURA = re.compile(
+    r"(?<!try_)\bcast\s*\(|::\s*\w|\b(?:int|bigint|smallint|tinyint|double|float|decimal|numeric)\s*\(",
+    re.I,
+)
+"""Toda forma de convertir un tipo que, con el modo ANSI, lanza en vez de dar nulo.
+
+No basta con `CAST(`: Databricks admite tambien la sintaxis `columna::INT` y las
+funciones de conversion con el nombre del tipo, y las tres se comportan igual bajo
+ANSI. La ronda 2 del comite senalo que la guarda anterior era evitable escribiendo
+la misma conversion de otra manera."""
+
+
 def _defectos_de_expresion(expresion: str) -> list[str]:
     """Lo que una expresion de regla no puede hacer, por mucho que el motor lo acepte."""
     if not expresion:
         return []
     avisos = []
-    if _CAST_DESNUDO.search(expresion):
+    if _CONVERSION_INSEGURA.search(expresion):
         avisos.append(
-            "la expresion usa CAST sin TRY_: con el modo ANSI de Spark 4 un valor "
+            "la expresion convierte tipos sin TRY_CAST: con el modo ANSI de Spark 4 un valor "
             "no convertible aborta la carga en vez de desviar la fila. Use TRY_CAST."
         )
     return avisos
@@ -145,7 +186,7 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
                 errores.append(f"[{rid}] el censo no encontro poblacion evaluable")
             elif abs(nat / ev - censo.get("tasa", -1)) > TOLERANCIA_TASA:
                 errores.append(f"[{rid}] la tasa del censo no cuadra con sus conteos ({nat}/{ev})")
-            esperado = "revisar" if ev and nat / ev > censo.get("umbral", 0) else "aceptada"
+            esperado, _ = veredicto_de_censo(censo)
             if censo.get("veredicto") != esperado:
                 errores.append(
                     f"[{rid}] veredicto del censo {censo.get('veredicto')!r}, corresponde {esperado!r}"

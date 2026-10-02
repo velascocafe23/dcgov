@@ -26,6 +26,7 @@ etiqueta usa una clave que Unity Catalog admite.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 from dataclasses import dataclass
 from typing import Any
 
@@ -100,6 +101,18 @@ class Ejecucion:
     Una carga nunca se valida con dos versiones distintas: el identificador y la
     version se resuelven antes de leer la primera fila y acompanan a cada
     deteccion y a cada metrica.
+
+    `carga` identifica *que* se esta validando -el fichero que llego, la version
+    de la tabla Bronze, la fecha logica del DAG- y de ella se deriva el
+    identificador de la ejecucion. Esa derivacion es lo que hace que reintentar
+    una carga produzca el mismo identificador y, por tanto, que la escritura
+    pueda ser idempotente. Sin `carga`, el identificador sale del reloj: sirve
+    para auditar, no para fusionar, y `fusionar` se niega a usarlo.
+
+    La ronda 2 del comite encontro esa trampa (N-01): el `MERGE` que se habia
+    anadido para no duplicar llevaba el identificador de ejecucion en su
+    condicion, y como ese identificador cambiaba en cada reintento, el `MERGE`
+    no emparejaba nunca y se comportaba exactamente como un `append`.
     """
 
     fuente: str
@@ -108,11 +121,23 @@ class Ejecucion:
     contrato_huella: str
     id: str = ""
     clave: str = CLAVE_POR_DEFECTO
+    carga: str = ""
 
     def __post_init__(self):
-        if not self.id:
+        if self.id:
+            return
+        if self.carga:
+            semilla = "|".join((self.fuente, self.contrato_version, self.contrato_huella, self.carga))
+            digest = hashlib.blake2b(semilla.encode("utf-8"), digest_size=8).hexdigest()
+            object.__setattr__(self, "id", f"{self.fuente}-{digest}")
+        else:
             marca = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
             object.__setattr__(self, "id", f"{self.fuente}-{marca}")
+
+    @property
+    def reproducible(self) -> bool:
+        """El identificador se deriva de la carga y no del reloj."""
+        return bool(self.carga)
 
     @property
     def propiedades_tabla(self) -> dict[str, str]:
@@ -224,6 +249,16 @@ def detalle_por_regla(cuarentena: Any, ejecucion: Ejecucion) -> Any:
     )
 
 
+def columnas_declaradas(contrato: dict, tabla: str | None = None) -> list[str]:
+    """Las columnas que el contrato declara para una tabla, en su orden."""
+    return [
+        p["name"]
+        for e in contrato.get("schema") or []
+        if tabla in (None, e.get("name"))
+        for p in e.get("properties") or []
+    ]
+
+
 def comprobar_esquema(df: Any, contrato: dict, tabla: str | None = None) -> list[str]:
     """Columnas que el contrato declara y la carga no trae, o al reves.
 
@@ -232,12 +267,7 @@ def comprobar_esquema(df: Any, contrato: dict, tabla: str | None = None) -> list
     informe nombra el cambio de esquema no controlado como la primera causa del
     problema que el trabajo aborda: dejarlo pasar en el artefacto seria incoherente.
     """
-    declaradas = {
-        p["name"]
-        for e in contrato.get("schema") or []
-        for p in e.get("properties") or []
-        if (tabla in (None, e.get("name")))
-    }
+    declaradas = set(columnas_declaradas(contrato, tabla))
     presentes = set(df.columns)
     faltan = sorted(declaradas - presentes)
     sobran = sorted(presentes - declaradas - {"_errors", "_warnings"})
@@ -274,23 +304,61 @@ def escribir_tabla(df: Any, nombre: str, ejecucion: Ejecucion, modo: str = "appe
 
 
 def fusionar(df: Any, nombre: str, ejecucion: Ejecucion, llaves: tuple[str, ...] = ()) -> str:
-    """Escribe de forma idempotente: repetir una ejecucion no duplica filas.
+    """Escribe de forma idempotente: repetir una carga no duplica filas.
 
     Un reproceso es normal -un reintento del orquestador, una carga que se vuelve
-    a lanzar- y con `append` puro cada reintento duplicaba la cuarentena entera.
+    a lanzar- y con `append` puro cada reintento duplicaba la tabla entera.
+
+    La condicion del `MERGE` nunca lleva el identificador de la ejecucion, por la
+    razon que la ronda 2 del comite hizo evidente: lo que identifica una fila es
+    la fila, no la corrida que la produjo. Dos corridas de la misma carga tienen
+    que emparejar, que es justamente lo que se quiere.
     """
-    llaves = llaves or (ejecucion.clave, "dcgov_regla", "dcgov_ejecucion")
+    if not ejecucion.reproducible:
+        raise ValueError(
+            "esta ejecucion no declara que carga esta validando, de modo que su identificador "
+            "sale del reloj y un reintento produciria otro. Pase `carga=` a Ejecucion -el fichero "
+            "recibido, la version de la tabla Bronze o la fecha logica del DAG- o escriba con append."
+        )
+    llaves = llaves or (ejecucion.clave, "dcgov_regla", "dcgov_version_contrato")
+    llaves = tuple(k for k in llaves if k in df.columns)
+    if ejecucion.clave not in llaves:
+        raise ValueError(f"la llave de fusion tiene que incluir la clave de fila {ejecucion.clave!r}")
     spark = df.sparkSession
     if not spark.catalog.tableExists(nombre):
         return escribir_tabla(df, nombre, ejecucion)
-    temporal = f"_dcgov_entrada_{abs(hash(ejecucion.id)) % 10**8}"
+    temporal = f"_dcgov_entrada_{hashlib.blake2b(ejecucion.id.encode(), digest_size=6).hexdigest()}"
     df.createOrReplaceTempView(temporal)
-    condicion = " AND ".join(f"d.{k} = o.{k}" for k in llaves if k in df.columns)
+    condicion = " AND ".join(f"d.{k} = o.{k}" for k in llaves)
     spark.sql(f"MERGE INTO {nombre} d USING {temporal} o ON {condicion} WHEN NOT MATCHED THEN INSERT *")
     spark.catalog.dropTempView(temporal)
     for clave, valor in ejecucion.propiedades_tabla.items():
         spark.sql(f"ALTER TABLE {nombre} SET TBLPROPERTIES ('{clave}' = '{_literal(valor)}')")
     return nombre
+
+
+def no_evaluables_por_regla(df: Any, reglas: list[dict]) -> dict[str, int]:
+    """Filas sobre las que cada regla no decide nada, porque su expresion da nulo.
+
+    Una fila no evaluable pasa a Silver como conforme: DQX marca cuando la
+    expresion es falsa y no marca cuando es nula. Sin esta cuenta, una regla que
+    gobierna el cinco por ciento de la carga se ve igual que una que la gobierna
+    entera, y la diferencia solo aparece cuando algo se escapa. El censo pone la
+    cota al proponer la regla; esto la vigila mientras opera.
+    """
+    from pyspark.sql import functions as F
+
+    columnas = []
+    for regla in reglas:
+        argumentos = (regla.get("check") or {}).get("arguments", {})
+        expresion = argumentos.get("expression")
+        if not expresion:
+            continue
+        columnas.append(F.count(F.when(F.expr(expresion).isNull(), 1)).alias(regla["name"]))
+    if not columnas:
+        return {}
+    fila = df.select(*columnas).first()
+    return {c: int(fila[c]) for c in fila.asDict() if fila[c]}
 
 
 CLAVE_ETIQUETA = "dcgov_reglas"

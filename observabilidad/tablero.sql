@@ -11,8 +11,10 @@
 -- curva y no hay forma de distinguirlos: es la pregunta que el responsable de
 -- gobierno necesita responder antes que ninguna otra.
 --
--- Sustituya ${catalogo}, ${esquema} y ${fuente} al crear el tablero, o use los
--- parametros del mismo nombre en Databricks SQL.
+-- Sustituya ${catalogo}, ${esquema}, ${fuente} y ${clave} al crear el tablero, o use
+-- los parametros del mismo nombre en Databricks SQL. `${clave}` es la columna que
+-- identifica una fila de esa fuente, la que el contrato declara en dcgovClaveFila:
+-- fijarla a `row_id` repetiria aqui el defecto que esa propiedad vino a cerrar.
 --
 -- La clave de la etiqueta de columna es `dcgov_reglas`, sin punto: las claves de
 -- etiqueta de Unity Catalog no admiten `.`, de modo que la version anterior no
@@ -108,7 +110,7 @@ SELECT
     dcgov_regla AS regla,
     dcgov_localizadores AS localizadores,
     dcgov_version_contrato AS contrato_version,
-    count(DISTINCT row_id) AS filas_pendientes,
+    count(DISTINCT ${clave}) AS filas_pendientes,
     min(dcgov_detectado_en) AS desde,
     max(dcgov_mensaje) AS ejemplo_del_mensaje
 FROM ${catalogo}.${esquema}.${fuente}_cuarentena

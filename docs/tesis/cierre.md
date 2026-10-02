@@ -15,9 +15,12 @@ por dos facetas: de qué artefacto debe salir la regla y cuántos campos mira. E
 plano de las dos facetas está cerrado —ninguna celda queda sin declarar, y las
 vacías lo están con una justificación escrita, no por omisión—, lo que convierte a
 la taxonomía en algo más que un inventario: en un instrumento que **predice** dónde
-se va a quedar corta cada herramienta antes de medirla. Cuatro de las treinta y seis
-instancias son alcanzables induciendo de la distribución observada; las treinta y
-dos restantes exigen leer la documentación.
+se va a quedar corta cada herramienta antes de medirla. Cuatro instancias tienen
+procedencia distribucional declarada, y la medición mostró que la inducción alcanza
+once: en siete variables el dominio observado coincide con el declarado, de modo que
+el perfilador acierta sin haber leído nada. La faceta predice el **techo** de lo que
+la inducción puede alcanzar, no el conteo exacto, y esa distinción conviene
+conservarla.
 
 **Objetivo 2 · Diseñar el lenguaje de contratos con procedencia documental.**
 Cumplido. El perfil de procedencia 1.0 es un perfil del estándar abierto ODCS
@@ -36,11 +39,14 @@ suponga.
 Cumplido. La superficie de autoría recorre propuesta, compuerta de forma, censo
 contra datos reales, revisión humana y publicación; la capa de operación aplica el
 contrato con DQX sobre Spark y enruta cada fila por uno de dos caminos. Las dos
-están ejecutadas, no descritas: el paso de Bronze a Silver se corre sobre cincuenta
-mil filas con Spark y DQX reales, y su enrutamiento se verifica contra el ledger de
-corrupciones en vez de darse por bueno —quinientos cincuenta y cinco incumplimientos
-anotados y quinientos cincuenta y cinco en cuarentena, sin un solo falso positivo
-atribuible al motor—. La compuerta de forma se enfrenta a un banco de diecisiete
+están ejecutadas, no descritas: el paso de Bronze a Silver se corre sobre un corpus
+sintético de cincuenta mil filas con Spark y DQX reales —no sobre la muestra de
+EEVV, que requiere el entorno de Databricks—, y su enrutamiento se verifica contra
+el ledger de corrupciones en vez de darse por bueno: quinientos cincuenta y cinco
+incumplimientos anotados y quinientos cincuenta y cinco en la cuarentena. Conviene
+leer esa coincidencia por lo que es: una comprobación de que el **motor** enruta lo
+que debe, y no una medida de la calidad de las reglas, que es lo que el capítulo 7
+mide aparte. La compuerta de forma se enfrenta a un banco de diecisiete
 propuestas, quince de ellas inadmisibles, y rechaza las quince con el motivo exacto
 que cada una debía producir.
 
@@ -108,6 +114,35 @@ contrato ni quién puede marcar una fila como remediada. Para un trabajo que se
 titula de gobernanza, es una ausencia que conviene nombrar en vez de dejarla
 implícita.
 
+**El informe no reporta que la primera línea base falló dos de los cuatro
+controles del instrumento.** El diseño experimental fija que las instancias A1 a A4
+verifican que la herramienta opera, y que una herramienta que no detecte siquiera
+esos fallos no permite atribuir su desempeño posterior a la procedencia. El
+perfilador no cubrió A3 ni A4. Por la regla que este mismo trabajo escribió, ese
+control no pasó, y el capítulo de resultados debe decirlo antes de interpretar las
+cifras que siguen.
+
+**Las líneas base no son todas las que un profesional usaría, y una es débil por
+construcción.** La tercera línea es un contrato de solo esquema con las cuarenta
+columnas declaradas como texto: no puede detectar nada, y el estándar admite tipos
+lógicos y enumeraciones que habrían cubierto buena parte de las instancias de
+dominio. No hay tampoco una línea base humana, ni herramientas de uso extendido como
+Great Expectations, Soda o las pruebas de dbt. En rigor, lo medido es que ningún
+**inductor automático de reglas** alcanza las relaciones entre campos, y no que
+ninguna **herramienta** pueda expresarlas.
+
+**La precisión y los falsos positivos se miden contra el catálogo del propio
+autor.** Una detección que cae fuera de las columnas que las instancias declaran
+cuenta como error aunque sea correcta. Como el contrato propio se redacta del mismo
+documento del que salió la taxonomía, sus reglas coinciden con el catálogo por
+construcción y tiene menos superficie de falso positivo que las alternativas.
+
+**Las doce instancias que relacionan campos no son doce evidencias
+independientes.** Cuatro de ellas son el mismo par de columnas con la misma
+estrategia, y otras dos la misma columna: hay del orden de seis relaciones
+distintas. El resultado se sostiene, pero su peso es el de seis y no el de doce, y
+así debe leerse y reportarse.
+
 **El esfuerzo de especificación no se midió.** El objetivo general menciona la
 reducción del tiempo de detección y remediación, y el diseño experimental no lo
 instrumenta. Lo que el trabajo mide es cobertura, precisión y falsos positivos; el
@@ -117,14 +152,17 @@ costo humano de especificar un contrato queda fuera, y así debe leerse.
 
 ## 9 CONCLUSIONES
 
-**La documentación de la fuente es un artefacto ejecutable, y la prueba es
-negativa.** De las treinta y una instancias de fallo evaluadas sobre registros
+**Las reglas que relacionan campos no están al alcance de la inducción desde los
+datos, y la prueba es negativa.** De las treinta y una instancias de fallo evaluadas sobre registros
 oficiales, doce relacionan dos o más campos. Ninguna de las tres líneas base sin
 documentación —el perfilador de la biblioteca, la generación asistida por un modelo
 a partir de estadísticas de perfil, y el contrato de solo esquema— cubre una sola de
-las doce. No es cuestión de grado ni de configuración: es el límite de inducir
+las doce. No es cuestión de grado: es el límite de inducir
 reglas de la distribución observada, y la taxonomía lo predijo antes de que se
-midiera. Lo que el perfilador alcanza —once de las treinta y una instancias, todas
+midiera. Queda por descartar que sea cuestión de configuración, porque la tercera
+línea se declaró con todas sus columnas como texto y ni la primera ni la segunda
+recibieron el documento; esa comprobación está en el plan, y hasta hacerla la
+afirmación se limita a los inductores tal como vienen configurados por defecto. Lo que el perfilador alcanza —once de las treinta y una instancias, todas
 de valor ausente o fuera del dominio observado— es exactamente lo que la faceta de
 procedencia anticipaba que alcanzaría.
 
@@ -151,9 +189,13 @@ de este trabajo se fue en construir cómo medir, no en qué medir: corpus con hu
 criptográfica, inyección determinista reproducible en tres intérpretes, ledger que
 anota qué registro se corrompió y según qué instancia, bloque de control de casos
 legítimos, y una función de evaluación idéntica para todas las líneas. Ese
-instrumento es independiente del artefacto que evalúa, y es lo que permite que la
-pregunta central se responda con evidencia en vez de con argumento —incluso si la
-respuesta resulta desfavorable—.
+instrumento es reproducible y está versionado, y eso es lo que permite que la
+pregunta central se responda con evidencia en vez de con argumento, incluso si la
+respuesta resulta desfavorable. Lo que todavía **no** es, y conviene no confundirlo,
+es independiente del artefacto que evalúa: su oráculo son los predicados de la
+taxonomía, que es también de donde salen las corrupciones. Conseguir esa
+independencia —con testigos reservados, o con el instructivo de validación del
+propio productor del dato— es la primera tarea de lo que viene.
 
 **Lo que este trabajo todavía no concluye.** No concluye que el proceso de dcgov
 aporte por encima de la mera disponibilidad de la documentación: esa es la
