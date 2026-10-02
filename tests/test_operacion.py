@@ -359,3 +359,43 @@ def test_la_remediacion_exige_saber_quien_decidio(spark):
         remediar(spark, "t", "row_id", ["1"], "remediada", quien="")
     with pytest.raises(ValueError, match="estado"):
         remediar(spark, "t", "row_id", ["1"], "borrada", quien="gobierno")
+
+
+def test_el_recenso_distingue_la_fuente_que_cambio_del_lote_que_vino_sucio(spark, contrato, ejecucion):
+    """Hallazgo (b) de la ronda 5: el denominador del recenso no era el suyo.
+
+    El censo original corre sobre el corpus limpio; la carga que llega es cruda.
+    Sin aislar, un lote con un incidente de calidad enciende todas las reglas a la
+    vez, justo cuando menos ruido se quiere, y el recenso se vuelve una segunda
+    alarma de cuarentena en vez de un detector de envejecimiento del contrato.
+
+    Aqui el lote trae un incidente en la regla del parto -diez filas con la terna
+    prohibida- y la regla del mes sigue describiendo la fuente. El recenso con el
+    resultado a la vista no debe acusar a la del mes por el incidente de la otra.
+    """
+    from unittest.mock import MagicMock
+
+    from databricks.labs.dqx.engine import DQEngine
+
+    from dcgov.operacion import recensar
+
+    esquema = (
+        "row_id string, tipo_parto string, aten_par string, sit_parto string, mes string, "
+        "n_hijosv string, n_emb string, mul_parto string"
+    )
+    filas = [(str(i), "2", "5", "2", "3", "1", "1", "1") for i in range(10)]
+    filas += [(str(100 + i), "1", "1", "1", "6", "1", "1", "1") for i in range(10)]
+    lote = spark.createDataFrame(filas, esquema)
+
+    reglas = enriquecer(reglas_dqx(contrato), contrato)
+    marcado = DQEngine(workspace_client=MagicMock(), spark=spark).apply_checks_by_metadata(lote, reglas)
+
+    aislado = {d.regla for d in recensar(lote, contrato, resultado=marcado)}
+    assert "dcgov-R003" not in aislado, "la regla del mes se acuso por el incidente de otra"
+
+
+def test_las_metricas_rechazan_una_carga_sin_validar(spark, ejecucion):
+    """Hallazgo (a): devolver cero advertencias en silencio perdia las reglas warn."""
+    cruda = spark.createDataFrame([("1",)], "row_id string")
+    with pytest.raises(ValueError, match="resultado marcado"):
+        metricas(cruda, cruda, cruda, ejecucion)

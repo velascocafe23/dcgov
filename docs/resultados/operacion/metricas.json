@@ -9,7 +9,7 @@
     "filas_cuarentena": 515,
     "filas_con_advertencia": 0,
     "tasa_cuarentena": 0.0103,
-    "momento": "2026-10-02T21:04:21+00:00"
+    "momento": "2026-10-02T22:38:17+00:00"
   },
   "verificacion": {
     "incumplimientos_esperados": 555,
@@ -23,7 +23,8 @@
       "dcgov_r002": 30
     },
     "ejecucion_reproducible": true,
-    "ejecucion_id": "eevv_2023_demo-f6dacdc02ce0dfc4"
+    "ejecucion_id": "eevv_2023_demo-f6dacdc02ce0dfc4",
+    "reglas_desviadas": []
   },
   "plan": {
     "dcgov_r001": 180,

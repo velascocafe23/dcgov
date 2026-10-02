@@ -34,15 +34,15 @@ familia Claude, de Anthropic, entre septiembre y octubre de 2026.
 **Asistencia en la construcción del software.** El código del paquete `dcgov`, sus
 pruebas y los guiones de experimentación se escribieron con asistencia de un modelo
 de lenguaje en sesiones de trabajo dirigidas por mí. La coautoría consta en el
-historial de versiones del repositorio público, en la línea de coautoría de los
-commits del período de construcción.
+historial de versiones del repositorio público, en las líneas de coautoría del
+historial de versiones.
 
 **Modelos de lenguaje como componente del artefacto y como objeto de estudio.** Este
 uso no es asistencia a la escritura, y conviene no confundirlo con ella. El artefacto
 evaluado emplea un modelo de lenguaje como proponente de reglas dentro de su
 superficie de autoría, y tres de las cinco líneas base comparadas —L2, L4 y L5— usan
 el mismo modelo y la misma temperatura, identificados con su versión exacta en el
-apartado 5.1.7 y en el ANEXO A, precisamente para que ninguna diferencia entre ellas
+ANEXO A y fijados allí antes de medir, precisamente para que ninguna diferencia entre ellas
 pueda atribuirse al modelo. Es el objeto que el experimento mide, y está
 descrito en los apartados 5.1.6, 5.1.7 y 6.4.2.
 

@@ -112,7 +112,7 @@ BLOQUES = [
 
 # Donde entra cada bloque: el parrafo tras el cual se inserta.
 ANCLAS = {
-    "4": "La contribución del presente trabajo consiste en diseñar ese proceso",
+    "4": "La contribución del presente trabajo no es ese proceso, que converge",
     "6": "A la fecha de esta versión del informe",
     "7": "La primera medición sobre el caso de EEVV Nacimientos 2023",
 }
@@ -185,7 +185,37 @@ rid_actual = max(int(m) for m in re.findall(r'Id="rId(\d+)"', rels))
 lista_figuras = []
 inserciones = {}
 
+# Las figuras se citan por su numero en el texto que las introduce. Sin esa
+# llamada, una figura esta puesta para cumplir y no donde sirve, que es lo que el
+# jurado senalo en la ronda 3 (J-08).
+LLAMADAS = {
+    "4": "La Figura {primera} inventaria las formas y la Figura {cierre} muestra el plano de las dos "
+         "facetas cerrado, sin celdas sin declarar; la Figura {ultima} registra lo que un perfilador "
+         "puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.",
+    "6": "Las Figuras {primera} a {medio} corresponden a la superficie de autoría —la {hallazgo} es la del "
+         "caso que dio forma al artefacto— y las Figuras {siguiente} a {ultima} a una ejecución del paso "
+         "de Bronze a Silver, cuya verificación contra el registro de corrupciones recoge la Figura "
+         "{verificacion}.",
+    "7": "La Figura {matriz} es la central del capítulo: lo que muestra no es cuánto detecta cada línea "
+         "sino dónde deja de detectar. Las Figuras {primera} a {ultima_b} presentan la medición, y las "
+         "Figuras {rigor} a {ultima} documentan el rigor del procedimiento.",
+}
+
 for clave, titulo, lead, figuras in BLOQUES:
+    primera = siguiente
+    numeros = {
+        "primera": primera,
+        "ultima": primera + len(figuras) - 1,
+        "cierre": primera + 3,
+        "medio": primera + 5,
+        "siguiente": primera + 6,
+        "hallazgo": primera + 2,
+        "verificacion": primera + 9,
+        "matriz": primera + 1,
+        "ultima_b": primera + 11,
+        "rigor": primera + 12,
+    }
+    lead = lead + " " + LLAMADAS[clave].format(**numeros)
     piezas = [encabezado(titulo, 2), parrafo(lead, sangria=True), corte(VERTICAL)]
     for archivo, pie, fuente in figuras:
         origen = CAT / f"{archivo}.png"
@@ -237,15 +267,32 @@ def entrada_lista(texto):
     )
 
 
-existentes = [
-    m.group(0)
+# Las entradas van bajo LISTA DE FIGURAS de los preliminares, no donde aparezca
+# un pie que empiece igual: buscar por el texto del pie metia las 37 entradas en
+# medio del capitulo 6, que es lo que el jurado encontro en la ronda 3 (J-08).
+encabezados = [
+    m
     for m in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S)
-    if re.match(r"Figura [123]\. ", txt(m.group(0)).strip())
-    and "drawing" not in m.group(0)
+    if txt(m.group(0)).strip() == "LISTA DE FIGURAS"
 ]
-if not existentes:
-    raise SystemExit("no encontre la lista de figuras actual")
-final = x.index(existentes[-1]) + len(existentes[-1])
+if not encabezados:
+    raise SystemExit("no encontre el encabezado LISTA DE FIGURAS")
+inicio_lista = encabezados[0].end()
+corte_tablas = re.search(
+    r"<w:p[ >](?:(?!</w:p>).)*?LISTA DE TABLAS(?:(?!</w:p>).)*?</w:p>", x[inicio_lista:], flags=re.S
+)
+if not corte_tablas:
+    raise SystemExit("no encontre LISTA DE TABLAS para acotar la lista de figuras")
+fin_lista = inicio_lista + corte_tablas.start()
+bloque = x[inicio_lista:fin_lista]
+entradas_previas = [
+    m.group(0)
+    for m in re.finditer(r"<w:p[ >].*?</w:p>", bloque, flags=re.S)
+    if re.match(r"Figura \d+\. ", txt(m.group(0)).strip())
+]
+if not entradas_previas:
+    raise SystemExit("la lista de figuras no tiene entradas previas donde continuar")
+final = inicio_lista + bloque.rindex(entradas_previas[-1]) + len(entradas_previas[-1])
 x = x[:final] + "".join(entrada_lista(f) for f in lista_figuras) + x[final:]
 
 RELS.write_text(rels.replace("</Relationships>", "".join(nuevos_rels) + "</Relationships>"), encoding="utf8")

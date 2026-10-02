@@ -177,8 +177,11 @@ ejecucion = Ejecucion(
     carga=f"{BRONZE}@v{version_bronze}",
 )
 print(f"ejecucion {ejecucion.id} sobre {BRONZE} version {version_bronze}")
-resultado = DQEngine(workspace_client=ws, spark=spark).apply_checks_by_metadata(bronze, reglas)
-conformes, cuarentena = separar(resultado, ejecucion)
+# El reparto lo hace la biblioteca; lo que `separar` anade es lo que esta no
+# puede dar, que es la procedencia de la regla incumplida en cada fila desviada.
+motor = DQEngine(workspace_client=ws, spark=spark)
+resultado = motor.apply_checks_by_metadata(bronze, reglas)
+conformes, cuarentena = separar(bronze, ejecucion, motor=motor, reglas=reglas)
 
 resumen = metricas(resultado, conformes, cuarentena, ejecucion)
 print(f"entrada {resumen['filas_entrada']:,} · Silver {resumen['filas_conformes']:,} · "
@@ -214,6 +217,21 @@ import pandas as pd
 spark.createDataFrame(pd.DataFrame([resumen])).write.mode("append").saveAsTable(METRICAS)
 detalle = detalle_por_regla(cuarentena, ejecucion)
 detalle.write.mode("append").saveAsTable(DETALLE)
+
+# Y el recenso: que reglas del contrato vigente dejaron de describir la fuente.
+# Cada regla se mide sobre las filas que no incumplen ninguna otra, de modo que un
+# lote sucio no acuse a reglas que siguen siendo correctas.
+from dcgov.operacion import informe_de_recenso, recensar  # noqa: E402
+
+desviadas = recensar(bronze, contrato, resultado=resultado)
+if desviadas:
+    print(f"\nAVISO · {len(desviadas)} regla(s) dejaron de describir la fuente:")
+    for d in desviadas:
+        print(f"  {d.regla} ({d.localizadores}): {d.motivo}")
+    print("  No es un fallo de la carga: es el contrato que envejecio. Enmienda pendiente de revision.")
+spark.createDataFrame(
+    pd.DataFrame([{"json": __import__("json").dumps(informe_de_recenso(desviadas, FUENTE, contrato["version"]))}])
+).write.mode("append").saveAsTable(f"{CAT}.{ESQ}.recensos")
 
 print(f"{SILVER} · {CUARENTENA} · {len(etiquetadas)} columnas etiquetadas")
 display(detalle)

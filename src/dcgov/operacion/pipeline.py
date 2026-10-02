@@ -41,6 +41,9 @@ COLUMNAS_INCUMPLIMIENTO = (
     "dcgov_ejecucion",
     "dcgov_estado",
     "dcgov_detectado_en",
+    "dcgov_remediado_por",
+    "dcgov_remediado_en",
+    "dcgov_nota_remediacion",
 )
 """Lo que la cuarentena agrega a la fila original. Un revisor tiene que poder
 pasar de una fila desviada a la regla que la desvio y de ahi al parrafo del
@@ -205,6 +208,11 @@ def separar(resultado: Any, ejecucion: Ejecucion, motor: Any = None, reglas: lis
         .withColumn("dcgov_ejecucion", F.lit(ejecucion.id))
         .withColumn("dcgov_estado", F.lit(ESTADO_INICIAL))
         .withColumn("dcgov_detectado_en", F.current_timestamp())
+        # Las columnas de remediacion nacen con la tabla y no se agregan despues:
+        # un ALTER TABLE en el camino caliente solo funciona la primera vez (ronda 5).
+        .withColumn("dcgov_remediado_por", F.lit(None).cast("string"))
+        .withColumn("dcgov_remediado_en", F.lit(None).cast("timestamp"))
+        .withColumn("dcgov_nota_remediacion", F.lit(None).cast("string"))
     )
     return conformes, cuarentena.select(*originales, *COLUMNAS_INCUMPLIMIENTO)
 
@@ -223,11 +231,15 @@ def metricas(resultado: Any, conformes: Any, cuarentena: Any, ejecucion: Ejecuci
     entradas = resultado.count()
     salidas = conformes.count()
     desviadas = cuarentena.select(ejecucion.clave).distinct().count()
-    advertidas = (
-        resultado.filter(F.coalesce(F.size(F.col("_warnings")), F.lit(0)) > 0).count()
-        if "_warnings" in resultado.columns
-        else 0
-    )
+    if "_warnings" not in resultado.columns:
+        # Devolver cero aqui perderia en silencio las reglas `warn`, que ADR-005
+        # promete registrar. Se falla, que es lo que la ronda 5 pidio.
+        raise ValueError(
+            "las metricas necesitan el resultado marcado por DQX, con sus columnas "
+            "`_errors` y `_warnings`, y no la carga sin validar: sin ellas las reglas "
+            "de advertencia dejarian de contarse sin que nadie se entere"
+        )
+    advertidas = resultado.filter(F.coalesce(F.size(F.col("_warnings")), F.lit(0)) > 0).count()
     return {
         "ejecucion": ejecucion.id,
         "fuente": ejecucion.fuente,

@@ -28,6 +28,8 @@ import datetime as dt
 from dataclasses import dataclass
 from typing import Any
 
+from pyspark.errors import AnalysisException
+
 from ..autoria.censo import COBERTURA_MINIMA, UMBRAL, aplicador_spark
 from ..contrato.perfil import _es_de_dcgov, _prop, _reglas, veredicto_de_censo
 
@@ -50,7 +52,9 @@ def _expresion_equivalente(regla: dict) -> str | None:
     if not columna:
         return None
     if funcion == "is_in_list":
-        valores = ", ".join("'" + str(v).replace("'", "\\'") + "'" for v in argumentos.get("allowed", []))
+        from .pipeline import _literal
+
+        valores = ", ".join("'" + _literal(v) + "'" for v in argumentos.get("allowed", []))
         return f"{columna} IN ({valores})" if valores else None
     if funcion == "is_not_null":
         return f"{columna} IS NOT NULL"
@@ -77,11 +81,32 @@ class Desviacion:
         return round(self.tasa_ahora - self.tasa_original, 6)
 
 
+def _sin_otros_incumplimientos(resultado: Any, regla: str) -> Any:
+    """Las filas que no incumplen ninguna regla salvo, quiza, la que se recensa.
+
+    Es el denominador correcto, y no el corpus entero. El censo original corre
+    sobre el corpus *limpio*; la carga que llega es cruda y trae errores reales,
+    de modo que comparar una tasa con la otra mide dos cosas distintas. Sin este
+    filtro, un lote con un incidente de calidad enciende todas las reglas a la
+    vez -justo cuando menos ruido se quiere- y el recenso se vuelve una segunda
+    alarma de tasa de cuarentena en vez de un detector de envejecimiento.
+
+    El criterio es el que distingue una cosa de la otra: una fila que falla *solo*
+    esta regla hace sospechar de la regla; una que falla varias hace sospechar del
+    dato.
+    """
+    from pyspark.sql import functions as F
+
+    otros = F.filter(F.coalesce(F.col("_errors"), F.array()), lambda e: e["name"] != F.lit(regla))
+    return resultado.filter(F.size(otros) == 0)
+
+
 def recensar(
     df: Any,
     contrato: dict,
     umbral: float = UMBRAL,
     cobertura_minima: float = COBERTURA_MINIMA,
+    resultado: Any = None,
 ) -> list[Desviacion]:
     """Reglas del contrato que la carga nueva ya no sostiene.
 
@@ -89,6 +114,12 @@ def recensar(
     y que ahora violarian demasiados registros, o que decidirian sobre demasiado
     pocos. Una regla que sigue avalada no aparece, porque una lista que incluye
     todo no es una alerta.
+
+    `resultado` es la salida de DQX sobre la misma carga. Cuando se entrega, cada
+    regla se recensa sobre las filas que no incumplen ninguna otra, que es lo que
+    separa «la fuente cambio» de «el lote vino sucio». Sin el, el recenso corre
+    sobre la carga entera y su tasa hay que leerla como lo que es: la proporcion
+    de lo que llega que la regla rechaza.
     """
     aplicar = aplicador_spark(df)
     desviadas: list[Desviacion] = []
@@ -98,9 +129,14 @@ def recensar(
         expresion = _expresion_equivalente(regla)
         if not expresion:
             continue  # una regla cuya condicion no se puede derivar no se recensa
+        nombre = ((regla.get("implementation") or {}).get("name")) or ""
+        if resultado is not None and nombre:
+            aplicar_regla = aplicador_spark(_sin_otros_incumplimientos(resultado, nombre))
+        else:
+            aplicar_regla = aplicar
         try:
-            filas, evaluables, violaciones = aplicar(expresion)
-        except Exception as exc:  # noqa: BLE001 - la carga nueva puede no tener la columna
+            filas, evaluables, violaciones = aplicar_regla(expresion)
+        except AnalysisException as exc:  # la carga nueva puede no traer la columna
             desviadas.append(
                 Desviacion(
                     regla=regla.get("id", "?"),
@@ -138,6 +174,13 @@ def recensar(
     return desviadas
 
 
+def _urgencia(d: Desviacion) -> tuple[int, float]:
+    """Lo que no se puede evaluar va primero; lo demas, por cuanto empeoro."""
+    agravamiento = d.agravamiento
+    indefinido = agravamiento != agravamiento  # NaN
+    return (0 if indefinido else 1, 0.0 if indefinido else -agravamiento)
+
+
 def informe_de_recenso(desviadas: list[Desviacion], fuente: str, contrato_version: str) -> dict:
     """El recenso en una forma publicable junto a las metricas de la ejecucion."""
     return {
@@ -155,7 +198,10 @@ def informe_de_recenso(desviadas: list[Desviacion], fuente: str, contrato_versio
                 "agravamiento": d.agravamiento,
                 "motivo": d.motivo,
             }
-            for d in sorted(desviadas, key=lambda d: -d.agravamiento)
+            # Primero lo que no se puede evaluar -una columna que desaparecio es la
+            # senal mas urgente- y despues lo que mas empeoro. Ordenar por el
+            # agravamiento a secas dejaba los NaN en un lugar indefinido (ronda 5).
+            for d in sorted(desviadas, key=_urgencia)
         ],
     }
 
@@ -182,13 +228,11 @@ def remediar(
         raise ValueError(f"estado {estado!r}; se admite {' o '.join(ESTADOS_REMEDIACION)}")
     if not quien:
         raise ValueError("la remediacion la decide alguien: 'quien' no puede quedar vacio")
-    claves = ", ".join("'" + str(f).replace("'", "\\'") + "'" for f in filas)
+    from .pipeline import _literal
+
+    claves = ", ".join("'" + _literal(f) + "'" for f in filas)
     if not claves:
         return 0
-    columnas = (
-        "dcgov_remediado_por STRING, dcgov_remediado_en TIMESTAMP, dcgov_nota_remediacion STRING"
-    )
-    spark.sql(f"ALTER TABLE {tabla} ADD COLUMNS ({columnas})")
     spark.sql(
         f"UPDATE {tabla} SET dcgov_estado = '{estado}', dcgov_remediado_por = '{quien}', "
         f"dcgov_remediado_en = current_timestamp(), dcgov_nota_remediacion = '{nota}' "

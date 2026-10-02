@@ -39,6 +39,7 @@ from dcgov.operacion import (
     detalle_por_regla,
     metricas,
     no_evaluables_por_regla,
+    recensar,
     separar,
 )
 from dcgov.seeds import rng
@@ -193,6 +194,7 @@ def main() -> None:
         # Sobre cuantas filas no decide nada cada regla: las no convertibles del
         # plan tienen que aparecer aqui y no en la cuarentena ni en Silver sin rastro.
         ciegas = no_evaluables_por_regla(bronce, reglas)
+        desviadas = recensar(bronce, contrato, resultado=resultado)
     finally:
         spark.stop()
 
@@ -210,6 +212,7 @@ def main() -> None:
         "filas_no_evaluables_por_regla": ciegas,
         "ejecucion_reproducible": ejecucion.reproducible,
         "ejecucion_id": ejecucion.id,
+        "reglas_desviadas": [d.regla for d in desviadas],
     }
 
     print("Ejecucion")
@@ -223,6 +226,9 @@ def main() -> None:
         print(f"  {clave:24} {m[clave]:,}" if isinstance(m[clave], int) else f"  {clave:24} {m[clave]:.4%}")
     print("\nFilas sobre las que una regla no decide (expresion nula)")
     print("  " + (", ".join(f"{k}: {v:,}" for k, v in ciegas.items()) if ciegas else "ninguna"))
+    print("\nRecenso del contrato contra esta carga")
+    print("  " + (", ".join(f"{d.regla}: {d.motivo}" for d in desviadas) if desviadas
+                  else "ninguna regla dejo de describir la fuente"))
     print("\nIncumplimientos por regla")
     print(detalle[["dcgov_regla", "dcgov_localizadores", "incumplimientos", "filas"]].to_string(index=False))
 

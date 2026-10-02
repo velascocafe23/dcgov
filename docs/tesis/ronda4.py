@@ -143,9 +143,9 @@ CONTRIBUCION = (
 )
 
 REFERENCIAS = [
-    "Akella, P., Kaul, A., Narayanam, K. y Mehta, S. (2025). Quality Assessment of Tabular Data using "
-    "Large Language Models and Code Generation. Proceedings of the 2025 Conference on Empirical Methods "
-    "in Natural Language Processing: Industry Track.",
+    "Akella, A., Kaul, A., Narayanam, K. y Mehta, S. (2025). Quality Assessment of Tabular Data using "
+    "Large Language Models and Code Generation. En Proceedings of the 2025 Conference on Empirical "
+    "Methods in Natural Language Processing: Industry Track. Association for Computational Linguistics.",
     "Databricks. (2026a). Manage data quality with pipeline expectations. Documentación de Lakeflow "
     "Declarative Pipelines. https://docs.databricks.com/aws/en/ldp/expectations",
     "Databricks. (2026b). Data quality monitoring in Unity Catalog. "
@@ -153,17 +153,17 @@ REFERENCIAS = [
     "Databricks. (2026c). Building an agent-native data quality manager with DQX. Databricks Technical "
     "Blog. https://community.databricks.com/t5/technical-blog/"
     "partner-blog-building-an-agent-native-data-quality-manager-with/ba-p/142935",
-    "Databricks Labs. (2026). DQX Studio. Documentación de DQX. "
+    "Databricks Labs. (2026d). DQX Studio. Documentación de DQX. "
     "https://databrickslabs.github.io/dqx/docs/guide/dqx_studio/",
     "Fellegi, I. P. y Holt, D. (1976). A Systematic Approach to Automatic Edit and Imputation. Journal of "
     "the American Statistical Association, 71(353), 17–35.",
-    "Glock, K., Dominka-Kiss, A., Fürnkranz, J., Ehrlinger, L., Hütter, M. y Wöß, W. (2026). Data Quality "
-    "Rule Generation with Large Language Models. arXiv:2609.06053.",
+    "Glock, A.-C., Hütter, T., Fürnkranz, J., Wöß, W., Dominka-Kiss, C. y Ehrlinger, L. (2026). Data "
+    "Quality Rule Generation with LLMs. arXiv:2609.06053. https://arxiv.org/abs/2609.06053",
     "Van der Loo, M. y De Jonge, E. (2021). Data Validation Infrastructure for R. Journal of Statistical "
     "Software, 97(10), 1–31.",
-    "Zio, M. di, Fursova, N., Gelsema, T., Gießing, S., Guarnera, U., Petrauskienė, J., Quensel-von "
+    "Di Zio, M., Fursova, N., Gelsema, T., Gießing, S., Guarnera, U., Petrauskienė, J., Quensel-von "
     "Kalben, L., Scanu, M., ten Bosch, K. O., van der Loo, M. y Walsdorfer, K. (2015). Methodology for "
-    "Data Validation 1.0. ESSnet ValiDat Foundation, Eurostat.",
+    "data validation. ESSnet ValiDat Foundation.",
 ]
 
 
@@ -413,6 +413,146 @@ def tic():
 
 
 paso("A-06 el tic de redaccion, aligerado", tic)
+
+
+# ========== N-05 · la contribucion, enunciada una sola vez ==========
+def contribucion_unica():
+    """El capitulo decia dos cosas incompatibles sobre su propia contribucion.
+
+    El posicionamiento nuevo concede que el recorrido propuesta-contraste-revision
+    es convergencia; el parrafo de la Discusion seguia diciendo que la
+    contribucion consiste en disenar ese proceso. Cuarenta y cuatro lineas
+    separaban una afirmacion de su negacion, y es la pregunta que un jurado hace
+    en cuanto lee las dos.
+    """
+    sustituir_texto(
+        "La contribución del presente trabajo consiste en diseñar ese proceso",
+        "La contribución del presente trabajo no es ese proceso, que converge con "
+        "lo que ya se ha publicado, sino la exigencia de procedencia verificable que lo atraviesa: "
+        "materializarla",
+    )
+
+
+paso("N-05 la contribucion, enunciada una sola vez", contribucion_unica)
+
+
+# ========== N-06 · lo que el F1 de 0,4 sostiene de verdad ==========
+def f1():
+    sustituir_texto(
+        "La coincidencia de ese número con la predicción de la taxonomía merece subrayarse: el hueco que "
+        "este trabajo midió en tres líneas base sin documentación es el mismo que el estado del arte "
+        "reporta como su propio techo.",
+        "Ese número merece leerse con cuidado, porque dice algo más fino que una coincidencia. Un F1 "
+        "cercano a 0,4 no es cobertura cero: significa que un modelo al que se le entrega una "
+        "descripción del dominio sí alcanza parcialmente las reglas entre columnas, mientras que las "
+        "tres líneas base sin documentación de este trabajo no alcanzan ninguna. La diferencia entre "
+        "ambos resultados no está en el mecanismo sino en lo que cada uno recibe como entrada, que es "
+        "exactamente lo que la faceta de procedencia aísla; y el frente más próximo reporta su peor "
+        "desempeño justo en la clase de regla que esa faceta señala como la más dependiente del "
+        "documento.",
+    )
+
+
+paso("N-06 lo que el F1 sostiene de verdad", f1)
+
+
+# ========== defecto 1 · el apartado de principios, en su orden ==========
+def orden_principios():
+    global x
+    nuevo = buscar("Cuatro de los cinco principios de este diseño se siguen del estado del arte")
+    bloque = x[nuevo.start() : nuevo.end()]
+    x = x[: nuevo.start()] + x[nuevo.end() :]
+    viejo = buscar("El primero de los cinco principios de este diseño es la anticipación")
+    x = x[: viejo.start()] + bloque + x[viejo.start() :]
+    sustituir_texto(
+        " Los otros cuatro principios, la anticipación, la procedencia obligatoria, la delegación de la "
+        "ejecución y el gobierno humano, son derivaciones del marco; este es el único que la literatura "
+        "no me dio.",
+        " Los otros cuatro son derivaciones del marco; este es el único que la literatura no me dio.",
+    )
+
+
+paso("defecto 1 el apartado de principios, en su orden", orden_principios)
+
+
+# ========== defecto 2 · la validez externa, dicha una sola vez ==========
+def validez():
+    global x
+    antes = x
+    x = x.replace(
+        " La validez externa se limita a una fuente estadística con documentación instrumental rica y a "
+        "un segundo dominio",
+        "",
+    )
+    x = x.replace(
+        " La validez externa se limita a una sola fuente con instrumento publicado",
+        "",
+    )
+    if x == antes:
+        raise SystemExit("no encontrada la segunda frase de validez externa")
+
+
+paso("defecto 2 la validez externa, dicha una sola vez", validez)
+
+
+# ========== defecto 4 · las claves de referencia, sin colision ==========
+def claves():
+    global x
+    x = x.replace("(Databricks Labs, 2026)", "(Databricks Labs, 2026d)")
+    x = x.replace("(Databricks, 2026)", "(Databricks, 2026e)")
+    x = x.replace(
+        '"Databricks Labs. (2026d). DQX Studio.',
+        '"Databricks Labs. (2026d). DQX Studio.',
+    )
+
+
+paso("defecto 4 claves de referencia sin colision", claves)
+
+
+# ========== reescrituras finales del revisor de autoria ==========
+P01 = (
+    "Cuatro de los cinco principios de este diseño se siguen del estado del arte. El segundo no: salió de "
+    "un error propio. En septiembre de 2026, al construir la taxonomía, escribí la instancia B8 —los hijos "
+    "nacidos vivos no pueden superar el número de embarazos—, la fundamenté con el localizador del "
+    "instrumento y pasó la compuerta de procedencia. Era falsa. El censo sobre la muestra de 50.001 "
+    "registros la contradijo en 615 registros oficiales: 438 eran partos múltiples, en los que un único "
+    "embarazo aporta dos o más nacidos vivos, y 177 partos simples compatibles con embarazos múltiples "
+    "anteriores que el certificado no registra. Ninguno de los 615 era un error de los datos. La "
+    "corrección no vino de los datos ni del modelo, sino de una tercera definición del mismo documento, la "
+    "multiplicidad del embarazo: restringida a los primeros embarazos, la regla reformulada deja 37 "
+    "violaciones sobre 20.674 registros evaluables, y esas sí contradicen al propio instrumento. Semanas "
+    "más tarde la candidata K15, leyendo literalmente la misma documentación, resultó contradicha en el "
+    "96,4 % de la muestra. De esos dos episodios sale el principio que gobierna el artefacto entero —la "
+    "documentación propone y los datos refutan— y, con él, la decisión de que el censo no fuera un informe "
+    "sino una compuerta: lo que distingue a las dos versiones de B8 no es su procedencia, que es la misma, "
+    "sino lo que los datos dicen de cada una. Los otros cuatro son derivaciones del marco; este es el "
+    "único que la literatura no me dio."
+)
+
+P07 = (
+    "El arnés no nació con esta separación. En su primera versión tenía una sola noción, el tipo de error, "
+    "que mezclaba el mecanismo con que se corrompe un dato y la expectativa que la corrupción viola. Al "
+    "formalizar la taxonomía detecté que el inyector validaba sus identificadores de estrategia contra el "
+    "registro de este caso de estudio, lo que ataba un mecanismo agnóstico a un único dominio; corté el "
+    "acoplamiento y dejé un puente que seguía resolviendo nombres contra un registro global por defecto, "
+    "es decir, que contradecía el diseño que venía a proteger. ADR-002, del 18 de septiembre de 2026, lo "
+    "retira, y una prueba impide que el registro global reaparezca. De la separación resultante se siguió "
+    "además un hallazgo que no estaba previsto: ninguna de las diez estrategias de corrupción anulaba un "
+    "valor, de modo que la instancia de control de valor ausente era inalcanzable y el control no "
+    "controlaba nada. Añadí la estrategia de anulación —un control que no puede ejecutarse no controla "
+    "nada— y al implementarla descubrí que la línea de órdenes escribía el corpus convirtiendo todo a "
+    "texto, lo que transformaba el nulo inyectado en la cadena «None»; sin esa corrección, la única "
+    "estrategia que el control necesitaba habría quedado inoperante en silencio."
+)
+
+
+def reescrituras_finales():
+    reemplazar("Cuatro de los cinco principios de este diseño se siguen del estado del arte", [cuerpo(P01)])
+    reemplazar("El arnés no nació con esta separación", [cuerpo(P07)])
+    sustituir_texto("y hay que reconocerlo sin matices", "y lo reconozco sin matices")
+
+
+paso("reescrituras finales de autoria", reescrituras_finales)
 
 
 D.write_text(x, encoding="utf8")
