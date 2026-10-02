@@ -144,3 +144,68 @@ def test_cli_valida_el_ejemplo_y_rechaza_uno_roto(tmp_path, capsys):
     ruta.write_text(yaml.safe_dump(roto, allow_unicode=True), encoding="utf-8")
     assert cli.main(["validar-contrato", str(ruta)]) == 1
     assert "defectos" in capsys.readouterr().out
+
+
+# -- lo que la ronda 1 del comite encontro -----------------------------------------
+
+
+def test_una_regla_con_cast_desnudo_no_pasa_la_validacion(contrato):
+    """Hallazgo T-05: con ANSI activo, un CAST sin TRY_ aborta la carga entera.
+
+    Spark 4 y DBR 17 traen el modo ANSI por defecto. Sobre un microdato
+    administrativo, donde los codigos llegan como texto y los centinelas no
+    siempre estan declarados, un valor no convertible deja de ser una fila
+    desviada y pasa a ser un trabajo caido.
+    """
+    roto = copy.deepcopy(contrato)
+    regla = _regla(roto, "dcgov-R002")
+    regla["implementation"]["check"]["arguments"]["expression"] = (
+        "CAST(n_hijosv AS INT) <= CAST(n_emb AS INT)"
+    )
+    defectos = validar(roto)
+    assert any("CAST sin TRY_" in d for d in defectos)
+
+
+def test_el_ejemplo_usa_try_cast(contrato):
+    regla = _regla(contrato, "dcgov-R002")
+    expresion = regla["implementation"]["check"]["arguments"]["expression"]
+    assert "TRY_CAST" in expresion and "AND CAST(" not in expresion
+
+
+@pytest.mark.spark
+def test_la_compilacion_local_coincide_con_dqx_0_16_de_verdad(contrato):
+    """La misma comparacion que la prueba del fixture, pero contra DQX ejecutado.
+
+    El fixture existe para que CI no necesite Databricks, pero un fixture solo
+    prueba que alguien lo genero alguna vez. Esta prueba lo regenera: si DQX
+    cambia su compilacion, la suite lo nota en la corrida siguiente y no en la
+    sustentacion. El comite senalo en la ronda 1 (T-06) que el entorno publicado
+    traia DQX 0.13 mientras el informe afirmaba haber verificado contra 0.16.
+    """
+    from unittest.mock import MagicMock
+
+    pytest.importorskip("pyspark")
+    from databricks.labs.dqx.profiler.generator import DQGenerator
+    from pyspark.sql import SparkSession
+
+    sesion = (
+        SparkSession.builder.master("local[1]")
+        .appName("dcgov-dqx")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
+    )
+    try:
+        compiladas = DQGenerator(workspace_client=MagicMock(), spark=sesion).generate_rules_from_contract(
+            contract_file=str(EJEMPLO),
+            generate_predefined_rules=True,
+            process_text_rules=False,
+            generate_schema_validation=False,
+        )
+    finally:
+        sesion.stop()
+
+    nombres = {r["name"] for r in reglas_dqx(contrato)}
+    reales = [r for r in compiladas if r["name"] in nombres]
+    norm = lambda rs: sorted(json.dumps(r, sort_keys=True, ensure_ascii=False) for r in rs)  # noqa: E731
+    assert norm(reales) == norm(json.loads(DQX_REAL.read_text(encoding="utf-8")))
+    assert norm(reales) == norm(reglas_dqx(contrato))

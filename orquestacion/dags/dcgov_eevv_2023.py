@@ -22,7 +22,9 @@ from airflow.exceptions import AirflowFailException
 from airflow.providers.databricks.operators.databricks import DatabricksRunNowOperator
 
 FUENTE = os.environ.get("DCGOV_FUENTE", "eevv_2023")
-VOLUMEN = os.environ.get("DCGOV_VOLUMEN", "/Volumes/az_dbk_sva/dcgov/eevv")
+CATALOGO = os.environ.get("DCGOV_CATALOGO", "az_dbk_sva")
+ESQUEMA = os.environ.get("DCGOV_ESQUEMA", "dcgov")
+VOLUMEN = os.environ.get("DCGOV_VOLUMEN", f"/Volumes/{CATALOGO}/{ESQUEMA}/eevv")
 CONTRATO = f"{VOLUMEN}/contrato_l4.yaml"
 CONEXION = os.environ.get("DCGOV_CONEXION_DATABRICKS", "databricks_default")
 JOB_PIPELINE = os.environ.get("DCGOV_JOB_PIPELINE", "")
@@ -42,13 +44,24 @@ NOMBRE_JOB = "[dcgov] Pipeline Bronze-Silver con validacion por contrato (sesion
 def pipeline_dcgov():
     @task
     def detectar_carga() -> str:
-        """Hay una carga nueva en Bronze? Sin ella el DAG no sigue."""
-        from pathlib import Path
+        """Hay una carga nueva en Bronze? Sin ella el DAG no sigue.
 
-        entrada = Path(VOLUMEN) / "corrupto.parquet"
-        if not entrada.exists():
-            raise AirflowFailException(f"no hay carga nueva en {entrada}")
-        return str(entrada)
+        Se pregunta al Volume a traves del SDK y no al sistema de ficheros del
+        worker: los Volumes de Unity Catalog no estan montados donde corre
+        Airflow, de modo que la comprobacion local fallaba siempre fuera de
+        Databricks (hallazgo T-16 de la ronda 1 del comite).
+        """
+        from databricks.sdk import WorkspaceClient
+
+        ws = WorkspaceClient()
+        entradas = [
+            f.path
+            for f in ws.files.list_directory_contents(VOLUMEN)
+            if f.path.endswith(".parquet") and not f.is_directory
+        ]
+        if not entradas:
+            raise AirflowFailException(f"no hay carga nueva en {VOLUMEN}")
+        return sorted(entradas)[-1]
 
     @task
     def validar_contrato() -> dict:
@@ -77,7 +90,17 @@ def pipeline_dcgov():
         databricks_conn_id=CONEXION,
         job_id=JOB_PIPELINE or None,
         job_name=None if JOB_PIPELINE else NOMBRE_JOB,
-        notebook_params={"fuente": FUENTE, "contrato": CONTRATO},
+        notebook_params={
+            "fuente": FUENTE,
+            "contrato": CONTRATO,
+            "catalogo": CATALOGO,
+            "esquema": ESQUEMA,
+            # El pin del contrato viaja al job: sin estos dos, el notebook
+            # re-leia el YAML y cualquiera con escritura en el Volume podia
+            # cambiarlo entre la validacion y la carga (T-04).
+            "contrato_version": "{{ ti.xcom_pull(task_ids='validar_contrato')['version'] }}",
+            "contrato_huella": "{{ ti.xcom_pull(task_ids='validar_contrato')['huella'] }}",
+        },
     )
 
     @task
@@ -90,12 +113,18 @@ def pipeline_dcgov():
         from databricks.sdk import WorkspaceClient
 
         ws = WorkspaceClient()
+        # Tres niveles: con Unity Catalog, un nombre de dos niveles resuelve
+        # contra el catalogo por defecto del warehouse, que no tiene por que ser
+        # este. La tarea leia otra tabla o ninguna (T-12).
         consulta = (
             "SELECT tasa_cuarentena, filas_cuarentena, filas_entrada "
-            f"FROM dcgov.validaciones WHERE fuente = '{FUENTE}' ORDER BY momento DESC LIMIT 1"
+            f"FROM {CATALOGO}.{ESQUEMA}.validaciones WHERE fuente = :fuente "
+            "ORDER BY momento DESC LIMIT 1"
         )
         filas = ws.statement_execution.execute_statement(
-            statement=consulta, warehouse_id=os.environ["DCGOV_WAREHOUSE_ID"]
+            statement=consulta,
+            warehouse_id=os.environ["DCGOV_WAREHOUSE_ID"],
+            parameters=[{"name": "fuente", "value": FUENTE}],
         ).result.data_array
         if not filas:
             raise AirflowFailException("la ejecucion no dejo metricas")

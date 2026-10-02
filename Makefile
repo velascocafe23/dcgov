@@ -43,7 +43,7 @@ demo-autoria: install ## La superficie de autoria en 20 segundos: el caso B8 en 
 	$(BIN)/python experiments/demo/run_autoria.py
 
 demo-pipeline: install ## El paso Bronze-Silver ejecutado de verdad, con Spark y DQX en local
-	$(BIN)/pip install -q "pyspark>=4.0" databricks-labs-dqx
+	$(BIN)/pip install -q "pyspark==4.0.*" "databricks-labs-dqx==0.16.0"
 	$(BIN)/python experiments/demo/run_pipeline.py
 
 compuerta: install ## La compuerta de forma frente al banco adversario, con veredicto

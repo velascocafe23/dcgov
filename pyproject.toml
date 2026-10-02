@@ -32,7 +32,15 @@ dane = [
     # Catalogo ISO 3166-1 para B25 (codpres).
     "pycountry>=22.3",
 ]
-databricks = ["databricks-sdk>=0.30", "databricks-labs-dqx[llm,datacontract]>=0.16", "great_expectations>=1.5,<2"]
+# Version exacta y no un minimo: entre 0.13 y 0.16 cambia la firma del generador
+# de contratos, y el modo ANSI de Spark 4 cambia que hace un CAST que falla. Un
+# resultado que depende de la version que se instale no es un resultado.
+databricks = [
+    "databricks-sdk>=0.30",
+    "databricks-labs-dqx[llm,datacontract]==0.16.0",
+    "great_expectations>=1.5,<2",
+]
+spark = ["pyspark==4.0.*", "databricks-labs-dqx==0.16.0"]
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]
 
 [project.scripts]

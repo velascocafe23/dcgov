@@ -238,10 +238,25 @@ def a08_alcance_del_perfilador(registro) -> str:
 
 
 def b01_cifras_del_experimento(matriz, lineas, notas) -> str:
+    """Las cuatro cifras que resumen el experimento.
+
+    La primera cifra es la del corpus que se evalua, que no es la de la muestra:
+    la estrategia de duplicacion agrega filas, de modo que la muestra de 50.001
+    registros produce un corpus de 50.101. El comite senalo en la ronda 1 (T-21)
+    que la figura y el texto daban numeros distintos sin decir por que; la figura
+    dice ahora las dos cifras y de donde sale la diferencia.
+    """
     r = brecha(matriz, lineas)
+    muestra = (notas.get("perfilador") or {}).get("limit")
+    filas = notas.get("n_filas", 0)
+    extra = (
+        f" ({muestra:,} de la muestra + {filas - muestra:,} duplicados inyectados)".replace(",", ".")
+        if muestra
+        else ""
+    )
     return g.cifras(
         [
-            (f"{notas.get('n_filas', 0):,}".replace(",", "."), "registros en el corpus evaluado"),
+            (f"{filas:,}".replace(",", "."), f"registros en el corpus corrompido{extra}"),
             (str(r["instancias_evaluadas"]), "instancias de fallo inyectadas y medidas"),
             (str(r["instancias_multicampo"]), "de ellas relacionan dos o más campos", g.SERIES[2]),
             (str(r["multicampo_cubiertas"]), "relaciones entre campos que alguna línea cubre", g.ALERTA),

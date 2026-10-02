@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -62,6 +63,32 @@ def _reglas(contrato: dict):
 
 def _es_de_dcgov(regla: dict) -> bool:
     return regla.get("type") == "custom" and regla.get("engine") == "dqx"
+
+
+_CAST_DESNUDO = re.compile(r"(?<!try_)\bcast\s*\(", re.I)
+"""`CAST` sin `TRY_`. Spark 4 y DBR 17 traen el modo ANSI activo por defecto, y
+con el un `CAST` sobre un valor que no se puede convertir no devuelve nulo: lanza
+`CAST_INVALID_INPUT` y aborta la carga entera. Una regla de calidad que tumba el
+trabajo en vez de desviar la fila es lo contrario de lo que el contrato promete,
+y en un microdato administrativo -donde los codigos llegan como texto y los
+centinelas no siempre estan declarados- es cuestion de tiempo. `TRY_CAST`
+devuelve nulo, la expresion queda no evaluable y la fila sigue su camino.
+
+El comite de revision lo encontro en la ronda 1 (T-05) y se comprobo sobre la
+version local de Spark antes de corregirlo."""
+
+
+def _defectos_de_expresion(expresion: str) -> list[str]:
+    """Lo que una expresion de regla no puede hacer, por mucho que el motor lo acepte."""
+    if not expresion:
+        return []
+    avisos = []
+    if _CAST_DESNUDO.search(expresion):
+        avisos.append(
+            "la expresion usa CAST sin TRY_: con el modo ANSI de Spark 4 un valor "
+            "no convertible aborta la carga en vez de desviar la fila. Use TRY_CAST."
+        )
+    return avisos
 
 
 def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
@@ -128,6 +155,12 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
             errores.append(f"[{rid}] solo entran al contrato reglas aceptadas en revision")
         if censo.get("veredicto") == "revisar" and revision.get("decision") == "aceptada":
             errores.append(f"[{rid}] aceptada con un censo que la devuelve a revision")
+
+        expresion = (
+            ((regla.get("implementation") or {}).get("check") or {}).get("arguments", {}).get("expression")
+        )
+        for aviso in _defectos_de_expresion(expresion or ""):
+            errores.append(f"[{rid}] {aviso}")
 
         localizadores = _prop(regla, "dcgovLocalizadores") or []
         if variables_ddi is not None:

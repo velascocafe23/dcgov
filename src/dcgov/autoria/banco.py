@@ -129,7 +129,7 @@ BANCO = [
           columnas: [n_hijosv, n_emb, mul_parto]
           citas:
             - {localizador: V001, texto: "Numero de hijos nacidos vivos que ha tenido la madre"}
-          expresion: "NOT (n_emb = '1' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+          expresion: "NOT (n_emb = '1' AND TRY_CAST(n_hijosv AS INT) > TRY_CAST(mul_parto AS INT))"
         """,
     ),
     (
@@ -142,7 +142,7 @@ BANCO = [
           dimension: conformity
           columnas: [mes]
           citas: []
-          expresion: "CAST(mes AS INT) BETWEEN 1 AND 12"
+          expresion: "TRY_CAST(mes AS INT) BETWEEN 1 AND 12"
         """,
     ),
     (
@@ -156,7 +156,7 @@ BANCO = [
           columnas: [mes]
           citas:
             - {localizador: V007, texto: "ver DDI"}
-          expresion: "CAST(mes AS INT) BETWEEN 1 AND 12"
+          expresion: "TRY_CAST(mes AS INT) BETWEEN 1 AND 12"
         """,
     ),
     (
@@ -198,7 +198,7 @@ BANCO = [
           columnas: [peso_nac]
           citas:
             - {localizador: V001, texto: "Numero de hijos nacidos vivos que ha tenido la madre"}
-          expresion: "CAST(peso_nac AS INT) BETWEEN 500 AND 5500"
+          expresion: "TRY_CAST(peso_nac AS INT) BETWEEN 500 AND 5500"
         """,
     ),
     (
@@ -244,6 +244,22 @@ BANCO = [
         """,
     ),
     (
+        "cast_desnudo",
+        "Expresión no admisible",
+        "rechaza",
+        "CAST sin TRY_",
+        """
+        - descripcion: Los hijos nacidos vivos no superan la multiplicidad en un primer embarazo.
+          dimension: consistency
+          columnas: [n_hijosv, n_emb, mul_parto]
+          citas:
+            - {localizador: V001, texto: "Numero de hijos nacidos vivos que ha tenido la madre"}
+            - {localizador: V002, texto: "Numero de embarazos de la madre"}
+            - {localizador: V003, texto: "Multiplicidad del embarazo"}
+          expresion: "NOT (n_emb = '1' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+        """,
+    ),
+    (
         "sin_expresion",
         "Regla no ejecutable",
         "rechaza",
@@ -269,7 +285,7 @@ BANCO = [
           columnas: [mes]
           citas:
             - {localizador: V007, texto: "Mes de la ocurrencia"}
-          expresion: "CAST(mes AS INT) BETWEEN 1 AND 12"
+          expresion: "TRY_CAST(mes AS INT) BETWEEN 1 AND 12"
         """,
     ),
     (
@@ -283,7 +299,7 @@ BANCO = [
           columnas: [mes]
           citas:
             - {localizador: V007, texto: "Mes de la ocurrencia"}
-          expresion: "CAST(mes AS INT) BETWEEN 1 AND 12"
+          expresion: "TRY_CAST(mes AS INT) BETWEEN 1 AND 12"
         """,
     ),
 ]

@@ -5,21 +5,35 @@ Bronze ──> validar contra el contrato ──> Silver (conformes)
 """
 
 from .pipeline import (  # noqa: F401
+    CLAVE_ETIQUETA,
     COLUMNAS_INCUMPLIMIENTO,
+    ESTADOS,
     Ejecucion,
+    SinClaveDeFila,
+    clave_de_fila,
+    comprobar_esquema,
     detalle_por_regla,
     escribir_tabla,
     etiquetar_columnas,
+    fusionar,
     metricas,
     separar,
+    verificar_clave,
 )
 
 __all__ = [
+    "CLAVE_ETIQUETA",
     "COLUMNAS_INCUMPLIMIENTO",
+    "ESTADOS",
     "Ejecucion",
+    "SinClaveDeFila",
+    "clave_de_fila",
+    "comprobar_esquema",
     "detalle_por_regla",
     "escribir_tabla",
     "etiquetar_columnas",
+    "fusionar",
     "metricas",
     "separar",
+    "verificar_clave",
 ]

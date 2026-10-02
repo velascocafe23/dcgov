@@ -106,7 +106,7 @@ Regla entre campos, a nivel de tabla (extracto de `ejemplo_lenguaje.odcs.yaml`):
       function: sql_expression
       arguments:
         expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99'
-          AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))
+          AND TRY_CAST(n_hijosv AS INT) > TRY_CAST(mul_parto AS INT))
         columns: [n_hijosv, n_emb, mul_parto]
 ```
 

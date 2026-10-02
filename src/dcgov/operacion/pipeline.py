@@ -15,6 +15,12 @@ Tres decisiones de ADR-005 se cumplen aqui y no en la configuracion:
 - Las tablas se leen y escriben por su nombre en el catalogo, nunca por la ruta
   de sus archivos, porque Unity Catalog no captura el linaje de columnas cuando
   la fuente o el destino se referencian por ruta (Databricks, 2026).
+
+La ronda 1 del comite de revision (`revision/actas/`) corrigio aqui cuatro
+defectos que tenian el mismo origen: el modulo daba por buenas condiciones del
+arnes experimental que una fuente real no cumple. La clave de fila ya no se
+supone, el esquema ya no se absorbe en silencio, la cuarentena lleva estado y la
+etiqueta usa una clave que Unity Catalog admite.
 """
 
 from __future__ import annotations
@@ -32,10 +38,59 @@ COLUMNAS_INCUMPLIMIENTO = (
     "dcgov_contrato",
     "dcgov_version_contrato",
     "dcgov_ejecucion",
+    "dcgov_estado",
+    "dcgov_detectado_en",
 )
 """Lo que la cuarentena agrega a la fila original. Un revisor tiene que poder
 pasar de una fila desviada a la regla que la desvio y de ahi al parrafo del
-documento que la sustenta, sin salir de la tabla."""
+documento que la sustenta, sin salir de la tabla.
+
+`dcgov_estado` existe porque la cuarentena no se vacia sola: sin una columna que
+distinga lo pendiente de lo remediado, la cola de trabajo crece sin fin y el
+ciclo que ADR-005 describe no se puede cerrar."""
+
+ESTADO_INICIAL = "pendiente"
+ESTADOS = ("pendiente", "remediada", "descartada")
+"""El ciclo de una fila desviada. Nadie la saca de la cuarentena: alguien decide
+sobre ella, y la decision queda escrita."""
+
+CLAVE_POR_DEFECTO = "row_id"
+
+
+class SinClaveDeFila(ValueError):
+    """La fuente no trae la columna que identifica cada fila.
+
+    Se levanta en vez de seguir con una metrica de cero. Antes de la ronda 1 del
+    comite, `metricas` devolvia cero filas en cuarentena cuando la columna
+    faltaba: el tablero mostraba una carga limpia con la cuarentena llena y la
+    alerta no disparaba nunca. Un fallo silencioso en la pieza cuyo proposito es
+    que nada falle en silencio.
+    """
+
+
+def clave_de_fila(contrato: dict, por_defecto: str = CLAVE_POR_DEFECTO) -> str:
+    """La columna que identifica una fila de esta fuente, segun el contrato.
+
+    Se declara en `customProperties` con la propiedad `dcgovClaveFila`. Sin ella
+    se usa la convencion del arnes, que es lo unico razonable para un corpus
+    experimental y lo unico inaceptable para una fuente real: por eso
+    `verificar_clave` la exige igualmente en la tabla.
+    """
+    for cp in contrato.get("customProperties") or []:
+        if cp.get("property") == "dcgovClaveFila":
+            return str(cp["value"])
+    return por_defecto
+
+
+def verificar_clave(df: Any, clave: str) -> None:
+    """Falla si la tabla no trae la clave de fila declarada."""
+    if clave not in df.columns:
+        raise SinClaveDeFila(
+            f"la carga no trae la columna {clave!r} que identifica cada fila; "
+            "declare la suya en el contrato con la propiedad 'dcgovClaveFila' "
+            "o generela al leer Bronze. Sin ella, ninguna fila desviada se puede "
+            "contar ni remediar."
+        )
 
 
 @dataclass(frozen=True)
@@ -52,6 +107,7 @@ class Ejecucion:
     contrato_version: str
     contrato_huella: str
     id: str = ""
+    clave: str = CLAVE_POR_DEFECTO
 
     def __post_init__(self):
         if not self.id:
@@ -89,10 +145,13 @@ def separar(resultado: Any, ejecucion: Ejecucion) -> tuple[Any, Any]:
     """
     from pyspark.sql import functions as F
 
-    tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
-    conformes = resultado.filter(~tiene_error).drop("_errors", "_warnings")
+    verificar_clave(resultado, ejecucion.clave)
 
+    tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
     originales = [c for c in resultado.columns if c not in ("_errors", "_warnings")]
+    conformes = resultado.filter(~tiene_error).drop("_errors", "_warnings")
+    conformes = conformes.withColumn("dcgov_ejecucion", F.lit(ejecucion.id))
+
     detalle = F.col("dcgov_detalle")
     cuarentena = (
         resultado.filter(tiene_error)
@@ -107,6 +166,8 @@ def separar(resultado: Any, ejecucion: Ejecucion) -> tuple[Any, Any]:
         .withColumn("dcgov_contrato", F.lit(ejecucion.contrato_id))
         .withColumn("dcgov_version_contrato", F.lit(ejecucion.contrato_version))
         .withColumn("dcgov_ejecucion", F.lit(ejecucion.id))
+        .withColumn("dcgov_estado", F.lit(ESTADO_INICIAL))
+        .withColumn("dcgov_detectado_en", F.current_timestamp())
     )
     return conformes, cuarentena.select(*originales, *COLUMNAS_INCUMPLIMIENTO)
 
@@ -120,9 +181,11 @@ def metricas(resultado: Any, conformes: Any, cuarentena: Any, ejecucion: Ejecuci
     """
     from pyspark.sql import functions as F
 
+    verificar_clave(cuarentena, ejecucion.clave)
+
     entradas = resultado.count()
     salidas = conformes.count()
-    desviadas = cuarentena.select("row_id").distinct().count() if "row_id" in cuarentena.columns else 0
+    desviadas = cuarentena.select(ejecucion.clave).distinct().count()
     advertidas = (
         resultado.filter(F.coalesce(F.size(F.col("_warnings")), F.lit(0)) > 0).count()
         if "_warnings" in resultado.columns
@@ -150,14 +213,40 @@ def detalle_por_regla(cuarentena: Any, ejecucion: Ejecucion) -> Any:
     """
     from pyspark.sql import functions as F
 
+    verificar_clave(cuarentena, ejecucion.clave)
     return (
         cuarentena.groupBy("dcgov_regla", "dcgov_localizadores")
-        .agg(F.count("*").alias("incumplimientos"), F.countDistinct("row_id").alias("filas"))
+        .agg(F.count("*").alias("incumplimientos"), F.countDistinct(ejecucion.clave).alias("filas"))
         .withColumn("ejecucion", F.lit(ejecucion.id))
         .withColumn("fuente", F.lit(ejecucion.fuente))
         .withColumn("contrato_version", F.lit(ejecucion.contrato_version))
         .orderBy(F.desc("incumplimientos"))
     )
+
+
+def comprobar_esquema(df: Any, contrato: dict, tabla: str | None = None) -> list[str]:
+    """Columnas que el contrato declara y la carga no trae, o al reves.
+
+    Se comprueba y no se absorbe. Escribir con `mergeSchema` haria que una
+    columna nueva de la fuente entrara a Silver sin que nadie se enterara, y el
+    informe nombra el cambio de esquema no controlado como la primera causa del
+    problema que el trabajo aborda: dejarlo pasar en el artefacto seria incoherente.
+    """
+    declaradas = {
+        p["name"]
+        for e in contrato.get("schema") or []
+        for p in e.get("properties") or []
+        if (tabla in (None, e.get("name")))
+    }
+    presentes = set(df.columns)
+    faltan = sorted(declaradas - presentes)
+    sobran = sorted(presentes - declaradas - {"_errors", "_warnings"})
+    avisos = []
+    if faltan:
+        avisos.append(f"el contrato declara columnas que la carga no trae: {', '.join(faltan)}")
+    if sobran:
+        avisos.append(f"la carga trae columnas que el contrato no declara: {', '.join(sobran)}")
+    return avisos
 
 
 def escribir_tabla(df: Any, nombre: str, ejecucion: Ejecucion, modo: str = "append") -> str:
@@ -166,12 +255,53 @@ def escribir_tabla(df: Any, nombre: str, ejecucion: Ejecucion, modo: str = "appe
     Escribir por nombre y no por ruta es lo que permite que Unity Catalog
     registre el linaje de Bronze a Silver y a cuarentena hasta el nivel de
     columna, sin instrumentacion propia.
+
+    El modo por defecto es `append` y no `overwrite`: Silver acumula cargas. Una
+    version anterior de este modulo sobrescribia Silver en cada ejecucion, de modo
+    que la segunda carga borraba la primera; el DAG corre a diario y el defecto
+    habria vaciado el historico sin aviso.
     """
-    df.write.mode(modo).option("mergeSchema", "true").saveAsTable(nombre)
+    if modo == "overwrite":
+        raise ValueError(
+            "escribir Silver en modo 'overwrite' destruye las cargas anteriores. "
+            "Use 'append', o 'fusionar' si la carga puede repetirse."
+        )
+    df.write.mode(modo).saveAsTable(nombre)
     spark = df.sparkSession
     for clave, valor in ejecucion.propiedades_tabla.items():
-        spark.sql(f"ALTER TABLE {nombre} SET TBLPROPERTIES ('{clave}' = '{valor}')")
+        spark.sql(f"ALTER TABLE {nombre} SET TBLPROPERTIES ('{clave}' = '{_literal(valor)}')")
     return nombre
+
+
+def fusionar(df: Any, nombre: str, ejecucion: Ejecucion, llaves: tuple[str, ...] = ()) -> str:
+    """Escribe de forma idempotente: repetir una ejecucion no duplica filas.
+
+    Un reproceso es normal -un reintento del orquestador, una carga que se vuelve
+    a lanzar- y con `append` puro cada reintento duplicaba la cuarentena entera.
+    """
+    llaves = llaves or (ejecucion.clave, "dcgov_regla", "dcgov_ejecucion")
+    spark = df.sparkSession
+    if not spark.catalog.tableExists(nombre):
+        return escribir_tabla(df, nombre, ejecucion)
+    temporal = f"_dcgov_entrada_{abs(hash(ejecucion.id)) % 10**8}"
+    df.createOrReplaceTempView(temporal)
+    condicion = " AND ".join(f"d.{k} = o.{k}" for k in llaves if k in df.columns)
+    spark.sql(f"MERGE INTO {nombre} d USING {temporal} o ON {condicion} WHEN NOT MATCHED THEN INSERT *")
+    spark.catalog.dropTempView(temporal)
+    for clave, valor in ejecucion.propiedades_tabla.items():
+        spark.sql(f"ALTER TABLE {nombre} SET TBLPROPERTIES ('{clave}' = '{_literal(valor)}')")
+    return nombre
+
+
+CLAVE_ETIQUETA = "dcgov_reglas"
+"""La clave de la etiqueta de columna en Unity Catalog.
+
+Sin punto: las claves de etiqueta de Unity Catalog no admiten `.` ni varios
+otros caracteres, de modo que la version anterior -`dcgov.reglas`- fallaba en el
+primer `ALTER TABLE ... SET TAGS` contra un catalogo real. El defecto sobrevivio
+porque las pruebas corren sobre Spark local, donde `SET TAGS` no se ejecuta."""
+
+LIMITE_ETIQUETA = 256
 
 
 def etiquetar_columnas(spark: Any, nombre: str, contrato: dict) -> list[str]:
@@ -187,8 +317,23 @@ def etiquetar_columnas(spark: Any, nombre: str, contrato: dict) -> list[str]:
         if not _es_de_dcgov(regla):
             continue
         objetivo = regla["implementation"]["check"].get("arguments", {})
-        for col in objetivo.get("columns", []) or ([columna] if columna else []):
+        # `columns` en plural para las reglas entre campos, `column` en singular
+        # para las de una sola: DQX usa las dos formas y antes solo se leia una.
+        columnas = objetivo.get("columns") or ([objetivo["column"]] if objetivo.get("column") else [])
+        for col in columnas or ([columna] if columna else []):
             por_columna.setdefault(col, []).append(regla["id"])
+    etiquetadas = []
     for col, reglas in sorted(por_columna.items()):
-        spark.sql(f"ALTER TABLE {nombre} ALTER COLUMN {col} SET TAGS ('dcgov.reglas' = '{','.join(reglas)}')")
-    return sorted(por_columna)
+        valor = ",".join(reglas)
+        if len(valor) > LIMITE_ETIQUETA:  # el catalogo lo rechazaria entero
+            valor = valor[: LIMITE_ETIQUETA - 1].rsplit(",", 1)[0] + ",…"
+        spark.sql(
+            f"ALTER TABLE {nombre} ALTER COLUMN {col} SET TAGS ('{CLAVE_ETIQUETA}' = '{_literal(valor)}')"
+        )
+        etiquetadas.append(col)
+    return etiquetadas
+
+
+def _literal(valor: str) -> str:
+    """Escapa un valor para interpolarlo en SQL. Un apostrofo no rompe la carga."""
+    return str(valor).replace("\\", "\\\\").replace("'", "\\'")

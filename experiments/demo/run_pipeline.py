@@ -43,6 +43,15 @@ SALIDA = Path("docs/resultados/operacion")
 # verificar el enrutamiento en vez de confiar en el.
 PLAN = {"dcgov_r001": 180, "dcgov_r002": 240, "dcgov_r003": 95}
 SOLAPE = 40
+NO_CONVERTIBLES = 30
+"""Filas con un valor no numerico donde la regla R002 espera un conteo.
+
+Estan por el hallazgo T-05 de la ronda 1 del comite. Spark 4 y DBR 17 traen el
+modo ANSI activo, y con el un `CAST` sobre un valor no convertible no devuelve
+nulo: lanza `CAST_INVALID_INPUT` y aborta la carga entera. Con `TRY_CAST` la
+expresion queda no evaluable, la fila no se marca y la carga sigue. Estas filas
+existen para que la diferencia se vea en la corrida y no solo en el argumento:
+sin la correccion, este guion no termina."""
 """Filas que incumplen dos reglas a la vez. Existen para probar que la
 cuarentena recibe una fila por incumplimiento y no una por fila: sin ellas, el
 `explode` de `_errors` pasaria inadvertido."""
@@ -87,6 +96,13 @@ def corpus(n: int) -> tuple[pd.DataFrame, pd.DataFrame]:
         _corromper(marco, objetivo, regla)
         ledger.extend({"row_id": marco.at[i, "row_id"], "regla": regla} for i in objetivo)
 
+    # Las filas con un valor no convertible: no violan ninguna regla -la
+    # expresion no llega a decidir sobre ellas- pero bastan para tumbar la carga
+    # si la regla usa CAST en vez de TRY_CAST.
+    ilegibles = libres[cursor : cursor + NO_CONVERTIBLES]
+    cursor += NO_CONVERTIBLES
+    marco.loc[ilegibles, "n_hijosv"] = ""
+
     # El solape: filas ya corrompidas por R003 que ademas se corrompen por R001.
     solapadas = [i for i in libres[PLAN["dcgov_r001"] + PLAN["dcgov_r002"] : cursor]][:SOLAPE]
     _corromper(marco, solapadas, "dcgov_r001")
@@ -128,6 +144,7 @@ def main() -> None:
 
     marco, ledger = corpus(args.filas)
     esperadas = len(ledger)
+    print(f"({NO_CONVERTIBLES} filas llevan un valor no convertible: la regla no debe decidir sobre ellas)")
     print(
         f"Bronze: {len(marco):,} filas · {ledger.row_id.nunique():,} corrompidas "
         f"en {esperadas:,} incumplimientos"
@@ -171,6 +188,7 @@ def main() -> None:
         "no_esperados": sorted(f"{r}:{g}" for r, g in obtenidas - anotadas)[:20],
         "exacto": anotadas == obtenidas,
         "filas_solapadas": SOLAPE,
+        "filas_no_convertibles": NO_CONVERTIBLES,
     }
 
     print("Ejecucion")

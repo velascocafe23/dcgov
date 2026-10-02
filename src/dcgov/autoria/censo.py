@@ -23,11 +23,26 @@ UMBRAL = 0.01
 a revision. Con 1 %, la version original de B8 (1,24 %) dispara y la
 reformulada (0,18 %) no. Provisional hasta el preregistro."""
 
+COBERTURA_MINIMA = 0.5
+"""Proporcion minima del corpus sobre la que la regla tiene que decidir algo.
+
+Una expresion que devuelve NULL no marca la fila: en DQX la fila pasa a Silver
+como conforme. Una regla evaluable en el 5 % del corpus puede entonces exhibir
+una tasa de violacion de cero y pasar la compuerta gobernando casi nada, mientras
+el 95 % restante entra sin que ninguna metrica lo registre. El comite de revision
+senalo este modo de fallo silencioso en la ronda 1 (T-07), y esta cota lo cierra:
+por debajo de ella la propuesta vuelve a revision aunque su tasa sea cero."""
+
 
 class Aplicador(Protocol):
-    """Cuenta filas evaluables y violaciones de una expresion sobre el corpus limpio."""
+    """Cuenta filas, evaluables y violaciones de una expresion sobre el corpus limpio.
 
-    def __call__(self, expresion: str) -> tuple[int, int]: ...
+    Las tres cifras y no dos: sin el total no se puede saber sobre que parte del
+    corpus decide la regla, que es justo lo que distingue una regla que no
+    encuentra violaciones de una que no mira casi nada.
+    """
+
+    def __call__(self, expresion: str) -> tuple[int, int, int]: ...
 
 
 def aplicador_duckdb(frame) -> Aplicador:
@@ -46,16 +61,16 @@ def aplicador_duckdb(frame) -> Aplicador:
     conexion = duckdb.connect()
     conexion.register("corpus", frame)
 
-    def aplicar(expresion: str) -> tuple[int, int]:
+    def aplicar(expresion: str) -> tuple[int, int, int]:
         tipo = conexion.execute(f"SELECT typeof(TRY(({expresion}))) FROM corpus LIMIT 1").fetchone()
         if tipo and tipo[0] != "BOOLEAN":
             raise TypeError(f"la expresion no es una condicion booleana sino {tipo[0]}")
         consulta = (
-            "SELECT count(*) FILTER (WHERE c IS NOT NULL), count(*) FILTER (WHERE c IS FALSE) "
+            "SELECT count(*), count(*) FILTER (WHERE c IS NOT NULL), count(*) FILTER (WHERE c IS FALSE) "
             f"FROM (SELECT TRY(({expresion})) AS c FROM corpus)"
         )
-        evaluables, violaciones = conexion.execute(consulta).fetchone()
-        return int(evaluables), int(violaciones)
+        filas, evaluables, violaciones = conexion.execute(consulta).fetchone()
+        return int(filas), int(evaluables), int(violaciones)
 
     return aplicar
 
@@ -70,16 +85,17 @@ def aplicador_spark(df) -> Aplicador:
     from pyspark.sql import functions as F
     from pyspark.sql.types import BooleanType
 
-    def aplicar(expresion: str) -> tuple[int, int]:
+    def aplicar(expresion: str) -> tuple[int, int, int]:
         condicion = F.expr(expresion)
         tipo = df.select(condicion.alias("c")).schema["c"].dataType
         if not isinstance(tipo, BooleanType):
             raise TypeError(f"la expresion no es una condicion booleana sino {tipo.simpleString()}")
         fila = df.select(
+            F.count(F.lit(1)).alias("n"),
             F.count(F.when(condicion.isNotNull(), 1)).alias("ev"),
             F.count(F.when(condicion == F.lit(False), 1)).alias("vi"),
         ).first()
-        return int(fila["ev"]), int(fila["vi"])
+        return int(fila["n"]), int(fila["ev"]), int(fila["vi"])
 
     return aplicar
 
@@ -89,40 +105,63 @@ def censar(
     aplicar: Aplicador,
     muestra: str,
     umbral: float = UMBRAL,
+    cobertura_minima: float = COBERTURA_MINIMA,
 ) -> dict:
     """Contrasta una propuesta con los datos y devuelve su censo.
+
+    Dos cosas devuelven una propuesta a revision, y conviene no confundirlas:
+    que viole demasiados registros oficiales -la regla describe mal el dominio- o
+    que decida sobre demasiado pocos -la regla gobierna casi nada y su tasa de
+    cero no significa lo que parece-. El censo distingue las dos y dice cual fue.
 
     El veredicto `revisar` no rechaza la regla: la devuelve a la persona que
     gobierna, con la evidencia a la vista.
     """
     try:
-        evaluables, violaciones = aplicar(propuesta.expresion)
+        filas, evaluables, violaciones = aplicar(propuesta.expresion)
     except Exception as exc:  # noqa: BLE001 - el motor SQL rechaza la expresion
         propuesta.descarte = f"la expresion no se puede ejecutar: {type(exc).__name__}: {str(exc)[:160]}"
         return {}
 
     tasa = round(violaciones / evaluables, 6) if evaluables else 0.0
+    cobertura = round(evaluables / filas, 6) if filas else 0.0
     if not evaluables:
         propuesta.descarte = "ningun registro de la muestra es evaluable para esta regla"
+        veredicto, motivo = "revisar", "sin registros evaluables"
+    elif cobertura < cobertura_minima:
         veredicto = "revisar"
+        motivo = f"decide sobre el {cobertura:.1%} del corpus; el resto pasaria sin ser mirado"
+    elif tasa > umbral:
+        veredicto, motivo = "revisar", f"viola el {tasa:.2%} de los registros oficiales"
     else:
-        veredicto = "revisar" if tasa > umbral else "aceptada"
+        veredicto, motivo = "aceptada", ""
     propuesta.censo = {
         "muestra": muestra,
+        "filas": filas,
         "evaluables": evaluables,
+        "noEvaluables": filas - evaluables,
+        "coberturaEvaluable": cobertura,
+        "coberturaMinima": cobertura_minima,
         "violacionesNativas": violaciones,
         "tasa": tasa,
         "umbral": umbral,
         "veredicto": veredicto,
+        "motivo": motivo,
     }
     return propuesta.censo
 
 
-def censar_todas(propuestas, aplicar: Aplicador, muestra: str, umbral: float = UMBRAL) -> list:
+def censar_todas(
+    propuestas,
+    aplicar: Aplicador,
+    muestra: str,
+    umbral: float = UMBRAL,
+    cobertura_minima: float = COBERTURA_MINIMA,
+) -> list:
     """Censa las propuestas que superaron el filtro de forma."""
     for p in propuestas:
         if p.viable:
-            censar(p, aplicar, muestra, umbral)
+            censar(p, aplicar, muestra, umbral, cobertura_minima)
     return propuestas
 
 
@@ -138,9 +177,12 @@ def resumen(propuestas) -> list[dict]:
                 "columnas": ",".join(p.columnas),
                 "localizadores": ",".join(p.localizadores),
                 "evaluables": censo.get("evaluables", 0),
+                "noEvaluables": censo.get("noEvaluables", 0),
+                "cobertura": censo.get("coberturaEvaluable", 0.0),
                 "violaciones": censo.get("violacionesNativas", 0),
                 "tasa": censo.get("tasa", 0.0),
                 "veredicto": p.descarte or censo.get("veredicto", "sin censar"),
+                "motivo": p.descarte or censo.get("motivo", ""),
             }
         )
     return filas
@@ -157,6 +199,7 @@ def contar(propuestas) -> dict[str, int]:
 
 
 __all__ = [
+    "COBERTURA_MINIMA",
     "UMBRAL",
     "Aplicador",
     "aplicador_duckdb",

@@ -164,7 +164,7 @@ def test_el_censo_devuelve_a_revision_la_regla_que_los_datos_refutan(corpus):
               texto: "Numero de hijos nacidos vivos que ha tenido la madre, incluido el presente"
             - localizador: V1811
               texto: "Numero de embarazos, incluido el presente"
-          expresion: "CAST(n_hijosv AS INT) <= CAST(n_emb AS INT)"
+          expresion: "TRY_CAST(n_hijosv AS INT) <= TRY_CAST(n_emb AS INT)"
         """
     )
     gemelos = corpus.copy()
@@ -204,6 +204,42 @@ def test_el_censo_cuenta_como_dqx_marca(corpus):
     )
     c = censar(p, aplicador_duckdb(corpus), "m")
     assert (c["evaluables"], c["violacionesNativas"]) == (2, 2)
+
+
+def test_el_censo_devuelve_a_revision_una_regla_que_casi_no_mira_nada(corpus):
+    """La regla que gobierna poco y lo dice con una tasa de cero (hallazgo T-07).
+
+    La expresion solo decide sobre las dos filas con sexo 2, y en ellas se
+    cumple: su tasa de violacion es cero y antes de la ronda 1 del comite habria
+    pasado la compuerta. Las otras tres pasarian a Silver sin que regla alguna
+    las mirara, y ninguna metrica lo registraria.
+    """
+    p = _una(
+        """
+        - descripcion: Expresion que solo decide sobre una parte pequena del corpus.
+          dimension: consistency
+          columnas: [sexo]
+          citas:
+            - localizador: V1789
+              texto: "Mes de la ocurrencia"
+          expresion: "CASE WHEN sexo = '1' THEN NULL ELSE true END"
+        """
+    )
+    c = censar(p, aplicador_duckdb(corpus), "m")
+    assert c["tasa"] == 0.0, "la tasa de violacion no delata el problema: por eso hace falta la cobertura"
+    assert c["coberturaEvaluable"] < 0.5
+    assert c["noEvaluables"] == c["filas"] - c["evaluables"] > 0
+    assert c["veredicto"] == "revisar"
+    assert "sin ser mirado" in c["motivo"]
+
+
+def test_el_censo_avala_la_regla_que_decide_sobre_todo_el_corpus(corpus):
+    """La otra cara: una cobertura completa no debe penalizarse."""
+    p = _una(BUENA)
+    c = censar(p, aplicador_duckdb(corpus), "m")
+    assert c["coberturaEvaluable"] == 1.0
+    assert c["noEvaluables"] == 0
+    assert c["veredicto"] == "aceptada" and c["motivo"] == ""
 
 
 # -- la revision: nada entra sin decision ------------------------------------------
@@ -277,7 +313,7 @@ def test_una_regla_de_una_sola_columna_va_al_nivel_de_la_columna(contexto, corpu
           citas:
             - localizador: V1789
               texto: "Mes de la ocurrencia"
-          expresion: "CAST(mes AS INT) BETWEEN 1 AND 12"
+          expresion: "TRY_CAST(mes AS INT) BETWEEN 1 AND 12"
         """,
     ).revisar_automatico("r", "Dominio declarado por el instrumento.")
     contrato = s.publicar("eevv_2023", "urn-dcgov-prueba", "Prueba")

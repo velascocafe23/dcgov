@@ -11,7 +11,17 @@ from pathlib import Path
 import pytest
 
 from dcgov.contrato import cargar, enriquecer, reglas_dqx
-from dcgov.operacion import COLUMNAS_INCUMPLIMIENTO, Ejecucion, detalle_por_regla, metricas, separar
+from dcgov.operacion import (
+    COLUMNAS_INCUMPLIMIENTO,
+    Ejecucion,
+    SinClaveDeFila,
+    clave_de_fila,
+    comprobar_esquema,
+    detalle_por_regla,
+    escribir_tabla,
+    metricas,
+    separar,
+)
 
 pytestmark = pytest.mark.spark
 
@@ -153,3 +163,62 @@ def test_la_ejecucion_fija_el_contrato_para_toda_la_carga():
     assert e.id.startswith("eevv_2023-") and len(e.id) > len("eevv_2023-")
     assert e.propiedades_tabla["dcgov.contrato.version"] == "1.2.0"
     assert e.propiedades_tabla["dcgov.ejecucion"] == e.id
+
+
+# -- lo que la ronda 1 del comite encontro -----------------------------------------
+
+
+def test_una_carga_sin_clave_de_fila_falla_en_vez_de_contar_cero(spark, contrato, ejecucion):
+    """El hallazgo T-07 del revisor tecnico, aislado.
+
+    Antes, `metricas` devolvia cero filas en cuarentena cuando faltaba la columna
+    que identifica la fila. El tablero mostraba una carga limpia con la cuarentena
+    llena y la alerta del orquestador no disparaba nunca: un fallo silencioso en
+    la pieza cuyo proposito es que nada falle en silencio.
+    """
+    from unittest.mock import MagicMock
+
+    from databricks.labs.dqx.engine import DQEngine
+
+    sin_clave = spark.createDataFrame(
+        [("2", "5", "2", "6")], "tipo_parto string, aten_par string, sit_parto string, mes string"
+    )
+    reglas = [r for r in enriquecer(reglas_dqx(contrato), contrato) if r["name"] != "dcgov_r002"]
+    res = DQEngine(workspace_client=MagicMock(), spark=spark).apply_checks_by_metadata(sin_clave, reglas)
+    with pytest.raises(SinClaveDeFila, match="row_id"):
+        separar(res, ejecucion)
+
+
+def test_la_clave_de_fila_se_declara_en_el_contrato(contrato):
+    assert clave_de_fila(contrato) == "row_id"
+    propio = {**contrato, "customProperties": [{"property": "dcgovClaveFila", "value": "id_registro"}]}
+    assert clave_de_fila(propio) == "id_registro"
+
+
+def test_silver_no_se_puede_sobrescribir(spark, ejecucion):
+    """Sobrescribir Silver en cada carga borra el historico: el modo no se admite."""
+    df = spark.createDataFrame([("1",)], "row_id string")
+    with pytest.raises(ValueError, match="overwrite"):
+        escribir_tabla(df, "no_importa", ejecucion, modo="overwrite")
+
+
+def test_la_cuarentena_lleva_estado_y_momento(resultado, ejecucion):
+    """Sin estado, la cola de remediacion crece sin fin y el ciclo no se cierra."""
+    _, cuarentena = separar(resultado, ejecucion)
+    filas = cuarentena.collect()
+    assert {f.dcgov_estado for f in filas} == {"pendiente"}
+    assert all(f.dcgov_detectado_en is not None for f in filas)
+
+
+def test_las_filas_conformes_llevan_la_ejecucion_que_las_aprobo(resultado, ejecucion):
+    """Una fila en Silver tiene que poder remitir a la corrida que la dejo pasar."""
+    conformes, _ = separar(resultado, ejecucion)
+    assert {f.dcgov_ejecucion for f in conformes.collect()} == {ejecucion.id}
+
+
+def test_el_cambio_de_esquema_se_detecta_en_vez_de_absorberse(spark, contrato):
+    """El informe nombra el cambio de esquema no controlado como causa del problema."""
+    df = spark.createDataFrame([("1", "3", "x")], "row_id string, mes string, columna_nueva string")
+    avisos = comprobar_esquema(df, contrato, tabla="eevv_2023")
+    assert any("no declara" in a and "columna_nueva" in a for a in avisos)
+    assert any("no trae" in a for a in avisos)

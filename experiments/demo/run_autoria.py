@@ -80,7 +80,7 @@ PROPUESTAS = """\
       texto: "Numero de hijos nacidos vivos que ha tenido la madre, incluido el presente"
     - localizador: V002
       texto: "Numero de embarazos de la madre, incluido el presente"
-  expresion: "CAST(n_hijosv AS INT) <= CAST(n_emb AS INT)"
+  expresion: "TRY_CAST(n_hijosv AS INT) <= TRY_CAST(n_emb AS INT)"
 """
 
 # La reformulacion, despues de mirar los registros que el censo devolvio.
@@ -97,7 +97,7 @@ REFORMULADA = """\
       texto: "Multiplicidad del embarazo: 1 = Simple, 2 = Doble, 3 = Triple"
   expresion: >-
     NOT (n_emb = '1' AND mul_parto IN ('1','2','3') AND n_hijosv <> '99'
-    AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))
+    AND TRY_CAST(n_hijosv AS INT) > TRY_CAST(mul_parto AS INT))
 """
 
 COLUMNAS = ("n_hijosv", "n_emb", "mul_parto", "tipo_parto", "aten_par", "sit_parto")

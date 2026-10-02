@@ -23,6 +23,14 @@ DIMENSIONES = {
     "uniqueness",
 }
 
+_CAST_DESNUDO = re.compile(r"(?<!try_)\bcast\s*\(", re.I)
+"""`CAST` sin `TRY_`. Con el modo ANSI que Spark 4 y DBR 17 traen activo, un
+valor que no se puede convertir no da nulo: lanza `CAST_INVALID_INPUT` y tumba la
+carga entera. Sobre un microdato administrativo, donde los codigos llegan como
+texto y los centinelas no siempre estan declarados, una regla asi convierte una
+fila mal escrita en un trabajo caido. Se bloquea en la compuerta y no al validar
+el contrato, porque es aqui donde todavia se puede devolver la propuesta."""
+
 # Una expresion de regla describe filas; no consulta otras tablas ni modifica nada.
 _PROHIBIDO = re.compile(
     r"\b(select|insert|update|delete|drop|create|alter|merge|grant|revoke|copy|"
@@ -108,6 +116,8 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
         return "sin expresión ejecutable"
     if _PROHIBIDO.search(p.expresion):
         return "la expresión no es una condición sobre la fila"
+    if _CAST_DESNUDO.search(p.expresion):
+        return "la expresión usa CAST sin TRY_: con el modo ANSI un valor no convertible tumba la carga"
     if len(p.descripcion) < 20:
         return "sin descripción en lenguaje natural"
     if p.dimension not in DIMENSIONES:

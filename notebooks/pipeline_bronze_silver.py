@@ -16,7 +16,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install -q "databricks-labs-dqx[datacontract]>=0.16" jsonschema
+# MAGIC %pip install -q "databricks-labs-dqx[datacontract]==0.16.0" jsonschema
 # MAGIC %restart_python
 
 # COMMAND ----------
@@ -30,13 +30,21 @@ dbutils.widgets.text("catalogo", "az_dbk_sva")
 dbutils.widgets.text("esquema", "dcgov")
 dbutils.widgets.text("fuente", "eevv_2023")
 dbutils.widgets.text("contrato", "/Volumes/az_dbk_sva/dcgov/eevv/contrato_l4.yaml")
-dbutils.widgets.text("origen", "")  # parquet a cargar en Bronze; vacio = Bronze ya existe
+dbutils.widgets.text("origen", "")  # tabla o ruta a cargar en Bronze; vacio = Bronze ya existe
+# El orquestador fija la version y la huella del contrato ANTES de lanzar el job.
+# Si lo que llega no coincide con lo que hay en el Volume, alguien lo cambio entre
+# una cosa y la otra y la carga se detiene: una carga no se valida con dos
+# versiones del contrato (ADR-005, hallazgo T-04 de la ronda 1 del comite).
+dbutils.widgets.text("contrato_version", "")
+dbutils.widgets.text("contrato_huella", "")
 
 CAT = dbutils.widgets.get("catalogo")
 ESQ = dbutils.widgets.get("esquema")
 FUENTE = dbutils.widgets.get("fuente")
 CONTRATO = dbutils.widgets.get("contrato")
 ORIGEN = dbutils.widgets.get("origen")
+VERSION_ESPERADA = dbutils.widgets.get("contrato_version")
+HUELLA_ESPERADA = dbutils.widgets.get("contrato_huella")
 
 BRONZE = f"{CAT}.{ESQ}.{FUENTE}_bronze"
 SILVER = f"{CAT}.{ESQ}.{FUENTE}_silver"
@@ -69,7 +77,14 @@ if defectos:
 
 with open(CONTRATO, "rb") as f:
     huella = hashlib.sha256(f.read()).hexdigest()
-print(f"contrato {contrato['id']} v{contrato['version']} · huella {huella[:16]} · valido")
+if HUELLA_ESPERADA and HUELLA_ESPERADA != huella:
+    raise ValueError(
+        f"el contrato cambio entre la validacion del orquestador y esta carga: "
+        f"se esperaba {HUELLA_ESPERADA[:16]} y hay {huella[:16]}"
+    )
+if VERSION_ESPERADA and VERSION_ESPERADA != contrato["version"]:
+    raise ValueError(f"version del contrato {contrato['version']}, se esperaba {VERSION_ESPERADA}")
+print(f"contrato {contrato['id']} v{contrato['version']} · huella {huella[:16]} · valido y fijado")
 
 # COMMAND ----------
 
@@ -78,10 +93,21 @@ print(f"contrato {contrato['id']} v{contrato['version']} · huella {huella[:16]}
 
 # COMMAND ----------
 
+# `COPY INTO` y no `spark.read.parquet(...).saveAsTable(...)`: leer por ruta
+# rompe el linaje de columna aguas arriba de Bronze, que es justo lo que ADR-005
+# exige conservar. Con COPY INTO el destino se nombra y la ingesta es idempotente.
 if ORIGEN:
-    spark.read.parquet(ORIGEN).write.mode("overwrite").saveAsTable(BRONZE)
+    spark.sql(f"CREATE TABLE IF NOT EXISTS {BRONZE} USING DELTA")
+    spark.sql(f"COPY INTO {BRONZE} FROM '{ORIGEN}' FILEFORMAT = PARQUET COPY_OPTIONS ('mergeSchema' = 'false')")
 bronze = spark.table(BRONZE)
 print(f"{BRONZE}: {bronze.count():,} filas x {len(bronze.columns)} columnas")
+
+# T-11: el cambio de esquema se detecta, no se absorbe. El informe nombra el
+# schema drift no controlado como la primera causa del problema que aborda.
+from dcgov.operacion import comprobar_esquema  # noqa: E402
+
+for aviso in comprobar_esquema(bronze, contrato, tabla=FUENTE):
+    print("  esquema:", aviso)
 
 # COMMAND ----------
 
@@ -113,10 +139,22 @@ print(f"{len(reglas)} reglas con procedencia")
 
 # COMMAND ----------
 
-from dcgov.operacion import Ejecucion, detalle_por_regla, escribir_tabla, etiquetar_columnas, metricas, separar
+from dcgov.operacion import (
+    Ejecucion,
+    clave_de_fila,
+    detalle_por_regla,
+    etiquetar_columnas,
+    fusionar,
+    metricas,
+    separar,
+)
 
 ejecucion = Ejecucion(
-    fuente=FUENTE, contrato_id=contrato["id"], contrato_version=contrato["version"], contrato_huella=huella
+    fuente=FUENTE,
+    contrato_id=contrato["id"],
+    contrato_version=contrato["version"],
+    contrato_huella=huella,
+    clave=clave_de_fila(contrato),
 )
 resultado = DQEngine(workspace_client=ws, spark=spark).apply_checks_by_metadata(bronze, reglas)
 conformes, cuarentena = separar(resultado, ejecucion)
@@ -135,8 +173,10 @@ print(f"entrada {resumen['filas_entrada']:,} · Silver {resumen['filas_conformes
 
 # COMMAND ----------
 
-escribir_tabla(conformes, SILVER, ejecucion, modo="overwrite")
-escribir_tabla(cuarentena, CUARENTENA, ejecucion, modo="append")
+# `fusionar` y no `append`: un reintento del orquestador no debe duplicar la
+# carga, y `overwrite` sobre Silver borraria las cargas anteriores (T-01).
+fusionar(conformes, SILVER, ejecucion, llaves=(ejecucion.clave, "dcgov_ejecucion"))
+fusionar(cuarentena, CUARENTENA, ejecucion)
 etiquetadas = etiquetar_columnas(spark, SILVER, contrato)
 
 import pandas as pd
@@ -161,6 +201,15 @@ display(detalle)
 
 display(
     spark.table(CUARENTENA)
-    .select("row_id", "dcgov_regla", "dcgov_columnas", "dcgov_localizadores", "dcgov_version_contrato", "dcgov_mensaje")
+    .select(
+        ejecucion.clave,
+        "dcgov_regla",
+        "dcgov_columnas",
+        "dcgov_localizadores",
+        "dcgov_version_contrato",
+        "dcgov_estado",
+        "dcgov_mensaje",
+    )
+    .where("dcgov_estado = 'pendiente'")
     .limit(20)
 )

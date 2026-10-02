@@ -11,8 +11,12 @@
 -- curva y no hay forma de distinguirlos: es la pregunta que el responsable de
 -- gobierno necesita responder antes que ninguna otra.
 --
--- Sustituya ${catalogo} y ${esquema} al crear el tablero, o use los parametros
--- del mismo nombre en Databricks SQL.
+-- Sustituya ${catalogo}, ${esquema} y ${fuente} al crear el tablero, o use los
+-- parametros del mismo nombre en Databricks SQL.
+--
+-- La clave de la etiqueta de columna es `dcgov_reglas`, sin punto: las claves de
+-- etiqueta de Unity Catalog no admiten `.`, de modo que la version anterior no
+-- se podia crear (hallazgo T-03 de la ronda 1 del comite).
 
 -- ---------------------------------------------------------------- 1. Estado actual
 -- Una tarjeta por fuente con su ultima ejecucion. Es lo primero que se mira.
@@ -94,17 +98,38 @@ ORDER BY fuente, desde DESC;
 -- ------------------------------------------- 5. Cola de remediacion por fuente
 -- Lo que espera decision humana. La cuarentena no se vacia sola: su remediacion
 -- es una decision, y esta es su cola de trabajo.
-CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_cola_de_remediacion AS
+--
+-- Solo lo pendiente: sin el filtro por estado, la cola agregaba todo el
+-- historico y crecia de forma monotona, de modo que nunca se podia cerrar
+-- (hallazgo T-14 de la ronda 1 del comite). Sustituya ${fuente}: la vista es por
+-- fuente, como la tabla.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_cola_de_remediacion_${fuente} AS
 SELECT
     dcgov_regla AS regla,
     dcgov_localizadores AS localizadores,
     dcgov_version_contrato AS contrato_version,
-    count(DISTINCT row_id) AS filas_en_cuarentena,
-    min(dcgov_ejecucion) AS desde_ejecucion,
+    count(DISTINCT row_id) AS filas_pendientes,
+    min(dcgov_detectado_en) AS desde,
     max(dcgov_mensaje) AS ejemplo_del_mensaje
-FROM ${catalogo}.${esquema}.eevv_2023_cuarentena
+FROM ${catalogo}.${esquema}.${fuente}_cuarentena
+WHERE dcgov_estado = 'pendiente'
 GROUP BY 1, 2, 3
-ORDER BY filas_en_cuarentena DESC;
+ORDER BY filas_pendientes DESC;
+
+-- ------------------------------------- 5b. Lo que se hizo con la cuarentena
+-- El otro lado de la cola: sin esta vista, remediar no deja rastro y el ciclo de
+-- ADR-005 no se puede auditar.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_remediacion_${fuente} AS
+SELECT
+    dcgov_estado AS estado,
+    dcgov_version_contrato AS contrato_version,
+    count(*) AS incumplimientos,
+    count(DISTINCT row_id) AS filas,
+    min(dcgov_detectado_en) AS primera,
+    max(dcgov_detectado_en) AS ultima
+FROM ${catalogo}.${esquema}.${fuente}_cuarentena
+GROUP BY 1, 2
+ORDER BY estado, contrato_version;
 
 -- -------------------------------------------- 6. Columnas gobernadas del catalogo
 -- Que columnas cubre el contrato y cuales no. Una columna sin regla no es un
@@ -120,7 +145,7 @@ LEFT JOIN ${catalogo}.information_schema.column_tags t
     ON t.schema_name = c.table_schema
    AND t.table_name = c.table_name
    AND t.column_name = c.column_name
-   AND t.tag_name = 'dcgov.reglas'
+   AND t.tag_name = 'dcgov_reglas'
 WHERE c.table_schema = '${esquema}'
   AND c.table_name LIKE '%_silver'
 ORDER BY estado, tabla, columna;
