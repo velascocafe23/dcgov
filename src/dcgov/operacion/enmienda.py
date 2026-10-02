@@ -81,24 +81,31 @@ class Desviacion:
         return round(self.tasa_ahora - self.tasa_original, 6)
 
 
-def _sin_otros_incumplimientos(resultado: Any, regla: str) -> Any:
-    """Las filas que no incumplen ninguna regla salvo, quiza, la que se recensa.
+def _solo_esta_regla(regla: str) -> Any:
+    """Condicion: la fila no incumple ninguna regla salvo, quiza, la que se recensa.
 
-    Es el denominador correcto, y no el corpus entero. El censo original corre
-    sobre el corpus *limpio*; la carga que llega es cruda y trae errores reales,
-    de modo que comparar una tasa con la otra mide dos cosas distintas. Sin este
-    filtro, un lote con un incidente de calidad enciende todas las reglas a la
-    vez -justo cuando menos ruido se quiere- y el recenso se vuelve una segunda
-    alarma de tasa de cuarentena en vez de un detector de envejecimiento.
+    Es el denominador correcto **de la tasa**, y no el corpus entero. El censo
+    original corre sobre el corpus *limpio*; la carga que llega es cruda y trae
+    errores reales, de modo que comparar una tasa con la otra mide dos cosas
+    distintas. Sin este aislamiento, un lote con un incidente de calidad enciende
+    todas las reglas a la vez -justo cuando menos ruido se quiere- y el recenso se
+    vuelve una segunda alarma de tasa de cuarentena en vez de un detector de
+    envejecimiento.
 
     El criterio es el que distingue una cosa de la otra: una fila que falla *solo*
     esta regla hace sospechar de la regla; una que falla varias hace sospechar del
     dato.
+
+    No es, en cambio, el denominador de la cobertura. Sobre cuanto de la carga
+    decide una regla no depende de que otras reglas fallen, y medirlo aqui hacia
+    caer la cobertura aparente de reglas intactas cuando llegaba un lote sucio
+    (ronda 6). La cobertura se mide sobre la carga entera; es la razon de que esto
+    sea una condicion y ya no un filtro sobre el DataFrame.
     """
     from pyspark.sql import functions as F
 
     otros = F.filter(F.coalesce(F.col("_errors"), F.array()), lambda e: e["name"] != F.lit(regla))
-    return resultado.filter(F.size(otros) == 0)
+    return F.size(otros) == 0
 
 
 def recensar(
@@ -115,11 +122,13 @@ def recensar(
     pocos. Una regla que sigue avalada no aparece, porque una lista que incluye
     todo no es una alerta.
 
-    `resultado` es la salida de DQX sobre la misma carga. Cuando se entrega, cada
-    regla se recensa sobre las filas que no incumplen ninguna otra, que es lo que
-    separa «la fuente cambio» de «el lote vino sucio». Sin el, el recenso corre
-    sobre la carga entera y su tasa hay que leerla como lo que es: la proporcion
-    de lo que llega que la regla rechaza.
+    `resultado` es la salida de DQX sobre la misma carga. Cuando se entrega, la
+    **tasa** de cada regla se mide sobre las filas que no incumplen ninguna otra,
+    que es lo que separa «la fuente cambio» de «el lote vino sucio», mientras la
+    **cobertura** se sigue midiendo sobre la carga entera, porque sobre cuanto
+    decide una regla no depende de que otras fallen. Sin `resultado`, el recenso
+    corre sobre la carga entera y su tasa hay que leerla como lo que es: la
+    proporcion de lo que llega que la regla rechaza.
     """
     aplicar = aplicador_spark(df)
     desviadas: list[Desviacion] = []
@@ -131,11 +140,11 @@ def recensar(
             continue  # una regla cuya condicion no se puede derivar no se recensa
         nombre = ((regla.get("implementation") or {}).get("name")) or ""
         if resultado is not None and nombre:
-            aplicar_regla = aplicador_spark(_sin_otros_incumplimientos(resultado, nombre))
+            aplicar_regla = aplicador_spark(resultado, aislar=_solo_esta_regla(nombre))
         else:
             aplicar_regla = aplicar
         try:
-            filas, evaluables, violaciones = aplicar_regla(expresion)
+            conteo = aplicar_regla(expresion)
         except AnalysisException as exc:  # la carga nueva puede no traer la columna
             desviadas.append(
                 Desviacion(
@@ -149,10 +158,17 @@ def recensar(
                 )
             )
             continue
+        # La cobertura sobre la carga entera; la tasa sobre las filas aisladas.
+        # Son dos preguntas distintas y antes compartian denominador (ronda 6).
+        cobertura = round(conteo.evaluables / conteo.filas, 6) if conteo.filas else 0.0
+        if conteo.evaluables_aisladas is None:
+            evaluables, violaciones = conteo.evaluables, conteo.violaciones
+        else:
+            evaluables, violaciones = conteo.evaluables_aisladas, conteo.violaciones_aisladas
         censo = {
             "evaluables": evaluables,
             "violacionesNativas": violaciones,
-            "coberturaEvaluable": round(evaluables / filas, 6) if filas else 0.0,
+            "coberturaEvaluable": cobertura,
             "coberturaMinima": cobertura_minima,
             "umbral": umbral,
         }
@@ -204,6 +220,40 @@ def informe_de_recenso(desviadas: list[Desviacion], fuente: str, contrato_versio
             for d in sorted(desviadas, key=_urgencia)
         ],
     }
+
+
+def filas_de_recenso(informe: dict) -> list[dict]:
+    """El informe de recenso como filas de tabla, que es lo que el tablero puede leer.
+
+    Hasta la ronda 6 el recenso se publicaba como una sola columna con el JSON del
+    informe. Eso lo dejaba fuera del tablero -ninguna vista puede agrupar por regla
+    dentro de una cadena- y con el, fuera de la vista, la unica senal que avisa de
+    que el contrato envejecio.
+
+    Cuando no hay reglas desviadas devuelve igualmente una fila, con `regla` nula.
+    Sin ella, «el recenso corrio y no encontro nada» y «el recenso no corrio» se
+    ven iguales en el tablero, y son lo contrario una de la otra.
+    """
+    comun = {
+        "fuente": informe["fuente"],
+        "contrato_version": informe["contrato_version"],
+        "momento": informe["momento"],
+        "reglas_desviadas": informe["reglas_desviadas"],
+    }
+    if not informe["detalle"]:
+        return [
+            {
+                **comun,
+                "regla": None,
+                "localizadores": None,
+                "tasa_original": None,
+                "tasa_ahora": None,
+                "cobertura_ahora": None,
+                "agravamiento": None,
+                "motivo": None,
+            }
+        ]
+    return [{**comun, **d} for d in informe["detalle"]]
 
 
 ESTADOS_REMEDIACION = ("remediada", "descartada")

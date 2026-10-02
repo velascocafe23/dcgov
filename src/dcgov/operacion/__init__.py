@@ -6,6 +6,7 @@ Bronze ──> validar contra el contrato ──> Silver (conformes)
 
 from .enmienda import (  # noqa: F401
     Desviacion,
+    filas_de_recenso,
     informe_de_recenso,
     para_reproceso,
     recensar,
@@ -16,6 +17,7 @@ from .pipeline import (  # noqa: F401
     COLUMNAS_INCUMPLIMIENTO,
     ESTADOS,
     Ejecucion,
+    Reparto,
     SinClaveDeFila,
     clave_de_fila,
     columnas_declaradas,
@@ -33,6 +35,7 @@ from .pipeline import (  # noqa: F401
 __all__ = [
     "CLAVE_ETIQUETA",
     "Desviacion",
+    "filas_de_recenso",
     "informe_de_recenso",
     "para_reproceso",
     "recensar",
@@ -40,6 +43,7 @@ __all__ = [
     "COLUMNAS_INCUMPLIMIENTO",
     "ESTADOS",
     "Ejecucion",
+    "Reparto",
     "SinClaveDeFila",
     "clave_de_fila",
     "columnas_declaradas",

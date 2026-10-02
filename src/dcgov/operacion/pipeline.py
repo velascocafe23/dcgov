@@ -157,45 +157,92 @@ class Ejecucion:
         }
 
 
-def separar(resultado: Any, ejecucion: Ejecucion, motor: Any = None, reglas: list[dict] | None = None):
-    """Divide el resultado de DQX en conformes y cuarentena, y arma la cuarentena.
+@dataclass(frozen=True)
+class Reparto:
+    """Las dos salidas de una ejecucion y la carga marcada que las produjo.
 
-    La separacion en si la hace DQX: `apply_checks_by_metadata_and_split` devuelve
-    el par conformes/cuarentena, y cuando se le pasa el motor y las reglas esta
-    funcion lo usa en vez de repetirlo. Lo propio empieza despues, y es lo unico
-    que la biblioteca no puede dar porque no sabe de procedencia: una fila **por
-    incumplimiento** en vez de una por fila -el `explode` de `_errors`-, con el
-    localizador del documento que sustenta la regla, el estado de remediacion y
-    la version del contrato bajo el que se produjo.
+    `marcadas` es la razon de que esto sea un objeto y no un par. Las metricas
+    necesitan contar las advertencias, y el recenso necesita saber que otras
+    reglas incumple cada fila: las dos cosas viven en la carga entera con sus
+    columnas de resultado, no en ninguna de las dos salidas. Antes de la ronda 6
+    el cuaderno la obtenia aplicando el contrato una segunda vez, con lo que
+    cada carga se validaba dos veces y las dos pasadas podian, en principio,
+    no coincidir.
+
+    Se desempaqueta como el par de siempre -`conformes, cuarentena = separar(...)`-
+    para no romper a quien solo quiere el reparto.
+    """
+
+    conformes: Any
+    cuarentena: Any
+    marcadas: Any
+
+    def __iter__(self):
+        return iter((self.conformes, self.cuarentena))
+
+
+def separar(datos: Any, ejecucion: Ejecucion, motor: Any = None, reglas: list[dict] | None = None) -> Reparto:
+    """Reparte una carga validada en conformes y cuarentena, y arma la cuarentena.
+
+    El reparto lo decide DQX y no este modulo: con `motor`, el contrato se aplica
+    una vez con `apply_checks_by_metadata` y las dos salidas salen de `get_valid`
+    y `get_invalid`, que son las mismas funciones con que la biblioteca implementa
+    su propio *split*. Lo propio empieza despues, y es lo unico que la biblioteca
+    no puede dar porque no sabe de procedencia: una fila **por incumplimiento** en
+    vez de una por fila -el `explode` de `_errors`-, con el localizador del
+    documento que sustenta la regla, el estado de remediacion y la version del
+    contrato bajo el que se produjo.
 
     Esa distincion importa en el argumento del trabajo: el framework delega la
     compilacion del contrato y tambien su aplicacion, y se queda con la
     procedencia. Reimplementar el reparto a mano, como hacia la version anterior,
     lo contradecia en silencio; la ronda 4 del comite lo senalo (D-04).
 
-    Sin `motor`, el reparto se hace aqui con la misma semantica, para que el
-    modulo siga siendo utilizable sobre un resultado ya calculado.
+    Por que no se usa `apply_checks_by_metadata_and_split`: su salida conforme
+    viene ya sin las columnas de resultado, de modo que la carga marcada completa
+    no se puede recuperar de ella y habria que aplicar el contrato otra vez para
+    las metricas y el recenso (ronda 6). Aplicar y repartir con `get_valid` y
+    `get_invalid` es exactamente lo que ese metodo hace por dentro, en una pasada.
+
+    Sin `motor`, `datos` tiene que venir ya marcado y el reparto se hace aqui con
+    la misma semantica, para que el modulo siga siendo utilizable sobre un
+    resultado ya calculado.
     """
     from pyspark.sql import functions as F
 
-    verificar_clave(resultado, ejecucion.clave)
-    originales = [c for c in resultado.columns if c not in ("_errors", "_warnings")]
+    verificar_clave(datos, ejecucion.clave)
 
     if motor is not None and reglas is not None:
-        partes = motor.apply_checks_by_metadata_and_split(resultado, reglas)
-        conformes, marcadas = partes[0], partes[1]
-        resultado = marcadas if "_errors" in marcadas.columns else resultado
-        conformes = conformes.drop("_errors", "_warnings")
-        tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
+        marcadas = motor.apply_checks_by_metadata(datos, reglas)
+        if isinstance(marcadas, tuple):  # con observador devuelve (df, Observation)
+            marcadas = marcadas[0]
+    else:
+        marcadas = datos
+    if "_errors" not in marcadas.columns:
+        # Sin esta comprobacion, una carga sin validar se reparte entera a Silver
+        # como conforme y la cuarentena sale vacia: el peor silencio posible.
+        raise ValueError(
+            "`separar` necesita la carga ya marcada por DQX, con sus columnas `_errors` "
+            "y `_warnings`, o bien el motor y las reglas con que marcarla"
+        )
+    originales = [c for c in marcadas.columns if c not in ("_errors", "_warnings")]
+
+    if motor is not None:
+        conformes = motor.get_valid(marcadas)
+        desviadas = motor.get_invalid(marcadas)
     else:
         tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
-        conformes = resultado.filter(~tiene_error).drop("_errors", "_warnings")
+        conformes = marcadas.filter(~tiene_error).drop("_errors", "_warnings")
+        desviadas = marcadas.filter(tiene_error)
     conformes = conformes.withColumn("dcgov_ejecucion", F.lit(ejecucion.id))
 
     detalle = F.col("dcgov_detalle")
     cuarentena = (
-        resultado.filter(tiene_error)
-        .select(*originales, F.explode(F.col("_errors")).alias("dcgov_detalle"))
+        # `explode` sobre un `_errors` nulo o vacio no produce filas, de modo que
+        # las filas que solo tienen advertencias -que `get_invalid` tambien
+        # devuelve- quedan fuera de la cuarentena sin filtrarlas aparte, como
+        # ADR-005 promete.
+        desviadas.select(*originales, F.explode(F.col("_errors")).alias("dcgov_detalle"))
         .withColumn("dcgov_regla", detalle["name"])
         .withColumn("dcgov_criticidad", F.lit("error"))
         .withColumn("dcgov_columnas", F.concat_ws(",", detalle["columns"]))
@@ -214,7 +261,11 @@ def separar(resultado: Any, ejecucion: Ejecucion, motor: Any = None, reglas: lis
         .withColumn("dcgov_remediado_en", F.lit(None).cast("timestamp"))
         .withColumn("dcgov_nota_remediacion", F.lit(None).cast("string"))
     )
-    return conformes, cuarentena.select(*originales, *COLUMNAS_INCUMPLIMIENTO)
+    return Reparto(
+        conformes=conformes,
+        cuarentena=cuarentena.select(*originales, *COLUMNAS_INCUMPLIMIENTO),
+        marcadas=marcadas,
+    )
 
 
 def metricas(resultado: Any, conformes: Any, cuarentena: Any, ejecucion: Ejecucion) -> dict:

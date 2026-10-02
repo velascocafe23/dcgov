@@ -153,14 +153,19 @@ print(f"{len(reglas)} reglas con procedencia")
 
 # COMMAND ----------
 
+import json
+
 from dcgov.operacion import (
     Ejecucion,
     clave_de_fila,
     detalle_por_regla,
     etiquetar_columnas,
+    filas_de_recenso,
     fusionar,
+    informe_de_recenso,
     metricas,
     no_evaluables_por_regla,
+    recensar,
     separar,
 )
 
@@ -179,9 +184,16 @@ ejecucion = Ejecucion(
 print(f"ejecucion {ejecucion.id} sobre {BRONZE} version {version_bronze}")
 # El reparto lo hace la biblioteca; lo que `separar` anade es lo que esta no
 # puede dar, que es la procedencia de la regla incumplida en cada fila desviada.
+#
+# UNA sola aplicacion del contrato por carga. La version anterior aplicaba aqui y
+# otra vez dentro de `separar`, de modo que cada carga se validaba dos veces y las
+# metricas se calculaban sobre una pasada distinta de la que produjo las dos
+# salidas (ronda 6). `reparto.marcadas` es esa unica pasada, y se cachea porque la
+# leen las metricas, las reglas ciegas y el recenso.
 motor = DQEngine(workspace_client=ws, spark=spark)
-resultado = motor.apply_checks_by_metadata(bronze, reglas)
-conformes, cuarentena = separar(bronze, ejecucion, motor=motor, reglas=reglas)
+reparto = separar(bronze, ejecucion, motor=motor, reglas=reglas)
+conformes, cuarentena = reparto
+resultado = reparto.marcadas.cache()
 
 resumen = metricas(resultado, conformes, cuarentena, ejecucion)
 print(f"entrada {resumen['filas_entrada']:,} · Silver {resumen['filas_conformes']:,} · "
@@ -190,7 +202,7 @@ print(f"entrada {resumen['filas_entrada']:,} · Silver {resumen['filas_conformes
 # Sobre cuantas filas no decide nada cada regla. Una fila no evaluable pasa a
 # Silver como conforme, de modo que sin esta cuenta una regla que gobierna el
 # cinco por ciento de la carga se ve igual que una que la gobierna entera.
-ciegas = no_evaluables_por_regla(bronze, reglas)
+ciegas = no_evaluables_por_regla(resultado, reglas)
 resumen["filas_no_evaluables"] = sum(ciegas.values())
 resumen["avisos_esquema"] = len(avisos_esquema)
 for nombre, cuantas in sorted(ciegas.items(), key=lambda kv: -kv[1]):
@@ -219,19 +231,25 @@ detalle = detalle_por_regla(cuarentena, ejecucion)
 detalle.write.mode("append").saveAsTable(DETALLE)
 
 # Y el recenso: que reglas del contrato vigente dejaron de describir la fuente.
-# Cada regla se mide sobre las filas que no incumplen ninguna otra, de modo que un
-# lote sucio no acuse a reglas que siguen siendo correctas.
-from dcgov.operacion import informe_de_recenso, recensar  # noqa: E402
-
-desviadas = recensar(bronze, contrato, resultado=resultado)
+# La tasa de cada regla se mide sobre las filas que no incumplen ninguna otra -de
+# modo que un lote sucio no acuse a reglas que siguen siendo correctas- y su
+# cobertura sobre la carga entera, que no se encoge porque otras reglas fallen.
+desviadas = recensar(resultado, contrato, resultado=resultado)
 if desviadas:
     print(f"\nAVISO · {len(desviadas)} regla(s) dejaron de describir la fuente:")
     for d in desviadas:
         print(f"  {d.regla} ({d.localizadores}): {d.motivo}")
     print("  No es un fallo de la carga: es el contrato que envejecio. Enmienda pendiente de revision.")
-spark.createDataFrame(
-    pd.DataFrame([{"json": __import__("json").dumps(informe_de_recenso(desviadas, FUENTE, contrato["version"]))}])
-).write.mode("append").saveAsTable(f"{CAT}.{ESQ}.recensos")
+# Una fila por regla desviada y no una columna con el JSON: el tablero no puede
+# agrupar por regla dentro de una cadena, y sin eso el recenso quedaba escrito pero
+# invisible (ronda 6). El JSON completo se conserva aparte, por si hace falta.
+informe = informe_de_recenso(desviadas, FUENTE, contrato["version"])
+spark.createDataFrame(pd.DataFrame(filas_de_recenso(informe))).write.mode("append").saveAsTable(
+    f"{CAT}.{ESQ}.recensos"
+)
+dbutils.fs.put(  # noqa: F821 - lo provee el entorno del cuaderno
+    f"/Volumes/{CAT}/{ESQ}/contratos/recensos/{ejecucion.id}.json", json.dumps(informe), True
+)
 
 print(f"{SILVER} · {CUARENTENA} · {len(etiquetadas)} columnas etiquetadas")
 display(detalle)

@@ -227,8 +227,14 @@ def main() -> None:
     print("\nFilas sobre las que una regla no decide (expresion nula)")
     print("  " + (", ".join(f"{k}: {v:,}" for k, v in ciegas.items()) if ciegas else "ninguna"))
     print("\nRecenso del contrato contra esta carga")
-    print("  " + (", ".join(f"{d.regla}: {d.motivo}" for d in desviadas) if desviadas
-                  else "ninguna regla dejo de describir la fuente"))
+    print(
+        "  "
+        + (
+            ", ".join(f"{d.regla}: {d.motivo}" for d in desviadas)
+            if desviadas
+            else "ninguna regla dejo de describir la fuente"
+        )
+    )
     print("\nIncumplimientos por regla")
     print(detalle[["dcgov_regla", "dcgov_localizadores", "incumplimientos", "filas"]].to_string(index=False))
 

@@ -189,7 +189,9 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 ## El comité de revisión
 
-Antes de que el trabajo llegue al jurado lo leen dos revisores, cada uno desde el sitio por el que más fácil se rompe: uno juzga que lo que se afirma sobre la plataforma sea cierto, el otro que el diseño experimental sostenga la conclusión. Los briefs están en [`revision/comite/`](revision/comite/) y las actas de cada ronda en [`revision/actas/`](revision/actas/), con la disposición de cada hallazgo: qué se aceptó, qué se discutió y con qué prueba quedó cerrado.
+Antes de que el trabajo llegue al jurado lo leen cinco revisores, cada uno desde el sitio por el que más fácil se rompe: la plataforma, el método, la lectura del jurado, el estado de la práctica en la industria y la autoría del texto. Los briefs están en [`revision/comite/`](revision/comite/) y las actas de las seis rondas en [`revision/actas/`](revision/actas/), con la disposición de cada hallazgo: qué se aceptó, qué se discutió y con qué prueba quedó cerrado. Las rondas 2, 4, 5 y 6 encontraron, cada una, defectos que habían introducido las correcciones de la ronda anterior, y es la parte del registro que más dice del ciclo.
+
+`make referencias` ejecuta sobre el informe construido la misma clase de compuerta que el artefacto aplica a las reglas del contrato: toda cita con entrada, toda entrada citada, una sola secuencia alfabética, letras consecutivas por autor y año, y ningún marcador de pendiente. Existe porque la ronda 5 encontró en la bibliografía del informe el mismo modo de fallo que el trabajo denuncia —una cita bien formada y falsa— y la ronda 6 encontró el segundo.
 
 La segunda ronda verificó las correcciones de la primera y encontró **seis defectos que esas correcciones habían introducido**, tres de ellos bloqueantes. Es la parte del proceso que más valor tiene y la que conviene no saltarse.
 

@@ -126,12 +126,65 @@ SELECT
     dcgov_estado AS estado,
     dcgov_version_contrato AS contrato_version,
     count(*) AS incumplimientos,
-    count(DISTINCT row_id) AS filas,
+    -- `${clave}` y no `row_id`: esta vista tenia fijada la clave del caso de
+    -- estudio, que es el defecto que dcgovClaveFila vino a cerrar y que la
+    -- cabecera de este archivo advierte. Lo encontro la ronda 6.
+    count(DISTINCT ${clave}) AS filas,
     min(dcgov_detectado_en) AS primera,
     max(dcgov_detectado_en) AS ultima
 FROM ${catalogo}.${esquema}.${fuente}_cuarentena
 GROUP BY 1, 2
 ORDER BY estado, contrato_version;
+
+-- ------------------------------------ 5c. El contrato frente a la carga que llega
+-- El recenso: que reglas del contrato vigente dejaron de describir la fuente. Es
+-- la unica vista que responde una pregunta sobre el *contrato* y no sobre los
+-- datos, y la que distingue «la fuente cambio» de «el lote vino sucio»: una regla
+-- aparece aqui solo cuando cambia de veredicto sobre las filas que no incumplen
+-- ninguna otra regla.
+--
+-- Una regla cuya tasa empeoro respecto del censo con que se publico es una
+-- candidata a enmienda, no un incidente de calidad. El orden lo refleja: primero
+-- lo que no se puede evaluar -una columna que desaparecio-, despues lo que mas
+-- empeoro.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_recenso AS
+WITH ultimo AS (
+    SELECT *, row_number() OVER (PARTITION BY fuente ORDER BY momento DESC) AS reciente
+    FROM ${catalogo}.${esquema}.recensos
+)
+SELECT
+    fuente,
+    contrato_version,
+    momento AS ultimo_recenso,
+    regla,
+    localizadores,
+    tasa_original,
+    tasa_ahora,
+    agravamiento,
+    cobertura_ahora,
+    motivo
+FROM ultimo
+WHERE reciente = 1
+  AND regla IS NOT NULL
+ORDER BY tasa_ahora IS NULL DESC, agravamiento DESC;
+
+-- 5d. Y la serie, para ver si una regla lleva desviada varias cargas o fue una.
+-- Una desviacion que se repite es envejecimiento; una que aparece y se va era el
+-- lote. El tablero no puede decidirlo por el responsable de gobierno, pero si
+-- ponerle delante la diferencia.
+CREATE OR REPLACE VIEW ${catalogo}.${esquema}.v_recenso_en_el_tiempo AS
+SELECT
+    fuente,
+    regla,
+    localizadores,
+    count(*) AS recensos_desviada,
+    min(momento) AS desde,
+    max(momento) AS hasta,
+    max(agravamiento) AS peor_agravamiento
+FROM ${catalogo}.${esquema}.recensos
+WHERE regla IS NOT NULL
+GROUP BY 1, 2, 3
+ORDER BY recensos_desviada DESC, peor_agravamiento DESC;
 
 -- -------------------------------------------- 6. Columnas gobernadas del catalogo
 -- Que columnas cubre el contrato y cuales no. Una columna sin regla no es un

@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -51,6 +51,9 @@ compuerta: install ## La compuerta de forma frente al banco adversario, con vere
 
 paleta: install ## Verificar la paleta de las figuras contra las siete comprobaciones
 	$(BIN)/python -m dcgov.resultados.paleta
+
+referencias: ## La compuerta sobre la bibliografia del informe construido
+	$(BIN)/python docs/tesis/verificar_referencias.py docs/tesis/informe_v13.md
 
 catalogo: install compuerta ## Regenerar el catalogo completo de figuras del informe
 	$(BIN)/pip install -q cairosvg

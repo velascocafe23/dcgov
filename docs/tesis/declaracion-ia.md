@@ -47,13 +47,18 @@ pueda atribuirse al modelo. Es el objeto que el experimento mide, y está
 descrito en los apartados 5.1.6, 5.1.7 y 6.4.2.
 
 **Revisión interna asistida.** Antes de someter este documento, el informe y el
-repositorio se sometieron a varias rondas de revisión crítica ejecutadas por agentes
+repositorio se sometieron a seis rondas de revisión crítica ejecutadas por agentes
 de modelo de lenguaje con encargos independientes: plataforma, metodología, lectura
 de jurado, estado de la práctica en la industria y autoría del texto. Sus actas, con
 los hallazgos, lo aceptado, lo discutido y lo corregido, forman parte del
 repositorio. Esa revisión no sustituye a la del director ni a la del jurado: su
-función fue encontrar defectos antes de la entrega, y encontró más de cincuenta,
-varios de ellos en correcciones introducidas por rondas anteriores.
+función fue encontrar defectos antes de la entrega, y encontró más de cien, muchos
+de ellos en correcciones introducidas por rondas anteriores. Dos merecen quedar
+dichos aquí, porque son del tipo que esta declaración existe para no esconder: dos
+referencias bibliográficas estaban mal formadas, con autores que no eran los de la
+obra citada. Las verifiqué una por una contra la fuente, las corregí, y el
+repositorio ejecuta hoy sobre el informe construido una verificación automática de
+la bibliografía que esos dos defectos habrían hecho fallar.
 
 **Lo que la asistencia no hizo.** No produjo datos, no ejecutó mediciones y no
 decidió qué se mide ni cómo. La única salida de un modelo que entra como objeto de

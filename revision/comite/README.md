@@ -1,24 +1,40 @@
 # El comité de revisión
 
-Dos revisores leen el trabajo antes de que lo lea el jurado, y cada uno lo lee
+Varios revisores leen el trabajo antes de que lo lea el jurado, y cada uno lo lee
 desde el sitio por el que más fácil se rompe:
 
 | Revisor | Qué juzga | Brief |
 |---|---|---|
 | **Revisor técnico** | Que lo que el trabajo afirma sobre Databricks, Unity Catalog, DQX y el paso Bronze–Silver sea cierto y esté al día | [`databricks.md`](databricks.md) |
 | **Revisor metodológico** | Que el diseño experimental sostenga la conclusión, y que el dominio de detección de anomalías esté bien situado | [`metodologia.md`](metodologia.md) |
+| **Jurado académico** | Que el documento prometa lo que entrega, leído entero y como objeto: objetivos, alcance, aparato formal, figuras, portada | [`jurado-academico.md`](jurado-academico.md) |
+| **Calidad de datos en Databricks** | Que el artefacto se sostenga frente al estado de la práctica, y si lo adoptaría para una cartera de fuentes | [`databricks-calidad.md`](databricks-calidad.md) |
+| **Autoría y voz** | Dónde el texto no refleja el proceso real de su autor, y qué parte de ese proceso existe en el repositorio y no en el informe | [`autoria-y-voz.md`](autoria-y-voz.md) |
 
-Los dos puntúan contra la misma [rúbrica](rubrica.md) y entregan hallazgos con
-severidad, ubicación y una corrección concreta. Las actas de cada ronda quedan
-en [`../actas/`](../actas/).
+Los dos primeros abrieron las rondas 1 y 2, que miraron hacia dentro: si el
+código corre, si las pruebas existen, si el texto afirma más de lo que midió.
+Los tres últimos entraron en la ronda 3 y leyeron hacia fuera: si la pieza debía
+escribirse, si el documento promete lo que entrega, y si el texto muestra a quien
+lo pensó.
 
-## Por qué dos y no uno
+Todos puntúan contra la misma [rúbrica](rubrica.md) y entregan hallazgos con
+severidad, ubicación y una corrección concreta. Las actas de las seis rondas
+quedan en [`../actas/`](../actas/).
 
-Porque los dos modos de fallar son distintos y un solo lector no los ve a la
-vez. Un trabajo puede ser impecable como ingeniería y no sostener su propia
-conclusión; y puede tener un diseño experimental irreprochable y afirmar cosas
-falsas sobre la plataforma en la que corre. La primera clase de error la
-encuentra quien conoce la plataforma; la segunda, quien conoce el método.
+## Por qué varios y no uno
+
+Porque los modos de fallar son distintos y un solo lector no los ve a la vez. Un
+trabajo puede ser impecable como ingeniería y no sostener su propia conclusión; y
+puede tener un diseño experimental irreprochable y afirmar cosas falsas sobre la
+plataforma en la que corre. La primera clase de error la encuentra quien conoce
+la plataforma; la segunda, quien conoce el método; y la tercera —un informe que
+no cuenta el trabajo que sí existe— no la encuentra ninguno de los dos.
+
+Las seis rondas dejaron además una lección sobre el ciclo mismo: **las rondas 2,
+4, 5 y 6 encontraron, cada una, defectos introducidos por las correcciones de la
+ronda anterior.** De los ocho defectos de la ronda 4, los ocho los había
+introducido la ronda 3. Por eso una ronda de verificación no es un trámite, y por
+eso el encargo de verificar se da por separado del de revisar.
 
 ## El ciclo
 

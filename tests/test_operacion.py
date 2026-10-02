@@ -399,3 +399,96 @@ def test_las_metricas_rechazan_una_carga_sin_validar(spark, ejecucion):
     cruda = spark.createDataFrame([("1",)], "row_id string")
     with pytest.raises(ValueError, match="resultado marcado"):
         metricas(cruda, cruda, cruda, ejecucion)
+
+
+def test_el_reparto_devuelve_la_carga_marcada_de_una_sola_pasada(spark, carga, contrato, ejecucion):
+    """Hallazgo (h) de la ronda 6: el cuaderno validaba cada carga dos veces.
+
+    Las metricas necesitan contar advertencias y el recenso necesita saber que
+    otras reglas incumple cada fila; las dos cosas viven en la carga entera con
+    sus columnas de resultado, que ni las conformes ni la cuarentena conservan. El
+    cuaderno la obtenia aplicando el contrato otra vez, de modo que las cifras
+    salian de una pasada distinta de la que produjo las dos salidas.
+
+    Lo que se exige aqui es que el reparto la entregue: con sus dos columnas de
+    resultado y con *todas* las filas de la carga, no solo las desviadas.
+    """
+    from unittest.mock import MagicMock
+
+    from databricks.labs.dqx.engine import DQEngine
+
+    motor = DQEngine(workspace_client=MagicMock(), spark=spark)
+    reglas = [r for r in enriquecer(reglas_dqx(contrato), contrato) if r["name"] != "dcgov_r002"]
+
+    reparto = separar(carga, ejecucion, motor=motor, reglas=reglas)
+
+    assert "_errors" in reparto.marcadas.columns
+    assert "_warnings" in reparto.marcadas.columns
+    assert reparto.marcadas.count() == carga.count()
+    # Y sigue desempaquetandose como el par de siempre.
+    conformes, cuarentena = reparto
+    assert conformes is reparto.conformes and cuarentena is reparto.cuarentena
+    # Las metricas, que antes necesitaban una segunda aplicacion, salen de ella.
+    assert metricas(reparto.marcadas, conformes, cuarentena, ejecucion)["filas_entrada"] == carga.count()
+
+
+def test_separar_rechaza_una_carga_sin_validar(spark, carga, ejecucion):
+    """Sin motor ni columnas de resultado, el reparto mandaria todo a Silver."""
+    with pytest.raises(ValueError, match="ya marcada"):
+        separar(carga, ejecucion)
+
+
+def test_la_cobertura_del_recenso_no_se_encoge_con_los_fallos_de_otras_reglas(spark, contrato, ejecucion):
+    """Hallazgo (i) de la ronda 6: la cobertura compartia denominador con la tasa.
+
+    Aislar las filas que no incumplen ninguna otra regla es el denominador
+    correcto de la *tasa*. No lo es de la cobertura: sobre cuanto de la carga
+    decide una regla no depende de que otras reglas fallen. Midiendo las dos sobre
+    el subconjunto aislado, un lote sucio hacia caer la cobertura aparente de
+    reglas intactas y podia devolverlas a revision por un motivo falso.
+
+    El lote de aqui trae la mitad de sus filas incumpliendo la regla del parto. La
+    cobertura de la regla del mes, que las evalua todas, tiene que seguir siendo 1.
+    """
+    from unittest.mock import MagicMock
+
+    from databricks.labs.dqx.engine import DQEngine
+
+    from dcgov.autoria.censo import aplicador_spark
+    from dcgov.operacion.enmienda import _solo_esta_regla
+
+    esquema = (
+        "row_id string, tipo_parto string, aten_par string, sit_parto string, mes string, "
+        "n_hijosv string, n_emb string, mul_parto string"
+    )
+    filas = [(str(i), "2", "5", "2", "3", "1", "1", "1") for i in range(10)]
+    filas += [(str(100 + i), "1", "1", "1", "6", "1", "1", "1") for i in range(10)]
+    lote = spark.createDataFrame(filas, esquema)
+    reglas = enriquecer(reglas_dqx(contrato), contrato)
+    marcado = DQEngine(workspace_client=MagicMock(), spark=spark).apply_checks_by_metadata(lote, reglas)
+
+    conteo = aplicador_spark(marcado, aislar=_solo_esta_regla("dcgov_r003"))("mes BETWEEN 1 AND 12")
+
+    assert conteo.filas == 20, "la cobertura se mide sobre la carga entera"
+    assert conteo.evaluables == 20
+    assert conteo.filas_aisladas == 10, "la tasa se mide sobre las filas sin otros incumplimientos"
+    assert conteo.evaluables_aisladas == 10
+    assert conteo.violaciones_aisladas == 0
+
+
+def test_el_recenso_se_publica_como_filas_y_no_como_una_cadena():
+    """Hallazgo (j): escrito como JSON, el recenso quedaba fuera del tablero.
+
+    Y el caso que importa es el vacio: «corrio y no encontro nada» y «no corrio»
+    no pueden verse iguales en el tablero.
+    """
+    from dcgov.operacion import filas_de_recenso, informe_de_recenso
+    from dcgov.operacion.enmienda import Desviacion
+
+    vacio = filas_de_recenso(informe_de_recenso([], "eevv", "1.0.0"))
+    assert len(vacio) == 1 and vacio[0]["regla"] is None and vacio[0]["reglas_desviadas"] == 0
+
+    una = Desviacion("dcgov-R001", "d", "V1", 0.001, 0.4, 0.9, "tasa por encima del umbral")
+    filas = filas_de_recenso(informe_de_recenso([una], "eevv", "1.1.0"))
+    assert [f["regla"] for f in filas] == ["dcgov-R001"]
+    assert filas[0]["contrato_version"] == "1.1.0" and filas[0]["agravamiento"] == 0.399

@@ -16,7 +16,8 @@ senala que la regla esta mal formulada, y por eso vuelve a revision.
 
 from __future__ import annotations
 
-from typing import Protocol
+from dataclasses import dataclass
+from typing import Any, Protocol
 
 from ..contrato.perfil import veredicto_de_censo
 
@@ -36,15 +37,42 @@ senalo este modo de fallo silencioso en la ronda 1 (T-07), y esta cota lo cierra
 por debajo de ella la propuesta vuelve a revision aunque su tasa sea cero."""
 
 
-class Aplicador(Protocol):
-    """Cuenta filas, evaluables y violaciones de una expresion sobre el corpus limpio.
+@dataclass(frozen=True)
+class Conteo:
+    """Lo que una expresion deja al pasar sobre un corpus.
 
-    Las tres cifras y no dos: sin el total no se puede saber sobre que parte del
-    corpus decide la regla, que es justo lo que distingue una regla que no
-    encuentra violaciones de una que no mira casi nada.
+    Las tres primeras cifras y no dos: sin el total no se puede saber sobre que
+    parte del corpus decide la regla, que es justo lo que distingue una regla que
+    no encuentra violaciones de una que no mira casi nada.
+
+    Las tres ultimas solo las trae el recenso, y responden una pregunta distinta
+    de la del censo. Al recensar un contrato contra una carga cruda hay que medir
+    dos cosas sobre denominadores distintos: **cuanto de la carga gobierna la
+    regla**, que se mide sobre la carga entera porque no se encoge porque otras
+    reglas fallen, y **que proporcion de lo que gobierna viola**, que se mide
+    aislando las filas que no incumplen ninguna otra regla para no confundir «la
+    fuente cambio» con «el lote vino sucio». Antes de la ronda 6 las dos se
+    median sobre el subconjunto aislado, de modo que un lote con un incidente de
+    calidad hacia caer la cobertura aparente de reglas intactas.
+
+    Se desempaqueta como la terna de siempre, que es lo que el censo usa.
     """
 
-    def __call__(self, expresion: str) -> tuple[int, int, int]: ...
+    filas: int
+    evaluables: int
+    violaciones: int
+    filas_aisladas: int | None = None
+    evaluables_aisladas: int | None = None
+    violaciones_aisladas: int | None = None
+
+    def __iter__(self):
+        return iter((self.filas, self.evaluables, self.violaciones))
+
+
+class Aplicador(Protocol):
+    """Cuenta filas, evaluables y violaciones de una expresion sobre el corpus limpio."""
+
+    def __call__(self, expresion: str) -> Conteo: ...
 
 
 def aplicador_duckdb(frame) -> Aplicador:
@@ -72,32 +100,53 @@ def aplicador_duckdb(frame) -> Aplicador:
             f"FROM (SELECT TRY(({expresion})) AS c FROM corpus)"
         )
         filas, evaluables, violaciones = conexion.execute(consulta).fetchone()
-        return int(filas), int(evaluables), int(violaciones)
+        return Conteo(int(filas), int(evaluables), int(violaciones))
 
     return aplicar
 
 
-def aplicador_spark(df) -> Aplicador:
+def aplicador_spark(df, aislar: Any = None) -> Aplicador:
     """Aplicador sobre un DataFrame de Spark, para el corpus completo en Databricks.
 
     Es el censo que vale: el contrato se publica con lo que cuenta aqui. Exige
     tambien una condicion booleana, de modo que una expresion que el motor
     acepta pero que no decide nada no pueda colarse como regla.
+
+    `aislar` es una condicion sobre la fila que el recenso usa para medir la tasa
+    sobre un subconjunto sin alterar el denominador de la cobertura. Las seis
+    cifras salen de una sola pasada: filtrar el DataFrame y aplicar dos veces
+    costaria dos barridos por regla.
     """
     from pyspark.sql import functions as F
     from pyspark.sql.types import BooleanType
 
-    def aplicar(expresion: str) -> tuple[int, int, int]:
+    def aplicar(expresion: str) -> Conteo:
         condicion = F.expr(expresion)
         tipo = df.select(condicion.alias("c")).schema["c"].dataType
         if not isinstance(tipo, BooleanType):
             raise TypeError(f"la expresion no es una condicion booleana sino {tipo.simpleString()}")
-        fila = df.select(
+        cuentas = [
             F.count(F.lit(1)).alias("n"),
             F.count(F.when(condicion.isNotNull(), 1)).alias("ev"),
             F.count(F.when(condicion == F.lit(False), 1)).alias("vi"),
-        ).first()
-        return int(fila["n"]), int(fila["ev"]), int(fila["vi"])
+        ]
+        if aislar is not None:
+            cuentas += [
+                F.count(F.when(aislar, 1)).alias("n_a"),
+                F.count(F.when(aislar & condicion.isNotNull(), 1)).alias("ev_a"),
+                F.count(F.when(aislar & (condicion == F.lit(False)), 1)).alias("vi_a"),
+            ]
+        fila = df.select(*cuentas).first()
+        if aislar is None:
+            return Conteo(int(fila["n"]), int(fila["ev"]), int(fila["vi"]))
+        return Conteo(
+            int(fila["n"]),
+            int(fila["ev"]),
+            int(fila["vi"]),
+            int(fila["n_a"]),
+            int(fila["ev_a"]),
+            int(fila["vi_a"]),
+        )
 
     return aplicar
 
@@ -207,6 +256,7 @@ __all__ = [
     "COBERTURA_MINIMA",
     "UMBRAL",
     "Aplicador",
+    "Conteo",
     "aplicador_duckdb",
     "aplicador_spark",
     "censar",

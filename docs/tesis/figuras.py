@@ -112,7 +112,7 @@ BLOQUES = [
 
 # Donde entra cada bloque: el parrafo tras el cual se inserta.
 ANCLAS = {
-    "4": "La contribución del presente trabajo no es ese proceso, que converge",
+    "4": "La contribución de este trabajo no es ese proceso, que converge",
     "6": "A la fecha de esta versión del informe",
     "7": "La primera medición sobre el caso de EEVV Nacimientos 2023",
 }
