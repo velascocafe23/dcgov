@@ -28,19 +28,22 @@ mantenida.
 asistencia de un modelo de lenguaje a partir de mis propias explicaciones, decisiones
 y resultados: yo aportaba el contenido y el criterio, y el modelo la redacción en
 prosa académica. Revisé y aprobé cada párrafo. Las afirmaciones de hecho, las cifras
-y las citas son de mi responsabilidad.
+y las citas son de mi responsabilidad. La asistencia se prestó con modelos de la
+familia Claude, de Anthropic, entre septiembre y octubre de 2026.
 
 **Asistencia en la construcción del software.** El código del paquete `dcgov`, sus
 pruebas y los guiones de experimentación se escribieron con asistencia de un modelo
 de lenguaje en sesiones de trabajo dirigidas por mí. La coautoría consta en el
-historial de versiones del repositorio público, commit por commit.
+historial de versiones del repositorio público, en la línea de coautoría de los
+commits del período de construcción.
 
 **Modelos de lenguaje como componente del artefacto y como objeto de estudio.** Este
 uso no es asistencia a la escritura, y conviene no confundirlo con ella. El artefacto
 evaluado emplea un modelo de lenguaje como proponente de reglas dentro de su
 superficie de autoría, y tres de las cinco líneas base comparadas —L2, L4 y L5— usan
-el mismo modelo y la misma temperatura, precisamente para que ninguna diferencia
-entre ellas pueda atribuirse al modelo. Es el objeto que el experimento mide, y está
+el mismo modelo y la misma temperatura, identificados con su versión exacta en el
+apartado 5.1.7 y en el ANEXO A, precisamente para que ninguna diferencia entre ellas
+pueda atribuirse al modelo. Es el objeto que el experimento mide, y está
 descrito en los apartados 5.1.6, 5.1.7 y 6.4.2.
 
 **Revisión interna asistida.** Antes de someter este documento, el informe y el
@@ -52,7 +55,9 @@ repositorio. Esa revisión no sustituye a la del director ni a la del jurado: su
 función fue encontrar defectos antes de la entrega, y encontró más de cincuenta,
 varios de ellos en correcciones introducidas por rondas anteriores.
 
-**Lo que la asistencia no hizo.** No produjo datos, no generó resultados
-experimentales y no decidió qué se mide ni cómo. Todas las cifras del documento
+**Lo que la asistencia no hizo.** No produjo datos, no ejecutó mediciones y no
+decidió qué se mide ni cómo. La única salida de un modelo que entra como objeto de
+medición son las reglas de las líneas base segunda, cuarta y quinta, bajo el
+protocolo del apartado 5.1.7. Todas las cifras del documento
 provienen de corridas reproducibles del repositorio, y cualquier tercero puede
 regenerarlas conforme al anexo de reproducibilidad.

@@ -4,6 +4,13 @@ Bronze ──> validar contra el contrato ──> Silver (conformes)
                                      └──> cuarentena (no conformes, con su regla y su fuente)
 """
 
+from .enmienda import (  # noqa: F401
+    Desviacion,
+    informe_de_recenso,
+    para_reproceso,
+    recensar,
+    remediar,
+)
 from .pipeline import (  # noqa: F401
     CLAVE_ETIQUETA,
     COLUMNAS_INCUMPLIMIENTO,
@@ -25,6 +32,11 @@ from .pipeline import (  # noqa: F401
 
 __all__ = [
     "CLAVE_ETIQUETA",
+    "Desviacion",
+    "informe_de_recenso",
+    "para_reproceso",
+    "recensar",
+    "remediar",
     "COLUMNAS_INCUMPLIMIENTO",
     "ESTADOS",
     "Ejecucion",

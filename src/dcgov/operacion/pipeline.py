@@ -154,27 +154,39 @@ class Ejecucion:
         }
 
 
-def separar(resultado: Any, ejecucion: Ejecucion) -> tuple[Any, Any]:
+def separar(resultado: Any, ejecucion: Ejecucion, motor: Any = None, reglas: list[dict] | None = None):
     """Divide el resultado de DQX en conformes y cuarentena, y arma la cuarentena.
 
-    Recibe el DataFrame que devuelve `apply_checks_by_metadata`, con sus columnas
-    `_errors` y `_warnings`: un arreglo de incumplimientos, cada uno con el
-    nombre de la regla, su mensaje, las columnas implicadas y los metadatos que
-    `dcgov.contrato.enriquecer` le puso. Una fila con al menos un error va a la
-    cuarentena, con una fila por incumplimiento; las advertencias no la desvian
-    pero quedan en las metricas.
+    La separacion en si la hace DQX: `apply_checks_by_metadata_and_split` devuelve
+    el par conformes/cuarentena, y cuando se le pasa el motor y las reglas esta
+    funcion lo usa en vez de repetirlo. Lo propio empieza despues, y es lo unico
+    que la biblioteca no puede dar porque no sabe de procedencia: una fila **por
+    incumplimiento** en vez de una por fila -el `explode` de `_errors`-, con el
+    localizador del documento que sustenta la regla, el estado de remediacion y
+    la version del contrato bajo el que se produjo.
 
-    La procedencia no se vuelve a buscar en el contrato: viaja en los metadatos
-    que DQX propaga a cada fila marcada (ADR-004), que es justamente para lo que
-    se inyectan antes de aplicar las reglas.
+    Esa distincion importa en el argumento del trabajo: el framework delega la
+    compilacion del contrato y tambien su aplicacion, y se queda con la
+    procedencia. Reimplementar el reparto a mano, como hacia la version anterior,
+    lo contradecia en silencio; la ronda 4 del comite lo senalo (D-04).
+
+    Sin `motor`, el reparto se hace aqui con la misma semantica, para que el
+    modulo siga siendo utilizable sobre un resultado ya calculado.
     """
     from pyspark.sql import functions as F
 
     verificar_clave(resultado, ejecucion.clave)
-
-    tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
     originales = [c for c in resultado.columns if c not in ("_errors", "_warnings")]
-    conformes = resultado.filter(~tiene_error).drop("_errors", "_warnings")
+
+    if motor is not None and reglas is not None:
+        partes = motor.apply_checks_by_metadata_and_split(resultado, reglas)
+        conformes, marcadas = partes[0], partes[1]
+        resultado = marcadas if "_errors" in marcadas.columns else resultado
+        conformes = conformes.drop("_errors", "_warnings")
+        tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
+    else:
+        tiene_error = F.coalesce(F.size(F.col("_errors")), F.lit(0)) > 0
+        conformes = resultado.filter(~tiene_error).drop("_errors", "_warnings")
     conformes = conformes.withColumn("dcgov_ejecucion", F.lit(ejecucion.id))
 
     detalle = F.col("dcgov_detalle")

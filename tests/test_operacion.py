@@ -276,3 +276,86 @@ def test_se_cuentan_las_filas_sobre_las_que_una_regla_no_decide(spark):
         }
     ]
     assert no_evaluables_por_regla(df, reglas) == {"regla_parcial": 2}
+
+
+def test_la_separacion_delega_en_el_split_nativo_y_coincide(spark, carga, contrato, ejecucion):
+    """Hallazgo D-04: el reparto lo hace la biblioteca; lo propio es lo que viene despues.
+
+    La prueba exige las dos cosas a la vez. Que delegar en el `split` nativo
+    produzca exactamente el mismo reparto que hacerlo a mano -si no, la delegacion
+    cambiaria resultados y no seria una simplificacion-, y que lo que el framework
+    anade siga estando: una fila por incumplimiento, con el localizador del
+    documento que sustenta la regla, que es lo que la biblioteca no puede dar
+    porque no sabe de procedencia.
+    """
+    from unittest.mock import MagicMock
+
+    from databricks.labs.dqx.engine import DQEngine
+
+    motor = DQEngine(workspace_client=MagicMock(), spark=spark)
+    reglas = [r for r in enriquecer(reglas_dqx(contrato), contrato) if r["name"] != "dcgov_r002"]
+    resultado = motor.apply_checks_by_metadata(carga, reglas)
+
+    a_mano, cuarentena_a_mano = separar(resultado, ejecucion)
+    nativo, cuarentena_nativa = separar(carga, ejecucion, motor=motor, reglas=reglas)
+
+    assert sorted(f.row_id for f in nativo.collect()) == sorted(f.row_id for f in a_mano.collect())
+    assert {(f.row_id, f.dcgov_regla) for f in cuarentena_nativa.collect()} == {
+        (f.row_id, f.dcgov_regla) for f in cuarentena_a_mano.collect()
+    }
+    por_fila = {f.row_id: f for f in cuarentena_nativa.collect()}
+    assert por_fila["4"].dcgov_localizadores == "V1794,V1790,V1783"
+    assert por_fila["4"].dcgov_estado == "pendiente"
+
+
+def test_el_recenso_avisa_de_la_regla_que_dejo_de_describir_la_fuente(spark, contrato, ejecucion):
+    """Hallazgo D-08: hoy nadie se entera de que una regla envejecio.
+
+    La carga nueva viola masivamente la regla del mes. El recenso tiene que
+    nombrarla y no nombrar a las que siguen describiendo la fuente: una lista que
+    incluye todo no es una alerta.
+    """
+    from dcgov.operacion import recensar
+
+    esquema = (
+        "row_id string, tipo_parto string, aten_par string, sit_parto string, mes string, "
+        "n_hijosv string, n_emb string, mul_parto string"
+    )
+    nueva = spark.createDataFrame(
+        [
+            ("1", "1", "1", "1", "77", "1", "1", "1"),
+            ("2", "1", "1", "1", "88", "1", "1", "1"),
+            ("3", "1", "1", "1", "99", "1", "1", "1"),
+        ],
+        esquema,
+    )
+    desviadas = {d.regla: d for d in recensar(nueva, contrato)}
+    assert "dcgov-R003" in desviadas, "la regla del mes dejo de describir la carga y nadie lo dijo"
+    assert desviadas["dcgov-R003"].tasa_ahora == 1.0
+    assert desviadas["dcgov-R003"].localizadores == "V1789"
+    assert "dcgov-R001" not in desviadas, "la regla del parto sigue describiendo la fuente"
+
+
+def test_el_recenso_calla_cuando_la_carga_sigue_sosteniendo_el_contrato(spark, contrato):
+    """Si avisa siempre, nadie lo mira."""
+    from dcgov.operacion import recensar
+
+    esquema = (
+        "row_id string, tipo_parto string, aten_par string, sit_parto string, mes string, "
+        "n_hijosv string, n_emb string, mul_parto string"
+    )
+    limpia = spark.createDataFrame(
+        [("1", "1", "1", "1", "3", "1", "1", "1"), ("2", "2", "1", "1", "7", "2", "2", "1")],
+        esquema,
+    )
+    assert recensar(limpia, contrato) == []
+
+
+def test_la_remediacion_exige_saber_quien_decidio(spark):
+    """Una fila no se remedia sola: alguien decide, y queda escrito."""
+    from dcgov.operacion import remediar
+
+    with pytest.raises(ValueError, match="quien"):
+        remediar(spark, "t", "row_id", ["1"], "remediada", quien="")
+    with pytest.raises(ValueError, match="estado"):
+        remediar(spark, "t", "row_id", ["1"], "borrada", quien="gobierno")
