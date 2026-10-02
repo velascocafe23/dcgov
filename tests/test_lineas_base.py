@@ -25,8 +25,12 @@ def test_dqx_acepta_los_dos_nombres_de_columna_documentados():
 
 
 def test_dqx_separa_fallas_sin_columnas_y_reglas_omitidas():
-    filas = [{"row_id": "1", "_errors": [
-        _res("esquema", []), _res("rota", ["x"], skipped=True), _res("ok", ["sexo"])]}]
+    filas = [
+        {
+            "row_id": "1",
+            "_errors": [_res("esquema", []), _res("rota", ["x"], skipped=True), _res("ok", ["sexo"])],
+        }
+    ]
     ext = detecciones_dqx(filas)
     assert ext.detecciones == [("1", "sexo")]
     assert ext.sin_columnas == 1 and ext.omitidas == 1
@@ -39,20 +43,31 @@ def test_dqx_no_duplica_pares_repetidos_por_varias_reglas():
 
 def test_gx_extrae_filas_de_unexpected_index_list():
     resultados = [
-        {"expectation_config": {"type": "expect_column_values_to_be_in_set", "kwargs": {"column": "sexo"}},
-         "result": {"unexpected_index_list": [{"row_id": "4", "sexo": "7"}, {"row_id": "9", "sexo": "8"}]},
-         "exception_info": {"raised_exception": False}},
-        {"expectation_config": {"type": "expect_column_pair_values_a_to_be_greater_than_b",
-                                "kwargs": {"column_A": "n_emb", "column_B": "n_hijosv"}},
-         "result": {"unexpected_index_list": [{"row_id": "5"}]}},
+        {
+            "expectation_config": {"type": "expect_column_values_to_be_in_set", "kwargs": {"column": "sexo"}},
+            "result": {"unexpected_index_list": [{"row_id": "4", "sexo": "7"}, {"row_id": "9", "sexo": "8"}]},
+            "exception_info": {"raised_exception": False},
+        },
+        {
+            "expectation_config": {
+                "type": "expect_column_pair_values_a_to_be_greater_than_b",
+                "kwargs": {"column_A": "n_emb", "column_B": "n_hijosv"},
+            },
+            "result": {"unexpected_index_list": [{"row_id": "5"}]},
+        },
     ]
     ext = detecciones_gx(resultados)
     assert ext.detecciones == [("4", "sexo"), ("9", "sexo"), ("5", "n_emb"), ("5", "n_hijosv")]
 
 
 def test_gx_cuenta_como_omitida_la_expectativa_que_fallo_al_ejecutarse():
-    r = [{"expectation_config": {"type": "x", "kwargs": {"column": "a"}},
-          "result": {}, "exception_info": {"raised_exception": True}}]
+    r = [
+        {
+            "expectation_config": {"type": "x", "kwargs": {"column": "a"}},
+            "result": {},
+            "exception_info": {"raised_exception": True},
+        }
+    ]
     ext = detecciones_gx(r)
     assert ext.detecciones == [] and ext.omitidas == 1
 

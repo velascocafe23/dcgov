@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -41,6 +41,20 @@ demo: install ## Demo del arnes en 20 segundos, sin descargar datos
 
 demo-autoria: install ## La superficie de autoria en 20 segundos: el caso B8 en miniatura
 	$(BIN)/python experiments/demo/run_autoria.py
+
+demo-pipeline: install ## El paso Bronze-Silver ejecutado de verdad, con Spark y DQX en local
+	$(BIN)/pip install -q "pyspark>=4.0" databricks-labs-dqx
+	$(BIN)/python experiments/demo/run_pipeline.py
+
+compuerta: install ## La compuerta de forma frente al banco adversario, con veredicto
+	$(BIN)/python experiments/demo/run_compuerta.py
+
+paleta: install ## Verificar la paleta de las figuras contra las siete comprobaciones
+	$(BIN)/python -m dcgov.resultados.paleta
+
+catalogo: install compuerta ## Regenerar el catalogo completo de figuras del informe
+	$(BIN)/pip install -q cairosvg
+	$(BIN)/python experiments/eevv_2023/catalogo.py
 
 diagramas: ## Regenerar las figuras de arquitectura (SVG y PNG) en docs/arquitectura
 	$(BIN)/pip install -q cairosvg

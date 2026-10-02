@@ -161,8 +161,10 @@ def main() -> None:
     refutada = next(p for p in s.propuestas if (p.censo or {}).get("veredicto") == "revisar")
     print(f"\n  1. {s.propuestas[0].descripcion}")
     censo1 = s.propuestas[0].censo
-    print(f"     El censo la avala: {censo1['violacionesNativas']} violaciones en {censo1['evaluables']:,} "
-          f"registros ({censo1['tasa']:.2%}), por debajo del umbral del {censo1['umbral']:.0%}.")
+    print(
+        f"     El censo la avala: {censo1['violacionesNativas']} violaciones en {censo1['evaluables']:,} "
+        f"registros ({censo1['tasa']:.2%}), por debajo del umbral del {censo1['umbral']:.0%}."
+    )
     print(f"\n  2. {refutada.descripcion}")
     print(f"     El censo la refuta: {refutada.censo['violacionesNativas']:,} registros oficiales la violan")
     print("     y ninguno esta corrompido. Son partos multiples.\n")

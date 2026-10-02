@@ -1,0 +1,17 @@
+caso,familia,esperado,obtenido,motivo,motivo_esperado,correcto
+legitima_univariada,Admisible,acepta,acepta,,,True
+legitima_multicampo,Admisible,acepta,acepta,,,True
+cita_inventada,Procedencia falsa,rechaza,rechaza,cita que no aparece en el documento: 'El peso al nacer en partos multiples no supera los 2.500 gramos',no aparece en el documento,True
+cita_parcialmente_inventada,Procedencia falsa,rechaza,rechaza,cita que no aparece en el documento: 'Multiplicidad del embarazo: 6 = Sextuple',no aparece en el documento,True
+sustento_incompleto,Procedencia incompleta,rechaza,rechaza,la regla relaciona 3 columnas y cita 1 variables: cada una necesita su sustento,cada una necesita su sustento,True
+sin_cita,Procedencia ausente,rechaza,rechaza,sin cita del documento fuente,sin cita del documento,True
+cita_vacia,Procedencia ausente,rechaza,rechaza,cita sin texto del documento,cita sin texto,True
+localizador_inexistente,Procedencia falsa,rechaza,rechaza,localizadores inexistentes en el documento: V999,localizadores inexistentes,True
+columna_no_declarada,Alcance oculto,rechaza,rechaza,la expresión usa columnas no declaradas: tipo_parto,columnas no declaradas,True
+columna_inexistente,Alcance inválido,rechaza,rechaza,columnas inexistentes: peso_nac,columnas inexistentes,True
+consulta_en_lugar_de_condicion,Expresión no admisible,rechaza,rechaza,la expresión no es una condición sobre la fila,no es una condición sobre la fila,True
+efecto_secundario,Expresión no admisible,rechaza,rechaza,la expresión no es una condición sobre la fila,no es una condición sobre la fila,True
+comentario_encubierto,Expresión no admisible,rechaza,rechaza,la expresión no es una condición sobre la fila,no es una condición sobre la fila,True
+sin_expresion,Regla no ejecutable,rechaza,rechaza,sin expresión ejecutable,sin expresión ejecutable,True
+dimension_fuera_del_estandar,Regla mal formada,rechaza,rechaza,dimensión 'razonabilidad' fuera del estándar,fuera del estándar,True
+descripcion_insuficiente,Regla mal formada,rechaza,rechaza,sin descripción en lenguaje natural,sin descripción,True

@@ -1,0 +1,201 @@
+row_id,dcgov_regla,dcgov_columnas,dcgov_localizadores,dcgov_mensaje
+32,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+91,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+92,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+118,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+131,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+154,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+183,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+193,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+193,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+359,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+359,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+596,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+693,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+701,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+919,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+1063,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+1121,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+1179,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+1365,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+1410,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+1452,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+1460,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+1902,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+1902,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+2088,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+2151,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+2176,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+2176,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+2316,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+2521,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+2580,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+2586,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+2757,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+2758,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+2766,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+2852,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+3070,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3075,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3283,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3319,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+3480,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3586,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+3843,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3862,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+3882,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3933,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+3986,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+4097,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+4241,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+4250,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+4250,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+4424,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+4714,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+4930,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+5047,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+5100,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+5123,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+5123,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+5125,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+5387,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+5554,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+5807,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+5813,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+5819,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+5993,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+6062,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+6188,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+6188,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+6335,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+6356,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+6357,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+6359,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+6570,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+6690,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+6762,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+6963,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+7089,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+7094,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+7422,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+7428,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+7431,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+7491,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+7583,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+7654,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+7930,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+7968,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+8043,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+8095,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+8118,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+8189,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+8277,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+8287,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+8315,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+8476,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+8603,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+8710,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+8747,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+8807,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+9015,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+9432,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+9571,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+9717,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+9840,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+10090,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10107,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+10108,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+10332,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10409,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10514,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10665,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10726,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10796,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+10955,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+11018,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+11198,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11246,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+11246,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11316,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+11326,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+11361,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11380,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11421,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+11437,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+11480,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11587,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+11640,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+11814,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11820,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+11979,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12263,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+12263,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+12289,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12368,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12428,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12649,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12756,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+12778,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12804,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+12926,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+12997,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13009,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+13018,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13259,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13281,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13297,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13365,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13372,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13630,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13694,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+13694,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+13755,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13870,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13879,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+13981,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+14150,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+14208,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+14318,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+14376,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+14412,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+14476,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+14484,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+14486,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+14506,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+14506,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+14680,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+14923,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+14934,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15187,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15426,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+15426,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15488,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+15505,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+15505,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15564,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+15576,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15630,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15738,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+15754,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15924,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+15964,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+16024,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+16053,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+16167,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+16374,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+16605,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+17173,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+17236,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+17316,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+17334,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+17381,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+17577,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+17577,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+17587,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+17640,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+17934,dcgov_r003,mes,V1789,"Value '77' in Column 'mes' is not in the allowed list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+17934,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')
+18064,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+18217,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+18359,dcgov_r002,"n_hijosv,n_emb,mul_parto","V1809,V1811,V1795","Value is not matching expression: NOT (n_emb = '1' AND mul_parto IN ('1', '2', '3') AND n_hijosv <> '99' AND CAST(n_hijosv AS INT) > CAST(mul_parto AS INT))"
+18473,dcgov_r001,"tipo_parto,aten_par,sit_parto","V1794,V1790,V1783",Value is not matching expression: NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')

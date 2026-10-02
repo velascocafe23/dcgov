@@ -1,0 +1,5 @@
+procedencia,instancias,L1,L2,L3,etiqueta
+DISTRIBUCION,4,2,1,0,P0 · la distribución observada
+DEFINICION_VARIABLE,25,8,2,0,P1 · la definición de la variable
+CATALOGO_EXTERNO,1,1,0,0,P2 · un catálogo de autoridad externa
+DEFINICIONES_CRUZADAS,1,0,0,0,P3 · dos definiciones del mismo hecho

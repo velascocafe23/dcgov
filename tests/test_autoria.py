@@ -111,7 +111,7 @@ def test_una_propuesta_bien_formada_pasa_el_filtro():
     [
         ("localizador: V1794", "localizador: V9999", "localizadores inexistentes"),
         ("columnas: [tipo_parto, aten_par, sit_parto]", "columnas: [no_existe]", "columnas inexistentes"),
-        ("dimension: consistency", "dimension: exactitud", "fuera del estandar"),
+        ("dimension: consistency", "dimension: exactitud", "fuera del estándar"),
         ('texto: "Tipo de parto de este nacimiento: 2 = Cesarea"', 'texto: "x"', "cita sin texto"),
         ("citas:", "citas_omitidas:", "sin cita del documento"),
     ],
@@ -125,7 +125,7 @@ def test_una_propuesta_sin_procedencia_se_descarta(viejo, nuevo, motivo):
 def test_la_expresion_debe_ser_una_condicion_sobre_la_fila():
     """Una expresion que consulta o modifica no es una regla de calidad."""
     p = _una(BUENA.replace('"NOT (tipo_parto', '"(SELECT 1) = 1 OR NOT (tipo_parto'))
-    assert not p.viable and "condicion sobre la fila" in p.descarte
+    assert not p.viable and "condición sobre la fila" in p.descarte
 
 
 def test_la_expresion_no_puede_usar_columnas_que_no_declara():

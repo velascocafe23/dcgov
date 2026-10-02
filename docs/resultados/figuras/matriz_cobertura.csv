@@ -1,0 +1,32 @@
+instancia,forma,forma_nombre,procedencia,alcance,campos,multicampo,fundamentada,L1,L1_recall,L2,L2_recall,L3,L3_recall
+A1_nulo_campo_obligatorio,F1_ausencia_de_valor_obligatorio,Ausencia de valor en un campo obligatorio,DISTRIBUCION,UNIVARIADO,1,False,True,True,1.0,True,1.0,False,0.0
+A2_valor_fuera_de_dominio,F2_valor_fuera_del_dominio,Valor fuera del dominio admitido,DISTRIBUCION,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+A3_tipo_incorrecto,F3_valor_no_convertible_al_tipo,Valor no convertible al tipo declarado,DISTRIBUCION,UNIVARIADO,1,False,True,False,0.0,False,0.0,False,0.0
+A4_duplicado_exacto,F4_repeticion_indebida_de_entidad,Repeticion indebida de una entidad,DISTRIBUCION,INTRATABLA,1,False,True,False,0.01,False,0.0,False,0.0
+B11_areanac_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B12_sit_parto_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B13_aten_par_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B14_mul_parto_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B15_apgar1_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,False,0.0,False,0.0,False,0.0
+B16_apgar2_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,False,0.0,False,0.0,False,0.0
+B17_numconsul_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,False,0.0,False,0.0,False,0.0
+B18_mes_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,False,0.0,True,1.0,False,0.0
+B19_ano_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,True,1.0,False,0.0
+B20_tipoformulario_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B21_profesion_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B22_idhemoclas_dominio_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B23_n_hijosv_minimo_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,False,0.0,False,0.0,False,0.0
+B24_n_emb_minimo_declarado,F12_valor_fuera_del_dominio_declarado,Valor fuera del dominio declarado por el instrumento,DEFINICION_VARIABLE,UNIVARIADO,1,False,True,False,0.0,False,0.0,False,0.0
+B29_otro_sitio_sin_sitio_otro,F13_presencia_condicional,Presencia o ausencia indebida segun otro campo,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B30_fecha_anterior_con_hijo_unico,F13_presencia_condicional,Presencia o ausencia indebida segun otro campo,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B31_residencia_extranjera_con_departamento,F13_presencia_condicional,Presencia o ausencia indebida segun otro campo,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B32_hijo_anterior_posterior_al_actual,F14_orden_temporal_inadmisible,Orden temporal inadmisible entre fechas del registro,DEFINICION_VARIABLE,INTRAFILA,3,True,True,False,0.0,False,0.0,False,0.0
+B26_no_asegurada_con_administradora,F6_categorias_mutuamente_excluyentes,Coexistencia de categorias mutuamente excluyentes,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B27_excepcion_o_especial_con_eps,F6_categorias_mutuamente_excluyentes,Coexistencia de categorias mutuamente excluyentes,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B28_contributivo_con_entidad_especial,F6_categorias_mutuamente_excluyentes,Coexistencia de categorias mutuamente excluyentes,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B2_regimen_vs_administradora,F6_categorias_mutuamente_excluyentes,Coexistencia de categorias mutuamente excluyentes,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B6_cesarea_partera_domicilio,F6_categorias_mutuamente_excluyentes,Coexistencia de categorias mutuamente excluyentes,DEFINICION_VARIABLE,INTRAFILA,3,True,True,False,0.0,False,0.0,False,0.0
+B8_hijos_vs_embarazos,F7_relacion_de_contencion_entre_conteos,Violacion de una relacion de contencion entre conteos,DEFINICION_VARIABLE,INTRAFILA,3,True,True,False,0.0,False,0.0,False,0.0
+B9_educacion_vs_edad,F8_conteo_excede_la_ventana_temporal,Conteo que excede la ventana temporal disponible,DEFINICION_VARIABLE,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0
+B25_codpres_iso3166,F15_codigo_inexistente_en_catalogo,Codigo inexistente en un catalogo de autoridad,CATALOGO_EXTERNO,UNIVARIADO,1,False,True,True,1.0,False,0.0,False,0.0
+B3_ges_doble_codificacion,F11_discrepancia_entre_codificaciones,Discrepancia entre dos codificaciones del mismo hecho,DEFINICIONES_CRUZADAS,INTRAFILA,2,True,True,False,0.0,False,0.0,False,0.0

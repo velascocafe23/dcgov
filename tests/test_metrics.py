@@ -61,10 +61,18 @@ def test_detecciones_sobre_filas_nativas_no_cuentan():
     assert sin.precision == 0.5
 
 
-B6 = Ledger([
-    Entry(row_id=5, column="tipo_parto", strategy="E02_contradiccion_entre_campos",
-          original_value="1", injected_value="2", instance="B6_cesarea_partera_domicilio"),
-])
+B6 = Ledger(
+    [
+        Entry(
+            row_id=5,
+            column="tipo_parto",
+            strategy="E02_contradiccion_entre_campos",
+            original_value="1",
+            injected_value="2",
+            instance="B6_cesarea_partera_domicilio",
+        ),
+    ]
+)
 CAMPOS_B6 = {"B6_cesarea_partera_domicilio": ("tipo_parto", "aten_par", "sit_parto")}
 
 
@@ -80,8 +88,9 @@ def test_columna_ajena_a_la_instancia_no_cuenta():
 
 
 def test_varias_detecciones_de_la_misma_unidad_cuentan_una_vez():
-    r = evaluate(B6, [(5, "tipo_parto"), (5, "aten_par"), (5, "sit_parto")], "triple", n_rows=100,
-                 campos=CAMPOS_B6)
+    r = evaluate(
+        B6, [(5, "tipo_parto"), (5, "aten_par"), (5, "sit_parto")], "triple", n_rows=100, campos=CAMPOS_B6
+    )
     assert r.recall == 1.0 and r.precision == 1.0
     assert r.per_type.set_index("tipo").loc["B6_cesarea_partera_domicilio", "n_injected"] == 1
 

@@ -31,8 +31,14 @@ def test_e02_fija_la_combinacion_completa():
 @pytest.mark.parametrize("sentido,signo", [("mayor", 1), ("menor", -1)])
 def test_e03_rompe_el_orden_respecto_de_la_referencia(sentido, signo):
     fila = {"n_hijosv": "2", "n_emb": "4"}
-    cambio = _proponer("E03_incoherencia_aritmetica", fila, column="n_hijosv", referencia="n_emb",
-                       sentido=sentido, delta_max=3)
+    cambio = _proponer(
+        "E03_incoherencia_aritmetica",
+        fila,
+        column="n_hijosv",
+        referencia="n_emb",
+        sentido=sentido,
+        delta_max=3,
+    )
     nuevo = int(cambio["n_hijosv"])
     assert (nuevo - 4) * signo >= 1
     assert isinstance(cambio["n_hijosv"], str), "conserva la representacion del original"
@@ -43,15 +49,24 @@ def test_e03_no_aplica_sin_referencia_numerica():
 
 
 def test_e04_toma_un_codigo_del_pool_distinto_del_actual():
-    cambio = _proponer("E04_codigo_invalido_estructura_valida", {"cod_munic": "1"}, column="cod_munic",
-                       _observado=["1", "88", "360"])
+    cambio = _proponer(
+        "E04_codigo_invalido_estructura_valida",
+        {"cod_munic": "1"},
+        column="cod_munic",
+        _observado=["1", "88", "360"],
+    )
     assert cambio["cod_munic"] in {"88", "360"}
 
 
 @pytest.mark.parametrize("base,esperado_tipo", [("5", str), ("2024-01-10", str)])
 def test_e05_desplaza_despues_de_la_referencia(base, esperado_tipo):
-    cambio = _proponer("E05_relacion_temporal_imposible", {"fin": base, "inicio": base},
-                       column="inicio", referencia="fin", orden="despues")
+    cambio = _proponer(
+        "E05_relacion_temporal_imposible",
+        {"fin": base, "inicio": base},
+        column="inicio",
+        referencia="fin",
+        orden="despues",
+    )
     assert isinstance(cambio["inicio"], esperado_tipo)
     assert cambio["inicio"] > base
 

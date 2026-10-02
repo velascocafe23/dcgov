@@ -37,13 +37,20 @@ def test_identificadores_unicos_y_estables():
     # Cambiar uno sin bumpear la version invalida los resultados publicados.
     assert len({f.id for f in REG.formas}) == 15
     heredados = {
-        "A1_nulo_campo_obligatorio", "A2_valor_fuera_de_dominio",
-        "A3_tipo_incorrecto", "A4_duplicado_exacto",
-        "B1_divipola_par_inexistente", "B2_regimen_vs_administradora",
-        "B3_ges_doble_codificacion", "B4_peso_vs_gestacion",
-        "B5_controles_vs_gestacion", "B6_cesarea_partera_domicilio",
-        "B7_paridad_vs_edad", "B8_hijos_vs_embarazos",
-        "B9_educacion_vs_edad", "B10_apgar_caida_implausible",
+        "A1_nulo_campo_obligatorio",
+        "A2_valor_fuera_de_dominio",
+        "A3_tipo_incorrecto",
+        "A4_duplicado_exacto",
+        "B1_divipola_par_inexistente",
+        "B2_regimen_vs_administradora",
+        "B3_ges_doble_codificacion",
+        "B4_peso_vs_gestacion",
+        "B5_controles_vs_gestacion",
+        "B6_cesarea_partera_domicilio",
+        "B7_paridad_vs_edad",
+        "B8_hijos_vs_embarazos",
+        "B9_educacion_vs_edad",
+        "B10_apgar_caida_implausible",
     }
     assert heredados <= set(ids)
 
@@ -136,8 +143,10 @@ def test_solo_la_procedencia_P0_es_alcanzable_por_un_perfilador():
     """
     alcanzables = {t.id for t in REG.alcanzables_por_perfilador()}
     assert alcanzables == {
-        "A1_nulo_campo_obligatorio", "A2_valor_fuera_de_dominio",
-        "A3_tipo_incorrecto", "A4_duplicado_exacto",
+        "A1_nulo_campo_obligatorio",
+        "A2_valor_fuera_de_dominio",
+        "A3_tipo_incorrecto",
+        "A4_duplicado_exacto",
     }
     assert len(REG.instancias) - len(alcanzables) == 32
 
@@ -167,13 +176,15 @@ def test_toda_celda_no_poblada_lleva_justificacion_escrita():
 
 
 def test_celdas_pobladas_son_exactamente_siete():
-    pobladas = {
-        (p.codigo, a.codigo)
-        for (p, a), c in REG.cierre.items()
-        if c.estado is EstadoCelda.POBLADA
-    }
+    pobladas = {(p.codigo, a.codigo) for (p, a), c in REG.cierre.items() if c.estado is EstadoCelda.POBLADA}
     assert pobladas == {
-        ("P0", "A0"), ("P0", "A2"), ("P1", "A0"), ("P1", "A1"), ("P2", "A0"), ("P2", "A3"), ("P3", "A1"),
+        ("P0", "A0"),
+        ("P0", "A2"),
+        ("P1", "A0"),
+        ("P1", "A1"),
+        ("P2", "A0"),
+        ("P2", "A3"),
+        ("P3", "A1"),
     }
 
 
@@ -194,8 +205,10 @@ def test_la_compuerta_bloquea_el_congelamiento_sin_procedencia():
     assert any("procedencia documental" in e for e in errores)
     pendientes = REG.pendientes_de_fuente()
     assert set(pendientes) == {
-        "B4_peso_vs_gestacion", "B5_controles_vs_gestacion",
-        "B7_paridad_vs_edad", "B10_apgar_caida_implausible",
+        "B4_peso_vs_gestacion",
+        "B5_controles_vs_gestacion",
+        "B7_paridad_vs_edad",
+        "B10_apgar_caida_implausible",
     }, "los pendientes son exactamente los que el DDI no fundamenta"
 
 
@@ -222,10 +235,11 @@ def test_las_formas_agrupan_por_relacion_y_no_por_columnas():
     f = REG.forma_de("B5_controles_vs_gestacion")
     assert f.id == "F8_conteo_excede_la_ventana_temporal"
     assert {i.id for i in f.instancias} == {
-        "B5_controles_vs_gestacion", "B7_paridad_vs_edad", "B9_educacion_vs_edad",
+        "B5_controles_vs_gestacion",
+        "B7_paridad_vs_edad",
+        "B9_educacion_vs_edad",
     }
-    assert REG.forma_de("B2_regimen_vs_administradora") is REG.forma_de(
-        "B6_cesarea_partera_domicilio")
+    assert REG.forma_de("B2_regimen_vs_administradora") is REG.forma_de("B6_cesarea_partera_domicilio")
 
 
 def test_los_identificadores_del_ledger_son_los_de_instancia():
@@ -246,19 +260,18 @@ def test_una_forma_no_mezcla_procedencias():
     """Si una instancia exigiera otra procedencia, pertenece a otra forma."""
     for f in REG.formas:
         pendientes = [i.id for i in f.instancias if not i.fundamentado]
-        assert len(pendientes) in (0, len(f.instancias)) or f.id == (
-            "F8_conteo_excede_la_ventana_temporal")
+        assert len(pendientes) in (0, len(f.instancias)) or f.id == ("F8_conteo_excede_la_ventana_temporal")
 
 
 @pytest.mark.parametrize(
     "hijos,embarazos,multiplicidad,esperado",
     [
-        (2, 1, 1, True),     # el patron de las 37 nativas
-        (2, 1, 2, False),    # gemelos primerizos: legitimo
-        (3, 1, 3, False),    # trillizos primerizos
-        (3, 2, 1, None),     # parto simple tras gemelos: no juzgable sin historia
-        (5, 1, 4, None),     # "cuadruple o mas" no acota
-        (2, 1, 9, None),     # multiplicidad sin informacion
+        (2, 1, 1, True),  # el patron de las 37 nativas
+        (2, 1, 2, False),  # gemelos primerizos: legitimo
+        (3, 1, 3, False),  # trillizos primerizos
+        (3, 2, 1, None),  # parto simple tras gemelos: no juzgable sin historia
+        (5, 1, 4, None),  # "cuadruple o mas" no acota
+        (2, 1, 9, None),  # multiplicidad sin informacion
     ],
 )
 def test_b8_reformulada_respeta_la_multiplicidad(hijos, embarazos, multiplicidad, esperado):

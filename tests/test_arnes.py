@@ -7,13 +7,29 @@ from dcgov.evaluation import evaluate
 from dcgov.injection import ROW_LEVEL, inject
 from dcgov.injection.preparacion import censo_de_instancias, seleccionar_trampas
 
-B8 = {"strategy": "E03_incoherencia_aritmetica", "instance": "B8_hijos_vs_embarazos",
-      "column": "n_hijosv", "referencia": "mul_parto", "n": 40}
-B3 = {"strategy": "E06_desplazamiento_de_categoria", "instance": "B3_ges_doble_codificacion",
-      "column": "t_ges_agru_cie", "domain": ["1", "2", "3", "4", "5"], "n": 40}
-B9 = {"strategy": "E08_violacion_de_dependencia_condicional", "instance": "B9_educacion_vs_edad",
-      "column": "niv_edum", "condition_column": "edad_madre", "condition_value": "1",
-      "forbidden_value": ["11", "12"], "n": 20}
+B8 = {
+    "strategy": "E03_incoherencia_aritmetica",
+    "instance": "B8_hijos_vs_embarazos",
+    "column": "n_hijosv",
+    "referencia": "mul_parto",
+    "n": 40,
+}
+B3 = {
+    "strategy": "E06_desplazamiento_de_categoria",
+    "instance": "B3_ges_doble_codificacion",
+    "column": "t_ges_agru_cie",
+    "domain": ["1", "2", "3", "4", "5"],
+    "n": 40,
+}
+B9 = {
+    "strategy": "E08_violacion_de_dependencia_condicional",
+    "instance": "B9_educacion_vs_edad",
+    "column": "niv_edum",
+    "condition_column": "edad_madre",
+    "condition_value": "1",
+    "forbidden_value": ["11", "12"],
+    "n": 20,
+}
 A4 = {"strategy": "E09_duplicado_semantico", "instance": "A4_duplicado_exacto", "n": 10}
 
 
@@ -135,8 +151,12 @@ def test_censo_informa_contexto_faltante(eevv, registro):
 
 def test_b1_con_catalogo_solo_anota_pares_inexistentes(eevv, registro):
     catalogo = {(int(d), int(m)) for d, m in zip(eevv["cod_dpto"], eevv["cod_munic"])}
-    bloque = {"strategy": "E04_codigo_invalido_estructura_valida", "instance": "B1_divipola_par_inexistente",
-              "column": "cod_munic", "n": 20}
+    bloque = {
+        "strategy": "E04_codigo_invalido_estructura_valida",
+        "instance": "B1_divipola_par_inexistente",
+        "column": "cod_munic",
+        "n": 20,
+    }
     corrupto, ledger = inject(eevv, [bloque], run_label="t", registro=registro, ctx={"divipola": catalogo})
     assert len(ledger.corruptions) == 20
     for e in ledger.corruptions:
@@ -170,8 +190,12 @@ def test_el_censo_marca_para_revision_una_fundamentada_con_tasa_alta(eevv, regis
 
 
 def test_a1_es_alcanzable_y_el_nulo_es_nulo(eevv, registro):
-    bloque = {"strategy": "E11_anulacion_de_valor", "instance": "A1_nulo_campo_obligatorio",
-              "column": "peso_nac", "n": 25}
+    bloque = {
+        "strategy": "E11_anulacion_de_valor",
+        "instance": "A1_nulo_campo_obligatorio",
+        "column": "peso_nac",
+        "n": 25,
+    }
     corrupto, ledger = inject(eevv, [bloque], run_label="t", registro=registro)
     assert len(ledger.corruptions) == 25
     assert all(corrupto.at[e.row_id, "peso_nac"] is None for e in ledger.corruptions)

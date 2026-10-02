@@ -1,0 +1,150 @@
+[
+  {
+    "figura": "a01_inventario_de_formas",
+    "archivo": "a01_inventario_de_formas.png"
+  },
+  {
+    "figura": "a02_instancias_por_procedencia",
+    "archivo": "a02_instancias_por_procedencia.png"
+  },
+  {
+    "figura": "a03_instancias_por_alcance",
+    "archivo": "a03_instancias_por_alcance.png"
+  },
+  {
+    "figura": "a04_matriz_de_cierre",
+    "archivo": "a04_matriz_de_cierre.png"
+  },
+  {
+    "figura": "a05_instancias_por_numero_de_campos",
+    "archivo": "a05_instancias_por_numero_de_campos.png"
+  },
+  {
+    "figura": "a06_campos_mas_implicados",
+    "archivo": "a06_campos_mas_implicados.png"
+  },
+  {
+    "figura": "a07_bloque_de_control",
+    "archivo": "a07_bloque_de_control.png"
+  },
+  {
+    "figura": "a08_alcance_del_perfilador",
+    "archivo": "a08_alcance_del_perfilador.png"
+  },
+  {
+    "figura": "b01_cifras_del_experimento",
+    "archivo": "b01_cifras_del_experimento.png"
+  },
+  {
+    "figura": "b02_cobertura_por_instancia",
+    "archivo": "b02_cobertura_por_instancia.png"
+  },
+  {
+    "figura": "b03_cobertura_por_procedencia",
+    "archivo": "b03_cobertura_por_procedencia.png"
+  },
+  {
+    "figura": "b04_cobertura_por_alcance",
+    "archivo": "b04_cobertura_por_alcance.png"
+  },
+  {
+    "figura": "b05_perfil_de_lineas",
+    "archivo": "b05_perfil_de_lineas.png"
+  },
+  {
+    "figura": "b06_tabla_comparativa",
+    "archivo": "b06_tabla_comparativa.png"
+  },
+  {
+    "figura": "b08_detecciones_por_linea",
+    "archivo": "b08_detecciones_por_linea.png"
+  },
+  {
+    "figura": "b12_precision_y_falsos_positivos",
+    "archivo": "b12_precision_y_falsos_positivos.png"
+  },
+  {
+    "figura": "b07_recall_por_instancia",
+    "archivo": "b07_recall_por_instancia.png"
+  },
+  {
+    "figura": "b09_relaciones_entre_campos",
+    "archivo": "b09_relaciones_entre_campos.png"
+  },
+  {
+    "figura": "b10_brecha_multicampo",
+    "archivo": "b10_brecha_multicampo.png"
+  },
+  {
+    "figura": "b11_reparto_de_instancias",
+    "archivo": "b11_reparto_de_instancias.png"
+  },
+  {
+    "figura": "c01_embudo_de_autoria",
+    "archivo": "c01_embudo_de_autoria.png"
+  },
+  {
+    "figura": "c02_censo_de_propuestas",
+    "archivo": "c02_censo_de_propuestas.png"
+  },
+  {
+    "figura": "c03_caso_del_hallazgo",
+    "archivo": "c03_caso_del_hallazgo.png"
+  },
+  {
+    "figura": "c06_cola_de_revision",
+    "archivo": "c06_cola_de_revision.png"
+  },
+  {
+    "figura": "c04_compuerta_por_familia",
+    "archivo": "c04_compuerta_por_familia.png"
+  },
+  {
+    "figura": "c05_banco_adversario",
+    "archivo": "c05_banco_adversario.png"
+  },
+  {
+    "figura": "d01_metricas_de_ejecucion",
+    "archivo": "d01_metricas_de_ejecucion.png"
+  },
+  {
+    "figura": "d02_reparto_de_la_carga",
+    "archivo": "d02_reparto_de_la_carga.png"
+  },
+  {
+    "figura": "d03_incumplimientos_por_regla",
+    "archivo": "d03_incumplimientos_por_regla.png"
+  },
+  {
+    "figura": "d04_verificacion_del_enrutamiento",
+    "archivo": "d04_verificacion_del_enrutamiento.png"
+  },
+  {
+    "figura": "d05_procedencia_en_la_cuarentena",
+    "archivo": "d05_procedencia_en_la_cuarentena.png"
+  },
+  {
+    "figura": "d06_columnas_gobernadas",
+    "archivo": "d06_columnas_gobernadas.png"
+  },
+  {
+    "figura": "e01_predicciones_del_preregistro",
+    "archivo": "e01_predicciones_del_preregistro.png"
+  },
+  {
+    "figura": "e02_estado_de_los_objetivos",
+    "archivo": "e02_estado_de_los_objetivos.png"
+  },
+  {
+    "figura": "e03_pruebas_automaticas",
+    "archivo": "e03_pruebas_automaticas.png"
+  },
+  {
+    "figura": "e04_verificacion_de_la_paleta",
+    "archivo": "e04_verificacion_de_la_paleta.png"
+  },
+  {
+    "figura": "e05_trazabilidad",
+    "archivo": "e05_trazabilidad.png"
+  }
+]

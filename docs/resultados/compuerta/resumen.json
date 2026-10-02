@@ -1,0 +1,19 @@
+{
+  "casos": 16,
+  "admisibles": 2,
+  "adversarias": 14,
+  "admisibles_aceptadas": 2,
+  "adversarias_rechazadas": 14,
+  "motivo_exacto": 14,
+  "familias": [
+    "Alcance inválido",
+    "Alcance oculto",
+    "Expresión no admisible",
+    "Procedencia ausente",
+    "Procedencia falsa",
+    "Procedencia incompleta",
+    "Regla mal formada",
+    "Regla no ejecutable"
+  ],
+  "todos_correctos": true
+}

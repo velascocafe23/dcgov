@@ -96,7 +96,10 @@ def main(argv: list[str] | None = None) -> int:
 
     censo = censo_de_instancias(frame, registro, ctx, umbral_revision=float(prep["umbral_revision_nativa"]))
     trampas, conteo = seleccionar_trampas(
-        frame, registro, cupo=int(prep["cupo_trampas"]), run_label=cfg["run_label"],
+        frame,
+        registro,
+        cupo=int(prep["cupo_trampas"]),
+        run_label=cfg["run_label"],
         excluir=censo.filas_nativas,
     )
 

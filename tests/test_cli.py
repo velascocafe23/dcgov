@@ -47,10 +47,18 @@ def experimento(tmp_path):
         "output_data": str(tmp_path / "corrupto.parquet"),
         "output_ledger": str(tmp_path / "ledger.csv"),
         "plan": [
-            {"strategy": "E06_desplazamiento_de_categoria", "instance": "B3_ges_doble_codificacion",
-             "column": "t_ges_agru_cie", "domain": ["1", "2", "3", "4", "5"], "n": 15},
-            {"strategy": "E03_incoherencia_aritmetica", "instance": "B4_peso_vs_gestacion",
-             "excluir": "sin_fuente"},
+            {
+                "strategy": "E06_desplazamiento_de_categoria",
+                "instance": "B3_ges_doble_codificacion",
+                "column": "t_ges_agru_cie",
+                "domain": ["1", "2", "3", "4", "5"],
+                "n": 15,
+            },
+            {
+                "strategy": "E03_incoherencia_aritmetica",
+                "instance": "B4_peso_vs_gestacion",
+                "excluir": "sin_fuente",
+            },
         ],
     }
     ruta = tmp_path / "config.yaml"
@@ -70,11 +78,41 @@ def test_inject_y_evaluate_de_punta_a_punta(experimento, capsys):
     detecciones = ledger.to_frame().loc[lambda f: ~f["is_trap"], ["row_id", "column"]]
     ruta_det = ruta.parent / "det.csv"
     detecciones.to_csv(ruta_det, index=False)
-    assert cli.main(["evaluate", "--ledger", config["output_ledger"], "--detections", str(ruta_det),
-                     "--tool", "oraculo", "--n-rows", "800"]) == 0
+    assert (
+        cli.main(
+            [
+                "evaluate",
+                "--ledger",
+                config["output_ledger"],
+                "--detections",
+                str(ruta_det),
+                "--tool",
+                "oraculo",
+                "--n-rows",
+                "800",
+            ]
+        )
+        == 0
+    )
     assert "recall 100.0%" in capsys.readouterr().out
-    assert cli.main(["evaluate", "--ledger", config["output_ledger"], "--detections", str(ruta_det),
-                     "--tool", "oraculo", "--n-rows", "800", "--nativas", config["nativas"]]) == 0
+    assert (
+        cli.main(
+            [
+                "evaluate",
+                "--ledger",
+                config["output_ledger"],
+                "--detections",
+                str(ruta_det),
+                "--tool",
+                "oraculo",
+                "--n-rows",
+                "800",
+                "--nativas",
+                config["nativas"],
+            ]
+        )
+        == 0
+    )
     assert "precision 100.0%" in capsys.readouterr().out
 
 
@@ -88,8 +126,15 @@ def test_inject_es_reproducible_por_cli(experimento):
 
 def _ledger_v1(tmp_path):
     ruta = tmp_path / "v1.csv"
-    fila = {"row_id": "1", "column": "sexo", "error_type": "E06_desplazamiento_de_categoria",
-            "original_value": "1", "injected_value": "2", "is_trap": "False", "rationale": ""}
+    fila = {
+        "row_id": "1",
+        "column": "sexo",
+        "error_type": "E06_desplazamiento_de_categoria",
+        "original_value": "1",
+        "injected_value": "2",
+        "is_trap": "False",
+        "rationale": "",
+    }
     frame = pd.DataFrame([fila])
     frame.to_csv(ruta, index=False)
     payload = frame.astype(str).sort_values(list(frame.columns)).to_csv(index=False).encode()

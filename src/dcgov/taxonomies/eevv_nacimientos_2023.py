@@ -259,7 +259,7 @@ B2 = Instancia(
         "var V1812 seg_social catgry 1-5; var V1813 idclasadmi catgry 1-5",
         "1 Contributivo frente a 2 Entidad promotora de salud - Subsidiado",
     ),
-    nombre="Regimen declarado incompatible con la administradora",
+    nombre="Régimen declarado incompatible con la administradora",
     definicion=(
         "El regimen de afiliacion declarado y la clase de administradora "
         "registrada pertenecen a subsistemas excluyentes entre si."
@@ -282,7 +282,7 @@ B3 = Instancia(
         "var V1791 t_ges catgry 1-5; var V1792 t_ges_agru_cie catgry 1-5",
         "t_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41",
     ),
-    nombre="Doble codificacion de gestacion inconsistente",
+    nombre="Doble codificación de gestación inconsistente",
     definicion=(
         "Las dos codificaciones del mismo hecho, tiempo de gestacion, se "
         "contradicen. Sus puntos de corte no son identicos, de modo que la "
@@ -307,7 +307,7 @@ def _b4(f, ctx) -> bool | None:
 
 B4 = Instancia(
     id="B4_peso_vs_gestacion",
-    nombre="Peso al nacer incompatible con el tiempo de gestacion",
+    nombre="Peso al nacer incompatible con el tiempo de gestación",
     definicion=(
         "El peso registrado corresponde a la categoria superior mientras el "
         "tiempo de gestacion corresponde a las categorias de prematurez extrema."
@@ -330,7 +330,7 @@ def _b5(f, ctx) -> bool | None:
 
 B5 = Instancia(
     id="B5_controles_vs_gestacion",
-    nombre="Controles prenatales incompatibles con la duracion de la gestacion",
+    nombre="Controles prenatales incompatibles con la duración de la gestación",
     definicion=(
         "El numero de controles prenatales excede el maximo materialmente "
         "posible en el tiempo de gestacion declarado."
@@ -354,7 +354,7 @@ def _b6(f, ctx) -> bool | None:
 B6 = Instancia(
     id="B6_cesarea_partera_domicilio",
     fuente=_f("var V1794 tipo_parto; V1790 aten_par; V1783 sit_parto", "2 Cesarea, 5 Partera, 2 Domicilio"),
-    nombre="Cesarea atendida por partera en domicilio",
+    nombre="Cesárea atendida por partera en domicilio",
     definicion=(
         "Se declara un procedimiento quirurgico junto a un tipo de atendiente y "
         "un sitio de ocurrencia que lo excluyen."
@@ -412,7 +412,7 @@ B8 = Instancia(
         "hijos nacidos vivos incluido el presente; embarazos incluido el presente; "
         "1 Simple, 2 Doble, 3 Triple, 4 Cuadruple o mas",
     ),
-    nombre="Hijos nacidos vivos exceden los nacidos del unico embarazo",
+    nombre="Hijos nacidos vivos exceden los nacidos del único embarazo",
     definicion=(
         "En un primer embarazo todos los hijos nacidos vivos provienen del parto "
         "presente, de modo que su numero no puede superar la multiplicidad de ese "
@@ -477,7 +477,7 @@ def _b10(f, ctx) -> bool | None:
 
 B10 = Instancia(
     id="B10_apgar_caida_implausible",
-    nombre="Caida implausible del Apgar entre el primer y el quinto minuto",
+    nombre="Caída implausible del Apgar entre el primer y el quinto minuto",
     definicion=(
         "El indice del quinto minuto cae a valores criticos partiendo de un "
         "valor normal al primer minuto, trayectoria contraria a la evolucion "
@@ -542,7 +542,7 @@ F3 = FormaFallo(
 
 F4 = FormaFallo(
     id="F4_repeticion_indebida_de_entidad",
-    nombre="Repeticion indebida de una entidad",
+    nombre="Repetición indebida de una entidad",
     definicion="Una misma entidad aparece mas de una vez donde debe aparecer una sola.",
     criterio=(
         "Pertenece a esta forma toda regla que compare filas entre si buscando "
@@ -556,7 +556,7 @@ F4 = FormaFallo(
 
 F5 = FormaFallo(
     id="F5_combinacion_inexistente_en_catalogo",
-    nombre="Combinacion inexistente en un catalogo de autoridad",
+    nombre="Combinación inexistente en un catálogo de autoridad",
     definicion=(
         "La combinacion de valores no corresponde a ninguna entrada vigente de "
         "un catalogo mantenido por una autoridad externa a la fuente."
@@ -574,7 +574,7 @@ F5 = FormaFallo(
 
 F6 = FormaFallo(
     id="F6_categorias_mutuamente_excluyentes",
-    nombre="Coexistencia de categorias mutuamente excluyentes",
+    nombre="Coexistencia de categorías mutuamente excluyentes",
     definicion=(
         "Dos o mas campos declaran categorias que, por su definicion, no pueden "
         "concurrir en el mismo registro."
@@ -593,7 +593,7 @@ F6 = FormaFallo(
 
 F7 = FormaFallo(
     id="F7_relacion_de_contencion_entre_conteos",
-    nombre="Violacion de una relacion de contencion entre conteos",
+    nombre="Violación de una relación de contención entre conteos",
     definicion="Un conteo excede a otro del cual es, por definicion, un subconjunto.",
     criterio=(
         "Pertenece a esta forma toda regla que compare dos conteos entre los "
@@ -632,7 +632,7 @@ F8 = FormaFallo(
 
 F9 = FormaFallo(
     id="F9_magnitud_incompatible_con_la_duracion",
-    nombre="Magnitud incompatible con la duracion acumulada",
+    nombre="Magnitud incompatible con la duración acumulada",
     definicion=(
         "Una magnitud que crece con el tiempo alcanza un valor que la duracion declarada no permite."
     ),
@@ -851,7 +851,7 @@ B25 = Instancia(
         "var V1805 codpres",
         "pais de residencia habitual en el extranjero; codigo numerico ISO 3166-1",
     ),
-    nombre="Pais de residencia inexistente en ISO 3166-1",
+    nombre="País de residencia inexistente en ISO 3166-1",
     definicion="El codigo de pais no corresponde a ninguna entrada del catalogo ISO 3166-1 numerico.",
     campos=("codpres",),
     predicado_fila=_b25,
@@ -891,7 +891,7 @@ B26 = Instancia(
 B27 = Instancia(
     id="B27_excepcion_o_especial_con_eps",
     fuente=_f(_F_REG, "3 Excepcion, 4 Especial frente a 1 y 2 Entidad promotora de salud"),
-    nombre="Regimen de excepcion o especial afiliado a una EPS",
+    nombre="Régimen de excepcion o especial afiliado a una EPS",
     definicion="Los regimenes de excepcion y especial no se administran por entidades promotoras de salud.",
     campos=("seg_social", "idclasadmi"),
     predicado_fila=_regimen({3, 4}, {1, 2}),
@@ -903,7 +903,7 @@ B27 = Instancia(
 B28 = Instancia(
     id="B28_contributivo_con_entidad_especial",
     fuente=_f(_F_REG, "1 Contributivo frente a 4 Entidad especial y 5 Entidad exceptuada"),
-    nombre="Regimen contributivo con entidad especial o exceptuada",
+    nombre="Régimen contributivo con entidad especial o exceptuada",
     definicion="El regimen contributivo no se administra por entidades especiales ni exceptuadas.",
     campos=("seg_social", "idclasadmi"),
     predicado_fila=_regimen({1}, {4, 5}),
@@ -1004,7 +1004,7 @@ B32 = Instancia(
         "var V1810 fecha_nacm; var V1788 ano; var V1789 mes",
         "fecha del anterior hijo nacido vivo; ano y mes de la ocurrencia",
     ),
-    nombre="Hijo anterior nacido despues del nacimiento actual",
+    nombre="Hijo anterior nacido después del nacimiento actual",
     definicion=(
         "La fecha del hijo anterior no puede ser posterior al mes de ocurrencia del nacimiento presente."
     ),
@@ -1044,7 +1044,7 @@ F12 = FormaFallo(
 
 F13 = FormaFallo(
     id="F13_presencia_condicional",
-    nombre="Presencia o ausencia indebida segun otro campo",
+    nombre="Presencia o ausencia indebida según otro campo",
     definicion="Un campo trae valor cuando la definicion de otro campo del registro lo excluye.",
     criterio=(
         "Pertenece a esta forma toda regla cuyo predicado es la presencia de un "
@@ -1076,7 +1076,7 @@ F14 = FormaFallo(
 
 F15 = FormaFallo(
     id="F15_codigo_inexistente_en_catalogo",
-    nombre="Codigo inexistente en un catalogo de autoridad",
+    nombre="Código inexistente en un catálogo de autoridad",
     definicion="Un codigo aislado no corresponde a ninguna entrada de un catalogo externo a la fuente.",
     criterio=(
         "Pertenece a esta forma toda regla que contraste un unico campo contra "
@@ -1148,18 +1148,18 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
         id="C1_madre_mayor_primeriza",
         selector=_sel_c1,
         nombre="Madre en grupo etario alto con un solo hijo",
-        descripcion="Primer parto en edad avanzada. Raro, plenamente valido.",
+        descripcion="Primer parto en edad avanzada. Raro, plenamente válido.",
         ejemplo={"edad_madre": 9, "n_hijosv": 1, "n_emb": 1, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B7_paridad_vs_edad", "B8_hijos_vs_embarazos", "B9_educacion_vs_edad"),
     ),
     CasoLegitimo(
         id="C2_macrosomia_termino_o_postermino",
         selector=_sel_c2,
-        nombre="Macrosomia en gestacion a termino o postermino",
+        nombre="Macrosomía en gestación a término o postérmino",
         descripcion=(
-            "Peso en la categoria superior con gestacion de 38 semanas o mas. "
-            "Ampliado desde 'postermino' (42 o mas): con esa definicion la "
-            "muestra solo tenia 6 casos."
+            "Peso en la categoría superior con gestación de 38 semanas o más. "
+            "Ampliado desde 'postérmino' (42 o más): con esa definición la "
+            "muestra solo tenía 6 casos."
         ),
         ejemplo={"peso_nac": 8, "t_ges": 5, "t_ges_agru_cie": 5},
         tipos_que_no_debe_disparar=("B4_peso_vs_gestacion", "B3_ges_doble_codificacion"),
@@ -1169,8 +1169,8 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
         selector=_sel_c3,
         nombre="Parto atendido por partera en domicilio rural",
         descripcion=(
-            "Configuracion frecuente en zonas rurales dispersas. Es el caso que "
-            "el perfilador marco masivamente como defectuoso en el spike."
+            "Configuración frecuente en zonas rurales dispersas. Es el caso que "
+            "el perfilador marcó masivamente como defectuoso en el spike."
         ),
         ejemplo={"tipo_parto": 1, "aten_par": 5, "sit_parto": 2, "areanac": 3},
         tipos_que_no_debe_disparar=("B6_cesarea_partera_domicilio",),
@@ -1179,7 +1179,7 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
         id="C4_prematuro_extremo",
         selector=_sel_c4,
         nombre="Prematuro extremo de muy bajo peso",
-        descripcion="Gestacion menor a 28 semanas con peso menor a 1.500 g.",
+        descripcion="Gestación menor a 28 semanas con peso menor a 1.500 g.",
         ejemplo={"t_ges": 1, "t_ges_agru_cie": 1, "peso_nac": 1, "numconsul": 2},
         tipos_que_no_debe_disparar=(
             "B4_peso_vs_gestacion",
@@ -1191,7 +1191,7 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
         id="C5_alta_paridad_edad_alta",
         selector=_sel_c5,
         nombre="Alta paridad en grupo etario alto",
-        descripcion="Cinco o mas hijos nacidos vivos en madre de 35 anos o mas.",
+        descripcion="Cinco o más hijos nacidos vivos en madre de 35 años o más.",
         ejemplo={"edad_madre": 8, "n_hijosv": 12, "n_emb": 14},
         tipos_que_no_debe_disparar=("B7_paridad_vs_edad", "B8_hijos_vs_embarazos"),
     ),
@@ -1199,7 +1199,7 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
         id="C6_posgrado_edad_alta",
         selector=_sel_c6,
         nombre="Nivel de posgrado en grupo etario alto",
-        descripcion="Maestria o doctorado declarado por madre de 30 anos o mas.",
+        descripcion="Maestría o doctorado declarado por madre de 30 años o más.",
         ejemplo={"edad_madre": 7, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B9_educacion_vs_edad",),
     ),

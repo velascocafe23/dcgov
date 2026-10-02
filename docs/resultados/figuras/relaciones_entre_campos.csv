@@ -1,0 +1,13 @@
+instancia,forma_nombre,campos,L1,L2,L3
+B29_otro_sitio_sin_sitio_otro,Presencia o ausencia indebida segun otro campo,2,False,False,False
+B30_fecha_anterior_con_hijo_unico,Presencia o ausencia indebida segun otro campo,2,False,False,False
+B31_residencia_extranjera_con_departamento,Presencia o ausencia indebida segun otro campo,2,False,False,False
+B32_hijo_anterior_posterior_al_actual,Orden temporal inadmisible entre fechas del registro,3,False,False,False
+B26_no_asegurada_con_administradora,Coexistencia de categorias mutuamente excluyentes,2,False,False,False
+B27_excepcion_o_especial_con_eps,Coexistencia de categorias mutuamente excluyentes,2,False,False,False
+B28_contributivo_con_entidad_especial,Coexistencia de categorias mutuamente excluyentes,2,False,False,False
+B2_regimen_vs_administradora,Coexistencia de categorias mutuamente excluyentes,2,False,False,False
+B6_cesarea_partera_domicilio,Coexistencia de categorias mutuamente excluyentes,3,False,False,False
+B8_hijos_vs_embarazos,Violacion de una relacion de contencion entre conteos,3,False,False,False
+B9_educacion_vs_edad,Conteo que excede la ventana temporal disponible,2,False,False,False
+B3_ges_doble_codificacion,Discrepancia entre dos codificaciones del mismo hecho,2,False,False,False

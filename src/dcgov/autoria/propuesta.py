@@ -105,13 +105,13 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
     cita afirma y que cada variable que la regla invoca este sustentada.
     """
     if not p.expresion:
-        return "sin expresion ejecutable"
+        return "sin expresión ejecutable"
     if _PROHIBIDO.search(p.expresion):
-        return "la expresion no es una condicion sobre la fila"
+        return "la expresión no es una condición sobre la fila"
     if len(p.descripcion) < 20:
-        return "sin descripcion en lenguaje natural"
+        return "sin descripción en lenguaje natural"
     if p.dimension not in DIMENSIONES:
-        return f"dimension {p.dimension!r} fuera del estandar"
+        return f"dimensión {p.dimension!r} fuera del estándar"
     if not p.citas:
         return "sin cita del documento fuente"
     faltan = [c for c in p.columnas if c not in columnas]
@@ -133,7 +133,7 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
             return f"cita que no aparece en el documento: {inventadas[0][:80]!r}"
     sin_declarar = _columnas_usadas(p.expresion, columnas) - set(p.columnas)
     if sin_declarar:
-        return f"la expresion usa columnas no declaradas: {', '.join(sorted(sin_declarar))}"
+        return f"la expresión usa columnas no declaradas: {', '.join(sorted(sin_declarar))}"
     return None
 
 

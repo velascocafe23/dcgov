@@ -1,0 +1,27 @@
+{
+  "ejecucion": {
+    "ejecucion": "eevv_2023_demo-20261002T193257Z",
+    "fuente": "eevv_2023_demo",
+    "contrato_id": "urn-dcgov-eevv-nacimientos-2023-ejemplo",
+    "contrato_version": "0.1.0",
+    "filas_entrada": 50000,
+    "filas_conformes": 49485,
+    "filas_cuarentena": 515,
+    "filas_con_advertencia": 0,
+    "tasa_cuarentena": 0.0103,
+    "momento": "2026-10-02T19:33:07+00:00"
+  },
+  "verificacion": {
+    "incumplimientos_esperados": 555,
+    "incumplimientos_detectados": 555,
+    "no_detectados": [],
+    "no_esperados": [],
+    "exacto": true,
+    "filas_solapadas": 40
+  },
+  "plan": {
+    "dcgov_r001": 180,
+    "dcgov_r002": 240,
+    "dcgov_r003": 95
+  }
+}
