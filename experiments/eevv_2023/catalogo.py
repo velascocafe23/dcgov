@@ -204,7 +204,17 @@ def main() -> None:
     p.add_argument("--corrida", default="docs/resultados/sesion4")
     p.add_argument("--salida", default="docs/resultados/catalogo")
     p.add_argument("--sin-pruebas", action="store_true", help="omitir el recuento de pruebas (es lento)")
+    p.add_argument(
+        "--para-informe",
+        action="store_true",
+        help="sin la nota de fuente dentro de la figura: el informe la pone como parrafo",
+    )
     args = p.parse_args()
+
+    if args.para_informe:
+        from dcgov.resultados import graficos
+
+        graficos.SIN_PIE = True
 
     corrida, salida = Path(args.corrida), Path(args.salida)
     por_linea = cargar(corrida)

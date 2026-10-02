@@ -1,0 +1,254 @@
+"""Las 37 figuras del catalogo, dentro del documento.
+
+El catalogo vive en `docs/resultados/catalogo/` y se regenera con `make catalogo`
+desde los datos de las corridas. Este guion lo lleva al informe: una figura por
+pagina horizontal, cada una con su pie numerado y su nota de fuente, y la lista
+de figuras del documento al dia.
+
+Van en cuatro sitios y no todas juntas, porque una figura separada del texto que
+la explica no se lee: las de la taxonomia cierran el capitulo 4, las del proceso
+y de la operacion cierran el 6, y las de resultados y de rigor van en el 7, que
+es donde el lector las busca.
+
+Pagina horizontal por el mismo motivo que las tres figuras de arquitectura: a la
+anchura del area util de una pagina vertical los rotulos quedan por debajo de
+cinco puntos y no se leen impresos.
+"""
+
+import html
+import pathlib
+import re
+
+from PIL import Image
+
+DOC = pathlib.Path("un/word/document.xml")
+RELS = pathlib.Path("un/word/_rels/document.xml.rels")
+CAT = pathlib.Path("/home/claude/dcgov/docs/resultados/catalogo/informe")
+MEDIA = pathlib.Path("un/word/media")
+
+ANCHO_CM, ALTO_MAX_CM = 20.4, 13.0
+FUENTE_PROPIA = "Fuente: elaboración propia."
+FUENTE_CORRIDA = "Fuente: elaboración propia a partir de la corrida del experimento."
+FUENTE_TAX = "Fuente: elaboración propia a partir del registro de la taxonomía."
+
+esc = lambda t: html.escape(t, quote=False)  # noqa: E731
+
+# (archivo, pie, nota de fuente). El orden es el del documento.
+BLOQUES = [
+    (
+        "4",  # cierra el capitulo 4, tras la taxonomia
+        "Figuras de la caracterización del problema",
+        "Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de "
+        "fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué "
+        "parte del plano de las dos facetas queda poblada. La última de ellas registra lo que un perfilador "
+        "puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.",
+        [
+            ("a01_inventario_de_formas", "Formas de fallo del dominio y número de instancias de cada una.", FUENTE_TAX),
+            ("a02_instancias_por_procedencia", "Instancias según el artefacto del que debe salir su regla.", FUENTE_TAX),
+            ("a03_instancias_por_alcance", "Instancias según cuántos campos relaciona la regla.", FUENTE_TAX),
+            ("a04_matriz_de_cierre", "Plano de las dos facetas, con el estado declarado de cada celda.", FUENTE_TAX),
+            ("a05_instancias_por_numero_de_campos", "Distribución de las instancias por número de campos.", FUENTE_TAX),
+            ("a06_campos_mas_implicados", "Campos que intervienen en mayor número de instancias.", FUENTE_TAX),
+            ("a07_bloque_de_control", "Bloque de control: configuraciones poco frecuentes y legítimas.", FUENTE_TAX),
+            ("a08_alcance_del_perfilador", "Instancias alcanzables por inducción frente a las que exigen documentación.", FUENTE_TAX),
+        ],
+    ),
+    (
+        "6",  # cierra el capitulo 6, tras la descripcion del artefacto
+        "Figuras del proceso de autoría y de la operación",
+        "Las figuras que siguen documentan el artefacto en ejecución y no en descripción. Las seis primeras "
+        "corresponden a la superficie de autoría: el embudo de una corrida, el censo que separa las "
+        "propuestas, el caso que dio forma al proceso, las familias de propuesta inadmisible que la compuerta "
+        "rechaza y la cola de revisión que recibe el responsable de gobierno. Las seis siguientes "
+        "corresponden a una ejecución real del paso de Bronze a Silver sobre cincuenta mil registros, con su "
+        "reparto, sus incumplimientos por regla y la verificación del enrutamiento contra el registro de "
+        "corrupciones.",
+        [
+            ("c01_embudo_de_autoria", "Embudo del proceso de autoría, etapa por etapa.", FUENTE_CORRIDA),
+            ("c02_censo_de_propuestas", "Censo: violaciones nativas de cada propuesta frente al umbral.", FUENTE_CORRIDA),
+            ("c03_caso_del_hallazgo", "El caso que dio forma al artefacto: regla original y reformulada.", FUENTE_CORRIDA),
+            ("c04_compuerta_por_familia", "Familias de propuesta inadmisible que rechaza la compuerta de forma.", FUENTE_CORRIDA),
+            ("c05_banco_adversario", "Banco adversario de la compuerta, caso por caso.", FUENTE_CORRIDA),
+            ("c06_cola_de_revision", "Cola de revisión que recibe el responsable de gobierno de datos.", FUENTE_CORRIDA),
+            ("d01_metricas_de_ejecucion", "Métricas de una ejecución del paso de Bronze a Silver.", FUENTE_CORRIDA),
+            ("d02_reparto_de_la_carga", "Reparto de la carga entre la capa Silver y la cuarentena.", FUENTE_CORRIDA),
+            ("d03_incumplimientos_por_regla", "Incumplimientos por regla, con el localizador de su documento.", FUENTE_CORRIDA),
+            ("d04_verificacion_del_enrutamiento", "Verificación del enrutamiento contra el registro de corrupciones.", FUENTE_CORRIDA),
+            ("d05_procedencia_en_la_cuarentena", "Lo que una fila desviada a cuarentena lleva consigo.", FUENTE_CORRIDA),
+            ("d06_columnas_gobernadas", "Columnas del esquema de la fuente que gobierna el contrato.", FUENTE_CORRIDA),
+        ],
+    ),
+    (
+        "7",  # va en el capitulo 7, tras los resultados medidos
+        "Figuras de los resultados y de la evaluación",
+        "Las figuras que siguen presentan la medición de las tres primeras líneas base sobre el corpus "
+        "congelado. La figura de la matriz de cobertura es la central del capítulo: lo que muestra no es "
+        "cuánto detecta cada línea, sino dónde deja de detectar, y ese patrón solo aparece con las instancias "
+        "ordenadas por las dos facetas de la taxonomía. Las cinco últimas documentan el rigor del "
+        "procedimiento: el estado de las predicciones registradas antes de medir, el de los cuatro objetivos, "
+        "las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras y la "
+        "trazabilidad de los artefactos congelados.",
+        [
+            ("b01_cifras_del_experimento", "El experimento en cuatro cifras.", FUENTE_CORRIDA),
+            ("b02_cobertura_por_instancia", "Cobertura por instancia y línea base, agrupada por las dos facetas.", FUENTE_CORRIDA),
+            ("b03_cobertura_por_procedencia", "Cobertura según el artefacto del que debe salir la regla.", FUENTE_CORRIDA),
+            ("b04_cobertura_por_alcance", "Cobertura según cuántos campos mira la regla.", FUENTE_CORRIDA),
+            ("b05_perfil_de_lineas", "Cobertura de detección y precisión de cada línea base.", FUENTE_CORRIDA),
+            ("b06_tabla_comparativa", "Resultados de las líneas base sobre el mismo corpus.", FUENTE_CORRIDA),
+            ("b07_recall_por_instancia", "Detección de la primera línea base en cada instancia.", FUENTE_CORRIDA),
+            ("b08_detecciones_por_linea", "Número de detecciones emitidas por cada línea base.", FUENTE_CORRIDA),
+            ("b09_relaciones_entre_campos", "Instancias que relacionan dos o más campos, una por una.", FUENTE_CORRIDA),
+            ("b10_brecha_multicampo", "La brecha entre instancias de un solo campo y de varios.", FUENTE_CORRIDA),
+            ("b11_reparto_de_instancias", "Proporción de cada procedencia que queda cubierta.", FUENTE_CORRIDA),
+            ("b12_precision_y_falsos_positivos", "Precisión y falsos positivos de cada línea base.", FUENTE_CORRIDA),
+            ("e01_predicciones_del_preregistro", "Predicciones del preregistro y su estado.", FUENTE_PROPIA),
+            ("e02_estado_de_los_objetivos", "Estado de los cuatro objetivos específicos.", FUENTE_PROPIA),
+            ("e03_pruebas_automaticas", "Pruebas automáticas que sostienen el artefacto, por módulo.", FUENTE_PROPIA),
+            ("e04_verificacion_de_la_paleta", "Verificación de accesibilidad de la paleta de las figuras.", FUENTE_PROPIA),
+            ("e05_trazabilidad", "Artefactos congelados y su huella.", FUENTE_PROPIA),
+        ],
+    ),
+]
+
+# Donde entra cada bloque: el parrafo tras el cual se inserta.
+ANCLAS = {
+    "4": "La contribución del presente trabajo consiste en diseñar ese proceso",
+    "6": "A la fecha de esta versión del informe",
+    "7": "La primera medición sobre el caso de EEVV Nacimientos 2023",
+}
+
+x = DOC.read_text(encoding="utf8")
+rels = RELS.read_text(encoding="utf8")
+
+
+def txt(p):
+    return "".join(re.findall(r"<w:t[^>]*>([^<]*)", p))
+
+
+def parrafo(texto, estilo="Normal", tam=22, italica=False, negrita=False, centrado=False, sangria=False, after=120):
+    jc = "center" if centrado else "both"
+    ind = '<w:ind w:firstLine="720"/>' if sangria else '<w:ind w:left="0" w:right="0" w:firstLine="0"/>'
+    return (
+        f'<w:p><w:pPr><w:pStyle w:val="{estilo}"/>'
+        f'<w:spacing w:lineRule="auto" w:line="360" w:before="0" w:after="{after}"/>'
+        f'{ind}<w:jc w:val="{jc}"/><w:rPr/></w:pPr>'
+        f'<w:r><w:rPr><w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/>'
+        f'<w:b w:val="{str(negrita).lower()}"/><w:i w:val="{str(italica).lower()}"/>'
+        f'<w:sz w:val="{tam}"/></w:rPr><w:t xml:space="preserve">{esc(texto)}</w:t></w:r></w:p>'
+    )
+
+
+def encabezado(texto, nivel=2):
+    return (
+        f'<w:p><w:pPr><w:pStyle w:val="Heading{nivel}"/><w:keepNext/><w:rPr/></w:pPr>'
+        f"<w:r><w:rPr/><w:t>{esc(texto)}</w:t></w:r></w:p>"
+    )
+
+
+def imagen(rid, cx, cy, nombre):
+    return (
+        '<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="0" w:after="60"/>'
+        '<w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="center"/><w:rPr/></w:pPr>'
+        '<w:r><w:rPr/><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{abs(hash(nombre)) % 90000 + 1000}" name="{esc(nombre)}" '
+        f'descr="{esc(nombre)}"/>'
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'<pic:nvPicPr><pic:cNvPr id="0" name="{esc(nombre)}"/><pic:cNvPicPr/></pic:nvPicPr>'
+        '<pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        f'r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+        f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+        "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>"
+    )
+
+
+# --- secciones: cada figura en su propia pagina horizontal -------------------------
+SECT = re.findall(r"<w:sectPr[ >].*?</w:sectPr>", x, flags=re.S)[-1]
+SIN_INICIO = re.sub(r' w:start="\d+"', "", SECT)
+VERTICAL = SIN_INICIO
+HORIZONTAL = SIN_INICIO.replace(
+    '<w:pgSz w:w="12240" w:h="15840"/>', '<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>'
+)
+assert "landscape" in HORIZONTAL
+
+
+def corte(sect):
+    return f"<w:p><w:pPr>{sect}</w:pPr></w:p>"
+
+
+# --- numeracion continua: las tres de arquitectura ya ocupan 1, 2 y 3 ---------------
+siguiente = 4
+nuevos_rels = []
+rid_actual = max(int(m) for m in re.findall(r'Id="rId(\d+)"', rels))
+lista_figuras = []
+inserciones = {}
+
+for clave, titulo, lead, figuras in BLOQUES:
+    piezas = [encabezado(titulo, 2), parrafo(lead, sangria=True), corte(VERTICAL)]
+    for archivo, pie, fuente in figuras:
+        origen = CAT / f"{archivo}.png"
+        if not origen.exists():
+            raise SystemExit(f"falta la figura {origen}")
+        destino = f"fig_{archivo}.png"
+        (MEDIA / destino).write_bytes(origen.read_bytes())
+        w, h = Image.open(origen).size
+        ancho = min(ANCHO_CM, ALTO_MAX_CM * w / h)
+        cx = int(ancho * 360000)
+        cy = int(cx * h / w)
+
+        rid_actual += 1
+        rid = f"rId{rid_actual}"
+        nuevos_rels.append(
+            f'<Relationship Id="{rid}" '
+            'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+            f'Target="media/{destino}"/>'
+        )
+
+        texto_pie = f"Figura {siguiente}. {pie}"
+        lista_figuras.append(texto_pie)
+        piezas += [
+            parrafo(texto_pie, tam=20, centrado=True, after=60),
+            imagen(rid, cx, cy, texto_pie),
+            parrafo(fuente, tam=20, italica=True, after=0),
+            corte(HORIZONTAL),
+        ]
+        siguiente += 1
+    inserciones[clave] = "".join(piezas)
+
+# --- insertar cada bloque tras su ancla ---------------------------------------------
+for clave, inicio in ANCLAS.items():
+    destino = None
+    for m in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S):
+        if txt(m.group(0)).strip().startswith(inicio):
+            destino = m
+    if destino is None:
+        raise SystemExit("ancla no encontrada: " + inicio)
+    x = x[: destino.end()] + inserciones[clave] + x[destino.end() :]
+
+# --- la lista de figuras del documento ---------------------------------------------
+def entrada_lista(texto):
+    return (
+        '<w:p><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/><w:jc w:val="left"/>'
+        '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/></w:rPr></w:pPr>'
+        '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/></w:rPr>'
+        f'<w:t xml:space="preserve">{esc(texto)}</w:t></w:r></w:p>'
+    )
+
+
+existentes = [
+    m.group(0)
+    for m in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S)
+    if re.match(r"Figura [123]\. ", txt(m.group(0)).strip())
+    and "drawing" not in m.group(0)
+]
+if not existentes:
+    raise SystemExit("no encontre la lista de figuras actual")
+final = x.index(existentes[-1]) + len(existentes[-1])
+x = x[:final] + "".join(entrada_lista(f) for f in lista_figuras) + x[final:]
+
+RELS.write_text(rels.replace("</Relationships>", "".join(nuevos_rels) + "</Relationships>"), encoding="utf8")
+DOC.write_text(x, encoding="utf8")
+print(f"figuras insertadas: {len(lista_figuras)} (numeradas de la 4 a la {siguiente - 1})")
+print(f"bloques: {', '.join(f'cap. {k}' for k in inserciones)}")

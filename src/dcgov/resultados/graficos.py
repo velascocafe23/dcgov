@@ -82,6 +82,16 @@ FUENTE_MEDIA = "'DM Sans 14pt Medium', 'DM Sans', 'DejaVu Sans', sans-serif"
 PIE = "Fuente: elaboración propia."
 PIE_CORRIDA = "Fuente: elaboración propia a partir de la corrida del experimento."
 
+SIN_PIE = False
+"""Suprime la nota de fuente dentro de la figura.
+
+El formato del documento exige que la nota vaya como texto del informe, debajo de
+la figura, y no dibujada dentro de ella: asi se puede seleccionar, se indexa y se
+lee con el resto del parrafo. Pero una figura que sale del repositorio por su
+cuenta -en el README, en una presentacion- tiene que llevar su fuente consigo.
+De ahi las dos variantes: con nota para el repositorio, sin ella para el informe,
+que la pone como parrafo."""
+
 
 def esc(t) -> str:
     return html.escape(str(t), quote=False)
@@ -173,7 +183,7 @@ def leyenda(x, y, etiquetas, colores=None, paso=None):
 
 
 def lienzo(w, h, cuerpo, titulo="", pie=PIE, x_pie=34):
-    nota = texto(x_pie, h - 24, pie, 12, 400, TINTA_SUAVE) if pie else ""
+    nota = texto(x_pie, h - 24, pie, 12, 400, TINTA_SUAVE) if (pie and not SIN_PIE) else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{esc(sin_acentos(titulo))}"><title>{esc(sin_acentos(titulo))}</title>'
