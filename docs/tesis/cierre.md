@@ -16,11 +16,13 @@ plano de las dos facetas está cerrado —ninguna celda queda sin declarar, y la
 vacías lo están con una justificación escrita, no por omisión—, lo que convierte a
 la taxonomía en algo más que un inventario: en un instrumento que **predice** dónde
 se va a quedar corta cada herramienta antes de medirla. Cuatro instancias tienen
-procedencia distribucional declarada, y la medición mostró que la inducción alcanza
-once: en siete variables el dominio observado coincide con el declarado, de modo que
-el perfilador acierta sin haber leído nada. La faceta predice el **techo** de lo que
-la inducción puede alcanzar, no el conteo exacto, y esa distinción conviene
-conservarla.
+procedencia distribucional declarada, y el perfilador alcanzó once. La diferencia no
+contradice la faceta: la descomposición de esas once es dos instancias de control, ocho
+de dominio declarado —aquellas en que el dominio observado coincide con el declarado,
+ocho de las catorce de esa forma— y una de catálogo externo. La faceta predice de qué
+artefacto tiene que salir la regla, no cuántas acertará por coincidencia quien no lea
+ninguno, y esa distinción conviene conservarla porque es la que hace falsable a la
+taxonomía.
 
 **Objetivo 2 · Diseñar el lenguaje de contratos con procedencia documental.**
 Cumplido. El perfil de procedencia 1.0 es un perfil del estándar abierto ODCS

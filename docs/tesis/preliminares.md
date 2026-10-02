@@ -40,8 +40,11 @@ midiera contra registros reales y no contra un ejemplo inventado.
 Las herramientas que **derivan automáticamente** sus reglas de calidad a partir de
 los datos las formulan columna por columna: que un valor no esté vacío, que
 pertenezca a un dominio, que tenga el tipo declarado. Expresar una regla que
-relacione varias columnas es posible en todas ellas; lo que ninguna sabe hacer es
-proponerla. Ese modo de derivar reglas deja fuera una clase entera de fallos —los que solo
+relacione varias columnas es posible en todas ellas; proponerla es otra cosa. Existen
+ya trabajos que la generan con modelos de lenguaje, y rinden mal donde más importa:
+el mejor resultado publicado sobre contradicciones entre columnas está en torno a un
+F1 de 0,4. Y ninguno deriva la regla del documento del instrumento ni verifica que la
+cita que la sustenta exista. Ese modo de derivar reglas deja fuera una clase entera de fallos —los que solo
 existen en la relación entre varias variables— y los deja fuera por construcción, no
 por descuido: una herramienta que induce sus reglas de la distribución observada no
 puede detectar que un parto por cesárea fue atendido por una partera en un
@@ -100,7 +103,11 @@ Estadísticas Vitales.
 Tools that **automatically derive** their quality rules from the data state them one
 column at a time: that a value is not null, that it belongs to a domain, that it has
 the declared type. Expressing a rule that relates several columns is possible in all
-of them; what none of them can do is propose one. This way of deriving rules leaves
+of them; proposing one is another matter. Work that generates such rules with
+language models already exists, and it performs poorly exactly where it matters most:
+the best published result on cross-column contradictions sits around an F1 of 0.4. And
+none of it derives the rule from the instrument's documentation, nor verifies that the
+citation supporting it exists. This way of deriving rules leaves
 out an entire class of failures — those that exist only in the relationship between several
 variables — and it leaves them out by construction rather than by oversight. A tool
 that induces its rules from the observed distribution cannot detect that a caesarean
