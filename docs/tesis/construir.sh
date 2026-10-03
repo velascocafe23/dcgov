@@ -3,18 +3,55 @@
 # su texto, de modo que uno que corra antes de tiempo no encuentra lo que viene a
 # corregir. Las figuras van al final porque anclan en parrafos que las rondas
 # anteriores reescriben.
+#
+# Los guiones se ejecutan DESDE EL REPOSITORIO, que es donde se editan. La version
+# anterior los copiaba a un directorio de trabajo, y una copia en el sentido
+# equivocado se llevo por delante una tarde de correcciones sin que la
+# construccion fallara: salio un documento entero, correcto y viejo.
+#
+# Y se construye DOS VECES. La tabla de contenido no se puede escribir antes de
+# saber cuantas paginas ocupa cada capitulo, y eso solo se sabe con el PDF hecho:
+# la primera pasada mide, la segunda escribe los numeros medidos. Un indice que
+# diga la pagina 67 donde hay la 127 no es una errata de formato, es el primer
+# defecto que el jurado encuentra sin leer una linea.
+#
+#   uso:  docs/tesis/construir.sh V1_4 [directorio de trabajo]
 set -e
 V="$1"
+GUIONES=$(cd "$(dirname "$0")" && pwd)
+TRABAJO="${2:-/home/claude/v08}"
+PY=/home/claude/dcgov/.venv/bin/python
+cd "$TRABAJO"
+DOCX="Informe_Final_MCD_UPB_Velasco_$V.docx"
+PDF="Informe_Final_MCD_UPB_Velasco_$V.pdf"
+
+# El documento se comprueba ANTES de convertirlo. Los guiones cortan XML por
+# posicion de texto, y un corte mal puesto produce un archivo que pesa lo que debe
+# y no abre: `soffice` dice «source file could not be loaded», sin decir que parte
+# ni donde, y la construccion falla cien lineas mas abajo, en el guion que mide las
+# paginas, donde ya no se parece a su causa.
+armar() {
+    rm -f "$DOCX" "$PDF"
+    (cd un && zip -q -r "../$DOCX" . -x '.*')
+    "$PY" "$GUIONES/validar_docx.py" "$DOCX"
+    soffice --headless --convert-to pdf "$DOCX" >/dev/null 2>&1
+    test -s "$PDF" || { echo "soffice no produjo el PDF"; exit 1; }
+}
+
 rm -rf un && mkdir -p un && (cd un && unzip -q ../base.docx)
-python texto.py   >/dev/null
-python ronda3.py  >/dev/null
-python ronda4.py  >/dev/null
-python ronda5.py  >/dev/null
-python figuras.py
-rm -f "Informe_Final_MCD_UPB_Velasco_$V.docx" "Informe_Final_MCD_UPB_Velasco_$V.pdf"
-(cd un && zip -q -r "../Informe_Final_MCD_UPB_Velasco_$V.docx" . -x '.*')
-soffice --headless --convert-to pdf "Informe_Final_MCD_UPB_Velasco_$V.docx" >/dev/null 2>&1
-/home/claude/dcgov/.venv/bin/python - "$V" <<'PY'
+python "$GUIONES/texto.py"   >/dev/null
+python "$GUIONES/ronda3.py"  >/dev/null
+python "$GUIONES/ronda4.py"  >/dev/null
+python "$GUIONES/ronda5.py"  >/dev/null
+python "$GUIONES/figuras.py"
+python "$GUIONES/tabla_de_contenido.py" ajustes un/word/settings.xml
+
+armar                                                      # pasada 1: medir
+python "$GUIONES/tabla_de_contenido.py" paginas un/word/document.xml "$PDF"
+armar                                                      # pasada 2: con los numeros
+python "$GUIONES/tabla_de_contenido.py" comprobar un/word/document.xml "$PDF"
+
+"$PY" - "$V" <<'PY'
 import html, pathlib, re, sys, zipfile
 v = sys.argv[1]
 x = zipfile.ZipFile(f"Informe_Final_MCD_UPB_Velasco_{v}.docx").read("word/document.xml").decode("utf8")

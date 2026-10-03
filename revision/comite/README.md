@@ -19,7 +19,9 @@ lo pensó.
 
 Todos puntúan contra la misma [rúbrica](rubrica.md) y entregan hallazgos con
 severidad, ubicación y una corrección concreta. Las actas de las seis rondas
-quedan en [`../actas/`](../actas/).
+quedan en [`../actas/`](../actas/), junto con la
+[revisión de forma](../actas/forma-v14.md) de la V1.4, que no fue una ronda del
+comité sino una medición del documento construido contra lo que él mismo afirma.
 
 ## Por qué varios y no uno
 

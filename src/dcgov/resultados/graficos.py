@@ -21,6 +21,20 @@ import html
 import unicodedata
 from pathlib import Path
 
+ANCHO = 840
+"""Ancho de lienzo de todas las figuras, en unidades de usuario del SVG.
+
+Sale de la caja de texto del documento y no de un gusto. La pagina es vertical
+-21,59 cm con margenes de 4 y 3- de modo que una figura dispone de 14,5 cm de
+ancho, y 840 unidades repartidas en 14,5 cm dejan el texto de 13 px en 6,4 pt
+impresos, que es el tamano con que se verificaron estas figuras.
+
+Hasta la version V1.3 el lienzo media 1180 y cada figura abria su propia seccion
+horizontal: cuarenta y ocho secciones alternadas que obligaban a girar el
+documento cuarenta veces para leerlo. Estrechar el lienzo es lo que permite que
+el informe sea vertical de principio a fin, y obliga a que cada figura quepa a lo
+alto en vez de a lo ancho: es el cambio que reordeno las figuras de la V1.4."""
+
 TINTA = "#1B2430"
 TINTA_SUAVE = "#5A6670"
 BORDE = "#D8D4CE"
@@ -128,23 +142,85 @@ def linea(x1, y1, x2, y2, color=BORDE, grosor=1, discontinua=False):
 
 
 _ANCHO_CARACTER = 6.85
-"""Ancho medio de un caracter de DM Sans a 13 px, medido sobre los subtitulos
-reales de estas figuras. Sirve para envolver el texto sin medir la fuente."""
+"""Ancho medio de un caracter a 13 px. Solo se usa si no se puede medir la fuente."""
+
+_FUENTES: dict = {}
 
 
-def envolver(subtitulo: str, ancho: int, x: int = 34, tam: int = 13) -> list[str]:
+def ancho_de_texto(contenido: str, tam: float = 13, peso: int = 400) -> float:
+    """Lo que mide un texto dibujado, en unidades del lienzo.
+
+    Medido contra la fuente con que el rasterizador lo va a dibujar, y no contado
+    por caracteres: entre «WWW» e «iii» la cuenta por caracteres se equivoca en un
+    tercio, y con ese margen un rotulo cabe en la cuenta y se sale en la figura.
+
+    La distincion entre la fuente *pedida* y la *dibujada* importa: la familia
+    declarada es DM Sans y el entorno que rasteriza puede no tenerla, de modo que
+    se resuelve como lo hace el rasterizador y se mide la que de verdad sale.
+
+    Si no hay con que medir -ni PIL ni `fontconfig`-, se vuelve a la cuenta por
+    caracteres, que es conservadora y por tanto parte antes de tiempo en vez de
+    tarde.
+    """
+    clave = (round(tam, 1), peso >= 600)
+    if clave not in _FUENTES:
+        try:
+            import subprocess
+
+            from PIL import ImageFont
+
+            familia = "DM Sans:bold" if peso >= 600 else "DM Sans"
+            ruta = subprocess.run(
+                ["fc-match", "-f", "%{file}", familia], capture_output=True, text=True, check=False
+            ).stdout.strip()
+            _FUENTES[clave] = ImageFont.truetype(ruta, max(1, round(tam * 10)))
+        except Exception:  # noqa: BLE001 - sin fuente que medir, se estima
+            _FUENTES[clave] = None
+    fuente = _FUENTES[clave]
+    if fuente is None:
+        return len(contenido) * _ANCHO_CARACTER * tam / 13
+    return fuente.getlength(contenido) / 10
+
+
+def recortar(contenido: str, limite: float, tam: float = 12, peso: int = 400) -> str:
+    """El texto que cabe en `limite`, con puntos suspensivos si hubo que cortar.
+
+    Una celda de tabla no se puede envolver sin descuadrar la fila, de modo que
+    lo que no cabe se corta. Cortar a la vista es correcto; salirse del lienzo y
+    que el documento lo recorte en silencio, no: el lector no tiene forma de
+    saber que falta algo.
+    """
+    if ancho_de_texto(contenido, tam, peso) <= limite:
+        return contenido
+    corto = contenido
+    while corto and ancho_de_texto(corto + "…", tam, peso) > limite:
+        corto = corto[:-1]
+    return corto.rstrip(" ,;:·-") + "…"
+
+
+def envolver(subtitulo: str, ancho: int, x: int = 34, tam: int = 13, peso: int = 400) -> list[str]:
     """El subtitulo partido en lineas que caben en el lienzo.
 
     Sin esto, un subtitulo largo se sale por el margen derecho y el documento se
     lleva la figura cortada. Las lineas que el autor separo con un salto se
     respetan y se envuelven por separado.
     """
-    import textwrap
-
-    cabe = max(20, int((ancho - 2 * x) / (_ANCHO_CARACTER * tam / 13)))
+    disponible = ancho - 2 * x
     salida: list[str] = []
     for parrafo in str(subtitulo).split("\n"):
-        salida.extend(textwrap.wrap(parrafo, cabe) or [""])
+        palabras = parrafo.split()
+        if not palabras:
+            salida.append("")
+            continue
+        linea_actual = palabras[0]
+        for palabra in palabras[1:]:
+            tentativa = f"{linea_actual} {palabra}"
+            if ancho_de_texto(tentativa, tam, peso) <= disponible:
+                linea_actual = tentativa
+            else:
+                salida.append(linea_actual)
+                linea_actual = palabra
+        salida.append(linea_actual)
     return salida
 
 
@@ -209,7 +285,7 @@ def barras(
     filas,
     titulo,
     subtitulo="",
-    ancho=1180,
+    ancho=ANCHO,
     x_eti=34,
     x0=430,
     alto_barra=24,
@@ -253,7 +329,7 @@ def barras_agrupadas(
     series,
     titulo,
     subtitulo="",
-    ancho=1180,
+    ancho=ANCHO,
     x_eti=34,
     x0=430,
     formato=None,
@@ -294,50 +370,62 @@ def barras_agrupadas(
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def cifras(tarjetas, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA, por_fila=4):
+def cifras(tarjetas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, por_fila=4):
     """Cifras grandes con su rotulo. Para los numeros que resumen el experimento."""
     filas = [tarjetas[i : i + por_fila] for i in range(0, len(tarjetas), por_fila)]
     extra = _desplazamiento(subtitulo, ancho)
     alto = 130 + extra + len(filas) * 180 + 30
     ancho_t = (ancho - 68 - (por_fila - 1) * 20) / por_fila
     s = [encabezado(titulo, subtitulo, ancho=ancho)]
+    # El rotulo se envuelve al ancho de su tarjeta, y la tarjeta crece con el. En
+    # el lienzo ancho los rotulos cabian en una linea; en el vertical, uno de
+    # cuatro palabras se salia por el borde de la figura (ronda 7).
+    envueltos = [[envolver(t[1], int(ancho_t) + 68, 34, 13) for t in fila] for fila in filas]
+    lineas_max = max((max(len(e) for e in fila) for fila in envueltos), default=1)
+    alto_t = 136 + lineas_max * 18
+    alto = 130 + extra + len(filas) * (alto_t + 20) + 30
     y = 130 + extra
-    for fila in filas:
+    for fila, rotulos in zip(filas, envueltos):
         for i, tarjeta in enumerate(fila):
-            numero, rotulo = tarjeta[0], tarjeta[1]
             col = tarjeta[2] if len(tarjeta) > 2 else ACENTO
             x = 34 + i * (ancho_t + 20)
-            s.append(rect(x, y, ancho_t, 160, PISTA, BORDE, 6))
-            s.append(texto(x + 24, y + 56, numero, 46, 700, col))
-            s.append(texto(x + 24, y + 112, rotulo, 13, 400, TINTA))
-        y += 180
+            s.append(rect(x, y, ancho_t, alto_t, PISTA, BORDE, 6))
+            s.append(texto(x + 24, y + 56, tarjeta[0], 46, 700, col))
+            for k, parte in enumerate(rotulos[i]):
+                s.append(texto(x + 24, y + 96 + k * 18, parte, 13, 400, TINTA))
+        y += alto_t + 20
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def embudo(etapas, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA):
+def embudo(etapas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA):
     """Etapas de un proceso con lo que sobrevive a cada una. `etapas`: (nombre, n, nota)."""
     extra = _desplazamiento(subtitulo, ancho)
-    alto = 150 + extra + len(etapas) * 96 + 40
-    x0, util = 360, ancho - 360 - 190
+    # En el lienzo vertical la columna de rotulos y la pista se disputan el mismo
+    # ancho: la nota de cada etapa se envuelve debajo de su nombre, y la pista
+    # ocupa el ancho entero de la figura bajo las dos (ronda 7).
+    x0, util = 34, ancho - 34 - 72
+    notas = [envolver(nota, ancho - 74, 20, 12) for _, _, nota in etapas]
+    altos = [56 + len(n) * 17 for n in notas]
+    alto = 130 + extra + sum(altos) + 40
     tope = max([e[1] for e in etapas] + [1])
     s = [encabezado(titulo, subtitulo, ancho=ancho)]
-    y = 140 + extra
-    for i, (nombre, n, nota) in enumerate(etapas):
+    y = 130 + extra
+    for i, ((nombre, n, _), partes, alto_etapa) in enumerate(zip(etapas, notas, altos)):
         largo = util * (n / tope) if tope else 0
-        s.append(rect(34, y, 26, 26, SERIES[0] if i == 0 else BANDA, radio=13))
-        s.append(texto(47, y + 13, str(i + 1), 13, 700, "#FFFFFF" if i == 0 else TINTA, "middle"))
-        s.append(texto(74, y + 8, nombre, 15, 700))
-        s.append(texto(74, y + 30, nota, 12, 400, TINTA_SUAVE))
-        s.append(rect(x0, y, util, 32, PISTA, radio=3))
-        s.append(rect(x0, y, max(largo, 4), 32, SERIES[0], radio=3))
-        s.append(texto(x0 + max(largo, 4) + 12, y + 16, f"{n}", 15, 700, TINTA, media=True))
-        if i < len(etapas) - 1:
-            s.append(linea(x0 + 14, y + 34, x0 + 14, y + 62, BORDE, 2, True))
-        y += 96
+        s.append(rect(34, y, 22, 22, SERIES[0] if i == 0 else BANDA, radio=11))
+        s.append(texto(45, y + 11, str(i + 1), 12, 700, "#FFFFFF" if i == 0 else TINTA, "middle"))
+        s.append(texto(68, y + 11, nombre, 15, 700, media=True))
+        for k, parte in enumerate(partes):
+            s.append(texto(68, y + 30 + k * 17, parte, 12, 400, TINTA_SUAVE))
+        yb = y + 28 + len(partes) * 17
+        s.append(rect(x0, yb, util, 20, PISTA, radio=3))
+        s.append(rect(x0, yb, max(largo, 4), 20, SERIES[0], radio=3))
+        s.append(texto(x0 + util + 10, yb + 10, f"{n}", 14, 700, TINTA, media=True))
+        y += alto_etapa
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def plano(celdas, filas, columnas, titulo, subtitulo="", ancho=1180, pie=PIE, etiqueta_fila=None):
+def plano(celdas, filas, columnas, titulo, subtitulo="", ancho=ANCHO, pie=PIE, etiqueta_fila=None):
     """Cuadricula de dos facetas: `celdas[(fila, columna)]` -> texto de la celda."""
     etiqueta_fila = etiqueta_fila or (lambda f: f)
     x0, ancho_col, alto_fila = 330, (ancho - 330 - 40) / len(columnas), 86
@@ -368,7 +456,7 @@ def plano(celdas, filas, columnas, titulo, subtitulo="", ancho=1180, pie=PIE, et
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def comparacion(izquierda, derecha, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA):
+def comparacion(izquierda, derecha, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA):
     """Dos paneles enfrentados. Cada lado: (titulo, cifra, color, [lineas])."""
     extra = _desplazamiento(subtitulo, ancho)
     # El panel crece con el texto: la primera linea cae 152 px bajo su borde
@@ -402,7 +490,7 @@ ESTADOS = {
 cuadricula se lea impresa en blanco y negro, donde el relleno no distingue."""
 
 
-def cuadricula(celdas, filas, columnas, titulo, subtitulo="", ancho=1180, pie=PIE, x0=300, alto_fila=76):
+def cuadricula(celdas, filas, columnas, titulo, subtitulo="", ancho=ANCHO, pie=PIE, x0=300, alto_fila=76):
     """Cuadricula de dos facetas con estado por celda: `celdas[(fila, col)] = (texto, estado)`."""
     ancho_col = (ancho - x0 - 40) / len(columnas)
     extra = _desplazamiento(subtitulo, ancho)
@@ -436,7 +524,7 @@ def cuadricula(celdas, filas, columnas, titulo, subtitulo="", ancho=1180, pie=PI
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def tabla(cabeceras, filas, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA, anchos=None, estados=None):
+def tabla(cabeceras, filas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, anchos=None, estados=None):
     """Tabla con cabecera. `filas`: listas de celdas; `estados`: estado por fila, opcional."""
     anchos = anchos or [1 / len(cabeceras)] * len(cabeceras)
     total = ancho - 68
@@ -461,19 +549,25 @@ def tabla(cabeceras, filas, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA, a
         for i, (x, celda) in enumerate(zip(xs, fila)):
             # Solo la primera celda lleva el color y la marca del estado: tenir
             # la fila entera convierte el color en ruido y pierde la marca.
+            # Lo que no cabe en la columna se corta a la vista. Dejarlo entero
+            # lo sacaba del lienzo y el documento lo recortaba en silencio, de
+            # modo que el lector no podia saber que faltaba algo (ronda 7).
+            caben = total * anchos[i] - 14
             if i == 0 and estado in ESTADOS:
                 tinta, _, marca = ESTADOS[estado]
                 s.append(texto(x + 2, y + alto_fila / 2, marca, 12, 700, tinta))
-                s.append(texto(x + 20, y + alto_fila / 2, celda, 12, 500, tinta, media=True))
+                recortada = recortar(celda, caben - 10, 12, 500)
+                s.append(texto(x + 20, y + alto_fila / 2, recortada, 12, 500, tinta, media=True))
             else:
                 peso = 500 if i == 0 else 400
-                s.append(texto(x + 10, y + alto_fila / 2, celda, 12, peso, TINTA, media=i == 0))
+                recortada = recortar(celda, caben, 12, peso)
+                s.append(texto(x + 10, y + alto_fila / 2, recortada, 12, peso, TINTA, media=i == 0))
         y += alto_fila
     s.append(linea(34, y, 34 + total, y, BORDE, 1))
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def apiladas(filas, series, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA, x0=300, formato=None):
+def apiladas(filas, series, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, x0=300, formato=None):
     """Una barra apilada por fila, con un segmento por serie. `filas`: (etiqueta, [valores]).
 
     Entre segmentos queda un hueco del color de la superficie: sin el, dos
@@ -514,19 +608,24 @@ def apiladas(filas, series, titulo, subtitulo="", ancho=1180, pie=PIE_CORRIDA, x
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def lista_de_estado(items, titulo, subtitulo="", ancho=1180, pie=PIE):
+def lista_de_estado(items, titulo, subtitulo="", ancho=ANCHO, pie=PIE):
     """Filas con un estado a la izquierda. `items`: (estado, titulo, detalle)."""
     colores = {"si": LOGRO, "no": ALERTA, "pendiente": "#D97706", "neutro": TINTA_SUAVE}
     marcas = {"si": "✓", "no": "✗", "pendiente": "•", "neutro": "–"}
     extra = _desplazamiento(subtitulo, ancho)
-    alto = 130 + extra + len(items) * 62 + 40
+    # El detalle se envuelve al ancho que queda a la derecha de la marca. Sin
+    # esto, en el lienzo vertical tres de los cuatro detalles se salian de la
+    # figura por el borde derecho (ronda 7).
+    partidos = [envolver(d, ancho - 42, 34, 12) for _, _, d in items]
     s = [encabezado(titulo, subtitulo, ancho=ancho)]
+    alto = 130 + extra + sum(40 + len(p) * 18 for p in partidos) + 40
     y = 126 + extra
-    for estado, tit, detalle in items:
+    for (estado, tit, _), detalle in zip(items, partidos):
         color = colores.get(estado, TINTA_SUAVE)
         s.append(rect(34, y, 26, 26, color, radio=13))
         s.append(texto(47, y + 13, marcas.get(estado, "–"), 14, 700, "#FFFFFF", "middle"))
         s.append(texto(76, y + 6, tit, 14, 700))
-        s.append(texto(76, y + 28, detalle, 12, 400, TINTA_SUAVE))
-        y += 62
+        for k, parte in enumerate(detalle):
+            s.append(texto(76, y + 28 + k * 18, parte, 12, 400, TINTA_SUAVE))
+        y += 40 + len(detalle) * 18
     return lienzo(ancho, alto, "".join(s), titulo, pie)

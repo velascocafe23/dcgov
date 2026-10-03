@@ -66,6 +66,19 @@ def reemplazar(inicio, bloques, ocurrencia=0):
     x = x[: m.start()] + "".join(bloques) + x[m.end() :]
 
 
+def insertar_despues(inicio, bloques, ocurrencia=0):
+    """Pone los bloques detras del parrafo, sin tocarlo.
+
+    Hace falta cuando el parrafo de referencia es un encabezado: un encabezado no
+    es solo texto en negrita, lleva su nivel, su numeracion de capitulo y su
+    marcador, y sustituirlo por un parrafo normal se lleva las tres cosas por
+    delante sin que nada falle.
+    """
+    global x
+    m = buscar(inicio, ocurrencia)
+    x = x[: m.end()] + "".join(bloques) + x[m.end() :]
+
+
 def sustituir_texto(viejo, nuevo):
     global x
     if viejo not in x:
@@ -183,7 +196,13 @@ def posicion():
     reemplazar("Conviene cerrar el estado del arte situando el aporte", [cuerpo(p) for p in POSICION])
     reemplazar("Enunciada en los términos que sobreviven a lo anterior", [cuerpo(CONTRIBUCION)])
     # las referencias nuevas, en orden alfabetico dentro de la lista existente
-    reemplazar("REFERENCIAS", [cuerpo("REFERENCIAS", negrita=True, sangria=False)] + [cuerpo(r, sangria=False) for r in REFERENCIAS])
+    # Las entradas nuevas van DETRAS del encabezado, y el encabezado se queda como
+    # esta. Sustituirlo por un parrafo en negrita -que es lo que esta linea hacia-
+    # le quitaba su nivel de titulo, y con el su numero de capitulo y su marcador:
+    # el cuerpo pasaba de REFERENCIAS a ANEXOS numerando 9 y 10 mientras la tabla
+    # de contenido seguia diciendo 10 y 11, y la entrada de REFERENCIAS apuntaba a
+    # la pagina de los anexos. Lo encontro la ronda 7, al medir las paginas.
+    insertar_despues("REFERENCIAS", [cuerpo(r, sangria=False) for r in REFERENCIAS])
 
 
 paso("R4-03 posicionamiento con agente y con citas", posicion)

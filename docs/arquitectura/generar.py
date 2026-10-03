@@ -163,195 +163,278 @@ def columna_externa(x, y, w, h, titulo):
 # ------------------------------------------------------------------ figura 2: arquitectura
 
 def arquitectura():
-    W, H = 1600, 960
+    """La arquitectura de contenedores, apilada en vez de tendida.
+
+    Es el diagrama mas denso de los tres y el que mas sufrio al pasar la pagina a
+    vertical: sus dos columnas externas -fuentes a la izquierda, consumidores a la
+    derecha- se comian casi un tercio del ancho, que a lo alto no sobra. Pasan a
+    ser una fila arriba y una fila abajo, y el recorrido de la carga, que ya era de
+    arriba abajo dentro de la plataforma, se lee ahora de corrido.
+    """
+    W = ANCHO_VERTICAL
     s = []
-    # Fuentes
-    s.append(columna_externa(30, 70, 210, 520, "Fuentes"))
-    s.append(item(135, 160, "edificio", "Productor\nDANE · USAFacts"))
-    s.append(item(135, 300, "documento", "Documentación\ninstrumental (DDI)"))
-    s.append(item(135, 440, "base_datos", "Datos crudos"))
+    FX, FW = 20, W - 40
 
-    # Plataforma
-    PX, PY, PW, PH = 290, 30, 1030, 900
-    s.append(marco_plataforma(PX, PY, PW, PH))
-    s.append(barra(PX + 30, PY + 70, PW - 60, 44, "Orquestación con Apache Airflow · un DAG por fuente", "flujo"))
-    s.append(insignia(PX + 30, PY + 70, 1))
+    # Fuentes, en fila.
+    s.append(columna_externa(FX, 20, FW, 128, "Fuentes"))
+    for i, (ic, rotulo) in enumerate((
+        ("edificio", "Productor\nDANE · USAFacts"),
+        ("documento", "Documentación\ninstrumental (DDI)"),
+        ("base_datos", "Datos crudos"),
+    )):
+        s.append(item(FX + FW * (i + 0.5) / 3, 92, ic, rotulo))
 
-    # 2 Autoria de contratos
-    ax, ay, aw, ah = PX + 30, 170, 640, 230
-    s.append(caja(ax, ay, aw, ah, "#FFFFFF", TEAL, discontinua=True))
-    s.append(encabezado(ax, ay, aw, "Autoría de contratos"))
-    s.append(insignia(ax, ay, 2))
-    cols = [ax + 80, ax + 240, ax + 400, ax + 560]
-    s.append(item(cols[0], ay + 110, "documento", "Contexto base\nDDI + esquema"))
-    s.append(item(cols[1], ay + 110, "chispa", "El LLM propone\nreglas con citas"))
-    s.append(item(cols[2], ay + 110, "censo", "Censo contra\ndatos reales"))
-    s.append(item(cols[3], ay + 110, "persona_ok", "Gobierno de datos\nacepta o rechaza"))
+    # La plataforma, con el recorrido completo dentro.
+    PX, PY, PW = FX, 196, FW
+    # El marco se dibuja al final, cuando se sabe donde termina lo que contiene:
+    # fijarlo a mano dejaba un palmo de blanco bajo Unity Catalog y obligaba a
+    # recalcularlo a ojo cada vez que una banda cambiaba de alto.
+    marco = len(s)
+    s.append("")
+    ix, iw = PX + 26, PW - 52
+
+    y = PY + 62
+    s.append(barra(ix, y, iw, 42, "Orquestación con Apache Airflow · un DAG por fuente", "flujo", 15))
+    s.append(insignia(ix, y, 1))
+
+    # 2 · autoria: cuatro pasos en fila, que es lo que el ancho ahora permite.
+    y += 66
+    ah = 196
+    s.append(caja(ix, y, iw, ah, "#FFFFFF", TEAL, discontinua=True))
+    s.append(encabezado(ix, y, iw, "Autoría de contratos", TEAL, "#FFFFFF", 36, 15))
+    s.append(insignia(ix, y, 2))
+    cols = [ix + iw * (i + 0.5) / 4 for i in range(4)]
+    for cx_, (ic, rotulo) in zip(cols, (
+        ("documento", "Contexto base\nDDI + esquema"),
+        ("chispa", "El LLM propone\nreglas con citas"),
+        ("censo", "Censo contra\ndatos reales"),
+        ("persona_ok", "Gobierno de datos\nacepta o rechaza"),
+    )):
+        s.append(item(cx_, y + 100, ic, rotulo))
     for a, b in zip(cols, cols[1:]):
-        s.append(flecha([(a + 34, ay + 110), (b - 34, ay + 110)]))
+        s.append(flecha([(a + 34, y + 100), (b - 34, y + 100)]))
 
-    # 3 Contrato
-    cx, cy, cw, ch = PX + 710, 170, 290, 230
-    s.append(caja(cx, cy, cw, ch, "#FFFFFF", TEAL, discontinua=True))
-    s.append(encabezado(cx, cy, cw, "Contrato de datos"))
-    s.append(insignia(cx, cy, 3))
-    s.append(item(cx + cw / 2, cy + 110, "contrato", "ODCS v3.1.0 con\nperfil de procedencia"))
-    s.append(texto(cx + cw / 2, cy + 205, "versionado en Git · validado en CI", 12, 400, TEXTO_SUAVE))
-    s.append(flecha([(ax + aw, ay + 110), (cx, ay + 110)]))
+    # 3 · el contrato, como banda: su contenido es una linea, no una columna.
+    y += ah + 18
+    s.append(caja(ix, y, iw, 86, "#FFFFFF", TEAL, discontinua=True))
+    s.append(insignia(ix, y, 3))
+    s.append(icono("contrato", ix + 54, y + 43, 0.9))
+    s.append(texto(ix + 96, y + 32, "Contrato de datos · ODCS v3.1.0 con perfil de procedencia",
+                   15, 700, TEAL, "start"))
+    s.append(texto(ix + 96, y + 60, "versionado en Git · validado en CI", 12, 400, TEXTO_SUAVE, "start"))
+    s.append(flecha([(ix + iw / 2, y - 18), (ix + iw / 2, y)]))
 
-    # Bronze
-    bx, by, bw, bh = PX + 30, 470, 150, 190
-    s.append(caja(bx, by, bw, bh, "#FFFFFF", BORDE))
-    s.append(caja(bx, by, bw, 8, "#B08D57", "#B08D57"))
-    s.append(item(bx + bw / 2, by + 80, "tabla", "Bronze\ntal cual llega"))
-    s.append(texto(bx + bw / 2, by + 165, "<fuente>_bronze", 12, 400, TEXTO_SUAVE))
+    # Bronze, tambien como banda.
+    y += 104
+    s.append(caja(ix, y, iw, 78, "#FFFFFF", BORDE))
+    s.append(caja(ix, y, iw, 8, "#B08D57", "#B08D57"))
+    s.append(icono("tabla", ix + 54, y + 44, 0.9))
+    s.append(texto(ix + 96, y + 34, "Bronze · tal cual llega", 15, 700, TEAL, "start"))
+    s.append(texto(ix + 96, y + 60, "<fuente>_bronze", 12, 400, TEXTO_SUAVE, "start"))
 
-    # 4 Validacion
-    vx, vy, vw, vh = PX + 220, 450, 560, 230
-    s.append(caja(vx, vy, vw, vh, "#FFFFFF", TEAL, discontinua=True))
-    s.append(encabezado(vx, vy, vw, "Validación en la frontera Bronze → Silver"))
-    s.append(insignia(vx, vy, 4))
-    vc = [vx + 75, vx + 210, vx + 350, vx + 485]
-    s.append(item(vc[0], vy + 110, "checklist", "Valida el\ncontrato"))
-    s.append(item(vc[1], vy + 110, "engranaje", "DQX compila\nlas reglas"))
-    s.append(item(vc[2], vy + 110, "etiqueta", "dcgov agrega\nla procedencia"))
-    s.append(item(vc[3], vy + 110, "separar", "DQX aplica\ny separa"))
+    # 4 · la validacion, cuatro pasos en fila.
+    y += 96
+    vh = 196
+    s.append(caja(ix, y, iw, vh, "#FFFFFF", TEAL, discontinua=True))
+    s.append(encabezado(ix, y, iw, "Validación en la frontera Bronze → Silver", TEAL, "#FFFFFF", 36, 15))
+    s.append(insignia(ix, y, 4))
+    vc = [ix + iw * (i + 0.5) / 4 for i in range(4)]
+    for cx_, (ic, rotulo) in zip(vc, (
+        ("checklist", "Valida el\ncontrato"),
+        ("engranaje", "DQX compila\nlas reglas"),
+        ("etiqueta", "dcgov agrega\nla procedencia"),
+        ("separar", "DQX aplica\ny separa"),
+    )):
+        s.append(item(cx_, y + 100, ic, rotulo))
     for a, b in zip(vc, vc[1:]):
-        s.append(flecha([(a + 32, vy + 110), (b - 32, vy + 110)]))
-    s.append(flecha([(bx + bw, by + 95), (vx, by + 95)]))
-    s.append(flecha([(cx + cw / 2, cy + ch), (cx + cw / 2, 425), (vc[0], 425), (vc[0], vy)]))
+        s.append(flecha([(a + 34, y + 100), (b - 34, y + 100)]))
+    s.append(flecha([(ix + iw / 2, y - 18), (ix + iw / 2, y)]))
 
-    # 5 Destinos
-    dx, dw = PX + 815, 200
-    s.append(caja(dx, 450, dw, 105, "#FFFFFF", BORDE))
-    s.append(caja(dx, 450, 8, 105, "#2F7D63", "#2F7D63"))
-    s.append(icono("tabla", dx + 38, 502, 0.8, "#2F7D63"))
-    s.append(texto(dx + 125, 488, "Silver", 16, 700, TEAL))
-    s.append(texto(dx + 125, 515, "filas conformes", 12, 400, TEXTO_SUAVE))
-    s.append(caja(dx, 575, dw, 105, "#FFFFFF", BORDE))
-    s.append(caja(dx, 575, 8, 105, "#C4553A", "#C4553A"))
-    s.append(icono("escudo", dx + 38, 627, 0.8, "#C4553A"))
-    s.append(texto(dx + 125, 605, "Cuarentena", 16, 700, TEAL))
-    s.append(texto(dx + 125, 642, "por fuente, con\nregla y fuente", 12, 400, TEXTO_SUAVE))
-    s.append(insignia(dx, 450, 5))
-    s.append(flecha([(vx + vw, 540), (vx + vw + 20, 540), (vx + vw + 20, 502), (dx, 502)], "#2F7D63"))
-    s.append(flecha([(vx + vw, 590), (vx + vw + 20, 590), (vx + vw + 20, 627), (dx, 627)], "#C4553A"))
+    # 5 · los dos destinos, uno al lado del otro.
+    y += vh + 20
+    dw = (iw - 24) / 2
+    for i, (dx, color, ic, titulo, sub) in enumerate((
+        (ix, "#2F7D63", "tabla", "Silver", "filas conformes"),
+        (ix + dw + 24, "#C4553A", "escudo", "Cuarentena", "por fuente, con regla y fuente"),
+    )):
+        s.append(caja(dx, y, dw, 92, "#FFFFFF", BORDE))
+        s.append(caja(dx, y, 8, 92, color, color))
+        s.append(icono(ic, dx + 56, y + 46, 0.85, color))
+        s.append(texto(dx + 98, y + 36, titulo, 15, 700, TEAL, "start"))
+        s.append(texto(dx + 98, y + 62, sub, 12, 400, TEXTO_SUAVE, "start"))
+        s.append(flecha([(vc[3], y - 20), (vc[3], y - 10), (dx + dw / 2, y - 10), (dx + dw / 2, y)], color))
+    s.append(insignia(ix, y, 5))
+    silver_x, cuarentena_x = ix + dw / 2, ix + dw + 24 + dw / 2
 
-    # 6 Observabilidad
-    ox, oy, ow, oh = PX + 220, 720, 780, 100
-    s.append(caja(ox, oy, ow, oh, "#FFFFFF", TEAL, discontinua=True))
-    s.append(insignia(ox, oy, 6))
-    s.append(icono("grafico", ox + 70, oy + 50))
-    s.append(texto(ox + 110, oy + 38, "Observabilidad", 16, 700, TEAL, "start"))
-    s.append(texto(ox + 110, oy + 64, "resultados y métricas por regla y por versión del contrato · tablero en Databricks SQL",
-                   13, 400, TEXTO_SUAVE, "start"))
-    s.append(flecha([(vc[3], vy + vh), (vc[3], oy)]))
+    # 6 · observabilidad.
+    y += 112
+    s.append(caja(ix, y, iw, 76, "#FFFFFF", TEAL, discontinua=True))
+    s.append(insignia(ix, y, 6))
+    s.append(icono("grafico", ix + 54, y + 38, 0.9))
+    s.append(texto(ix + 96, y + 28, "Observabilidad", 15, 700, TEAL, "start"))
+    s.append(texto(ix + 96, y + 54, "métricas por regla y por versión del contrato · tablero en Databricks SQL",
+                   12, 400, TEXTO_SUAVE, "start"))
 
-    # 7 Unity Catalog
-    ux, uy, uw, uh = PX + 30, 850, PW - 60, 56
-    s.append(barra(ux, uy, uw, uh, "Unity Catalog · propiedades del contrato, etiquetas y linaje a nivel de columna",
-                   "capas", 16))
-    s.append(insignia(ux, uy, 7))
+    # 7 · Unity Catalog, que atraviesa todo lo anterior.
+    y += 94
+    s.append(barra(ix, y, iw, 42, "Unity Catalog · propiedades, etiquetas y linaje de columna", "capas", 15))
+    s.append(insignia(ix, y, 7))
 
-    # Flujos desde fuentes
-    s.append(flecha([(240, 300), (270, 300), (270, ay + 110), (cols[0] - 34, ay + 110)]))
-    s.append(flecha([(240, 440), (262, 440), (262, 565), (bx, 565)]))
+    PH = y + 42 + 26 - PY
+    s[marco] = marco_plataforma(PX, PY, PW, PH)
 
-    # Consumidores
-    s.append(columna_externa(1360, 70, 210, 760, "Consumidores"))
-    s.append(item(1465, 190, "grafico", "Analítica y BI"))
-    s.append(item(1465, 350, "producto", "Productos de datos\n(capa Gold)"))
-    s.append(item(1465, 560, "persona", "Gobierno de datos\nremediación y revisión"))
-    s.append(flecha([(dx + dw, 502), (1340, 502), (1340, 190), (1420, 190)], "#2F7D63"))
-    s.append(flecha([(1340, 350), (1420, 350)], "#2F7D63"))
-    s.append(flecha([(dx + dw, 627), (1330, 627), (1330, 548), (1428, 548)], "#C4553A"))
-    s.append(flecha([(ox + ow, oy + 50), (1345, oy + 50), (1345, 572), (1428, 572)], TEXTO_SUAVE, discontinua=True))
-    guardar("arquitectura_dcgov", lienzo(W, H, "".join(s)))
+    # Consumidores, en fila al pie.
+    cy = PY + PH + 26
+    s.append(columna_externa(FX, cy, FW, 128, "Consumidores"))
+    destinos = []
+    for i, (ic, rotulo) in enumerate((
+        ("grafico", "Analítica y BI"),
+        ("producto", "Productos de datos\n(capa Gold)"),
+        ("persona", "Gobierno de datos\nremediación y revisión"),
+    )):
+        cx_ = FX + FW * (i + 0.5) / 3
+        s.append(item(cx_, cy + 72, ic, rotulo))
+        destinos.append(cx_)
+    s.append(flecha([(silver_x, PY + PH), (silver_x, cy - 14), (destinos[0], cy - 14), (destinos[0], cy)], "#2F7D63"))
+    s.append(flecha([(silver_x, cy - 14), (destinos[1], cy - 14), (destinos[1], cy)], "#2F7D63"))
+    s.append(flecha([(cuarentena_x, PY + PH), (cuarentena_x, cy - 14), (destinos[2], cy - 14), (destinos[2], cy)],
+                    "#C4553A"))
+
+    # Lo que entra a la plataforma desde las fuentes.
+    s.append(flecha([(FX + FW / 2, 148), (FX + FW / 2, PY)]))
+    guardar("arquitectura_dcgov", lienzo(W, cy + 128 + 20, "".join(s)))
 
 
 # ------------------------------------------------------------------ figura 1: contexto
 
-def contexto():
-    W, H = 1600, 700
-    s = []
-    PX, PY, PW, PH = 500, 150, 540, 420
-    s.append(marco_plataforma(PX, PY, PW, PH, "dcgov · Databricks"))
-    s.append(icono("contrato", PX + 150, PY + 170, 1.3))
-    s.append(icono("separar", PX + 280, PY + 170, 1.3))
-    s.append(icono("capas", PX + 410, PY + 170, 1.3))
-    s.append(texto(PX + PW / 2, PY + 280, "Contratos de datos con procedencia documental", 17, 700, TEAL))
-    s.append(texto(PX + PW / 2, PY + 310, "validación en la frontera Bronze → Silver sobre Unity Catalog", 14, 400, TEXTO_SUAVE))
+# El informe es vertical de principio a fin desde la V1.4, y estos tres diagramas
+# eran lo unico que seguia obligando a girarlo. No se reducen: se vuelven a
+# disponer a lo alto. Reducir un lienzo de 1600 a la caja de 14,5 cm habria dejado
+# su tipografia en 4 puntos impresos, que no es una figura mas pequena sino una
+# figura ilegible.
+#
+# 1130 es el ancho que deja el texto al mismo tamano impreso que tenia a lo ancho:
+# 1600 x 14,5 / 20,4. Y 1480 el alto maximo, que es ese ancho por la proporcion de
+# la caja de la pagina.
+ANCHO_VERTICAL, ALTO_MAXIMO = 1130, 1480
 
-    def actor(x, y, nombre_icono, titulo, sub):
-        return (caja(x, y, 300, 120, "#FFFFFF", BORDE) + caja(x, y, 300, 36, GRIS, GRIS)
-                + texto(x + 150, y + 18, titulo, 15, 700, TEAL)
-                + icono(nombre_icono, x + 50, y + 80, 0.9)
-                + texto(x + 90, y + 80, sub, 13, 400, TEXTO_SUAVE, "start"))
+
+def contexto():
+    W, H = ANCHO_VERTICAL, 960
+    s = []
+    # La plataforma al centro, lo que entra encima y lo que sale debajo: es el
+    # mismo diagrama de contexto, leido de arriba abajo en vez de izquierda a
+    # derecha, que es como se lee una pagina vertical.
+    PX, PY, PW, PH = 30, 300, W - 60, 280
+    s.append(marco_plataforma(PX, PY, PW, PH, "dcgov · Databricks"))
+    cxm = PX + PW / 2
+    for k, nombre in enumerate(("contrato", "separar", "capas")):
+        s.append(icono(nombre, cxm - 150 + k * 150, PY + 118, 1.3))
+    s.append(texto(cxm, PY + 196, "Contratos de datos con procedencia documental", 17, 700, TEAL))
+    s.append(texto(cxm, PY + 226, "validación en la frontera Bronze → Silver sobre Unity Catalog",
+                   14, 400, TEXTO_SUAVE))
+
+    def actor(x, y, w, nombre_icono, titulo, sub):
+        return (caja(x, y, w, 150, "#FFFFFF", BORDE) + caja(x, y, w, 40, GRIS, GRIS)
+                + texto(x + w / 2, y + 20, titulo, 15, 700, TEAL)
+                + icono(nombre_icono, x + 46, y + 100, 0.9)
+                + texto(x + 86, y + 100, sub, 13, 400, TEXTO_SUAVE, "start"))
 
     def rotulo(x, y, t, color=TEXTO_SUAVE):
         return texto(x, y, t, 12, 500, color, "middle", True)
 
-    izq, der = 360, 1240
-    s.append(actor(60, 150, "edificio", "Productor de la fuente", "entrega datos y su\ndocumentación (DDI)"))
-    s.append(flecha([(izq, 210), (PX, 210)]))
-    s.append(rotulo((izq + PX) / 2, 196, "datos y DDI"))
-    s.append(actor(60, 450, "flujo", "Apache Airflow", "dispara la validación\nde cada carga"))
-    s.append(flecha([(izq, 510), (PX, 510)]))
-    s.append(rotulo((izq + PX) / 2, 496, "cada carga"))
+    # Lo que entra: la fuente y el orquestador.
+    ancho_arriba = (W - 90) / 2
+    s.append(actor(30, 30, ancho_arriba, "edificio", "Productor de la fuente",
+                   "entrega datos y su\ndocumentación (DDI)"))
+    s.append(actor(60 + ancho_arriba, 30, ancho_arriba, "flujo", "Apache Airflow",
+                   "dispara la validación\nde cada carga"))
+    for cx_, et in ((30 + ancho_arriba / 2, "datos y DDI"), (60 + ancho_arriba * 1.5, "cada carga")):
+        s.append(flecha([(cx_, 180), (cx_, PY)]))
+        s.append(rotulo(cx_ + 74, 246, et))
 
-    s.append(actor(der, 150, "chispa", "Modelos de lenguaje", "propone reglas\ncon citas"))
-    s.append(flecha([(PX + PW, 190), (der, 190)]))
-    s.append(rotulo((PX + PW + der) / 2, 164, "documentación\ny esquema"))
-    s.append(flecha([(der, 240), (PX + PW, 240)], TEXTO_SUAVE, discontinua=True))
-    s.append(rotulo((PX + PW + der) / 2, 256, "reglas propuestas"))
-    s.append(actor(der, 300, "persona_ok", "Gobierno de datos", "acepta o rechaza reglas;\nrevisa la cuarentena"))
-    s.append(flecha([(der, 360), (PX + PW, 360)]))
-    s.append(rotulo((PX + PW + der) / 2, 346, "decisiones"))
-    s.append(actor(der, 450, "grafico", "Consumidores analíticos", "reciben solo datos\nconformes (Silver)"))
-    s.append(flecha([(PX + PW, 510), (der, 510)], "#2F7D63"))
-    s.append(rotulo((PX + PW + der) / 2, 496, "datos conformes", "#2F7D63"))
+    # Lo que sale: quien propone, quien decide y quien consume.
+    ancho_abajo = (W - 120) / 3
+    columnas = [30 + i * (ancho_abajo + 30) for i in range(3)]
+    s.append(actor(columnas[0], 760, ancho_abajo, "chispa", "Modelos de lenguaje",
+                   "propone reglas\ncon citas"))
+    s.append(actor(columnas[1], 760, ancho_abajo, "persona_ok", "Gobierno de datos",
+                   "acepta o rechaza reglas;\nrevisa la cuarentena"))
+    s.append(actor(columnas[2], 760, ancho_abajo, "grafico", "Consumidores analíticos",
+                   "reciben solo datos\nconformes (Silver)"))
+
+    # El modelo tiene dos flechas y las demas una: la de ida y la de vuelta se
+    # separan en el eje horizontal para que no se dibujen una encima de la otra.
+    c0 = columnas[0] + ancho_abajo / 2
+    s.append(flecha([(c0 - 64, PY + PH), (c0 - 64, 760)]))
+    s.append(rotulo(c0 - 64, 640, "documentación\ny esquema"))
+    s.append(flecha([(c0 + 64, 760), (c0 + 64, PY + PH)], TEXTO_SUAVE, discontinua=True))
+    s.append(rotulo(c0 + 140, 640, "reglas\npropuestas"))
+
+    c1 = columnas[1] + ancho_abajo / 2
+    s.append(flecha([(c1, 760), (c1, PY + PH)]))
+    s.append(rotulo(c1 + 62, 660, "decisiones"))
+
+    c2 = columnas[2] + ancho_abajo / 2
+    s.append(flecha([(c2, PY + PH), (c2, 760)], "#2F7D63"))
+    s.append(rotulo(c2 + 86, 660, "datos conformes", "#2F7D63"))
     guardar("contexto_dcgov", lienzo(W, H, "".join(s)))
 
 
 # ------------------------------------------------------------------ figura 3: ciclo de vida
 
 def ciclo():
-    W, H = 1600, 560
-    s = []
+    """El ciclo de vida del contrato, leido de arriba abajo.
+
+    Los seis pasos van apilados y los dos retornos suben por la derecha, fuera de
+    la columna: un ciclo dibujado a lo ancho obligaba a girar la pagina, y los
+    retornos -que son la parte que de verdad lo hace un ciclo y no una lista-
+    quedaban como dos lineas largas por debajo que nadie seguia.
+    """
+    W = ANCHO_VERTICAL
     pasos = [
-        ("chispa", "El LLM propone", "reglas entre variables\ndesde el contexto base"),
-        ("censo", "Censo", "contraste con\ndatos reales"),
-        ("persona_ok", "Gobierno de datos", "acepta, rechaza,\nagrega o elimina"),
-        ("contrato", "Contrato publicado", "versión semántica\ny huella"),
-        ("separar", "Operación", "validación Bronze → Silver\nen cada carga"),
-        ("grafico", "Retroalimentación", "patrones en cuarentena\ny en las métricas"),
+        ("chispa", "El LLM propone", "reglas entre variables desde el contexto base"),
+        ("censo", "Censo", "contraste con datos reales"),
+        ("persona_ok", "Gobierno de datos", "acepta, rechaza, agrega o elimina"),
+        ("contrato", "Contrato publicado", "versión semántica y huella"),
+        ("separar", "Operación", "validación Bronze → Silver en cada carga"),
+        ("grafico", "Retroalimentación", "patrones en cuarentena y en las métricas"),
     ]
-    x0, ancho, paso_x, y = 60, 210, 252, 150
+    x0, ancho, alto, paso_y, y0 = 40, 700, 110, 148, 180
+    H = y0 + (len(pasos) - 1) * paso_y + alto + 30
+    s = []
     centros = []
     for i, (ic, titulo, sub) in enumerate(pasos):
-        x = x0 + i * paso_x
+        y = y0 + i * paso_y
         acento = TEAL if i < 4 else ("#2F7D63" if i == 4 else "#C4553A")
-        s.append(caja(x, y, ancho, 230, "#FFFFFF", BORDE))
-        s.append(caja(x, y, ancho, 8, acento, acento))
-        s.append(icono(ic, x + ancho / 2, y + 80, 1.15))
-        s.append(texto(x + ancho / 2, y + 140, titulo, 17, 700, TEAL))
-        s.append(texto(x + ancho / 2, y + 185, sub, 13, 400, TEXTO_SUAVE))
-        s.append(insignia(x, y, i + 1))
-        centros.append(x + ancho / 2)
+        s.append(caja(x0, y, ancho, alto, "#FFFFFF", BORDE))
+        s.append(caja(x0, y, 8, alto, acento, acento))
+        s.append(icono(ic, x0 + 90, y + alto / 2, 1.15))
+        s.append(texto(x0 + 150, y + 42, titulo, 17, 700, TEAL, "start"))
+        s.append(texto(x0 + 150, y + 76, sub, 13, 400, TEXTO_SUAVE, "start"))
+        s.append(insignia(x0, y, i + 1))
+        centros.append(y + alto / 2)
         if i:
-            s.append(flecha([(x - (paso_x - ancho) + 2, y + 80), (x - 2, y + 80)]))
-    s.append(caja(x0 - 20, 55, 250, 55, GRIS, GRIS))
-    s.append(texto(x0 + 105, 82, "Contexto base\nDDI + esquema", 12, 500, TEAL, media=True))
-    s.append(flecha([(x0 + 70, 110), (x0 + 70, y)]))
-    # censo refuta -> propone
-    s.append(flecha([(centros[1], y), (centros[1], 125), (centros[0] + 40, 125), (centros[0] + 40, y)], "#C4553A", True))
-    s.append(texto((centros[0] + centros[1]) / 2 + 20, 112, "refutada: se reformula", 12, 500, "#C4553A", media=True))
-    # retroalimentacion -> propone y -> gobierno
-    s.append(flecha([(centros[5], y + 230), (centros[5], 460), (centros[0], 460), (centros[0], y + 230)], TEXTO_SUAVE, True))
-    s.append(texto((centros[0] + centros[5]) / 2, 480, "nuevas propuestas", 13, 500, TEXTO_SUAVE, media=True))
-    s.append(flecha([(centros[5] - 40, y + 230), (centros[5] - 40, 420), (centros[2], 420), (centros[2], y + 230)],
-                    TEXTO_SUAVE, True))
-    s.append(texto((centros[2] + centros[5]) / 2, 405, "reglas a retirar o ajustar", 13, 500, TEXTO_SUAVE, media=True))
+            s.append(flecha([(x0 + 90, y - paso_y + alto + 2), (x0 + 90, y - 2)]))
+
+    # Lo unico que entra al ciclo desde fuera.
+    s.append(caja(x0, 48, 300, 56, GRIS, GRIS))
+    s.append(texto(x0 + 150, 76, "Contexto base · DDI + esquema", 12, 500, TEAL, media=True))
+    s.append(flecha([(x0 + 90, 104), (x0 + 90, y0)]))
+
+    # Los tres retornos suben por la derecha, en tres carriles a distinta distancia
+    # para que no se crucen, y ninguno pasa por la columna de las insignias.
+    carriles = [x0 + ancho + 50, x0 + ancho + 130, x0 + ancho + 210]
+    retornos = [
+        (1, 0, carriles[0], "#C4553A", "refutada:\nse reformula", -18),
+        (5, 2, carriles[1], TEXTO_SUAVE, "reglas a retirar\no ajustar", 0),
+        (5, 0, carriles[2], TEXTO_SUAVE, "nuevas\npropuestas", 18),
+    ]
+    for desde, hasta, carril, color, etiqueta, sesgo in retornos:
+        s.append(flecha([(x0 + ancho, centros[desde] + sesgo), (carril, centros[desde] + sesgo),
+                         (carril, centros[hasta] + sesgo), (x0 + ancho, centros[hasta] + sesgo)], color, True))
+        s.append(texto(carril + 12, (centros[desde] + centros[hasta]) / 2 + sesgo, etiqueta,
+                       12, 500, color, "start", True))
     guardar("ciclo_vida_contrato", lienzo(W, H, "".join(s)))
 
 

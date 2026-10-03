@@ -15,6 +15,7 @@ anchura del area util de una pagina vertical los rotulos quedan por debajo de
 cinco puntos y no se leen impresos.
 """
 
+import hashlib
 import html
 import pathlib
 import re
@@ -26,7 +27,17 @@ RELS = pathlib.Path("un/word/_rels/document.xml.rels")
 CAT = pathlib.Path("/home/claude/dcgov/docs/resultados/catalogo/informe")
 MEDIA = pathlib.Path("un/word/media")
 
-ANCHO_CM, ALTO_MAX_CM = 20.4, 13.0
+ANCHO_CM, ALTO_MAX_CM = 14.5, 19.0
+"""La caja de una figura en la pagina vertical, en centimetros.
+
+Sale de la pagina y no de un gusto: 21,59 cm de ancho menos los margenes de 4 y 3
+dejan 14,59 de caja de texto, y la altura util -27,94 menos 2,75 y 2,5- deja 22,69,
+de la que el pie y la nota de fuente ocupan algo menos de cuatro.
+
+Hasta la V1.3 esta caja media 20,4 por 13,0 porque cada figura abria su propia
+seccion horizontal. Eran cuarenta y ocho secciones alternadas, y leer el informe
+obligaba a girar el documento cuarenta veces. La V1.4 es vertical de principio a
+fin: una sola orientacion, un salto de pagina por figura y ninguna seccion nueva."""
 FUENTE_PROPIA = "Fuente: elaboración propia."
 FUENTE_CORRIDA = "Fuente: elaboración propia a partir de la corrida del experimento."
 FUENTE_TAX = "Fuente: elaboración propia a partir del registro de la taxonomía."
@@ -139,10 +150,30 @@ def parrafo(texto, estilo="Normal", tam=22, italica=False, negrita=False, centra
 
 
 def encabezado(texto, nivel=2):
+    """El rotulo de un bloque de figuras: en negrita, pero sin nivel de titulo.
+
+    Con estilo de titulo entraba en la tabla de contenido, y un bloque de figuras
+    no es un apartado del trabajo: ya esta anunciado en la lista de figuras, y
+    puesto ahi dejaba la tabla con tres entradas sin numero en medio de capitulos
+    numerados.
+    """
+    del nivel
+    negrita = '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:sz w:val="24"/></w:rPr>'
     return (
-        f'<w:p><w:pPr><w:pStyle w:val="Heading{nivel}"/><w:keepNext/><w:rPr/></w:pPr>'
-        f"<w:r><w:rPr/><w:t>{esc(texto)}</w:t></w:r></w:p>"
+        f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/>{negrita}</w:pPr>'
+        f"<w:r>{negrita}<w:t>{esc(texto)}</w:t></w:r></w:p>"
     )
+
+
+def _id_dibujo(nombre):
+    """Identificador estable del dibujo, derivado del nombre con BLAKE2b.
+
+    No con `hash()`: esta aleatorizado por proceso y ADR-000 lo prohibe en todo el
+    proyecto por esa razon. Aqui hacia que dos construcciones del mismo documento
+    produjeran identificadores distintos, de modo que el .docx no era reproducible
+    byte a byte y su huella no significaba nada.
+    """
+    return int.from_bytes(hashlib.blake2b(nombre.encode("utf8"), digest_size=4).digest(), "big") % 90000 + 1000
 
 
 def imagen(rid, cx, cy, nombre):
@@ -150,7 +181,7 @@ def imagen(rid, cx, cy, nombre):
         '<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="0" w:after="60"/>'
         '<w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="center"/><w:rPr/></w:pPr>'
         '<w:r><w:rPr/><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
-        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{abs(hash(nombre)) % 90000 + 1000}" name="{esc(nombre)}" '
+        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{_id_dibujo(nombre)}" name="{esc(nombre)}" '
         f'descr="{esc(nombre)}"/>'
         '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
         '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
@@ -164,18 +195,20 @@ def imagen(rid, cx, cy, nombre):
     )
 
 
-# --- secciones: cada figura en su propia pagina horizontal -------------------------
-SECT = re.findall(r"<w:sectPr[ >].*?</w:sectPr>", x, flags=re.S)[-1]
-SIN_INICIO = re.sub(r' w:start="\d+"', "", SECT)
-VERTICAL = SIN_INICIO
-HORIZONTAL = SIN_INICIO.replace(
-    '<w:pgSz w:w="12240" w:h="15840"/>', '<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>'
-)
-assert "landscape" in HORIZONTAL
-
-
-def corte(sect):
-    return f"<w:p><w:pPr>{sect}</w:pPr></w:p>"
+# --- una figura por pagina, y ninguna seccion nueva --------------------------------
+#
+# La version anterior abria una seccion horizontal por figura y la cerraba con una
+# vertical, de modo que el documento alternaba orientacion cuarenta y ocho veces y
+# leerlo obligaba a girarlo cuarenta. Un salto de pagina hace el mismo trabajo
+# -que la figura no quede partida entre dos paginas- sin tocar la orientacion, los
+# margenes ni la numeracion de nadie: cada seccion nueva reiniciaba ademas el
+# numero de pagina, y por eso la pagina 131 del PDF se imprimia como la 59.
+def salto():
+    return (
+        '<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="0" w:after="0"/>'
+        '<w:rPr><w:sz w:val="2"/></w:rPr></w:pPr>'
+        '<w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:br w:type="page"/></w:r></w:p>'
+    )
 
 
 # --- numeracion continua: las tres de arquitectura ya ocupan 1, 2 y 3 ---------------
@@ -216,7 +249,7 @@ for clave, titulo, lead, figuras in BLOQUES:
         "rigor": primera + 12,
     }
     lead = lead + " " + LLAMADAS[clave].format(**numeros)
-    piezas = [encabezado(titulo, 2), parrafo(lead, sangria=True), corte(VERTICAL)]
+    piezas = [encabezado(titulo, 2), parrafo(lead, sangria=True)]
     for archivo, pie, fuente in figuras:
         origen = CAT / f"{archivo}.png"
         if not origen.exists():
@@ -238,11 +271,13 @@ for clave, titulo, lead, figuras in BLOQUES:
 
         texto_pie = f"Figura {siguiente}. {pie}"
         lista_figuras.append(texto_pie)
+        # El salto va antes del pie y no despues de la nota de fuente: asi la
+        # figura, su pie y su fuente viajan juntos y nunca se parten.
         piezas += [
+            salto(),
             parrafo(texto_pie, tam=20, centrado=True, after=60),
             imagen(rid, cx, cy, texto_pie),
             parrafo(fuente, tam=20, italica=True, after=0),
-            corte(HORIZONTAL),
         ]
         siguiente += 1
     inserciones[clave] = "".join(piezas)
@@ -256,6 +291,56 @@ for clave, inicio in ANCLAS.items():
     if destino is None:
         raise SystemExit("ancla no encontrada: " + inicio)
     x = x[: destino.end()] + inserciones[clave] + x[destino.end() :]
+
+# --- las tres figuras de arquitectura, al dia y a lo alto ---------------------------
+#
+# Vienen dentro de la plantilla, con su pie ya escrito, y eran lo ultimo que
+# obligaba a girar el documento: cada una abria su propia seccion horizontal. Se
+# sustituyen por la version vertical regenerada, se redimensionan a la caja de la
+# pagina y se retiran las tres secciones, que ademas eran las que partian la
+# numeracion de paginas en dos.
+ARQUITECTURA = pathlib.Path("/home/claude/dcgov/docs/arquitectura")
+DIAGRAMAS = {
+    "image3.png": "contexto_dcgov.png",
+    "image4.png": "arquitectura_dcgov.png",
+    "image5.png": "ciclo_vida_contrato.png",
+}
+
+for destino, origen in DIAGRAMAS.items():
+    fuente = ARQUITECTURA / origen
+    if not fuente.exists():
+        raise SystemExit(f"falta el diagrama {fuente}")
+    (MEDIA / destino).write_bytes(fuente.read_bytes())
+    w, h = Image.open(fuente).size
+    ancho_cm = min(ANCHO_CM, ALTO_MAX_CM * w / h)
+    cx = int(ancho_cm * 360000)
+    cy = int(cx * h / w)
+    # El rId que apunta a este archivo, y el dibujo que lo usa.
+    rid = re.search(rf'Id="(rId\d+)"[^>]*Target="media/{destino}"', rels).group(1)
+    patron = re.compile(
+        r'(<wp:extent cx=")\d+(" cy=")\d+("/>(?:(?!</w:drawing>).)*?r:embed="' + rid + r'")',
+        flags=re.S,
+    )
+    x, n = patron.subn(rf"\g<1>{cx}\g<2>{cy}\g<3>", x)
+    if not n:
+        raise SystemExit(f"no se encontro el dibujo de {destino}")
+    # Y la medida que lleva el propio dibujo, que es la que manda al imprimir.
+    x = re.sub(
+        r'(r:embed="' + rid + r'"(?:(?!</w:drawing>).)*?<a:ext cx=")\d+(" cy=")\d+(")',
+        rf"\g<1>{cx}\g<2>{cy}\g<3>",
+        x,
+        flags=re.S,
+    )
+
+# Las secciones horizontales que quedaban, a vertical. No se borran: una seccion
+# lleva ademas sus encabezados y su numeracion, y quitarla de en medio tiene mas
+# efectos de los que se ven. Basta con que no gire la hoja.
+horizontales = x.count("landscape")
+x = x.replace(
+    '<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>', '<w:pgSz w:w="12240" w:h="15840"/>'
+)
+print(f"diagramas de arquitectura: {len(DIAGRAMAS)} · secciones horizontales enderezadas: {horizontales}")
+
 
 # --- la lista de figuras del documento ---------------------------------------------
 def entrada_lista(texto):
@@ -283,6 +368,29 @@ corte_tablas = re.search(
 )
 if not corte_tablas:
     raise SystemExit("no encontre LISTA DE TABLAS para acotar la lista de figuras")
+
+# La nota de la plantilla, que explicaba al autor como se hace un indice en Word.
+# Llevaba ciento cuarenta y ocho paginas en los preliminares del documento, debajo
+# de la lista de figuras, y es la clase de resto que un jurado ve antes de leer
+# nada (ronda 7, al medir las paginas).
+# Sin el «Nota:» del principio: va en un run aparte, de modo que la cadena
+# completa no existe en ninguna parte del XML aunque se lea seguida.
+NOTA_DE_PLANTILLA = "Usted puede crear tablas de contenido autom"
+_aguja = x.find(NOTA_DE_PLANTILLA)
+if _aguja > 0:
+    # Se busca el parrafo MAS INTERNO que la contiene, no el primero que empiece
+    # antes: esta dentro de un cuadro de texto VML, y el regex de parrafo abarca
+    # entonces desde el `<w:p>` que envuelve el cuadro hasta el `</w:p>` de dentro.
+    # Cortar por ahi deja el documento sin cerrar y Word se niega a abrirlo.
+    _ini = x.rfind("<w:p ", 0, _aguja)
+    _fin = x.find("</w:p>", _aguja) + len("</w:p>")
+    if _ini < 0 or x.count("<w:p ", _ini, _fin) != 1:
+        raise SystemExit("la nota de la plantilla no esta en un parrafo que se pueda retirar entero")
+    x = x[:_ini] + x[_fin:]
+    print("retirada la nota de la plantilla de los preliminares")
+corte_tablas = re.search(
+    r"<w:p[ >](?:(?!</w:p>).)*?LISTA DE TABLAS(?:(?!</w:p>).)*?</w:p>", x[inicio_lista:], flags=re.S
+)
 fin_lista = inicio_lista + corte_tablas.start()
 bloque = x[inicio_lista:fin_lista]
 entradas_previas = [
