@@ -52,8 +52,11 @@ Las dos primeras ya tienen evidencia de L1–L3 y se vuelven a medir con la L3 e
 | P6 | L4 no señala más del 1 % del bloque de control | Que lo supere: el contrato acusaría casos legítimos raros |
 | P7 | El censo devuelve a revisión al menos una propuesta de L4 | Que ninguna se devuelva: la compuerta no estaría ejerciendo función en este caso |
 | P8 | La L3 enmendada cubre instancias de dominio y de obligatoriedad de un solo campo, y **ninguna** de las que relacionan dos o más | Que cubra alguna multicampo: la predicción de la faceta de alcance quedaría refutada y habría que explicar con qué metadato estructural lo logró |
+| P9 | El fichero publicado de 2023 contiene registros con `n_hijosv` ≥ 20, que el sistema de captura declara que no admite | Que no contenga ninguno: la lista de categorías del DDI sería declarada y no observada, el conflicto entre los dos documentos no alcanzaría al dato, y la instancia correspondiente no se registra |
 
 **P4 es la predicción central.** Si se refuta, el trabajo reporta un resultado negativo y discute qué parte del proceso no aportó.
+
+**P9 es de otra clase que las ocho anteriores.** No predice lo que hará una línea base, sino lo que contiene la fuente, y la decide una consulta sobre el corpus sin ejecutar ninguna línea. Está aquí porque de ella depende si el conflicto que la Enmienda 3 encontró entre dos documentos del productor alcanza al dato o se queda en los documentos, y porque esa decisión tenía que quedar escrita antes de mirar.
 
 ## 5. Procedimiento
 
@@ -166,3 +169,66 @@ P4, la central, y P8, que mide la L3 enmendada— sigue escrita antes de medir.
 
 **Qué no toca.** El enunciado de las ocho predicciones, el corpus, el ledger, la función de
 evaluación, los umbrales, el bloque de control y las líneas base.
+
+### Enmienda 3 · 2026-10-03 · Oráculo independiente, antes de medir L4 y L5
+
+**Qué cambia.** Se incorporan dos documentos de terceros como fuente de
+procedencia, junto al DDI que ya se usaba: el manual de usuario del módulo de
+nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social,
+V2.0) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los
+tres, variable por variable, está en
+[`docs/fuentes/oraculo_independiente.md`](fuentes/oraculo_independiente.md).
+
+Y se añade una estratificación que antes no existía. Cada instancia queda marcada
+según **de quién** es el documento que la funda:
+
+- *procedencia del productor*: el predicado sale de un documento que el autor no
+  escribió, y el autor no eligió el umbral. Hoy: `B4` por el cruce peso/talla ×
+  gestación de la metodología, `B30` corroborada por el RUAF-ND, y los dominios
+  de `n_emb` y `edad_padre`, que el DDI no declaraba;
+- *procedencia del autor*: el predicado lo formuló el autor leyendo el DDI, que es
+  el estado de las demás.
+
+La cobertura de L4 se reporta **por separado sobre el primer estrato**, y esa
+cifra es la que responde a la objeción de circularidad, porque sobre ese estrato el
+oráculo y el instrumento juzgado no tienen el mismo autor.
+
+**Por qué, y por qué ahora.** La objeción la trae el propio trabajo en 5.1.9 y en
+las conclusiones: como el contrato de dcgov se redacta del mismo documento del que
+salió la taxonomía, sus reglas coinciden con el catálogo por construcción. Medir
+L4 sin atender eso produciría un resultado que habría que defender contra la
+declaración de circularidad del propio informe, y el estrato de procedencia del
+productor es la parte de la objeción que se puede cerrar con los documentos
+disponibles.
+
+**Esta enmienda se escribe antes de medir L4 y L5, y eso es lo que la distingue de
+la Enmienda 2.** La estratificación y la cifra que se reportará sobre ella quedan
+preinscritas: no se elige el estrato después de ver cuál favorece el resultado.
+
+**Qué obliga.**
+
+1. Descargar y versionar los dos documentos en `docs/fuentes/`, y verificar cada
+   cita contra el fichero con la compuerta de procedencia que ya existe. Mientras
+   falten, ninguna de estas fuentes se registra en la taxonomía: el contraste
+   declara su estado y las pruebas de `tests/test_oraculo.py` fijan el lado del
+   DDI, que es el único de los tres que hoy está versionado.
+2. Registrar por el camino normal —propuesta, censo, revisión— las fuentes nuevas
+   y las dos instancias que habilitan: el dominio de `edad_padre` y el cruce
+   talla × gestación.
+3. Someter P9 a la consulta que la decide antes de registrar cualquier instancia
+   sobre `n_hijosv` ≥ 20.
+4. Reportar la cobertura de L4 y de L5 sobre los dos estratos por separado.
+
+**Qué no toca.** El corpus, el ledger, la función de evaluación, los umbrales, el
+bloque de control, las líneas base y el enunciado de las ocho predicciones
+anteriores. Ninguna instancia ya registrada cambia de predicado: lo que cambia es
+que algunas ganan una fuente que no tenían, o una segunda.
+
+**Lo que esta enmienda no resuelve, y conviene no leer de más.** La verdad-terreno
+del experimento sigue siendo el plan de inyección, derivado de los predicados de
+la taxonomía. Mientras una instancia la formule el autor, la corrupción que la
+prueba también. El estrato de procedencia del productor reduce la superficie de la
+objeción; no la elimina. Eliminarla exige una malla de validación escrita por el
+productor, y ninguno de los tres documentos publica una: la metodología del DANE
+declara en §2.4.5 que diseña instrumentos de edición y validación, y los describe
+en §2.3.8.1, sin publicarlos. Conseguir ese documento queda como la vía abierta.

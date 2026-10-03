@@ -45,6 +45,34 @@ Advertencias sobre el documento, verificadas al parsearlo:
   `cod_dpto`. El documento remite a DIVIPOLA sin incluirlo, lo que confirma que
   la validación del par territorial requiere un catálogo externo.
 
+### Pendientes de versionar · el oráculo independiente
+
+Dos documentos que la **Enmienda 3** del preregistro incorpora como fuente de
+procedencia y que **todavía no están en esta carpeta**. El contraste de los tres
+documentos, variable por variable, está en
+[`oraculo_independiente.md`](oraculo_independiente.md), con su estado declarado.
+
+| Fichero esperado | Documento | Origen |
+|---|---|---|
+| `MINSALUD-RUAF-ND-v2.pdf` | Manual de usuario del módulo de nacimientos y defunciones, aplicativo web RUAF-ND v2. Ministerio de Salud y Protección Social, V2.0, marzo de 2025. | https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf |
+| `DANE-EEVV-Metodologia.pdf` | Metodología de Estadísticas Vitales. DANE, Dirección de Censos y Demografía. | https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf |
+
+Por qué importan, y en una línea cada uno. El manual del RUAF-ND declara los
+rangos de la **captura** —y con ellos el dominio de `n_emb` y de `edad_padre`, que
+el DDI no declara— y el único cruce entre campos que un documento del productor
+enuncia literalmente. La metodología declara en §2.3.8.1 el cruce de peso y talla
+con el tiempo de gestación, que es la fuente que a `B4` le faltaba.
+
+**Mientras falten, sus citas no están verificadas.** La compuerta de procedencia
+coteja cada cita contra el texto del documento, de modo que lo que falta es el
+fichero y no el instrumento; `tests/test_oraculo.py` fija entretanto el lado del
+DDI, que es el único de los tres versionado, y avisa si alguno de los dos PDF
+aparece sin que las citas se hayan verificado.
+
+Localizador: **el número de variable**, impreso en el documento, y no la página.
+Dos lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
+`peso_nac`.
+
 ## Vigencia
 
 Si el DANE republica los microdatos o actualiza el DDI, la fundamentación de los

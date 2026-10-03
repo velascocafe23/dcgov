@@ -1,0 +1,156 @@
+"""El lado del DDI del contraste con el oráculo independiente.
+
+`docs/fuentes/oraculo_independiente.md` enfrenta tres documentos variable por
+variable, y de los tres solo uno está versionado en el repositorio. Lo que estas
+pruebas fijan es ese lado: los dominios que el DDI declara, tal como el documento
+los afirma.
+
+POR QUÉ FIJARLOS. El README de la carpeta promete que si el DANE republica los
+microdatos o actualiza el DDI, la divergencia sea «detectable y no silenciosa».
+Para el manifiesto lo es, porque la huella del fichero cambia. Para el contraste
+no lo era: una categoría que apareciera o desapareciera dejaría el documento
+afirmando una coincidencia o un conflicto que ya no existe, y nadie se enteraría.
+El conflicto de `n_hijosv` es el caso: vive de que el DDI declare 20, 21 y 22, y
+si una versión nueva los retira, la predicción P9 del preregistro deja de tener
+objeto.
+
+Lo que estas pruebas NO comprueban es el lado del RUAF-ND ni el de la metodología,
+porque esos documentos no están en la carpeta. Eso lo hará la compuerta de citas
+en cuanto estén, y hasta entonces el propio documento declara su estado.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from dcgov.fuentes import variables_ddi
+
+DDI = Path(__file__).resolve().parents[1] / "docs/fuentes/COL-DANE-EEVV-2023.xml"
+CONTRASTE = Path(__file__).resolve().parents[1] / "docs/fuentes/oraculo_independiente.md"
+
+
+@pytest.fixture(scope="module")
+def ddi() -> dict:
+    return {v.nombre: v for v in variables_ddi(DDI, "F35")}
+
+
+def codigos(variable) -> list[str]:
+    return [c for c, _ in variable.categorias if c and c != '"']
+
+
+# --- la corroboración: lo que el contraste afirma que coincide ---------------
+
+
+def test_numconsul_declara_cero_a_veinticinco(ddi):
+    """Coincide exactamente con «valores numéricos entre 0 y 25» del RUAF-ND."""
+    cs = codigos(ddi["numconsul"])
+    assert [c for c in cs if c != "99"] == [f"{n:02d}" for n in range(26)]
+    assert "99" in cs, "el faltante tiene que seguir declarado"
+
+
+@pytest.mark.parametrize("nombre", ["apgar1", "apgar2"])
+def test_el_apgar_declara_uno_a_diez(ddi, nombre):
+    """Coincide con «un rango de 1 a 10» del RUAF-ND.
+
+    Los dos documentos excluyen el cero. Que un APGAR de 0 al minuto exista en la
+    clínica -un nacido vivo sin signos que se reanima- es una divergencia entre los
+    documentos y el mundo, no entre los documentos, y como tal se declara en el
+    bloque de casos legítimos y no como conflicto documental.
+    """
+    cs = codigos(ddi[nombre])
+    assert [c for c in cs if c != "99"] == [f"{n:02d}" for n in range(1, 11)]
+    assert "00" not in cs
+
+
+def test_edad_madre_cubre_de_diez_a_cincuenta_y_cuatro(ddi):
+    """Las bandas del DDI tienen que cubrir el soporte 10-54 del RUAF-ND."""
+    etiquetas = [e for c, e in ddi["edad_madre"].categorias if c and c != "99"]
+    assert etiquetas[0].startswith("De 10-14")
+    assert etiquetas[-1].startswith("De 50-54")
+    assert len(etiquetas) == 9, "nueve bandas de cinco años cubren 10-54"
+
+
+def test_t_ges_viene_en_bandas_y_no_en_semanas(ddi):
+    """La trampa del contraste: el RUAF-ND declara semanas y el DDI publica bandas.
+
+    Aplicar «entre la semana 20 y la 43» como dominio de la variable publicada
+    seria un error de tipo. Las bandas de los extremos son abiertas, y por eso
+    absorben las semanas 20-21 y 42-43 sin contradecir al RUAF-ND.
+    """
+    etiquetas = {e for c, e in ddi["t_ges"].categorias if c}
+    assert "Menos de 22" in etiquetas and "De 42 y más" in etiquetas
+    assert not any(e.strip().isdigit() for e in etiquetas), "no hay semanas sueltas"
+
+
+# --- el hueco: lo que el DDI no declara -------------------------------------
+
+
+@pytest.mark.parametrize(
+    "nombre,faltante",
+    [("n_emb", "99"), ("edad_padre", "999"), ("ultcurmad", "99"), ("ultcurpad", "99")],
+)
+def test_las_cuatro_variables_sin_dominio_siguen_sin_dominio(ddi, nombre, faltante):
+    """El hueco que el oráculo llena en dos de las cuatro.
+
+    Si una version nueva del DDI les diera dominio, el contraste sobraría para esa
+    variable y habría que rehacerlo: de ahí que esto sea una prueba y no una nota.
+    """
+    cs = codigos(ddi[nombre])
+    assert cs == [faltante], f"{nombre} declara mas que su faltante: {cs}"
+
+
+# --- el conflicto: de lo que vive la predicción P9 --------------------------
+
+
+def test_n_hijosv_declara_hasta_veintidos(ddi):
+    """El conflicto con el RUAF-ND, que declara «mayor o igual 1 y menor a 20».
+
+    La predicción P9 del preregistro vive de estas tres categorías. Si una versión
+    nueva del DDI retira el 20, el 21 y el 22, el conflicto desaparece y P9 deja
+    de tener objeto: esta prueba es el aviso.
+    """
+    cs = [c for c in codigos(ddi["n_hijosv"]) if c != "99"]
+    assert cs == [str(n) for n in range(1, 23)]
+    assert {"20", "21", "22"} <= set(cs), "las tres categorias en conflicto"
+
+
+# --- el documento dice lo que el DDI dice -----------------------------------
+
+
+def test_el_contraste_no_afirma_coincidencias_que_el_ddi_no_sostiene(ddi):
+    """Una compuerta mínima sobre la prosa: las cifras citadas tienen que estar.
+
+    No comprueba el documento entero -eso no lo hace una prueba- sino que los
+    números que el contraste pone en la columna del DDI son los que el DDI trae.
+    """
+    texto = CONTRASTE.read_text(encoding="utf8")
+    for afirmacion in (
+        "27 categorías: `00`–`25` y `99`",
+        "11 categorías: `01`–`10` y `99`",
+        "23 categorías",
+        "**solo** `99` = sin información",
+    ):
+        assert afirmacion in texto, f"el contraste ya no afirma: {afirmacion}"
+    assert len(codigos(ddi["numconsul"])) == 27
+    assert len(codigos(ddi["apgar1"])) == 11
+    assert len(codigos(ddi["n_hijosv"])) == 23
+
+
+def test_el_contraste_declara_que_los_documentos_no_estan_versionados():
+    """Mientras falten, el documento tiene que decirlo donde se lea.
+
+    Es la diferencia entre una fuente registrada y una transcripción: el proyecto
+    ya publicó dos citas inventadas, y la compuerta de procedencia existe por eso.
+    """
+    texto = CONTRASTE.read_text(encoding="utf8")
+    assert "pendiente de verificación carácter por carácter" in texto
+    assert "no están en esta carpeta" in texto
+    carpeta = DDI.parent
+    for pdf in ("MINSALUD-RUAF-ND-v2.pdf", "DANE-EEVV-Metodologia.pdf"):
+        if (carpeta / pdf).exists():
+            pytest.fail(
+                f"{pdf} ya esta versionado: verifique las citas y retire el estado "
+                "de «pendiente» del documento de contraste."
+            )
