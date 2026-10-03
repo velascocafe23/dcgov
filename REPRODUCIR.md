@@ -26,8 +26,9 @@ make reproducir
 Eso corre, en este orden: la suite de pruebas; las tres demostraciones
 autocontenidas; el bloque de control; la compuerta de forma frente al banco
 adversario; la validación de los contratos contra ODCS v3.1.0 y el perfil de
-procedencia; y la verificación contra el manifiesto. Termina imprimiendo el
-entorno exacto en que corrió, para que se pueda pegar en un acta.
+procedencia; **el recálculo de la tabla comparativa publicada**; y la
+verificación contra el manifiesto. Termina imprimiendo el entorno exacto en que
+corrió, para que se pueda pegar en un acta.
 
 Con contenedor, si lo que se quiere es descartar el entorno como explicación:
 
@@ -37,9 +38,28 @@ docker build -t dcgov . && docker run --rm dcgov
 
 ### Qué significa que termine en verde
 
-Que el instrumento funciona y que **las entradas versionadas son las mismas**.
-No que las cifras del capítulo de resultados se hayan vuelto a medir: eso
-necesita los microdatos, que no se redistribuyen.
+Que el instrumento funciona, que **las entradas versionadas son las mismas** y
+que **las cifras de la tabla comparativa se volvieron a calcular desde sus
+insumos y salieron idénticas**, hasta la última celda del desglose por
+instancia.
+
+Lo que no significa: que se hayan vuelto a *producir* las detecciones. Ese
+tramo —perfilar el corpus, pedirle reglas al modelo, aplicarlas con DQX— sí
+necesita los microdatos, y está en la sección 2.
+
+### El recálculo, por separado
+
+```bash
+make recalcular
+```
+
+Recompone la tabla comparativa y el desglose por instancia de cada línea desde
+el ledger publicado sin microdato y las detecciones archivadas, y los compara
+con lo publicado celda por celda. **Sin tolerancia**: las detecciones están
+congeladas en el repositorio y la evaluación es determinista, de modo que una
+cifra que se mueve un milésimo es un defecto. Qué se retiró del ledger para
+poder publicarlo, y por qué solo eso, está en
+[`docs/resultados/recalculo/README.md`](docs/resultados/recalculo/README.md).
 
 ## 2 · Reproducir las cifras del experimento
 
@@ -59,6 +79,7 @@ Si esa suma no coincide, pare. Todo lo que viene después mide algo distinto.
 
 ```bash
 make reproduce-eevv      # verifica el .sav, censa, selecciona trampas e inyecta
+make exportar-recalculo  # publica el ledger sin microdato, para que otros recalculen
 make subir-eevv          # sube corpus, ledger y nativas al volumen
 make lineas-base         # ejecuta L1-L5 en Databricks y deja los resultados
 make recoger SALIDA=<marca de tiempo> DESTINO=docs/resultados/mi_corrida
@@ -66,7 +87,14 @@ make verificar-reproduccion
 ```
 
 Los tres del medio piden un espacio de trabajo de Databricks con Unity Catalog
-y la CLI autenticada. Los otros dos, no.
+y la CLI autenticada. Los otros tres, no.
+
+`make exportar-recalculo` es el paso que convierte una corrida propia en una
+corrida que **otros** pueden recalcular: escribe en
+[`docs/resultados/recalculo/`](docs/resultados/recalculo) el ledger sin las dos
+columnas de microdato y la lista de violaciones nativas. Se versionan los dos y
+se vuelve a escribir el manifiesto (`make manifiesto`), que ya los declara
+entre sus entradas.
 
 ## 3 · Qué tiene que salir igual, y qué no puede
 
@@ -173,6 +201,12 @@ make tablero-resultados CATALOGO=mi_catalogo ESQUEMA=gobierno
 
 - **`make verificar-reproduccion` señala una entrada.** Compare la suma; es un
   fichero distinto, no un resultado distinto.
+- **`make recalcular` dice que falta el paquete de recálculo.** La corrida se
+  publicó sin él. Lo produce quien tenga los microdatos, con
+  `make exportar-recalculo`, y no se puede reconstruir desde el repositorio.
+- **`make recalcular` señala `ledger`.** El ledger exportado no sale de la
+  corrida que se está verificando. Son dos mediciones distintas y ninguna cifra
+  de abajo es comparable.
 - **Señala una cifra de L1 o L3.** Es un defecto. Son deterministas.
 - **Señala una cifra de L2, L4 o L5 fuera de ±0,05.** Mire primero la versión
   del modelo: `notas.json` de la corrida la registra junto a la huella del

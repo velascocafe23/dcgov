@@ -24,3 +24,6 @@ data/*
 data/raw/*
 !data/raw/CHECKSUMS.txt
 borradores/*/
+
+# Worktrees de agentes: trabajo en curso, no parte del artefacto.
+.claude/worktrees/

@@ -26,6 +26,19 @@ Fecha de descarga: 2026-09-02. Archivo fechado por el productor el 2025-01-15.
 La documentación instrumental correspondiente está en
 [`docs/fuentes/`](../docs/fuentes/README.md) y sí se versiona.
 
+## Qué sí se publica, y qué se le quita antes
+
+La verdad-terreno de la corrida —el ledger— **sí** se versiona, en
+[`docs/resultados/recalculo/`](../docs/resultados/recalculo/README.md), pero sin
+las dos columnas que transcriben celdas de este archivo: `original_value` e
+`injected_value`. Sin ellas, un tercero recalcula todas las cifras publicadas
+sin descargar nada; con ellas, el fichero redistribuiría microdato obtenido bajo
+registro. Las seis columnas que quedan no vienen de la fuente: `row_id` es el
+índice posicional que asigna este proyecto y las demás salen del plan de
+inyección y del registro de la taxonomía. El argumento columna por columna está
+en `COLUMNAS_DE_MICRODATO` (`src/dcgov/injection/ledger.py`) y hay una prueba
+que falla si una de las dos prohibidas vuelve a colarse.
+
 ## Nota sobre nombres de columna
 
 Las columnas del archivo vienen en **minúscula** (`peso_nac`, `t_ges`,

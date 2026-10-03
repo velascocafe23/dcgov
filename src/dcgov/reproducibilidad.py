@@ -40,9 +40,30 @@ ENTRADAS = {
     "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": "el contrato con procedencia documental",
     "experiments/eevv_2023/config.yaml": "el plan de inyeccion que construye la verdad-terreno",
     "docs/preregistro.md": "lo que se fijo antes de medir",
+    "docs/resultados/recalculo/ledger_publicable.csv": (
+        "la verdad-terreno sin las dos columnas de microdato, que es con lo que un "
+        "tercero recalcula la tabla publicada sin descargar la fuente"
+    ),
+    "docs/resultados/recalculo/nativas.csv": (
+        "las filas que ya violaban una instancia en los datos oficiales y por eso no "
+        "cuentan ni como acierto ni como error"
+    ),
 }
 """Lo que hay que tener identico antes de comparar un resultado. No incluye el
-`.sav`: no se versiona, y su suma se verifica en `make prepare-eevv`."""
+`.sav`: no se versiona, y su suma se verifica en `make prepare-eevv`.
+
+El paquete de recalculo entra aqui, y no en el bloque de evidencia, porque es
+una ENTRADA de la medicion y no una salida: si cambia, lo que `make recalcular`
+recalcule despues no es lo mismo que se publico. El ledger exportado lleva
+ademas su propia suma en su `.meta.json`, que `Ledger.load` verifica al leerlo;
+tenerlo aqui agrega lo que esa suma no puede dar, que es detectar la sustitucion
+del par CSV + `.meta.json` por otro par coherente.
+
+`construir` solo declara las entradas que existen, de modo que mientras el
+paquete no se haya producido el manifiesto no lo nombra y nada falla por su
+ausencia. Esa holgura es deliberada y tiene un precio: `make recalcular` si
+falla sin el paquete, porque no poder verificar no es haber verificado.
+"""
 
 SHA256_FUENTE = "e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da39"
 """`BD-EEVV-Nacimientos-2023.sav`, catalogo 843 del DANE. La misma constante que

@@ -28,7 +28,7 @@ Detalle en el capítulo 6 del informe, en [ADR-005](docs/adr/ADR-005-arquitectur
 
 ```bash
 make install             # entorno reproducible
-make reproducir          # lo que corre un tercero: suite, demos, compuertas y manifiesto
+make reproducir          # lo que corre un tercero: suite, demos, compuertas, recalculo y manifiesto
 make test                # suite de pruebas
 make demo                # el arnés de medición en 20 segundos, sin descargar datos
 make validar-contratos   # valida los contratos contra ODCS v3.1.0 y el perfil de procedencia

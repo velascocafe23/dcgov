@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto adoptar reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -94,13 +94,27 @@ manifiesto: install ## Escribir el manifiesto de reproduccion desde el arbol act
 verificar-reproduccion: install ## Comparar este arbol con el manifiesto publicado
 	$(BIN)/python -m dcgov.reproducibilidad verificar
 
-reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demos y verificacion
+# El manifiesto comprueba que lo publicado siga siendo lo publicado; esto
+# comprueba que lo publicado salga de donde dice. Son dos preguntas y la segunda
+# es la que un jurado hace primero. No necesita el .sav ni Databricks: el ledger
+# exportado y las detecciones archivadas bastan.
+recalcular: install ## Recalcular la tabla publicada desde el ledger exportado, sin la fuente
+	$(BIN)/python -m dcgov.recalculo verificar --corrida $(CORRIDA) --paquete $(RECALCULO)
+
+exportar-recalculo: install ## (una vez, con los microdatos presentes) producir el paquete que hace posible `make recalcular`
+	$(BIN)/python -m dcgov.recalculo exportar \
+		--ledger data/processed/eevv_2023_ledger.csv \
+		--excluidas data/processed/eevv_2023_nativas.csv \
+		--destino $(RECALCULO)
+
+reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demos, recalculo y verificacion
 	$(BIN)/pytest -q
 	$(BIN)/python experiments/demo/run_demo.py
 	$(BIN)/python experiments/demo/run_autoria.py
 	$(BIN)/python experiments/demo/run_compuerta.py
 	$(BIN)/python experiments/control/run_bloque_control.py
 	$(BIN)/dcgov validar-contrato contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml --ddi docs/fuentes/COL-DANE-EEVV-2023.xml
+	$(MAKE) recalcular
 	$(BIN)/python -m dcgov.reproducibilidad verificar
 	@echo
 	@echo "Entorno de esta reproduccion:"
@@ -120,6 +134,10 @@ LINEAS   ?= L1+L2+L3+L4+L5
 DESTINO  ?= docs/resultados/sesion8
 CORRIDA  ?= docs/resultados/sesion4
 ADJUDICACION ?= docs/resultados/adjudicacion
+RECALCULO ?= docs/resultados/recalculo
+ARIDAD   ?= docs/resultados/aridad
+DDI      ?= docs/fuentes/COL-DANE-EEVV-2023.xml
+REGISTRO ?= dcgov.taxonomies.eevv_nacimientos_2023
 
 crear-volumen: ## Crear esquema y volumen en Unity Catalog (una sola vez)
 	-databricks schemas create $(ESQUEMA) $(CATALOGO)
@@ -151,6 +169,25 @@ bloque-control: install ## El bloque de control y su auditoria, sobre corpus sin
 adjudicar-muestrear: install ## Muestra reproducible de las detecciones invalidas de una corrida
 	$(BIN)/python experiments/eevv_2023/adjudicacion.py muestrear \
 		--corrida $(CORRIDA) --salida $(ADJUDICACION)
+
+# Sensibilidad del criterio de acierto. Reevalua las detecciones ya guardadas de
+# una corrida con los dos criterios -celda estricta y campos declarados- y no
+# vuelve a correr ninguna linea base. Exige el ledger, que no se versiona: sin
+# el, el guion sale con codigo distinto de cero y nombra la orden que lo produce.
+sensibilidad: install ## Comparar el criterio de acierto relajado contra el estricto sobre CORRIDA
+	$(BIN)/python experiments/eevv_2023/sensibilidad.py --corrida $(CORRIDA) \
+		--salida $(CORRIDA)/sensibilidad.csv
+
+# El --ddi no es opcional por comodidad: sin el esquema real de la tabla, toda
+# regla que decide con una expresion SQL sale con aridad desconocida en vez de
+# con una aridad adivinada, y la cifra del cruce deja de significar algo.
+#
+# Las tablas van a $(ARIDAD) y no dentro de $(CORRIDA): la evidencia de una
+# corrida publicada esta firmada en el manifiesto fichero a fichero, y anadirle
+# uno derivado la deja sin reproducir hasta que alguien decida volver a firmarla.
+aridad: install ## Aridad de las reglas de cada linea, cruzada con la de la instancia que cubren
+	$(BIN)/python -m dcgov.evaluation.aridad --corrida $(CORRIDA) \
+		--ddi $(DDI) --registro $(REGISTRO) --salida $(ARIDAD)
 
 cobertura-adjudicacion: install ## Medir por simulacion si el intervalo cubre lo que dice cubrir
 	$(BIN)/python experiments/adjudicacion/cobertura_del_intervalo.py --reps 2000
