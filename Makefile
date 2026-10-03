@@ -184,9 +184,14 @@ adjudicar-muestrear: install ## Muestra reproducible de las detecciones invalida
 # La salida va a $(SENSIBILIDAD) y no dentro de $(CORRIDA), por lo mismo que la
 # aridad: el manifiesto firma la evidencia de una corrida publicada fichero a
 # fichero, y anadirle uno derivado la deja sin reproducir.
+#
+# Sin ledger el guion escribe `cota.csv` y no `sensibilidad.csv`: son dos
+# tablas con esquemas distintos, y compartir nombre convertia el manifiesto en
+# una trampa -firmada la cota, correr la medicion dejaba el arbol en NO
+# REPRODUCIDO-.
 sensibilidad: install ## Comparar el criterio de acierto relajado contra el estricto sobre CORRIDA
 	$(BIN)/python experiments/eevv_2023/sensibilidad.py --corrida $(CORRIDA) \
-		--registro $(REGISTRO) --salida $(SENSIBILIDAD)/sensibilidad.csv  # la cota escribe cota.csv
+		--registro $(REGISTRO) --salida $(SENSIBILIDAD)/sensibilidad.csv
 
 # El --ddi no es opcional por comodidad: sin el esquema real de la tabla, toda
 # regla que decide con una expresion SQL sale con aridad desconocida en vez de
