@@ -22,12 +22,24 @@ CORRIDA = "docs/resultados/sesion4"
 
 
 def arbol(
-    tmp_path: Path, *, recall_l1: float = 0.3552, recall_l2: float = 0.0968, suma: str = "09c89895"
+    tmp_path: Path,
+    *,
+    recall_l1: float = 0.3552,
+    recall_l2: float = 0.0968,
+    suma: str = "09c89895",
+    nombre: str = "corrida",
 ) -> Path:
-    """Un arbol minimo con una entrada versionada y una corrida."""
-    (tmp_path / "docs" / "resultados" / "corrida").mkdir(parents=True)
+    """Un arbol minimo con una entrada versionada y una corrida.
+
+    `nombre` construye la corrida **nueva** de un replicador en otro directorio,
+    que es donde cae de verdad (`make recoger DESTINO=...`). La distincion
+    importa: sobre la corrida publicada se comprueba ademas la evidencia por
+    suma, y sobre una nueva no, porque una corrida nueva de una linea con modelo
+    produce legitimamente otros ficheros.
+    """
+    (tmp_path / "docs" / "resultados" / nombre).mkdir(parents=True)
     (tmp_path / "docs" / "preregistro.md").write_text("lo que se fijo antes de medir\n")
-    corrida = tmp_path / "docs" / "resultados" / "corrida"
+    corrida = tmp_path / "docs" / "resultados" / nombre
     (corrida / "notas.json").write_text(json.dumps({"ledger_checksum": suma, "n_filas": 50101}))
     (corrida / "comparativa.csv").write_text(
         "Herramienta,Recall,Precision,FP (filas limpias),FP sobre trampas,Tipos cubiertos,Detecciones\n"
@@ -81,8 +93,8 @@ def test_una_linea_determinista_que_se_mueve_es_un_defecto(tmp_path):
     """L1 sale de un corpus congelado por un camino sin azar: no hay tolerancia."""
     base = arbol(tmp_path)
     manifiesto = manifiesto_de(base)
-    arbol(base_nuevo := (tmp_path / "otro"), recall_l1=0.3553)
-    informe = verificar(manifiesto, base_nuevo)
+    arbol(nuevo := (tmp_path / "otro"), recall_l1=0.3553, nombre="mi_corrida")
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
     assert any("L1.recall" in d and "determinista" in d for d in informe.discrepancias)
 
 
@@ -91,8 +103,8 @@ def test_una_linea_con_modelo_que_se_mueve_poco_sigue_siendo_la_misma_conclusion
     irreproducible lo que funciona."""
     base = arbol(tmp_path)
     manifiesto = manifiesto_de(base)
-    arbol(nuevo := (tmp_path / "otro"), recall_l2=0.0968 + 0.02)
-    informe = verificar(manifiesto, nuevo)
+    arbol(nuevo := (tmp_path / "otro"), recall_l2=0.0968 + 0.02, nombre="mi_corrida")
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
     assert informe.reproducido, str(informe)
     assert any("L2.recall" in x for x in informe.dentro_de_tolerancia)
 
@@ -100,8 +112,8 @@ def test_una_linea_con_modelo_que_se_mueve_poco_sigue_siendo_la_misma_conclusion
 def test_una_linea_con_modelo_que_se_mueve_mucho_si_es_discrepancia(tmp_path):
     base = arbol(tmp_path)
     manifiesto = manifiesto_de(base)
-    arbol(nuevo := (tmp_path / "otro"), recall_l2=0.60)
-    informe = verificar(manifiesto, nuevo)
+    arbol(nuevo := (tmp_path / "otro"), recall_l2=0.60, nombre="mi_corrida")
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
     assert not informe.reproducido
     assert any("L2.recall" in d and "tolerancia" in d for d in informe.discrepancias)
 
@@ -110,8 +122,8 @@ def test_otra_verdad_terreno_invalida_la_comparacion_completa(tmp_path):
     """Dos ledgers distintos no son la misma medicion repetida: son dos preguntas."""
     base = arbol(tmp_path)
     manifiesto = manifiesto_de(base)
-    arbol(nuevo := (tmp_path / "otro"), suma="ffffffff")
-    informe = verificar(manifiesto, nuevo)
+    arbol(nuevo := (tmp_path / "otro"), suma="ffffffff", nombre="mi_corrida")
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
     assert any("ledger_checksum" in d and "ninguna" in d for d in informe.discrepancias)
 
 
@@ -143,3 +155,53 @@ def test_la_huella_es_de_contenido_y_no_de_ruta(tmp_path):
     (a := tmp_path / "a.txt").write_text("igual")
     (b := tmp_path / "b.txt").write_text("igual")
     assert huella(a) == huella(b)
+
+
+def test_una_linea_que_el_manifiesto_no_declara_no_se_da_por_reproducida(tmp_path):
+    """El defecto mas grave que encontro la auditoria de la ronda 7: un L4 con
+    recall 0,99 aparecido de la nada pasaba la verificacion sin una queja,
+    porque el bucle recorria las lineas declaradas y no las presentes. Es
+    exactamente la cifra que el trabajo todavia no tiene."""
+    base = arbol(tmp_path)
+    manifiesto = manifiesto_de(base)
+    nuevo = arbol(tmp_path / "otro", nombre="mi_corrida")
+    comparativa = nuevo / "docs" / "resultados" / "mi_corrida" / "comparativa.csv"
+    comparativa.write_text(comparativa.read_text() + "L4,0.99,0.99,0.0,0.0,30/31,3100\n")
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
+    assert not informe.reproducido
+    assert any("L4" in d and "no la declara" in d for d in informe.discrepancias)
+
+
+def test_un_conteo_no_admite_la_tolerancia_decimal(tmp_path):
+    """Cubrir 3 instancias y cubrir 4 son resultados distintos aunque disten
+    0,05, y es justo la cifra sobre la que descansa la afirmacion central."""
+    base = arbol(tmp_path)
+    manifiesto = manifiesto_de(base)
+    nuevo = arbol(tmp_path / "otro", nombre="mi_corrida")
+    comparativa = nuevo / "docs" / "resultados" / "mi_corrida" / "comparativa.csv"
+    comparativa.write_text(comparativa.read_text().replace("3/31,300", "4/31,300"))
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
+    assert not informe.reproducido
+    assert any("L2.instancias_cubiertas" in d and "conteo" in d for d in informe.discrepancias)
+
+
+def test_la_evidencia_vaciada_de_la_corrida_publicada_se_detecta(tmp_path):
+    """Un resumen que coincide sobre ficheros vaciados no es una reproduccion."""
+    base = arbol(tmp_path)
+    (base / "docs" / "resultados" / "corrida" / "detecciones.csv").write_text("row_id,column\n1,sexo\n")
+    manifiesto = manifiesto_de(base)
+    (base / "docs" / "resultados" / "corrida" / "detecciones.csv").write_text("")
+    informe = verificar(manifiesto, base)
+    assert not informe.reproducido
+    assert any("detecciones.csv" in d and "evidencia cambio" in d for d in informe.discrepancias)
+
+
+def test_una_corrida_nueva_no_tiene_que_repetir_los_ficheros_de_la_publicada(tmp_path):
+    """La otra cara: exigir identidad de ficheros a una corrida nueva
+    contradiria el regimen de tolerancia que esta misma funcion aplica."""
+    base = arbol(tmp_path)
+    (base / "docs" / "resultados" / "corrida" / "detecciones.csv").write_text("row_id,column\n1,sexo\n")
+    manifiesto = manifiesto_de(base)
+    nuevo = arbol(tmp_path / "otro", recall_l2=0.0968 + 0.02, nombre="mi_corrida")
+    informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
+    assert informe.reproducido, str(informe)

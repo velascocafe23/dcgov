@@ -81,7 +81,7 @@ def reglas_contrato(ws: Any, spark: Any, ruta_contrato: str) -> list[dict]:
     linea base saldria con recall perfecto sin haber visto un solo fallo.
 
     Apagarla es tambien lo que sostiene el hecho registrado en el preregistro,
-    que L3 compila 114 reglas y que ninguna mira mas de una columna. La deriva
+    que L3 compila 94 reglas y que ninguna mira mas de una columna. La deriva
     de esquema no es cosa de las lineas base: la vigila `operacion.comprobar_esquema`.
     """
     return _generador(ws, spark).generate_rules_from_contract(

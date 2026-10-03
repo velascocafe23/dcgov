@@ -64,7 +64,16 @@ misma conclusion. Es una tolerancia declarada, no medida: con una sola corrida
 de L2 no hay varianza estimada. Queda escrita para que el tercero sepa contra
 que se le esta comparando, y para que la segunda corrida la pueda corregir."""
 
-CIFRAS = ("recall", "precision", "fp_filas_limpias", "fp_trampas", "instancias_cubiertas")
+
+TOLERANCIA_ENTERA = 0
+"""Cuanto puede moverse un CONTEO y seguir siendo el mismo resultado: nada.
+
+`instancias_cubiertas` y `detecciones` son enteros y la tolerancia decimal no
+les aplica: cubrir 3 instancias y cubrir 4 son resultados distintos aunque
+disten 0,05. Para una linea con modelo la diferencia se informa igual, pero
+diciendo que es la variacion propia de esa linea y no un defecto; para una
+determinista es un defecto.
+"""
 
 _RENOMBRE = {
     "Recall": "recall",
@@ -73,6 +82,19 @@ _RENOMBRE = {
     "FP sobre trampas": "fp_trampas",
     "Detecciones": "detecciones",
 }
+
+ENTERAS = ("detecciones", "instancias_cubiertas", "instancias_totales")
+"""Las cifras que son conteos. No admiten la tolerancia decimal."""
+
+CIFRAS = tuple(_RENOMBRE.values()) + ("instancias_cubiertas", "instancias_totales")
+"""Toda cifra que se lee se compara.
+
+Se deriva de `_RENOMBRE` en vez de escribirse a mano. Escrita a mano, una
+columna que el lector lee y la lista no nombra queda sin comparar y el
+verificador la da por buena: `detecciones` e `instancias_totales` estaban
+exactamente en ese hueco, de modo que `11/31` podia convertirse en `11/99` sin
+que nada protestara.
+"""
 
 
 def huella(ruta: str | Path) -> str:
@@ -155,6 +177,14 @@ def construir(raiz: str | Path = ".", corrida: str = "docs/resultados/sesion4") 
             for ruta, descripcion in ENTRADAS.items()
             if (base / ruta).exists()
         },
+        # La evidencia que sostiene las cifras, fichero a fichero y por glob y no
+        # por lista a mano: las detecciones fila a fila, el recall por instancia
+        # y las reglas que de verdad se aplicaron. Sin esto, vaciar
+        # `detecciones_L1.csv` dejaba la verificacion en verde: se comprobaba el
+        # resumen y no lo que el resumen resume.
+        "evidencia": {
+            f"{corrida}/{f.name}": huella(f) for f in sorted((base / corrida).iterdir()) if f.is_file()
+        },
         "resultados": cifras_de_corrida(base / corrida),
         "entorno_de_referencia": entorno(),
     }
@@ -185,12 +215,24 @@ class Informe:
         return "\n".join(lineas)
 
 
-def verificar(manifiesto: dict, raiz: str | Path = ".") -> Informe:
+def verificar(manifiesto: dict, raiz: str | Path = ".", corrida: str | None = None) -> Informe:
     """Compara el manifiesto con lo que hay en el arbol ahora.
 
     Las entradas se comparan por suma, exacta siempre: una entrada distinta
     invalida la comparacion de cualquier cifra que se haga despues, y por eso se
     informa antes. Las cifras se comparan segun `determinista`.
+
+    `corrida` apunta a la corrida que se quiere verificar. Son dos preguntas
+    distintas y conviene no mezclarlas:
+
+    - **sin `corrida`**, se verifica la corrida publicada contra su manifiesto, y
+      entonces la evidencia -las detecciones fila a fila, el recall por
+      instancia, las reglas aplicadas- se compara por suma. Aqui la pregunta es
+      si alguien altero lo publicado, y la respuesta correcta es identidad.
+    - **con otra `corrida`**, se verifica una corrida nueva contra las cifras
+      publicadas, y la evidencia NO se compara: una corrida nueva de L2 produce
+      legitimamente otros ficheros, y exigirles identidad contradiria el regimen
+      de tolerancia que esta misma funcion aplica tres lineas mas abajo.
     """
     base, informe = Path(raiz), Informe()
     for ruta, esperado in manifiesto.get("entradas", {}).items():
@@ -204,14 +246,49 @@ def verificar(manifiesto: dict, raiz: str | Path = ".") -> Informe:
         else:
             informe.iguales.append(ruta)
 
-    corrida = base / manifiesto.get("corrida", "")
-    if not (corrida / "comparativa.csv").exists():
-        informe.ausentes.append(f"{corrida}/comparativa.csv: la corrida que el manifiesto describe")
+    publicada = manifiesto.get("corrida", "")
+    relativa = corrida or publicada
+    es_la_publicada = relativa == publicada
+    ruta_corrida = base / relativa
+    if not (ruta_corrida / "comparativa.csv").exists():
+        informe.ausentes.append(f"{ruta_corrida}/comparativa.csv: la corrida que se iba a verificar")
         return informe
+
+    # La evidencia, antes que las cifras: un resumen que coincide sobre ficheros
+    # vaciados no es una reproduccion. Solo sobre la corrida publicada; ver el
+    # docstring.
+    for ruta, suma in (manifiesto.get("evidencia", {}) if es_la_publicada else {}).items():
+        if not (base / ruta).exists():
+            informe.ausentes.append(f"{ruta}: evidencia que el manifiesto declara")
+        elif huella(base / ruta) != suma:
+            informe.discrepancias.append(
+                f"{ruta}: la evidencia cambio; esperado {suma[:12]}, hay {huella(base / ruta)[:12]}"
+            )
+        else:
+            informe.iguales.append(ruta)
+    declarada = set(manifiesto.get("evidencia", {})) if es_la_publicada else set()
+    if declarada:
+        presentes = {f"{publicada}/{f.name}" for f in ruta_corrida.iterdir() if f.is_file()}
+        for extra in sorted(presentes - declarada):
+            informe.discrepancias.append(f"{extra}: la corrida trae evidencia que el manifiesto no declara")
 
     tolerancia = manifiesto.get("tolerancia_lineas_con_modelo", TOLERANCIA)
     esperados = manifiesto["resultados"]
-    obtenidos = cifras_de_corrida(corrida)
+    obtenidos = cifras_de_corrida(ruta_corrida)
+
+    # Una linea que la corrida trae y el manifiesto no es el caso peligroso: un
+    # L4 con recall 0,99 aparecido de la nada pasaba la verificacion sin una
+    # queja, porque el bucle recorria lo declarado y no lo presente.
+    for linea in sorted(set(obtenidos["lineas"]) - set(esperados.get("lineas", {}))):
+        informe.discrepancias.append(
+            f"{linea}: la corrida la trae y el manifiesto no la declara; "
+            "una linea nueva no se compara con nada y no puede darse por reproducida"
+        )
+    for linea in sorted(set(obtenidos["lineas"]) | set(esperados.get("lineas", {}))):
+        if linea not in DETERMINISTA:
+            informe.discrepancias.append(
+                f"{linea}: sin regimen declarado en DETERMINISTA; no se sabe que exigirle"
+            )
     if esperados.get("ledger_checksum") != obtenidos.get("ledger_checksum"):
         informe.discrepancias.append(
             "ledger_checksum: la verdad-terreno no es la misma, de modo que ninguna "
@@ -233,6 +310,16 @@ def verificar(manifiesto: dict, raiz: str | Path = ".") -> Informe:
                 informe.discrepancias.append(
                     f"{etiqueta} — {linea} es determinista: una diferencia aqui es un defecto, no azar"
                 )
+            elif cifra in ENTERAS:
+                # Un conteo no admite tolerancia decimal: cubrir 3 instancias y
+                # cubrir 4 son resultados distintos aunque disten 0,05. En una
+                # linea con modelo se informa como la variacion que esa linea
+                # tiene, con su nombre, en vez de como fallo del replicador.
+                informe.discrepancias.append(
+                    f"{etiqueta} — es un conteo y {linea} pasa por un modelo: "
+                    "esa variacion es la de la linea, y por eso no se puede exigir ni tolerar, "
+                    "solo reportar. Hasta que se midan replicas, el resultado de esta linea no es puntual"
+                )
             elif obtenido is None or abs(obtenido - esperado) > tolerancia:
                 informe.discrepancias.append(f"{etiqueta} — fuera de la tolerancia declarada de {tolerancia}")
             else:
@@ -250,6 +337,14 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--raiz", default=".")
         if nombre == "manifiesto":
             p.add_argument("--corrida", default="docs/resultados/sesion4")
+            p.add_argument("--permitir-sucio", action="store_true")
+        if nombre == "verificar":
+            p.add_argument(
+                "--corrida",
+                default=None,
+                help="una corrida nueva que verificar contra las cifras publicadas; "
+                "por omision, la publicada, y entonces se comprueba ademas su evidencia",
+            )
     args = parser.parse_args(argv)
 
     if args.orden == "entorno":
@@ -257,6 +352,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.orden == "manifiesto":
         datos = construir(args.raiz, args.corrida)
+        if datos["entorno_de_referencia"].get("arbol_sucio") and not args.permitir_sucio:
+            print(
+                "el arbol tiene cambios sin commitear: el estado que este manifiesto "
+                "describiria no existe en el historial y nadie podria volver a el.\n"
+                "Haga commit, o pase --permitir-sucio si sabe lo que hace.",
+                file=sys.stderr,
+            )
+            return 2
         destino = Path(args.fichero)
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(json.dumps(datos, indent=2, ensure_ascii=False) + "\n")
@@ -267,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     if not fichero.exists():
         print(f"falta {fichero}: correr `make manifiesto` en el arbol de referencia", file=sys.stderr)
         return 2
-    informe = verificar(json.loads(fichero.read_text()), args.raiz)
+    informe = verificar(json.loads(fichero.read_text()), args.raiz, args.corrida)
     print(informe)
     return 0 if informe.reproducido else 1
 

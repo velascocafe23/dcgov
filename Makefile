@@ -67,7 +67,9 @@ diagramas: ## Regenerar las figuras de arquitectura (SVG y PNG) en docs/arquitec
 	$(BIN)/python docs/arquitectura/generar.py
 
 validar-contratos: install ## Validar todos los contratos contra ODCS v3.1.0 y el perfil de procedencia
-	for c in contratos/*/*.odcs.yaml; do $(BIN)/dcgov validar-contrato $$c --ddi docs/fuentes/COL-DANE-EEVV-2023.xml || exit 1; done
+	@# Solo `contratos/`. Los armazones que `make adoptar` deja en `borradores/`
+	@# no validan a proposito, y el DDI de EEVV no sustenta sus localizadores.
+	for c in contratos/eevv_2023/*.odcs.yaml; do $(BIN)/dcgov validar-contrato $$c --ddi docs/fuentes/COL-DANE-EEVV-2023.xml || exit 1; done
 
 prepare-eevv: install-dane ## Verificar, censar y seleccionar trampas sobre EEVV 2023
 	@test -f data/raw/BD-EEVV-Nacimientos-2023.sav || \
@@ -98,7 +100,7 @@ reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demo
 	$(BIN)/python experiments/demo/run_autoria.py
 	$(BIN)/python experiments/demo/run_compuerta.py
 	$(BIN)/python experiments/control/run_bloque_control.py
-	for c in contratos/*/*.odcs.yaml; do $(BIN)/dcgov validar-contrato $$c --ddi docs/fuentes/COL-DANE-EEVV-2023.xml || exit 1; done
+	$(BIN)/dcgov validar-contrato contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml --ddi docs/fuentes/COL-DANE-EEVV-2023.xml
 	$(BIN)/python -m dcgov.reproducibilidad verificar
 	@echo
 	@echo "Entorno de esta reproduccion:"

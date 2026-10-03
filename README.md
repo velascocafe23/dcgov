@@ -185,7 +185,7 @@ Primera corrida limpia sobre EEVV Nacimientos 2023: 50.001 registros, 31 instanc
 
 Ninguna de las tres cubre una relación entre campos: **0 de las 12 instancias que relacionan dos o más campos**. L4 y L5 están pendientes, y son las que ponen a prueba la contribución propia.
 
-Estas cifras corresponden a la **L3 anterior a la enmienda del 2 de octubre de 2026**, que compilaba cero reglas. La L3 vigente toma los metadatos estructurales del DDI y compila 114; volver a medir las tres líneas sobre el mismo corpus congelado es lo primero que queda por hacer, y hasta entonces esta tabla se lee con esa salvedad.
+Estas cifras corresponden a la **L3 anterior a la enmienda del 2 de octubre de 2026**, que compilaba cero reglas. La L3 vigente toma los metadatos estructurales del DDI y compila 94; volver a medir las tres líneas sobre el mismo corpus congelado es lo primero que queda por hacer, y hasta entonces esta tabla se lee con esa salvedad.
 
 Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/resultados/catalogo/`](docs/resultados/catalogo/), con su índice. Ninguna lleva cifras escritas a mano: todas se construyen desde lo que dejaron las corridas, de modo que repetir el experimento repite las figuras.
 

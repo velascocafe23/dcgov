@@ -193,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("declaracion", help="el YAML de la fuente (vea plantilla/fuente.ejemplo.yaml)")
     parser.add_argument("--raiz", default=str(RAIZ))
-    parser.add_argument("--destino", default=None, help="por omision, contratos/<fuente>/")
+    parser.add_argument("--destino", default=None, help="por omision, borradores/<fuente>/")
     args = parser.parse_args(argv)
 
     base = Path(args.raiz)
@@ -211,7 +211,11 @@ def main(argv: list[str] | None = None) -> int:
     contrato = contrato_vacio(datos, columnas, huella)
     reproches = validar(contrato)
 
-    destino = Path(args.destino) if args.destino else base / "contratos" / datos["fuente"]
+    # A `borradores/` y no a `contratos/`: el armazon **no valida** a proposito, y
+    # `make reproducir` valida todos los contratos del repositorio. Escribirlo en
+    # `contratos/` hace que adoptar una fuente propia rompa la reproduccion del
+    # proyecto, que es lo contrario de lo que esta plantilla viene a hacer.
+    destino = Path(args.destino) if args.destino else base / "borradores" / datos["fuente"]
     destino.mkdir(parents=True, exist_ok=True)
     (destino / "contrato.odcs.yaml").write_text(
         "# Generado por plantilla/adoptar.py. Armazon sin reglas: el validador lo\n"

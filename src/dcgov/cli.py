@@ -256,11 +256,38 @@ def _cmd_censar(args: argparse.Namespace) -> int:
 
     from .autoria import aplicador_duckdb, censar_todas, contexto_desde_ddi, parsear
     from .autoria.censo import resumen
+    from .autoria.contexto import contexto_desde_texto, instruccion_para
     from .fuentes import variables_ddi
 
+    if not args.ddi and not args.documento:
+        print("declare --ddi (XML de DDI) o --documento (texto con localizadores)", file=sys.stderr)
+        return 2
+
     limpio = pd.read_parquet(args.corpus)
-    contexto = contexto_desde_ddi(args.ddi, args.fichero, limpio.columns)
-    localizadores = {v.id for v in variables_ddi(args.ddi, args.fichero)}
+    if args.ddi:
+        contexto = contexto_desde_ddi(args.ddi, args.fichero, limpio.columns)
+        localizadores = {v.id for v in variables_ddi(args.ddi, args.fichero)}
+    else:
+        # La via para una fuente que no es un DDI. La compuerta del censo es lo
+        # que el proyecto declara como su aporte, y hasta aqui solo se podia
+        # ejercer sobre microdatos documentados en DDI, que es un formato que
+        # casi ninguna organizacion tiene. Los localizadores los declara quien
+        # adopta, porque solo el sabe como se nombra un sitio de su documento.
+        texto = Path(args.documento).read_text(encoding="utf-8", errors="replace")
+        contexto = contexto_desde_texto(
+            Path(args.documento).name,
+            texto,
+            limpio.columns,
+            instruccion=instruccion_para(Path(args.corpus).stem),
+        )
+        localizadores = set(args.localizadores or ())
+        if not localizadores:
+            print(
+                "aviso: sin --localizadores, el filtro de forma no puede comprobar que "
+                "las citas apunten a un sitio que exista en el documento; comprueba solo "
+                "que el texto citado este en el.",
+                file=sys.stderr,
+            )
     propuestas = parsear(
         Path(args.propuestas).read_text(encoding="utf-8"),
         contexto.columnas,
@@ -338,7 +365,16 @@ def main(argv: list[str] | None = None) -> int:
     p_censo = sub.add_parser("censar", help="contrastar propuestas de regla con el corpus limpio")
     p_censo.add_argument("propuestas", help="YAML de propuestas en el formato de la superficie de autoria")
     p_censo.add_argument("--corpus", required=True, help="parquet del corpus limpio")
-    p_censo.add_argument("--ddi", required=True)
+    p_censo.add_argument("--ddi", default=None, help="XML de DDI; o use --documento")
+    p_censo.add_argument(
+        "--documento", default=None, help="documento en texto (diccionario de datos, norma, ficha)"
+    )
+    p_censo.add_argument(
+        "--localizadores",
+        nargs="*",
+        default=None,
+        help="con --documento: los sitios citables del documento (apartados, identificadores)",
+    )
     p_censo.add_argument("--fichero", default="F35")
     p_censo.add_argument("--umbral", type=float, default=0.01)
     p_censo.add_argument("--salida", default=None)

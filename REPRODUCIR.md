@@ -78,8 +78,8 @@ decide si una diferencia es un hallazgo o es ruido.
 | **L1** | perfilador de DQX sobre el corpus congelado | **sí** |
 | **L3** | metadatos estructurales del DDI | **sí** |
 | L2 | modelo de lenguaje con estadísticas de los datos | no, ±0,05 |
-| L4 | dcgov: modelo + DDI + citas + censo + revisión | no, ±0,05 |
-| L5 | mismo modelo y mismo DDI, sin el proceso | no, ±0,05 |
+| L4 | dcgov: modelo + DDI + citas + censo + revisión | **sin medir todavía** |
+| L5 | mismo modelo y mismo DDI, sin el proceso | **sin medir todavía** |
 
 L1 y L3 derivan de entradas versionadas por un camino sin azar: si a un tercero
 le sale otro número, hay un defecto, y hay que buscarlo. L2, L4 y L5 le piden
