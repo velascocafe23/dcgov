@@ -5,7 +5,8 @@
 # MAGIC Ejecuta L1-L5 sobre el corpus corrompido y las evalua contra el ledger con la
 # MAGIC misma funcion. Entradas en el volumen (ver `make subir-eevv`):
 # MAGIC `limpio.parquet`, `corrupto.parquet`, `ledger.csv` (+ `.meta.json`), `nativas.csv`.
-# MAGIC Contratos opcionales: `contrato_l3.yaml` (se genera si falta), `contrato_l4.yaml`.
+# MAGIC Contratos: `contrato_l3.yaml` se regenera siempre desde el DDI; `contrato_l4.yaml`
+# MAGIC lo produce el cuaderno de autoria y este solo lo lee.
 # MAGIC L5 lee el DDI versionado en `docs/fuentes/` y guarda en la salida el texto exacto que recibio.
 
 # COMMAND ----------
@@ -16,6 +17,7 @@
 # COMMAND ----------
 
 import json
+import re
 import os
 import sys
 from datetime import datetime, timezone
@@ -37,7 +39,12 @@ dbutils.widgets.text("modelo_llm", "databricks/databricks-claude-sonnet-4-5")
 dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo_llm")
-LINEAS = [x.strip() for x in dbutils.widgets.get("lineas").split(",") if x.strip()]
+# Se admite coma, punto y coma o signo mas como separador. La coma es la natural
+# y es la que el cuaderno trae por defecto, pero `databricks bundle run
+# --notebook-params` separa sus propios pares por coma: pasar "L1,L2,L3" desde la
+# linea de ordenes se parte en tres parametros y el tercero no existe. Con el
+# signo mas la seleccion viaja entera.
+LINEAS = [x.strip() for x in re.split(r"[,;+]", dbutils.widgets.get("lineas")) if x.strip()]
 SALIDA = f"{VOL}/resultados/{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
 os.makedirs(SALIDA, exist_ok=True)
 ws = WorkspaceClient()
@@ -82,13 +89,19 @@ if "L3" in LINEAS:
     # enmienda del 2 de octubre de 2026).
     from dcgov.fuentes import variables_ddi
 
+    # Se vuelve a escribir SIEMPRE, no solo si falta. El contrato de L3 se deriva
+    # por completo de dos entradas versionadas -el DDI y las columnas de la tabla
+    # limpia-, de modo que regenerarlo es gratis y es determinista. Conservar el
+    # del volumen "porque ya existe" significaba medir el de la corrida anterior
+    # sin que nada lo dijera: justo despues de rehacer L3, esa condicion habria
+    # hecho que la medicion nueva repitiera la vieja.
     ruta = f"{VOL}/contrato_l3.yaml"
-    if not os.path.exists(ruta):
-        variables = variables_ddi(os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35")
-        with open(ruta, "w") as f:
-            yaml.safe_dump(
-                contrato_desde_ddi("eevv_2023", variables, limpio.columns), f, sort_keys=False, allow_unicode=True
-            )
+    variables = variables_ddi(os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35")
+    with open(ruta, "w") as f:
+        yaml.safe_dump(
+            contrato_desde_ddi("eevv_2023", variables, limpio.columns), f, sort_keys=False, allow_unicode=True
+        )
+    notas["contrato_l3"] = {"origen": "metadatos estructurales del DDI (ADR-003, enmienda 2026-10-02)"}
     reglas["L3"] = intentar("L3", lb.reglas_contrato, ws, spark, ruta)
 if "L4" in LINEAS:
     ruta = f"{VOL}/contrato_l4.yaml"

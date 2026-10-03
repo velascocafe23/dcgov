@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -90,6 +90,8 @@ CATALOGO ?= az_dbk_sva
 ESQUEMA  ?= dcgov
 VOLUMEN  ?= eevv
 VOL      := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/$(VOLUMEN)
+LINEAS   ?= L1+L2+L3+L4+L5
+DESTINO  ?= docs/resultados/sesion8
 
 crear-volumen: ## Crear esquema y volumen en Unity Catalog (una sola vez)
 	-databricks schemas create $(ESQUEMA) $(CATALOGO)
@@ -111,8 +113,14 @@ autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce e
 pipeline: desplegar ## Ejecutar el pipeline Bronze-Silver con validacion por contrato
 	databricks bundle run pipeline -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
-lineas-base: desplegar ## Ejecutar L1-L5 en Databricks
-	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas)
+	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
+		--notebook-params lineas="$(LINEAS)"
+
+recoger: ## Traer del volumen los resultados de la ultima corrida (SALIDA=<marca de tiempo>)
+	@test -n "$(SALIDA)" || ( echo "uso: make recoger SALIDA=20261003T0130Z DESTINO=docs/resultados/sesion8"; exit 1 )
+	mkdir -p $(DESTINO)
+	databricks fs cp -r $(VOL)/resultados/$(SALIDA) $(DESTINO) --overwrite
 
 reproduce-all: test demo reproduce-eevv ## Regenerar todos los resultados publicados
 
