@@ -28,6 +28,7 @@ Detalle en el capítulo 6 del informe, en [ADR-005](docs/adr/ADR-005-arquitectur
 
 ```bash
 make install             # entorno reproducible
+make reproducir          # lo que corre un tercero: suite, demos, compuertas y manifiesto
 make test                # suite de pruebas
 make demo                # el arnés de medición en 20 segundos, sin descargar datos
 make validar-contratos   # valida los contratos contra ODCS v3.1.0 y el perfil de procedencia
@@ -39,6 +40,8 @@ make catalogo            # regenera las 37 figuras del informe desde los datos d
 make encaje              # comprueba que cada figura quepa en la caja de la página vertical
 make referencias         # la compuerta sobre la bibliografía del informe construido
 ```
+
+Quien venga de fuera —a reproducir las cifras o a usar dcgov sobre otra fuente— empieza en [`REPRODUCIR.md`](REPRODUCIR.md), que es la guía operativa de las dos cosas. Y el [portal del artefacto](docs/portal/index.html) cuenta la cadena entera, del documento a la cuarentena, para quien no va a abrir el repositorio.
 
 El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), que arma el `.docx` desde la plantilla, lo convierte y **repite la vuelta**: la tabla de contenido no se puede escribir antes de saber cuántas páginas ocupa cada capítulo, y eso solo se sabe con el PDF hecho. La construcción no termina si una sola entrada de la tabla no coincide con la página en que ese apartado cae de verdad.
 
@@ -115,17 +118,21 @@ src/dcgov/
   operacion/        Cuarentena, métricas y enrutamiento Bronze→Silver (ADR-005).
   injection/        Motor de inyección (11 estrategias, oráculo), censo y ledger.
   evaluation/       Métricas comunes a todas las líneas base.
+  reproducibilidad.py  Manifiesto de reproducción: qué debe salir igual y qué no puede.
   lineas_base/      Líneas base L1–L5: extracción probada y ejecución en Databricks.
+  resultados/       Figuras del informe, y publicación de las corridas en tablas.
 contratos/          Contratos ODCS por fuente.
+plantilla/          Punto de partida para adoptar dcgov sobre una fuente propia.
 experiments/
   demo/             Demo autocontenida.
   eevv_2023/        Preparación, reglas candidatas, plan de inyección y contrato de ejemplo.
 orquestacion/       DAG de Airflow por fuente.
-observabilidad/     Vistas SQL del tablero de Databricks.
+observabilidad/     Vistas SQL y el tablero AI/BI de Databricks, generado y publicable.
 notebooks/
   autoria.py        Produce el contrato de L4 con la superficie de autoría.
   pipeline_bronze_silver.py   Validación, enrutamiento y métricas en Databricks.
   lineas_base.py    Ejecución de L1–L5 contra la verdad-terreno.
+  publicar_resultados.py      Las corridas, de ficheros a tablas Delta y vistas.
 revision/
   comite/           Briefs de los cinco revisores y la rúbrica común.
   actas/            Un acta por ronda, con lo aceptado, lo discutido y lo corregido.
@@ -135,9 +142,10 @@ docs/
   contratos/        Especificación del lenguaje de contratos.
   fuentes/          Documentación instrumental de las fuentes (DDI) e inventario de saturación.
   preregistro.md    Qué se compara y qué resultado refutaría la hipótesis, fijado antes de medir.
-  resultados/       Resultados versionados de cada corrida citada en el informe.
+  portal/           El portal del artefacto: la cadena entera en una página.
+  resultados/       Resultados versionados de cada corrida, y el manifiesto de reproducción.
   tesis/            Informe, guiones de construcción y compuertas del documento.
-  reproducibilidad.md
+  reproducibilidad.md  Anexo metodológico; la guía operativa es REPRODUCIR.md.
   ROADMAP.md        Plan de trabajo, deuda abierta y hallazgos por sesión.
 ```
 
@@ -150,6 +158,9 @@ make subir-eevv         # sube corpus, ledger y nativas al volumen de Unity Cata
 make autoria            # produce el contrato de L4 con la superficie de autoría
 make pipeline           # valida una carga y la enruta a Silver o a cuarentena
 make lineas-base        # despliega el bundle y ejecuta las líneas base en serverless
+make recoger SALIDA=…   # trae del volumen los resultados de esa corrida
+make publicar-resultados          # los pasa a tablas Delta y crea las vistas
+make tablero-publicar WAREHOUSE=… # crea o actualiza el tablero AI/BI de dos páginas
 ```
 
 Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_sva` y el volumen, `az_dbk_sva.dcgov.eevv`.
@@ -182,7 +193,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 405 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
+| Entorno reproducible y CI | listo · 518 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
@@ -192,9 +203,10 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Arquitectura | diseñada · C4, cuarentena por fuente, Unity Catalog con linaje, Airflow (ADR-005) |
 | Superficie de autoría | listo · contexto, filtro de forma, censo y revisión (ADR-006) |
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
-| Tablero de observabilidad | listo · nueve vistas, incluida la del recenso (`observabilidad/`) |
+| Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, y el tablero AI/BI que las junta |
+| Reproducibilidad por terceros | listo · manifiesto, contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas, verificadas con `make encaje` |
-| Comité de revisión | seis rondas cerradas · más de cien hallazgos, cada uno con su acta (`revision/`) |
+| Comité de revisión | siete rondas cerradas · más de cien hallazgos, cada uno con su acta (`revision/`) |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.4 · aprobado por los tres revisores, con el criterio de evaluación aún en 2 |

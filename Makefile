@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -85,6 +85,30 @@ inject-eevv: install ## Inyectar segun el plan de EEVV 2023
 
 reproduce-eevv: prepare-eevv inject-eevv ## Preparar e inyectar EEVV 2023
 
+# --- Reproducibilidad por terceros. Ver REPRODUCIR.md.
+manifiesto: install ## Escribir el manifiesto de reproduccion desde el arbol actual
+	$(BIN)/python -m dcgov.reproducibilidad manifiesto --corrida $(CORRIDA)
+
+verificar-reproduccion: install ## Comparar este arbol con el manifiesto publicado
+	$(BIN)/python -m dcgov.reproducibilidad verificar
+
+reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demos y verificacion
+	$(BIN)/pytest -q
+	$(BIN)/python experiments/demo/run_demo.py
+	$(BIN)/python experiments/demo/run_autoria.py
+	$(BIN)/python experiments/demo/run_compuerta.py
+	$(BIN)/python experiments/control/run_bloque_control.py
+	for c in contratos/*/*.odcs.yaml; do $(BIN)/dcgov validar-contrato $$c --ddi docs/fuentes/COL-DANE-EEVV-2023.xml || exit 1; done
+	$(BIN)/python -m dcgov.reproducibilidad verificar
+	@echo
+	@echo "Entorno de esta reproduccion:"
+	@$(BIN)/python -m dcgov.reproducibilidad entorno
+
+adoptar: install ## Arrancar dcgov sobre una fuente propia (FUENTE=plantilla/mi_fuente.yaml)
+	@test -n "$(FUENTE)" || ( echo "uso: make adoptar FUENTE=plantilla/mi_fuente.yaml"; \
+		echo "parta de plantilla/fuente.ejemplo.yaml"; exit 1 )
+	$(BIN)/python plantilla/adoptar.py $(FUENTE)
+
 # --- Databricks (sesion 4). Requiere la CLI de Databricks autenticada.
 CATALOGO ?= az_dbk_sva
 ESQUEMA  ?= dcgov
@@ -128,6 +152,17 @@ adjudicar-muestrear: install ## Muestra reproducible de las detecciones invalida
 
 adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adjudicadas
 	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(ADJUDICACION)
+
+publicar-resultados: desplegar ## Escribir los resultados de las corridas en tablas y vistas
+	databricks bundle run publicar_resultados -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+
+tablero-resultados: ## Generar el .lvdash.json del tablero para CATALOGO.ESQUEMA
+	$(BIN)/python observabilidad/generar_tablero.py --catalogo $(CATALOGO) --esquema $(ESQUEMA)
+
+tablero-publicar: tablero-resultados ## Crear o actualizar el tablero en el espacio de trabajo (WAREHOUSE=<id>)
+	@test -n "$(WAREHOUSE)" || ( echo "uso: make tablero-publicar WAREHOUSE=<id del almacen SQL>"; \
+		echo "listarlos: databricks warehouses list"; exit 1 )
+	$(BIN)/python observabilidad/publicar_tablero.py --warehouse $(WAREHOUSE) --publicar
 
 recoger: ## Traer del volumen los resultados de la ultima corrida (SALIDA=<marca de tiempo>)
 	@test -n "$(SALIDA)" || ( echo "uso: make recoger SALIDA=20261003T0130Z DESTINO=docs/resultados/sesion8"; exit 1 )

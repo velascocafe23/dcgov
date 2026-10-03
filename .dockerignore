@@ -1,0 +1,15 @@
+# El entorno del anfitrion no entra: es de otra plataforma y pesa mas que el
+# resto del repositorio junto.
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.git/
+# Los microdatos se montan, no se copian: la fuente no se redistribuye.
+data/raw/
+data/interim/
+data/processed/
+# El informe construido y sus intermedios se regeneran con docs/tesis/construir.sh
+docs/tesis/*.docx
+docs/tesis/*.pdf

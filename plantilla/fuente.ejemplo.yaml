@@ -1,0 +1,51 @@
+# Declaracion de una fuente propia, para adoptar dcgov sobre ella.
+#
+# Copie este fichero, cambie lo que corresponda y corra:
+#
+#     python plantilla/adoptar.py plantilla/mi_fuente.yaml
+#
+# Lo que sale es un contrato vacio y valido, mas la lista de lo que falta.
+# El contrato no gobierna nada todavia, y eso es deliberado: en dcgov una regla
+# sin cita del documento y sin censo contra los datos no entra. La adopcion
+# empieza con un contrato que no afirma nada, no con cien reglas inducidas que
+# nadie puede defender.
+
+fuente: pagos_proveedores
+# El nombre de la tabla en Unity Catalog, sin catalogo ni esquema.
+
+tabla: finanzas.pagos_proveedores
+# Donde vive de verdad, para el linaje y las etiquetas.
+
+clave_de_fila: id_pago
+# La columna que identifica una fila. **No se deja en `row_id` por omision**:
+# una cuarentena cuya clave no identifica nada no se puede remediar, y ese es
+# el defecto que esta propiedad vino a cerrar.
+
+documento:
+  ruta: docs/fuentes/manual_pagos_v3.md
+  # El documento que sustenta las reglas. Un diccionario de datos, una norma
+  # interna o una ficha tecnica sirven. Un PDF escaneado sin capa de texto no:
+  # una cita tiene que poder verificarse contra el texto, caracter por caracter.
+  nombre: Manual de pagos a proveedores v3
+  localizadores: seccion
+  # Como se nombra un sitio del documento: `seccion`, `variable`, `pagina`.
+  # Lo que importa es que sea estable entre versiones del documento.
+
+convenciones: >
+  Todos los valores llegan a Bronze como texto. Los importes vienen sin
+  separador de miles y con punto decimal. Las fechas, en ISO-8601.
+# Las decisiones de preprocesamiento de su instalacion, no del productor del
+# documento. Una regla correcta sobre la tabla que el documento describe puede
+# ser falsa sobre la tabla que de verdad existe, y la diferencia la introduce
+# este apartado.
+
+muestra: data/interim/pagos_proveedores.parquet
+# Un fichero con las columnas reales -parquet o csv-. De aqui salen los nombres
+# de columna del contrato y, mas adelante, el corpus del censo.
+# Opcional: sin muestra se puede declarar `columnas` a mano.
+
+columnas: []
+# Alternativa a `muestra`: la lista de columnas, si no hay fichero a mano.
+
+dominio: finanzas
+responsable: nombre.apellido@empresa.com

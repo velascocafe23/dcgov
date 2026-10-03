@@ -52,6 +52,24 @@ resources:
               modo: evaluacion
               umbral: "0.01"
 
+    publicar_resultados:
+      name: "[dcgov] Publicar los resultados de las corridas en tablas y vistas (sesion 8)"
+      # Lee los ficheros que dejo cada corrida en el volumen y los escribe como
+      # tres tablas Delta, mas las vistas que alimentan el tablero. Sin este
+      # paso el tablero no tiene de donde leer: la salida del cuaderno de
+      # lineas base son CSV, y a un CSV no se le puede preguntar si la
+      # precision subio entre dos corridas.
+      tasks:
+        - task_key: publicar_resultados
+          notebook_task:
+            notebook_path: ./notebooks/publicar_resultados.py
+            base_parameters:
+              catalogo: ${var.catalog}
+              esquema: ${var.schema}
+              volumen: /Volumes/${var.catalog}/${var.schema}/eevv
+              corridas: ""
+              registro: dcgov.taxonomies.eevv_nacimientos_2023
+
     pipeline:
       name: "[dcgov] Pipeline Bronze-Silver con validacion por contrato (sesion 7)"
       tasks:

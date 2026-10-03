@@ -1,0 +1,190 @@
+# Reproducir, y adoptar
+
+Dos cosas distintas, y conviene no confundirlas:
+
+- **Reproducir** es volver a obtener las cifras de este trabajo. Lo hace quien
+  evalúa el resultado: el jurado, un revisor, cualquiera que quiera comprobar
+  que la tabla de la sustentación sale de donde dice.
+- **Adoptar** es usar dcgov sobre otra fuente. Lo hace una organización que
+  tiene sus propios datos, su propia documentación y ningún interés en EEVV
+  Nacimientos 2023.
+
+Las dos están abajo, y ninguna requiere pedirle nada al autor.
+
+---
+
+## 1 · Reproducir sin descargar nada
+
+Lo que se puede comprobar en un entorno limpio, en minutos, sin datos y sin
+cuenta en ninguna nube:
+
+```bash
+git clone <repositorio> && cd dcgov
+make reproducir
+```
+
+Eso corre, en este orden: la suite de pruebas; las tres demostraciones
+autocontenidas; el bloque de control; la compuerta de forma frente al banco
+adversario; la validación de los contratos contra ODCS v3.1.0 y el perfil de
+procedencia; y la verificación contra el manifiesto. Termina imprimiendo el
+entorno exacto en que corrió, para que se pueda pegar en un acta.
+
+Con contenedor, si lo que se quiere es descartar el entorno como explicación:
+
+```bash
+docker build -t dcgov . && docker run --rm dcgov
+```
+
+### Qué significa que termine en verde
+
+Que el instrumento funciona y que **las entradas versionadas son las mismas**.
+No que las cifras del capítulo de resultados se hayan vuelto a medir: eso
+necesita los microdatos, que no se redistribuyen.
+
+## 2 · Reproducir las cifras del experimento
+
+Hace falta el corpus. Son cuatro pasos y el primero es el único que no es una
+orden.
+
+**Obtener la fuente.** Catálogo 843 del Archivo Nacional de Datos del DANE,
+archivo `BD-EEVV-Nacimientos-2023` (ZIP, requiere registro con correo).
+Descomprimir en `data/raw/`. La suma esperada está en
+[`data/README.md`](data/README.md) y la vuelve a comprobar `make prepare-eevv`:
+
+```
+e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da39
+```
+
+Si esa suma no coincide, pare. Todo lo que viene después mide algo distinto.
+
+```bash
+make reproduce-eevv      # verifica el .sav, censa, selecciona trampas e inyecta
+make subir-eevv          # sube corpus, ledger y nativas al volumen
+make lineas-base         # ejecuta L1-L5 en Databricks y deja los resultados
+make recoger SALIDA=<marca de tiempo> DESTINO=docs/resultados/mi_corrida
+make verificar-reproduccion
+```
+
+Los tres del medio piden un espacio de trabajo de Databricks con Unity Catalog
+y la CLI autenticada. Los otros dos, no.
+
+## 3 · Qué tiene que salir igual, y qué no puede
+
+Esta es la parte que suele faltar en un paquete de replicación, y la que
+decide si una diferencia es un hallazgo o es ruido.
+
+| Línea | De dónde salen sus reglas | ¿Coincidencia exacta? |
+|---|---|---|
+| **L1** | perfilador de DQX sobre el corpus congelado | **sí** |
+| **L3** | metadatos estructurales del DDI | **sí** |
+| L2 | modelo de lenguaje con estadísticas de los datos | no, ±0,05 |
+| L4 | dcgov: modelo + DDI + citas + censo + revisión | no, ±0,05 |
+| L5 | mismo modelo y mismo DDI, sin el proceso | no, ±0,05 |
+
+L1 y L3 derivan de entradas versionadas por un camino sin azar: si a un tercero
+le sale otro número, hay un defecto, y hay que buscarlo. L2, L4 y L5 le piden
+reglas a un modelo de lenguaje, que no devuelve lo mismo dos veces ni con
+temperatura cero, y cuya versión cambia bajo el mismo nombre. Exigirles
+coincidencia exacta declararía irreproducible lo que funciona; no exigirles nada
+declararía reproducible cualquier cosa.
+
+La tolerancia de ±0,05 es **declarada y no medida**: con una sola corrida de L2
+no hay varianza estimada. Queda escrita para que se sepa contra qué se está
+comparando, y para que la segunda corrida la corrija.
+
+```bash
+make verificar-reproduccion    # aplica exactamente esa tabla
+```
+
+El verificador informa **primero las entradas**. Una entrada distinta invalida
+la comparación de todas las cifras que vengan después, y el ledger es la
+primera de todas: dos corridas con sumas de ledger distintas no son la misma
+medición repetida, son dos mediciones de cosas distintas.
+
+## 4 · Adoptar dcgov sobre una fuente propia
+
+Hace falta una cosa que no es técnica: **documentación de la fuente, en texto**.
+Un diccionario de datos, una norma interna, una ficha técnica. Lo que importa es
+que tenga localizadores estables —un identificador de variable, un número de
+apartado— a los que una cita pueda apuntar y contra los que se pueda verificar
+carácter por carácter. Un PDF escaneado sin capa de texto no sirve.
+
+```bash
+cp plantilla/fuente.ejemplo.yaml plantilla/mi_fuente.yaml
+$EDITOR plantilla/mi_fuente.yaml
+make adoptar FUENTE=plantilla/mi_fuente.yaml
+```
+
+Sale un armazón de contrato con el esquema de la tabla, la clave de fila y la
+huella del documento; el texto exacto que recibiría la superficie de autoría; y
+la lista de lo que falta, encabezada por los reproches del validador.
+
+**El armazón no valida, y es lo correcto.** No tiene ninguna regla ejecutable, y
+un contrato que no afirma nada no protege nada. Dejarlo pasar permitiría que una
+fuente figurara como gobernada por estar declarada, que es la forma más común de
+que un catálogo de datos mienta.
+
+Lo que sigue son cuatro pasos, en este orden:
+
+1. **Proponer.** `notebooks/autoria.py` con su documento, o a mano con
+   `dcgov.contrato.perfil.construir_regla`. Cada regla cita el documento por
+   cada variable que invoca.
+2. **Censar.** `dcgov censar` ejecuta cada propuesta contra sus datos limpios.
+   Lo que los datos refutan vuelve a revisión, **venga de donde venga**. Es una
+   compuerta y no un informe.
+3. **Revisar.** Alguien decide y firma. La decisión se escribe junto a la regla,
+   y lo rechazado queda en el acta de la corrida.
+4. **Desplegar.** `dcgov validar-contrato`, y el contrato al paso Bronze→Silver
+   (`notebooks/pipeline_bronze_silver.py`).
+
+### La primera regla que conviene escribir
+
+No la más fácil: **una que relacione dos columnas**. Una regla de una sola
+columna —no nula, dentro de un dominio, entre dos límites— la induce un
+perfilador de los datos en un minuto y no necesita documento ni a usted. Las
+que relacionan dos columnas son las que ninguna herramienta que mire solo los
+datos puede proponer, porque la combinación que el proceso admite está en la
+prosa de la norma y no en la tabla. En este experimento son 12 de 31 tipos de
+fallo, y las tres líneas que no leen el documento cubren **0**.
+
+### Y lo que no hay que hacer
+
+No tome los dominios de los valores que aparecen en la muestra. Una regla así
+dice «lo que hubo en enero» y no «lo que el proceso admite», y el primer valor
+legítimo que no estaba en enero entra a cuarentena sin que nadie pueda explicar
+por qué. Es el modo de fallo que L1 exhibe en este experimento: 0,92 % de falsos
+positivos sobre filas que no tienen nada de malo.
+
+## 5 · El tablero
+
+```bash
+make publicar-resultados                      # las corridas, a tablas Delta
+make tablero-publicar WAREHOUSE=<id>          # crea o actualiza el tablero
+```
+
+Dos páginas: los resultados del experimento y la frontera en operación. Para
+apuntarlo a otro catálogo:
+
+```bash
+make tablero-resultados CATALOGO=mi_catalogo ESQUEMA=gobierno
+```
+
+## 6 · Si algo no cuadra
+
+- **`make verificar-reproduccion` señala una entrada.** Compare la suma; es un
+  fichero distinto, no un resultado distinto.
+- **Señala una cifra de L1 o L3.** Es un defecto. Son deterministas.
+- **Señala una cifra de L2, L4 o L5 fuera de ±0,05.** Mire primero la versión
+  del modelo: `notas.json` de la corrida la registra junto a la huella del
+  texto exacto que recibió.
+- **`make prepare-eevv` rechaza el `.sav`.** El productor republica el archivo
+  sin cambiar de nombre. Anote la suma que obtuvo y la fecha de descarga: es un
+  hallazgo sobre la fuente, no sobre este código.
+- **Falta un fichero de una corrida.** Las corridas publicadas están en
+  `docs/resultados/`; `make recoger` trae una del volumen.
+
+---
+
+El anexo metodológico de reproducibilidad, redactado para la monografía, está en
+[`docs/reproducibilidad.md`](docs/reproducibilidad.md). Este documento es el
+operativo: ahí se explica el régimen, aquí se ejecuta.

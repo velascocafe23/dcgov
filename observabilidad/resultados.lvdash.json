@@ -1,0 +1,1340 @@
+{
+  "datasets": [
+    {
+      "name": "comparativa",
+      "displayName": "Comparativa de lineas base",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_comparativa"
+      ]
+    },
+    {
+      "name": "aridad",
+      "displayName": "Cobertura por aridad",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_cobertura_por_aridad"
+      ]
+    },
+    {
+      "name": "matriz",
+      "displayName": "Matriz instancia x linea",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_matriz_de_cobertura"
+      ]
+    },
+    {
+      "name": "sin_cubrir",
+      "displayName": "Instancias que nadie alcanza",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_instancias_sin_cubrir"
+      ]
+    },
+    {
+      "name": "evolucion",
+      "displayName": "Evolucion por corrida",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_evolucion_de_lineas"
+      ]
+    },
+    {
+      "name": "corridas",
+      "displayName": "Corridas",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_corridas"
+      ]
+    },
+    {
+      "name": "estado",
+      "displayName": "Estado actual de cada fuente",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_estado_actual"
+      ]
+    },
+    {
+      "name": "tasa",
+      "displayName": "Tasa de cuarentena en el tiempo",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_tasa_en_el_tiempo"
+      ]
+    },
+    {
+      "name": "reglas_incumplidas",
+      "displayName": "Reglas mas incumplidas",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_reglas_mas_incumplidas"
+      ]
+    },
+    {
+      "name": "cobertura_columnas",
+      "displayName": "Columnas con y sin regla",
+      "queryLines": [
+        "SELECT * FROM az_dbk_sva.dcgov.v_cobertura_de_columnas"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "resultados",
+      "displayName": "Resultados del experimento",
+      "layout": [
+        {
+          "widget": {
+            "name": "cabecera_resultados",
+            "textbox_spec": "# Resultados del experimento\n\nCinco formas de proponer reglas de calidad, medidas contra **la misma\nverdad-terreno** con **la misma funcion de evaluacion**. Cada cifra sale de una\ncorrida registrada: ninguna se escribe a mano.\n\n`ledger_checksum` es la columna que hay que mirar antes que cualquier otra. Dos\ncorridas con sumas distintas midieron contra verdades-terreno distintas, y\ncomparar su recall no es repetir una medicion: son dos mediciones de cosas\ndistintas."
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_comparativa",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "comparativa",
+                  "fields": [
+                    {
+                      "name": "linea",
+                      "expression": "`linea`"
+                    },
+                    {
+                      "name": "origen_reglas",
+                      "expression": "`origen_reglas`"
+                    },
+                    {
+                      "name": "recall",
+                      "expression": "`recall`"
+                    },
+                    {
+                      "name": "precision",
+                      "expression": "`precision`"
+                    },
+                    {
+                      "name": "fp_filas_limpias",
+                      "expression": "`fp_filas_limpias`"
+                    },
+                    {
+                      "name": "fp_trampas",
+                      "expression": "`fp_trampas`"
+                    },
+                    {
+                      "name": "instancias_cubiertas",
+                      "expression": "`instancias_cubiertas`"
+                    },
+                    {
+                      "name": "instancias_totales",
+                      "expression": "`instancias_totales`"
+                    },
+                    {
+                      "name": "detecciones",
+                      "expression": "`detecciones`"
+                    },
+                    {
+                      "name": "ledger_checksum",
+                      "expression": "`ledger_checksum`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "linea",
+                    "displayName": "Linea",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "origen_reglas",
+                    "displayName": "De donde salen sus reglas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "recall",
+                    "displayName": "Recall",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "precision",
+                    "displayName": "Precision",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  },
+                  {
+                    "fieldName": "fp_filas_limpias",
+                    "displayName": "FP en filas limpias",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 4
+                  },
+                  {
+                    "fieldName": "fp_trampas",
+                    "displayName": "FP sobre trampas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 5
+                  },
+                  {
+                    "fieldName": "instancias_cubiertas",
+                    "displayName": "Instancias cubiertas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 6
+                  },
+                  {
+                    "fieldName": "instancias_totales",
+                    "displayName": "De",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 7
+                  },
+                  {
+                    "fieldName": "detecciones",
+                    "displayName": "Detecciones",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 8
+                  },
+                  {
+                    "fieldName": "ledger_checksum",
+                    "displayName": "Verdad-terreno",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 9
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "La tabla de la sustentacion"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "recall_por_linea",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "comparativa",
+                  "fields": [
+                    {
+                      "name": "linea",
+                      "expression": "`linea`"
+                    },
+                    {
+                      "name": "recall",
+                      "expression": "`recall`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "linea",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Linea"
+                },
+                "y": {
+                  "fieldName": "recall",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Recall"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recall por linea"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "precision_por_linea",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "comparativa",
+                  "fields": [
+                    {
+                      "name": "linea",
+                      "expression": "`linea`"
+                    },
+                    {
+                      "name": "precision",
+                      "expression": "`precision`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "linea",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Linea"
+                },
+                "y": {
+                  "fieldName": "precision",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Precision"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Precision por linea"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "nota_aridad",
+            "textbox_spec": "## El resultado que decide la hipotesis\n\nUna instancia que relaciona dos o mas\ncampos no esta en el esquema ni en las estadisticas: esta en la prosa del\ndocumento. Si las lineas que inducen de los datos cubren esa columna, la\ncontribucion de este trabajo no hace falta."
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "cobertura_aridad",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "aridad",
+                  "fields": [
+                    {
+                      "name": "aridad",
+                      "expression": "`aridad`"
+                    },
+                    {
+                      "name": "cubiertas",
+                      "expression": "`cubiertas`"
+                    },
+                    {
+                      "name": "linea",
+                      "expression": "`linea`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "aridad",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Campos que relaciona la instancia"
+                },
+                "y": {
+                  "fieldName": "cubiertas",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Instancias cubiertas"
+                },
+                "color": {
+                  "fieldName": "linea",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "linea"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Instancias cubiertas, por cuantos campos relacionan"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_sin_cubrir",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "sin_cubrir",
+                  "fields": [
+                    {
+                      "name": "instancia",
+                      "expression": "`instancia`"
+                    },
+                    {
+                      "name": "campos_que_relaciona",
+                      "expression": "`campos_que_relaciona`"
+                    },
+                    {
+                      "name": "inyectadas",
+                      "expression": "`inyectadas`"
+                    },
+                    {
+                      "name": "mejor_recall",
+                      "expression": "`mejor_recall`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "instancia",
+                    "displayName": "Instancia",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "campos_que_relaciona",
+                    "displayName": "Campos",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "inyectadas",
+                    "displayName": "Inyectadas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "mejor_recall",
+                    "displayName": "Mejor recall",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Fallos que ninguna linea alcanza"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 20,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_matriz",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "matriz",
+                  "fields": [
+                    {
+                      "name": "instancia",
+                      "expression": "`instancia`"
+                    },
+                    {
+                      "name": "campos_que_relaciona",
+                      "expression": "`campos_que_relaciona`"
+                    },
+                    {
+                      "name": "linea",
+                      "expression": "`linea`"
+                    },
+                    {
+                      "name": "inyectadas",
+                      "expression": "`inyectadas`"
+                    },
+                    {
+                      "name": "detectadas",
+                      "expression": "`detectadas`"
+                    },
+                    {
+                      "name": "recall",
+                      "expression": "`recall`"
+                    },
+                    {
+                      "name": "cubierta",
+                      "expression": "`cubierta`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "instancia",
+                    "displayName": "Instancia",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "campos_que_relaciona",
+                    "displayName": "Campos",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "linea",
+                    "displayName": "Linea",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "inyectadas",
+                    "displayName": "Inyectadas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  },
+                  {
+                    "fieldName": "detectadas",
+                    "displayName": "Detectadas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 4
+                  },
+                  {
+                    "fieldName": "recall",
+                    "displayName": "Recall",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 5
+                  },
+                  {
+                    "fieldName": "cubierta",
+                    "displayName": "Cubierta",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 6
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quien cubre que, instancia por instancia"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "evolucion_recall",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "evolucion",
+                  "fields": [
+                    {
+                      "name": "corrida",
+                      "expression": "`corrida`"
+                    },
+                    {
+                      "name": "recall",
+                      "expression": "`recall`"
+                    },
+                    {
+                      "name": "linea",
+                      "expression": "`linea`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "corrida",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Corrida"
+                },
+                "y": {
+                  "fieldName": "recall",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Recall"
+                },
+                "color": {
+                  "fieldName": "linea",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Linea"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recall por corrida, dentro del mismo ledger"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 36,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_corridas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "corridas",
+                  "fields": [
+                    {
+                      "name": "corrida",
+                      "expression": "`corrida`"
+                    },
+                    {
+                      "name": "momento",
+                      "expression": "`momento`"
+                    },
+                    {
+                      "name": "ledger_checksum",
+                      "expression": "`ledger_checksum`"
+                    },
+                    {
+                      "name": "n_filas",
+                      "expression": "`n_filas`"
+                    },
+                    {
+                      "name": "lineas_medidas",
+                      "expression": "`lineas_medidas`"
+                    },
+                    {
+                      "name": "modelo_l2",
+                      "expression": "`modelo_l2`"
+                    },
+                    {
+                      "name": "modelo_l5",
+                      "expression": "`modelo_l5`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "corrida",
+                    "displayName": "Corrida",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "momento",
+                    "displayName": "Momento",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "ledger_checksum",
+                    "displayName": "Verdad-terreno",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "n_filas",
+                    "displayName": "Filas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  },
+                  {
+                    "fieldName": "lineas_medidas",
+                    "displayName": "Lineas medidas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 4
+                  },
+                  {
+                    "fieldName": "modelo_l2",
+                    "displayName": "Modelo de L2",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 5
+                  },
+                  {
+                    "fieldName": "modelo_l5",
+                    "displayName": "Modelo de L5",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 6
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Que midio cada corrida"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 42,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "operacion",
+      "displayName": "La frontera en operacion",
+      "layout": [
+        {
+          "widget": {
+            "name": "cabecera_operacion",
+            "textbox_spec": "# La frontera Bronze-Silver en operacion\n\nLo que paso con las cargas reales: cuantas filas pasaron, cuantas quedaron en\ncuarentena y bajo que version del contrato.\n\nLa version del contrato es la dimension central. Sin ella, un cambio en los\ndatos y un cambio en las reglas dibujan la misma curva, y la pregunta que el\nresponsable de gobierno necesita responder -cual de los dos cambio- no tiene\nrespuesta."
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_estado",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "estado",
+                  "fields": [
+                    {
+                      "name": "fuente",
+                      "expression": "`fuente`"
+                    },
+                    {
+                      "name": "contrato_version",
+                      "expression": "`contrato_version`"
+                    },
+                    {
+                      "name": "filas_entrada",
+                      "expression": "`filas_entrada`"
+                    },
+                    {
+                      "name": "filas_conformes",
+                      "expression": "`filas_conformes`"
+                    },
+                    {
+                      "name": "filas_cuarentena",
+                      "expression": "`filas_cuarentena`"
+                    },
+                    {
+                      "name": "filas_con_advertencia",
+                      "expression": "`filas_con_advertencia`"
+                    },
+                    {
+                      "name": "tasa_cuarentena",
+                      "expression": "`tasa_cuarentena`"
+                    },
+                    {
+                      "name": "ultima_ejecucion",
+                      "expression": "`ultima_ejecucion`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "fuente",
+                    "displayName": "Fuente",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "contrato_version",
+                    "displayName": "Version del contrato",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "filas_entrada",
+                    "displayName": "Entraron",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "filas_conformes",
+                    "displayName": "A Silver",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  },
+                  {
+                    "fieldName": "filas_cuarentena",
+                    "displayName": "A cuarentena",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 4
+                  },
+                  {
+                    "fieldName": "filas_con_advertencia",
+                    "displayName": "Con advertencia",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 5
+                  },
+                  {
+                    "fieldName": "tasa_cuarentena",
+                    "displayName": "Tasa",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 6
+                  },
+                  {
+                    "fieldName": "ultima_ejecucion",
+                    "displayName": "Ultima carga",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 7
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Como salio la ultima carga de cada fuente"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "serie_tasa",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "tasa",
+                  "fields": [
+                    {
+                      "name": "dia",
+                      "expression": "`dia`"
+                    },
+                    {
+                      "name": "tasa_media",
+                      "expression": "`tasa_media`"
+                    },
+                    {
+                      "name": "contrato_version",
+                      "expression": "`contrato_version`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "dia",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Dia"
+                },
+                "y": {
+                  "fieldName": "tasa_media",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de cuarentena"
+                },
+                "color": {
+                  "fieldName": "contrato_version",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Version del contrato"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de cuarentena, por version del contrato"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_reglas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "reglas_incumplidas",
+                  "fields": [
+                    {
+                      "name": "fuente",
+                      "expression": "`fuente`"
+                    },
+                    {
+                      "name": "regla",
+                      "expression": "`regla`"
+                    },
+                    {
+                      "name": "incumplimientos",
+                      "expression": "`incumplimientos`"
+                    },
+                    {
+                      "name": "filas_afectadas",
+                      "expression": "`filas_afectadas`"
+                    },
+                    {
+                      "name": "localizadores",
+                      "expression": "`localizadores`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "fuente",
+                    "displayName": "Fuente",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "regla",
+                    "displayName": "Regla",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "incumplimientos",
+                    "displayName": "Incumplimientos",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "filas_afectadas",
+                    "displayName": "Filas",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  },
+                  {
+                    "fieldName": "localizadores",
+                    "displayName": "Donde lo dice el documento",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 4
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Reglas mas incumplidas, con su fuente documental"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "tabla_cobertura_columnas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cobertura_columnas",
+                  "fields": [
+                    {
+                      "name": "tabla",
+                      "expression": "`tabla`"
+                    },
+                    {
+                      "name": "columna",
+                      "expression": "`columna`"
+                    },
+                    {
+                      "name": "estado",
+                      "expression": "`estado`"
+                    },
+                    {
+                      "name": "reglas",
+                      "expression": "`reglas`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "tabla",
+                    "displayName": "Tabla",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 0
+                  },
+                  {
+                    "fieldName": "columna",
+                    "displayName": "Columna",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 1
+                  },
+                  {
+                    "fieldName": "estado",
+                    "displayName": "Estado",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 2
+                  },
+                  {
+                    "fieldName": "reglas",
+                    "displayName": "Reglas que la gobiernan",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "type": "string",
+                    "displayAs": "string",
+                    "order": 3
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Que columnas gobierna el contrato y cuales no"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 15,
+            "width": 3,
+            "height": 8
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+<title>dcgov</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* Una columna de lectura con un raíl de estaciones a la izquierda; las bandas
+   anchas sólo donde hay datos que mirar. Neutros fríos con sesgo azul, acento
+   índigo para lo que el documento sostiene y ocre para lo que los datos refutan. */
+:root {
+  --papel: #eceef2;
+  --superficie: #f7f8fa;
+  --tinta: #141a24;
+  --tinta-media: #4a5566;
+  --tinta-tenue: #7b8699;
+  --borde: #d3d8e1;
+  --acento: #2b4b9b;
+  --acento-suave: #dde4f5;
+  --refuta: #9a6212;
+  --refuta-suave: #f6ead3;
+  --conforme: #1f6b5c;
+
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --cuerpo: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #0e1218;
+    --superficie: #161c25;
+    --tinta: #e6eaf1;
+    --tinta-media: #a3adbd;
+    --tinta-tenue: #76808f;
+    --borde: #2a3340;
+    --acento: #8fa9ea;
+    --acento-suave: #1d2840;
+    --refuta: #d9a85a;
+    --refuta-suave: #32280f;
+    --conforme: #5cbda9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #0e1218;
+  --superficie: #161c25;
+  --tinta: #e6eaf1;
+  --tinta-media: #a3adbd;
+  --tinta-tenue: #76808f;
+  --borde: #2a3340;
+  --acento: #8fa9ea;
+  --acento-suave: #1d2840;
+  --refuta: #d9a85a;
+  --refuta-suave: #32280f;
+  --conforme: #5cbda9;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.65 var(--cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+.marco { max-width: 60rem; margin: 0 auto; padding-inline: 20px; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 800; line-height: 1.15; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--acento); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 0.875em; }
+strong { font-weight: 600; }
+
+.rotulo {
+  font-family: var(--mono); font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--tinta-tenue);
+}
+
+/* ---------------------------------------------------------------- cabecera */
+header.portada {
+  border-bottom: 1px solid var(--borde);
+  background: var(--superficie);
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem);
+}
+.portada .marco { display: grid; gap: 1.75rem; }
+.nombre {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.75rem, 11vw, 5.5rem); line-height: 0.92;
+  letter-spacing: -0.04em; margin: 0;
+}
+.tesis {
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem); line-height: 1.45;
+  max-width: 34ch; color: var(--tinta);
+}
+.tesis em { font-style: italic; color: var(--acento); }
+.ficha {
+  display: grid; gap: 0.75rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  border-top: 1px solid var(--borde); padding-top: 1.5rem;
+}
+.ficha div { display: grid; gap: 0.2rem; }
+.ficha span { font-size: 0.9375rem; line-height: 1.4; }
+
+/* ---------------------------------------------------------------- secciones */
+section { padding-block: clamp(2.75rem, 7vw, 4.5rem); border-bottom: 1px solid var(--borde); }
+section > .marco { display: grid; gap: 1.5rem; }
+.prosa { max-width: 62ch; display: grid; gap: 1rem; }
+.encabeza { display: grid; gap: 0.6rem; max-width: 46ch; }
+
+/* ---------------------------------------------------------------- la cadena */
+.cadena { display: grid; gap: 0; }
+.estacion {
+  display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1.5rem;
+  padding-block: 1.4rem; border-top: 1px solid var(--borde);
+  align-items: start;
+}
+.estacion:last-child { border-bottom: 1px solid var(--borde); }
+.estacion > .via { display: grid; gap: 0.35rem; justify-items: start; }
+.estacion .ficha-via {
+  font-family: var(--mono); font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.08em; padding: 0.15rem 0.45rem;
+  border: 1px solid var(--borde); background: var(--papel); color: var(--tinta-media);
+}
+.estacion .cuerpo { display: grid; gap: 0.5rem; min-width: 0; }
+.estacion p { max-width: 58ch; color: var(--tinta-media); }
+.estacion .salida {
+  font-family: var(--mono); font-size: 0.75rem; color: var(--tinta-tenue);
+}
+.estacion.corte .ficha-via { border-color: var(--refuta); color: var(--refuta); background: var(--refuta-suave); }
+@media (max-width: 36rem) {
+  .estacion { grid-template-columns: 1fr; gap: 0.6rem; }
+}
+
+.cita {
+  border-left: 2px solid var(--acento); background: var(--acento-suave);
+  padding: 0.85rem 1rem; display: grid; gap: 0.4rem; max-width: 58ch;
+}
+.cita q { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.55; quotes: "«" "»"; }
+.cita .fuente { font-family: var(--mono); font-size: 0.6875rem; color: var(--tinta-media); }
+
+/* ---------------------------------------------------------------- matriz */
+.matriz-caja { overflow-x: auto; padding-bottom: 0.5rem; }
+.matriz { display: grid; gap: 0.55rem; min-width: 22rem; }
+.matriz-fila { display: grid; grid-template-columns: 2.6rem 1fr; align-items: center; gap: 0.7rem; }
+.matriz-fila > .et { font-family: var(--mono); font-size: 0.8125rem; font-weight: 500; }
+.celdas { display: grid; grid-template-columns: repeat(19, 1fr) 0.5rem repeat(12, 1fr); gap: 2px; }
+.c {
+  aspect-ratio: 1; border: 1px solid var(--borde); background: transparent; border-radius: 1px;
+}
+.c.si { background: var(--acento); border-color: var(--acento); }
+.c.hueco { border: 0; background: transparent; }
+.c.rel { border-color: var(--refuta); }
+.matriz-eje { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.7rem; }
+.matriz-eje > div:last-child {
+  display: grid; grid-template-columns: repeat(19, 1fr) 0.5rem repeat(12, 1fr); gap: 2px;
+}
+.tramo {
+  grid-column: span 19; border-top: 1px solid var(--borde);
+  padding-top: 0.3rem; font-family: var(--mono); font-size: 0.6875rem; color: var(--tinta-tenue);
+}
+.tramo.rel { grid-column: 21 / span 12; border-color: var(--refuta); color: var(--refuta); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.8125rem; color: var(--tinta-media); }
+.leyenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.muestra { width: 0.75rem; height: 0.75rem; border: 1px solid var(--borde); border-radius: 1px; }
+.muestra.si { background: var(--acento); border-color: var(--acento); }
+.muestra.rel { border-color: var(--refuta); }
+
+/* ---------------------------------------------------------------- tablas */
+.tabla-caja { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.9375rem; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+thead th {
+  font-family: var(--mono); font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-tenue);
+  border-bottom-color: var(--tinta-tenue);
+}
+th.num { text-align: right; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.8125rem; }
+tbody tr.propuesta td { background: var(--acento-suave); }
+td .linea { font-family: var(--mono); font-weight: 500; }
+.nota-tabla { font-size: 0.875rem; color: var(--tinta-media); max-width: 62ch; }
+
+/* ---------------------------------------------------------------- órdenes */
+.ordenes { display: grid; gap: 0.5rem; }
+.orden {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: center;
+  border: 1px solid var(--borde); background: var(--superficie); padding: 0.55rem 0.55rem 0.55rem 0.8rem;
+}
+.orden code { font-size: 0.8125rem; overflow-x: auto; white-space: pre; display: block; min-width: 0; }
+.orden button {
+  font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--tinta-media); background: var(--papel); border: 1px solid var(--borde);
+  padding: 0.4rem 0.6rem; cursor: pointer; border-radius: 2px; white-space: nowrap;
+}
+.orden button:hover { color: var(--acento); border-color: var(--acento); }
+.orden button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.glosa { font-size: 0.875rem; color: var(--tinta-media); max-width: 60ch; }
+
+/* ---------------------------------------------------------------- fichas */
+.rejilla { display: grid; gap: 1px; background: var(--borde); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.rejilla > article { background: var(--superficie); padding: 1.1rem 1.15rem; display: grid; gap: 0.5rem; align-content: start; }
+.rejilla p { font-size: 0.9375rem; color: var(--tinta-media); }
+.estado { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.punto { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--conforme); }
+.punto.falta { background: var(--refuta); }
+.punto.curso { background: var(--acento); }
+
+ul.lista { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; max-width: 62ch; }
+ul.lista li { color: var(--tinta-media); }
+ul.lista li strong { color: var(--tinta); }
+
+footer { padding-block: 2.5rem 3rem; }
+footer .marco { display: grid; gap: 0.75rem; }
+footer p { font-size: 0.875rem; color: var(--tinta-media); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="portada">
+  <div class="marco">
+    <p class="rotulo">Universidad Pontificia Bolivariana · Maestría en Ciencia de Datos</p>
+    <h1 class="nombre">dcgov</h1>
+    <p class="tesis">Contratos de datos con procedencia documental en la frontera Bronze–Silver. <em>La documentación propone las reglas y los datos las refutan.</em></p>
+    <div class="ficha">
+      <div><span class="rotulo">Autor</span><span>Sebastián Velasco Ardila</span></div>
+      <div><span class="rotulo">Director</span><span>John Fernando Vargas</span></div>
+      <div><span class="rotulo">Fuente del experimento</span><span>EEVV Nacimientos 2023 · DANE, catálogo 843</span></div>
+      <div><span class="rotulo">Estado</span><span>Informe V1.4 · 518 pruebas · 7 rondas de revisión</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">El problema</p>
+      <h2>Las librerías saben ejecutar la regla. Nadie dice de dónde salió.</h2>
+    </div>
+    <div class="prosa">
+      <p>Un perfilador mira una tabla y propone que <code>peso_nac</code> esté entre 500 y 6.000 porque eso es lo que había en la tabla. Si en enero no nació ningún niño de 6.400 gramos, la regla dirá que 6.400 es un error. La regla describe el mes, no el proceso.</p>
+      <p>Lo que el proceso admite está escrito: en el manual del instrumento, en la norma, en el diccionario de datos. Y ahí está, además, lo único que ninguna herramienta puede inducir de los datos: qué <strong>combinaciones</strong> de valores son imposibles. Un parto por cesárea atendido por una partera en un domicilio es un registro perfectamente plausible columna por columna, y el documento lo prohíbe en tres definiciones distintas.</p>
+      <p>dcgov no compite con las librerías de calidad: usa <a href="https://databrickslabs.github.io/dqx/">DQX</a> como motor. Aporta tres cosas que ninguna trae: un contrato en el que cada regla <strong>cita</strong> la fuente que la sustenta, una <strong>compuerta de censo</strong> que contrasta cada regla con los datos reales antes de aceptarla, y el <strong>instrumento</strong> que mide la diferencia contra las alternativas con verdad-terreno.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">La cadena, de principio a fin</p>
+      <h2>Del documento a la cuarentena, sin un paso que no deje rastro</h2>
+    </div>
+    <p class="glosa">Cada estación recibe lo que la anterior produjo y nada más. Lo que se descarta queda en el acta de la corrida, no se enmienda en silencio.</p>
+
+    <div class="cadena">
+      <div class="estacion">
+        <div class="via"><span class="ficha-via">DOCUMENTO</span></div>
+        <div class="cuerpo">
+          <h3>La documentación instrumental, en texto</h3>
+          <p>El DDI del DANE: 39 variables con su pregunta, su universo, su rango válido y sus categorías. Se presenta al proponente en una forma canónica y se guarda la huella SHA-256 del texto exacto que recibió.</p>
+          <p class="salida">→ contexto base + huella · lo único que ve el proponente</p>
+        </div>
+      </div>
+
+      <div class="estacion">
+        <div class="via"><span class="ficha-via">PROPUESTA</span></div>
+        <div class="cuerpo">
+          <h3>Alguien escribe la regla y cita</h3>
+          <p>Un modelo de lenguaje, o una persona. Por cada variable que la regla invoca, el identificador de esa variable en el documento y la frase textual que la sustenta. Copiada, no parafraseada.</p>
+          <div class="cita">
+            <q>Tipo de parto de este nacimiento: 2 = Cesárea</q>
+            <span class="fuente">COL-DANE-EEVV-2023.xml#V1794</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="estacion corte">
+        <div class="via"><span class="ficha-via">FORMA</span><span class="rotulo">descarta</span></div>
+        <div class="cuerpo">
+          <h3>El filtro de forma descarta, no enmienda</h3>
+          <p>Sin cita, con localizadores que el documento no tiene, con una cita bien formada pero inventada, o con una expresión que no es una condición sobre la fila: se cae con su motivo. También se cae una regla de tres columnas sustentada por una sola cita.</p>
+          <p class="salida">→ 18 propuestas del banco adversario, 16 inadmisibles, cada una con el motivo que debe producir</p>
+        </div>
+      </div>
+
+      <div class="estacion corte">
+        <div class="via"><span class="ficha-via">CENSO</span><span class="rotulo">compuerta</span></div>
+        <div class="cuerpo">
+          <h3>Los datos refutan, venga de donde venga</h3>
+          <p>Cada propuesta se ejecuta contra el corpus limpio con la misma semántica de tres valores que DQX usa en Spark. Una regla que marca registros legítimos vuelve a revisión aunque cite el documento correctamente.</p>
+          <p>El caso que dio forma al framework: una regla sobre hijos y embarazos, bien citada, la refutaron 116 registros que no tenían nada de malo. Eran partos múltiples. Reformulada con la tercera definición del documento, pasó. <strong>Las dos citaban el documento; sólo los datos las distinguieron.</strong></p>
+        </div>
+      </div>
+
+      <div class="estacion">
+        <div class="via"><span class="ficha-via">REVISIÓN</span></div>
+        <div class="cuerpo">
+          <h3>Decide una persona, y firma</h3>
+          <p>La decisión se escribe en el contrato junto a la regla, con quién y cuándo. El validador rechaza toda regla aceptada cuyo censo la devolvía a revisión: no se puede firmar por encima de la compuerta.</p>
+          <p class="salida">→ contrato ODCS v3.1.0 + perfil de procedencia 1.0</p>
+        </div>
+      </div>
+
+      <div class="estacion">
+        <div class="via"><span class="ficha-via">FRONTERA</span></div>
+        <div class="cuerpo">
+          <h3>Bronze → Silver, con dos caminos</h3>
+          <p>Los datos llegan tal cual a Bronze. Antes de pasar a Silver, cada carga se valida contra el contrato de su fuente: las filas conformes siguen y las no conformes van a cuarentena <strong>con la regla que incumplieron y su localizador documental</strong>. Una regla marcada como advertencia deja pasar la fila y queda en las métricas.</p>
+          <p class="salida">→ <span class="mono">&lt;fuente&gt;_silver</span> · <span class="mono">&lt;fuente&gt;_cuarentena</span> · <span class="mono">validaciones</span> · <span class="mono">incumplimientos</span></p>
+        </div>
+      </div>
+
+      <div class="estacion">
+        <div class="via"><span class="ficha-via">TABLERO</span></div>
+        <div class="cuerpo">
+          <h3>Y la pregunta que el tablero tiene que contestar</h3>
+          <p>La versión del contrato es la dimensión central de todas las vistas. Sin ella, un cambio en los datos y un cambio en las reglas dibujan la misma curva, y la pregunta del ciclo de vida —<strong>la versión nueva, ¿detectó más o sólo molestó más?</strong>— no tiene respuesta.</p>
+          <p class="salida">→ dos páginas en Databricks AI/BI: los resultados del experimento y la frontera en operación</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">El experimento</p>
+      <h2>Cinco formas de proponer reglas, una sola verdad-terreno</h2>
+    </div>
+    <p class="glosa">Sobre 50.001 registros de EEVV Nacimientos 2023 se inyectan fallos de 31 tipos distintos, cada uno anotado en un ledger firmado: qué fila, qué columna, qué valor tenía y qué valor se le puso. Las cinco líneas se miden contra ese ledger con la misma función de evaluación. El acierto se cuenta por celda —fila y columna—, de modo que detectar la fila correcta por otra columna no cuenta.</p>
+
+    <div class="tabla-caja">
+      <table>
+        <thead>
+          <tr><th>Línea</th><th>De dónde salen sus reglas</th><th>Qué representa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="linea">L1</span></td><td>Perfilador de DQX</td><td>Reglas inducidas de los datos</td></tr>
+          <tr><td><span class="linea">L2</span></td><td>LLM con estadísticas de los datos</td><td>Un modelo que ve los datos, no el documento</td></tr>
+          <tr><td><span class="linea">L3</span></td><td>Metadatos estructurales del DDI</td><td>La procedencia que se extrae sin leer</td></tr>
+          <tr class="propuesta"><td><span class="linea">L4</span></td><td>dcgov: LLM + DDI + citas + censo + revisión</td><td>La propuesta de este trabajo</td></tr>
+          <tr><td><span class="linea">L5</span></td><td>Mismo LLM y mismo DDI, sin el proceso</td><td>Ablación de L4: aísla el proceso del modelo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-tabla">L4 y L5 reciben el enunciado del problema palabra por palabra idéntico, y una prueba lo verifica. La única diferencia entre ambas es el proceso: citas obligatorias, censo y revisión.</p>
+  </div>
+</section>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">El resultado que decide la hipótesis</p>
+      <h2>El bloque de la derecha está vacío en las tres filas</h2>
+    </div>
+    <p class="glosa">Cada celda es uno de los 31 tipos de fallo. Llena, la línea lo detectó. A la derecha de la separación, los 12 tipos que relacionan dos o más campos.</p>
+
+    <div class="matriz-caja">
+      <div class="matriz" id="matriz" role="img"
+           aria-label="Matriz de cobertura: L1 cubre 11 de 31 tipos, L2 cubre 3, L3 en su versión anterior cubre 0. Ninguna de las tres cubre ninguno de los 12 tipos que relacionan dos o más campos."></div>
+    </div>
+    <div class="leyenda">
+      <span><i class="muestra si"></i> tipo detectado</span>
+      <span><i class="muestra"></i> no detectado</span>
+      <span><i class="muestra rel"></i> relaciona dos o más campos</span>
+    </div>
+
+    <div class="prosa">
+      <p>Una regla de una sola columna —no nula, dentro de un dominio, entre dos límites— la induce un perfilador en un minuto. Las 12 de la derecha no están en el esquema ni en las estadísticas: están en la prosa de dos o tres definiciones que hay que leer y relacionar. <strong>Las tres líneas que no leen el documento cubren 0 de las 12.</strong></p>
+      <p>Y el modo de fallo de L1 es el que importa para quien opera: 0,92 % de falsos positivos sobre filas que no tienen nada de malo. Reglas inducidas de un mes de datos marcan como error el primer valor legítimo que ese mes no trajo.</p>
+    </div>
+
+    <div class="tabla-caja">
+      <table>
+        <thead>
+          <tr><th>Línea</th><th class="num">Instancias</th><th class="num">Recall</th><th class="num">Precisión</th><th class="num">FP filas limpias</th><th class="num">FP trampas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="linea">L1</span></td><td class="num">11/31</td><td class="num">35,5 %</td><td class="num">56,4 %</td><td class="num">0,92 %</td><td class="num">0</td></tr>
+          <tr><td><span class="linea">L2</span></td><td class="num">3/31</td><td class="num">9,7 %</td><td class="num">100 %</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td><span class="linea">L3</span></td><td class="num">0/31</td><td class="num">0</td><td class="num">—</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-tabla"><strong>Estas cifras de L3 son de la versión anterior a la enmienda del 2 de octubre de 2026</strong>, que compilaba cero reglas. La L3 vigente toma los metadatos estructurales del DDI y compila 94. Volver a medir las tres líneas sobre el mismo corpus congelado está pendiente, y hasta entonces esta tabla se lee con esa salvedad. L4 y L5 están implementadas y sin correr: son las que ponen a prueba la contribución propia, y no hay cifra de ellas que mostrar.</p>
+  </div>
+</section>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">Reproducirlo</p>
+      <h2>Sin pedirle nada al autor</h2>
+    </div>
+    <div class="prosa">
+      <p>Lo que se comprueba en un entorno limpio, en minutos, sin datos y sin cuenta en ninguna nube: la suite, las tres demostraciones autocontenidas, el bloque de control, la compuerta de forma frente al banco adversario, la validación de los contratos contra ODCS v3.1.0 y la verificación contra el manifiesto.</p>
+    </div>
+    <div class="ordenes">
+      <div class="orden"><code>git clone &lt;repositorio&gt; &amp;&amp; cd dcgov &amp;&amp; make reproducir</code><button type="button" data-copiar="git clone <repositorio> && cd dcgov && make reproducir">Copiar</button></div>
+      <div class="orden"><code>docker build -t dcgov . &amp;&amp; docker run --rm dcgov</code><button type="button" data-copiar="docker build -t dcgov . && docker run --rm dcgov">Copiar</button></div>
+    </div>
+    <p class="glosa">Para volver a medir el experimento hacen falta los microdatos, que no se redistribuyen: catálogo 843 del Archivo Nacional de Datos del DANE, con la suma SHA-256 publicada en el repositorio. Si esa suma no coincide, el proceso se detiene ahí.</p>
+
+    <h3 style="margin-top:1rem">Qué tiene que salir igual, y qué no puede</h3>
+    <p class="glosa">Es la parte que suele faltar en un paquete de replicación, y la que decide si una diferencia es un hallazgo o es ruido.</p>
+    <div class="tabla-caja">
+      <table>
+        <thead><tr><th>Línea</th><th>Camino</th><th>Coincidencia exigida</th></tr></thead>
+        <tbody>
+          <tr><td><span class="linea">L1</span>, <span class="linea">L3</span></td><td>Entradas versionadas, sin azar</td><td><strong>exacta</strong> · una diferencia es un defecto</td></tr>
+          <tr><td><span class="linea">L2</span>, <span class="linea">L4</span>, <span class="linea">L5</span></td><td>Pasan por un modelo de lenguaje</td><td>± 0,05 · tolerancia declarada, no medida</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-tabla">Un modelo no devuelve lo mismo dos veces ni con temperatura cero, y su versión cambia bajo el mismo nombre. Exigirle coincidencia exacta declararía irreproducible lo que funciona; no exigirle nada declararía reproducible cualquier cosa. El verificador informa primero las entradas, y la suma del ledger antes que ninguna: dos corridas con ledgers distintos no son la misma medición repetida, son dos mediciones de cosas distintas.</p>
+    <div class="ordenes">
+      <div class="orden"><code>make verificar-reproduccion</code><button type="button" data-copiar="make verificar-reproduccion">Copiar</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">Adoptarlo</p>
+      <h2>Sobre una fuente que no es ésta</h2>
+    </div>
+    <div class="prosa">
+      <p>Hace falta una cosa que no es técnica: documentación de la fuente, en texto, con localizadores estables —un identificador de variable, un número de apartado— a los que una cita pueda apuntar y contra los que se pueda verificar carácter por carácter. Un diccionario de datos sirve. Un PDF escaneado sin capa de texto, no.</p>
+    </div>
+    <div class="ordenes">
+      <div class="orden"><code>cp plantilla/fuente.ejemplo.yaml plantilla/mi_fuente.yaml</code><button type="button" data-copiar="cp plantilla/fuente.ejemplo.yaml plantilla/mi_fuente.yaml">Copiar</button></div>
+      <div class="orden"><code>make adoptar FUENTE=plantilla/mi_fuente.yaml</code><button type="button" data-copiar="make adoptar FUENTE=plantilla/mi_fuente.yaml">Copiar</button></div>
+    </div>
+    <p class="glosa">Sale un armazón de contrato con el esquema de la tabla, la clave de fila y la huella del documento; el texto exacto que recibiría la superficie de autoría; y la lista de lo que falta, encabezada por los reproches del validador.</p>
+    <div class="prosa">
+      <p><strong>El armazón no valida, y es lo correcto.</strong> No tiene ninguna regla ejecutable, y un contrato que no afirma nada no protege nada. Dejarlo pasar permitiría que una fuente figurara como gobernada por estar declarada, que es la forma más común de que un catálogo de datos mienta.</p>
+    </div>
+    <ul class="lista">
+      <li><strong>La primera regla que conviene escribir no es la más fácil.</strong> Es una que relacione dos columnas. Las de una sola columna las induce un perfilador sin documento y sin usted.</li>
+      <li><strong>No tome los dominios de los valores de la muestra.</strong> Esa regla dice «lo que hubo en enero» y no «lo que el proceso admite».</li>
+      <li><strong>La cuarentena tiene que poder vaciarse.</strong> Si la clave de fila no identifica nada, no hay remediación posible: es una tabla que nadie abre a los dos meses.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">Estado</p>
+      <h2>Lo que está y lo que falta</h2>
+    </div>
+    <div class="rejilla">
+      <article>
+        <span class="estado"><i class="punto"></i>Listo</span>
+        <h3>Lenguaje y compuertas</h3>
+        <p>ODCS v3.1.0 con perfil de procedencia 1.0, verificado contra el esquema oficial y el generador nativo de DQX 0.16. Filtro de forma, censo, revisión y validador.</p>
+      </article>
+      <article>
+        <span class="estado"><i class="punto"></i>Listo</span>
+        <h3>Frontera y ciclo de vida</h3>
+        <p>Cuarentena por fuente probada con Spark y DQX reales, etiquetas y linaje por columna en Unity Catalog, DAG de Airflow por fuente, recenso y remediación.</p>
+      </article>
+      <article>
+        <span class="estado"><i class="punto"></i>Listo</span>
+        <h3>Reproducibilidad</h3>
+        <p>Manifiesto con las entradas y las cifras, contenedor, y el régimen que separa lo que debe coincidir exactamente de lo que no puede.</p>
+      </article>
+      <article>
+        <span class="estado"><i class="punto curso"></i>En curso</span>
+        <h3>Volver a medir L1–L3</h3>
+        <p>La L3 vigente compila 94 reglas desde los metadatos del DDI. La medición publicada es de la versión que compilaba cero.</p>
+      </article>
+      <article>
+        <span class="estado"><i class="punto falta"></i>Falta</span>
+        <h3>Correr L4 y L5</h3>
+        <p>Implementadas y sin ejecutar. Son las que ponen a prueba la contribución, y hasta que corran no hay cifra que la sostenga.</p>
+      </article>
+      <article>
+        <span class="estado"><i class="punto curso"></i>En curso</span>
+        <h3>Siete rondas de revisión</h3>
+        <p>Más de cien hallazgos, cada uno con su acta. La séptima no revisó el documento sino el instrumento, y los tres veredictos fueron negativos.</p>
+      </article>
+    </div>
+    <div class="prosa">
+      <p>La lección de la última ronda, por lo que vale: las tres piezas se entregaron con la suite en verde y las tres tenían un bloqueante que las pruebas no podían ver, porque la prueba y lo probado compartían el supuesto equivocado. En un caso, el instrumento refutó un contrato que el instrumento mismo había construido.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="marco">
+    <p class="rotulo">dcgov · Apache-2.0</p>
+    <p>Artefacto de la tesis <em>Diseño y evaluación de un framework de contratos de datos con observabilidad activa para la gobernanza shift-left de pipelines Bronze–Silver en Databricks</em>. Universidad Pontificia Bolivariana, Maestría en Ciencia de Datos.</p>
+    <p>Ninguna cifra de esta página está escrita a mano: todas salen de corridas registradas en el repositorio, y la que corresponde a una versión anterior del código lo dice donde aparece.</p>
+  </div>
+</footer>
+
+<script>
+// La matriz de cobertura, con los datos de la corrida de la sesion 4
+// (ledger 09c89895). Las 19 primeras instancias son de un solo campo y las 12
+// ultimas relacionan dos o mas, que es el orden que hace legible el resultado.
+const ARIDAD = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,3,2,3,3,2];
+const IDS = ["A1","A2","A3","A4","B11","B12","B13","B14","B15","B16","B17","B18","B19","B20","B21","B22","B23","B24","B25","B26","B27","B28","B29","B2","B30","B31","B32","B3","B6","B8","B9"];
+const COBERTURA = {
+  L1: "1100111100001111001000000000000",
+  L2: "1000000000011000000000000000000",
+  L3: "0000000000000000000000000000000",
+};
+const SIMPLES = ARIDAD.filter((n) => n < 2).length;
+
+const matriz = document.getElementById("matriz");
+for (const [linea, bits] of Object.entries(COBERTURA)) {
+  const fila = document.createElement("div");
+  fila.className = "matriz-fila";
+  const etiqueta = document.createElement("div");
+  etiqueta.className = "et";
+  etiqueta.textContent = linea;
+  const celdas = document.createElement("div");
+  celdas.className = "celdas";
+  for (let i = 0; i < bits.length; i++) {
+    if (i === SIMPLES) celdas.appendChild(Object.assign(document.createElement("i"), { className: "c hueco" }));
+    const celda = document.createElement("i");
+    celda.className = "c" + (bits[i] === "1" ? " si" : "") + (ARIDAD[i] >= 2 ? " rel" : "");
+    celda.title = IDS[i] + " · " + (ARIDAD[i] >= 2 ? ARIDAD[i] + " campos" : "un campo") +
+      " · " + (bits[i] === "1" ? "detectado" : "no detectado") + " por " + linea;
+    celdas.appendChild(celda);
+  }
+  fila.append(etiqueta, celdas);
+  matriz.appendChild(fila);
+}
+const eje = document.createElement("div");
+eje.className = "matriz-eje";
+eje.innerHTML = '<div></div><div><span class="tramo">19 tipos de un solo campo</span>' +
+  '<span class="tramo rel">12 que relacionan dos o más</span></div>';
+matriz.appendChild(eje);
+
+// Copiar: si el portapapeles se niega -y en algunas vistas se niega sin aviso-,
+// se selecciona el texto para que el lector pueda copiarlo a mano.
+for (const boton of document.querySelectorAll("[data-copiar]")) {
+  boton.addEventListener("click", async () => {
+    const texto = boton.dataset.copiar;
+    const antes = boton.textContent;
+    try {
+      await navigator.clipboard.writeText(texto);
+      boton.textContent = "Copiado";
+    } catch {
+      const rango = document.createRange();
+      rango.selectNodeContents(boton.closest(".orden").querySelector("code"));
+      const seleccion = window.getSelection();
+      seleccion.removeAllRanges();
+      seleccion.addRange(rango);
+      boton.textContent = "Seleccionado";
+    }
+    setTimeout(() => { boton.textContent = antes; }, 1600);
+  });
+}
+</script>

@@ -1,0 +1,78 @@
+{
+  "version_manifiesto": 1,
+  "corrida": "docs/resultados/sesion4",
+  "tolerancia_lineas_con_modelo": 0.05,
+  "fuente_primaria": {
+    "catalogo": "https://microdatos.dane.gov.co/index.php/catalog/843",
+    "fichero": "BD-EEVV-Nacimientos-2023.sav",
+    "sha256": "e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da39"
+  },
+  "entradas": {
+    "docs/fuentes/COL-DANE-EEVV-2023.xml": {
+      "sha256": "1ac7802f08a02308b947510f42341ef8787a02f2eda23e2bc43869b9909060d7",
+      "que_es": "la documentacion instrumental de la fuente (DDI)"
+    },
+    "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": {
+      "sha256": "d8960392cf5a4d264f9eafcb45a086e4d3a3194475a7553232a0da45abe9121c",
+      "que_es": "el contrato con procedencia documental"
+    },
+    "experiments/eevv_2023/config.yaml": {
+      "sha256": "9e092d86d47e484c7235485161e59a3ac8fd4aa298b969a643748e96421e42ae",
+      "que_es": "el plan de inyeccion que construye la verdad-terreno"
+    },
+    "docs/preregistro.md": {
+      "sha256": "5264606fec6d01fd0383a5b07a8b066a61ff079b6f5c0bc99f261410b242bc0b",
+      "que_es": "lo que se fijo antes de medir"
+    }
+  },
+  "resultados": {
+    "ledger_checksum": "09c89895cac26477ee11a33e6edb97da43a633b5d41bff37cec9d32acf828239",
+    "n_filas": 50101,
+    "lineas": {
+      "L1": {
+        "recall": 0.3552,
+        "precision": 0.564,
+        "fp_filas_limpias": 0.0092,
+        "fp_trampas": 0.0,
+        "detecciones": 1954.0,
+        "instancias_cubiertas": 11,
+        "instancias_totales": 31,
+        "determinista": true
+      },
+      "L2": {
+        "recall": 0.0968,
+        "precision": 1.0,
+        "fp_filas_limpias": 0.0,
+        "fp_trampas": 0.0,
+        "detecciones": 300.0,
+        "instancias_cubiertas": 3,
+        "instancias_totales": 31,
+        "determinista": false
+      },
+      "L3": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "fp_filas_limpias": 0.0,
+        "fp_trampas": 0.0,
+        "detecciones": 0.0,
+        "instancias_cubiertas": 0,
+        "instancias_totales": 31,
+        "determinista": true
+      }
+    }
+  },
+  "entorno_de_referencia": {
+    "python": "3.13.15",
+    "plataforma": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39",
+    "commit": "e439b0a137114cdf7bf66ab2715e07a4601991b0",
+    "arbol_sucio": true,
+    "paquetes": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.3",
+      "pyarrow": "25.0.1",
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.26.0",
+      "pyreadstat": "ausente"
+    }
+  }
+}
