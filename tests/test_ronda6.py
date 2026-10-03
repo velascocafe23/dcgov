@@ -607,3 +607,84 @@ def test_resellar_sin_base_lo_dice_en_vez_de_fusionar_a_ciegas(tmp_path, capsys)
     extraer.ruta_de_la_base(ruta_md).unlink()
     assert extraer.main([str(ruta_xml), "resellar", str(ruta_md)]) == 1
     assert "no hay base" in capsys.readouterr().err
+
+
+# --- lo que la tercera pasada de evaluacion encontro -----------------------
+
+
+@pytest.mark.parametrize("control", ["\x00", "\x01", "\x08", "\x0e", "\x1b"])
+def test_un_caracter_de_control_no_rompe_el_documento(control):
+    """`_escapar` los dejaba pasar: no son `&`, `<` ni `>`.
+
+    El `document.xml` resultante daba «not well-formed» con `sin_aplicar` en cero
+    y el residuo vacio, en altas y en reescrituras. Entran por un copiar y pegar.
+
+    Los de esta lista son los que sobreviven a la normalizacion. `\x0b`, `\x0c` y
+    `\x1c`-`\x1f` los cuenta `str.split` como espacio en blanco y desaparecen antes
+    de llegar al XML; el veto los nombra igual, porque depender de ese detalle de
+    la biblioteca para que el documento abra no es una garantia.
+    """
+    xml = cuerpo(p(run("uno")), p(run("dos")))
+    for parrafos in (md(f"uno{control}malo", "dos"), md("uno", f"alta{control}mala", "dos")):
+        nuevo, cuenta = ronda6.aplicar(xml, parrafos)
+        bien_formado(nuevo)
+        assert cuenta["sin_aplicar"] == 1
+        assert any("XML no admite" in r for r in cuenta["residuo"])
+
+
+@pytest.mark.parametrize("vivo", ["\t", "\n", "\r"])
+def test_el_tabulador_y_el_salto_de_linea_si_pasan(vivo):
+    assert not ronda6.caracteres_prohibidos(f"antes{vivo}despues")
+
+
+@pytest.mark.parametrize(
+    "texto", ["a * b *c* d", "x *y* z * w", "el **fuerte** y un * suelto"],
+    ids=["antes", "despues", "con-negrita"],
+)
+def test_se_niega_al_asterisco_impar_junto_a_un_enfasis(texto):
+    """Se emparejaba con la marca real: la cursiva caia sobre el tramo equivocado
+    y el asterisco sobrante llegaba al jurado. Y no lo veia nadie, porque
+    `sin_marcas` se equivoca igual y el cotejo compara los dos lados desmarcados.
+    """
+    assert ronda6.marcas_dudosas(texto)
+    nuevo, cuenta = ronda6.aplicar(cuerpo(p(run("algo"))), md(texto))
+    assert cuenta["sin_aplicar"] == 1 and cuenta["cambiados"] == 0
+
+
+def test_el_asterisco_solo_sin_enfasis_sigue_pasando():
+    """El caso legitimo que el veto no debe tocar: una llamada, un producto."""
+    assert not ronda6.marcas_dudosas("el producto 3 * 4 y nada mas")
+    nuevo, cuenta = ronda6.aplicar(cuerpo(p(run("algo"))), md("el producto 3 * 4 y nada mas"))
+    assert cuenta["cambiados"] == 1
+    assert ronda6.texto_de(nuevo) == "el producto 3 * 4 y nada mas"
+
+
+def test_la_negrita_apagada_no_es_el_mismo_adorno_que_la_encendida():
+    """La base trae 290 `<w:b w:val="false"/>`; contarlas como negrita confundia
+    «en negrita» con «negrita explicitamente quitada» y perdia el apagado."""
+    apagada = '<w:rPr><w:b w:val="false"/></w:rPr>'
+    xml = cuerpo(p(run("fuerte", NEGRITA), run(" y flojo", apagada)))
+    nuevo, cuenta = ronda6.aplicar(xml, md("fuerte y flojo, corregido"))
+    assert cuenta["cambiados"] == 0 and cuenta["sin_aplicar"] == 1
+    assert 'w:val="false"' in nuevo
+    for etiqueta, esperado in (('<w:b/>', True), ('<w:b w:val="false"/>', False),
+                               ('<w:i w:val="0"/>', False), ('<w:b w:val="true"/>', True)):
+        assert ronda6._encendido(etiqueta) is esperado, etiqueta
+
+
+def test_resellar_se_niega_si_la_base_no_es_la_del_sello(tmp_path, capsys):
+    """El ultimo camino de destruccion silenciosa, y entraba por la puerta nueva.
+
+    Con la base desincronizada, la fusion a tres bandas da por aplicada una
+    correccion que no esta: sale sin conflicto, con codigo 0 y con un sello que
+    valida, y la correccion del editor se pierde sin que nadie lo note.
+    """
+    ruta_xml, ruta_md = _sellar(tmp_path, cuerpo(p(run("uno")), p(run("dos"))))
+    ruta_md.write_text("uno CORREGIDO\n\ndos", encoding="utf8")
+    # Alguien toca la base -o la perturba una fusion de ramas- y ya trae la correccion.
+    extraer.ruta_de_la_base(ruta_md).write_text("uno CORREGIDO\n\ndos", encoding="utf8")
+    ruta_xml.write_text(cuerpo(p(run("uno")), p(run("dos")), p(run("tres"))), encoding="utf8")
+
+    assert extraer.main([str(ruta_xml), "resellar", str(ruta_md)]) == 1
+    assert "no es la base" in capsys.readouterr().err
+    assert "uno CORREGIDO" in ruta_md.read_text(encoding="utf8"), "no se pierde la correccion"

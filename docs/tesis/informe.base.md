@@ -1732,7 +1732,7 @@ Todas ejecutan en DQX sobre el mismo corpus corrompido y se evalúan con la mism
 
 4. Predicciones
 
-Se registran antes de medir, y cada una con la condición que la refutaría: una predicción sin ella no es falsable y no pertenece a un preregistro.
+Se registran antes de medir. Cada una lleva la condición que la refutaría, porque una predicción sin ella no es falsable y no pertenece a un preregistro; las de P1 y P2 se escribieron después de medir esas dos, y la Enmienda 2 lo declara.
 
 Las dos primeras ya tienen evidencia de L1–L3 y se vuelven a medir con la L3 enmendada: P1 quedó confirmada con la L3 anterior (0 de 11 instancias multicampo cubiertas por las tres líneas) y P2 también (L1 cubre 8 de 14 instancias de F12 y ninguna de las de once o más categorías). Las demás son las que el experimento pone a prueba.
 

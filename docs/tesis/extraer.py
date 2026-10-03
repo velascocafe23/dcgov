@@ -164,6 +164,25 @@ def _resellar(textos: list[str], ruta_md: Path) -> int:
             file=sys.stderr,
         )
         return 1
+
+    # La base tiene que ser la del sello, y se comprueba. Sin esto, una base
+    # desincronizada -la toca una fusion de ramas, o alguien la edita- hace que la
+    # fusion a tres bandas dé por aplicada una correccion que no esta: sale sin
+    # conflicto, con codigo 0 y con un sello que valida, y la correccion del editor
+    # se pierde en silencio. Era el ultimo camino de esa clase que quedaba abierto,
+    # y entraba justamente por la puerta nueva.
+    sello_guardado = ruta_del_sello(ruta_md).read_text(encoding="utf8").split()
+    sello_de_la_base = sello_de(ruta_base.read_text(encoding="utf8").split("\n\n"))
+    if not sello_guardado or sello_guardado[0] != sello_de_la_base:
+        print(
+            f"{ruta_base.name} no es la base que {ruta_del_sello(ruta_md).name} dice.\n"
+            f"  sello guardado:        {sello_guardado[0] if sello_guardado else '(vacio)'}\n"
+            f"  sello de la base:      {sello_de_la_base}\n"
+            "Fusionar contra una base equivocada pierde correcciones sin dar un conflicto.\n"
+            "Recupere la base del historial (git checkout) y repita la orden.",
+            file=sys.stderr,
+        )
+        return 1
     nueva = ruta_md.parent / (ruta_md.stem + ".nueva.md")
     nueva.write_text("\n\n".join(textos), encoding="utf8")
     try:

@@ -184,8 +184,24 @@ def _campo_abierto_tras(piezas: list[re.Match[str]]) -> list[bool]:
     return salida
 
 
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+"""Los caracteres de control que XML 1.0 no admite ni escapados.
+
+Tabulador, salto de linea y retorno quedan fuera a proposito: son legitimos."""
+
+
 def _escapar(texto: str) -> str:
     return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def caracteres_prohibidos(texto: str) -> str:
+    """Los controles que harian que el documento no abriera, nombrados.
+
+    `_escapar` los dejaba pasar -no son `&`, `<` ni `>`- y el `document.xml`
+    resultante daba «not well-formed», con `sin_aplicar` en cero y el residuo
+    vacio. Un NUL en el markdown no se corrige adivinando: se informa."""
+    hallados = sorted({f"U+{ord(c):04X}" for c in _CONTROL.findall(texto)})
+    return ", ".join(hallados)
 
 
 def _con(rpr: str, marca: str) -> str:
@@ -273,7 +289,25 @@ def marcas_dudosas(texto: str) -> str:
         dentro = m.group(1) if m.group(1) is not None else m.group(2)
         if "*" in dentro:
             return "enfasis anidado"
+    # Un asterisco suelto se admite -es mas probable que sea prosa, una llamada o
+    # un producto- pero no junto a un enfasis: ahi se empareja con la marca real,
+    # la cursiva cae sobre el tramo equivocado y el asterisco sobrante llega al
+    # jurado. Y no lo ve nadie, porque `sin_marcas` se equivoca igual y el cotejo
+    # compara los dos lados ya desmarcados.
+    if _ENFASIS.search(texto) and sin_marcas(texto).count("*"):
+        return "un asterisco sin pareja junto a un enfasis (se emparejaria con el)"
     return ""
+
+
+def _encendido(etiqueta: str) -> bool:
+    """Si `<w:b/>` o `<w:i/>` enciende el adorno o lo apaga.
+
+    `<w:b/>` sin `w:val` enciende; `w:val="0"`, `"false"` y `"off"` apagan. La
+    base de este documento trae 290 etiquetas de negrita apagada y 217 de cursiva
+    apagada, de modo que tratarlas como el adorno encendido confundia «en negrita»
+    con «negrita explicitamente quitada»."""
+    m = re.search(r'w:val="([^"]*)"', etiqueta)
+    return m.group(1) not in ("0", "false", "off") if m else True
 
 
 def _descomponer(rpr: str) -> tuple[str, frozenset[str]]:
@@ -284,7 +318,9 @@ def _descomponer(rpr: str) -> tuple[str, frozenset[str]]:
     se puede declarar en el markdown, y porque comparar los `rPr` como cadenas
     daria por perdido un formato que solo cambio de orden de atributos.
     """
-    adornos = frozenset(m.group(1) for m in re.finditer(r"<w:(b|i)(?:\s[^>]*)?/>", rpr))
+    adornos = frozenset(
+        m.group(1) for m in re.finditer(r"<w:(b|i)(?:\s[^>]*)?/>", rpr) if _encendido(m.group(0))
+    )
     fondo = re.sub(r"<w:(b|i)(?:\s[^>]*)?/>", "", rpr)
     if fondo in ("<w:rPr></w:rPr>", "<w:rPr/>"):
         # Un `rPr` que solo llevaba la cursiva no es un fondo distinto de no
@@ -421,6 +457,12 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
                 cuenta["sin_aplicar"] += 1
                 residuo.append(f"alta sin vecino del que heredar estilo: {texto[:90]}")
                 continue
+            if prohibidos := caracteres_prohibidos(texto):
+                cuenta["sin_aplicar"] += 1
+                residuo.append(
+                    f"alta con caracteres que XML no admite ({prohibidos}): {texto[:90]}"
+                )
+                continue
             if n >= 0 and campo_abierto_tras[n]:
                 # Entre el `begin` y el `end` de un campo. El indice del documento
                 # real es un campo solo que va del parrafo 70 al 137: un parrafo
@@ -456,7 +498,11 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
         elif n in reescrituras:
             motivo = intocable(parrafo)
             deseado = reescrituras[n]
-            dudoso = marcas_dudosas(deseado)
+            dudoso = marcas_dudosas(deseado) or (
+                f"lleva caracteres que XML no admite ({prohibidos})"
+                if (prohibidos := caracteres_prohibidos(deseado))
+                else ""
+            )
             if motivo:
                 cuenta["saltados"] += 1
             elif dudoso:
