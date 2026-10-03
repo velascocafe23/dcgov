@@ -21,6 +21,8 @@ from dcgov.evaluation import (
     campos_declarados,
     campos_no_declarados,
     comparar,
+    cota_desde_corrida,
+    premisa_de_la_cota,
     tabla_por_instancia,
     tabla_resumen,
 )
@@ -347,3 +349,100 @@ def test_el_guion_corre_de_punta_a_punta_sobre_una_corrida_sintetica(corrida_sin
     assert detalle.loc[A1, "campos_declarados"] == 1
     assert detalle.loc[A1, "delta_aciertos"] == 0
     assert "L1: recall 66.7% relajado vs 33.3% estricto" in capsys.readouterr().out
+
+
+# ------------------------------------------------------- la cota, y la premisa que la sostiene
+
+
+def test_la_cota_cuenta_las_instancias_multicampo_con_aciertos():
+    """Las cuatro mutaciones del cuerpo de la cota que la auditoria dejo vivas."""
+    tabla = pd.DataFrame(
+        [
+            {"tipo": "uno", "n_detected": 50},  # un campo, con aciertos
+            {"tipo": "dos", "n_detected": 0},  # dos campos, sin aciertos
+            {"tipo": "tres", "n_detected": 7},  # tres campos, con aciertos
+        ]
+    )
+    campos = {"uno": ("a",), "dos": ("a", "b"), "tres": ("a", "b", "c")}
+    cota = cota_desde_corrida(tabla, campos, "L")
+    assert cota.instancias == 3
+    assert cota.multicampo == 2, "dos y tres; `uno` tiene un solo campo"
+    assert cota.multicampo_con_aciertos == 1, "solo `tres`"
+    assert cota.aciertos_en_multicampo == 7
+    assert cota.delta_posible is True
+
+
+def test_una_instancia_multicampo_sin_aciertos_no_puede_mover_nada():
+    tabla = pd.DataFrame([{"tipo": "dos", "n_detected": 0}])
+    cota = cota_desde_corrida(tabla, {"dos": ("a", "b")}, "L")
+    assert cota.multicampo == 1 and cota.multicampo_con_aciertos == 0
+    assert cota.delta_posible is False
+    assert "coinciden" in str(cota)
+
+
+def test_un_solo_acierto_en_una_multicampo_basta_para_que_la_cota_no_zanje():
+    """Si bastara con dos, la cota daria por zanjado un caso que puede moverse."""
+    tabla = pd.DataFrame([{"tipo": "dos", "n_detected": 1}])
+    cota = cota_desde_corrida(tabla, {"dos": ("a", "b")}, "L")
+    assert cota.delta_posible is True
+    assert "PUEDE mover" in str(cota)
+
+
+def test_la_cota_sin_registro_no_zanja_nada():
+    """Sin campos, `clasificar` usa la columna anotada por los dos caminos y los
+    criterios coinciden; pero la cota no puede afirmarlo de una corrida cuyo
+    registro no recibio, y no debe inventarse que lo sabe."""
+    tabla = pd.DataFrame([{"tipo": "dos", "n_detected": 5}])
+    assert cota_desde_corrida(tabla, None, "L").multicampo == 0
+
+
+def test_la_cota_exige_las_columnas_que_dice_leer():
+    with pytest.raises(ValueError, match="no trae"):
+        cota_desde_corrida(pd.DataFrame([{"tipo": "x"}]), {}, "L")
+
+
+# --- la premisa
+
+
+def test_la_premisa_se_cumple_en_el_plan_del_experimento():
+    """La cota de la corrida publicada vale porque esto es cierto, y por eso se
+    comprueba aqui y no se supone."""
+    import yaml
+
+    from dcgov.cli import campos_por_instancia, cargar_registro
+
+    raiz = Path(__file__).resolve().parents[1]
+    plan = yaml.safe_load((raiz / "experiments/eevv_2023/config.yaml").read_text())["plan"]
+    campos = campos_por_instancia(cargar_registro("dcgov.taxonomies.eevv_nacimientos_2023"))
+    assert premisa_de_la_cota(plan, campos) == []
+
+
+def test_un_plan_que_corrompe_una_columna_que_su_instancia_no_declara_rompe_la_premisa():
+    """El contraejemplo que la auditoria midio: con la contencion rota, una
+    instancia de UN SOLO campo mueve recall, y la cota ni siquiera la cuenta."""
+    plan = [{"strategy": "E01", "instance": "X", "column": "b", "n": 1}]
+    faltas = premisa_de_la_cota(plan, {"X": ("a",)})
+    assert len(faltas) == 1 and "no declara" in faltas[0]
+
+
+def test_la_premisa_mira_tambien_las_combinaciones():
+    """Una estrategia de combinacion anota cualquiera de las columnas que la
+    combinacion nombra, no solo una `column`: mirar solo `column` dejaria la
+    premisa sin comprobar en las nueve instancias de contradiccion entre campos,
+    que son justo las que la cota tiene que poder juzgar."""
+    plan = [{"strategy": "E05", "instance": "X", "combinaciones": [{"a": "1", "z": "2"}], "n": 1}]
+    faltas = premisa_de_la_cota(plan, {"X": ("a", "b")})
+    assert len(faltas) == 1 and "z" in faltas[0]
+    assert premisa_de_la_cota(plan, {"X": ("a", "z")}) == []
+
+
+def test_un_bloque_excluido_no_entra_en_la_premisa():
+    plan = [{"strategy": "E01", "instance": "X", "column": "b", "n": 1, "excluir": True}]
+    assert premisa_de_la_cota(plan, {"X": ("a",)}) == []
+
+
+def test_una_instancia_sin_campos_declarados_no_puede_romper_la_premisa():
+    """Sin campos, los dos criterios usan la columna anotada: coinciden por
+    construccion y no hay contencion que exigir."""
+    plan = [{"strategy": "E01", "instance": "X", "column": "b", "n": 1}]
+    assert premisa_de_la_cota(plan, {}) == []

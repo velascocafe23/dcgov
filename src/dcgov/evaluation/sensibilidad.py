@@ -327,3 +327,66 @@ def tabla_de_cotas(cotas: Iterable[Cota]) -> pd.DataFrame:
             for c in cotas
         ]
     )
+
+
+# ------------------------------------------------- la premisa de la que depende la cota
+
+
+CLAVES_DE_COLUMNA = ("column", "condition_column")
+"""Claves del plan de inyeccion que nombran una columna que se corrompe."""
+
+
+def columnas_del_bloque(bloque: Mapping) -> set[str]:
+    """Las columnas que un bloque del plan puede anotar en el ledger.
+
+    Un bloque anota la columna que corrompe. Las estrategias de combinacion
+    declaran varias en `combinaciones`, y de ahi puede salir cualquiera de sus
+    claves.
+    """
+    columnas = {str(bloque[c]) for c in CLAVES_DE_COLUMNA if bloque.get(c)}
+    for combinacion in bloque.get("combinaciones") or ():
+        if isinstance(combinacion, Mapping):
+            columnas |= {str(k) for k in combinacion}
+    return columnas
+
+
+def premisa_de_la_cota(plan: Iterable[Mapping], campos: Mapping[str, Iterable[str]] | None) -> list[str]:
+    """Donde el plan corrompe una columna que su instancia no declara.
+
+    **Esta es la premisa de la que depende `cota_desde_corrida`, y por eso se
+    comprueba en vez de suponerse.**
+
+    El argumento de la cota es que el conjunto admitido por el criterio relajado
+    contiene al del estricto, de donde cero aciertos bajo el relajado implica
+    cero bajo el estricto. Esa contencion **no es un teorema**: en
+    `metrics.clasificar` el relajado admite `campos[instancia]` y el estricto
+    admite `{columna anotada}`, de modo que la contencion se cumple si y solo si
+    toda columna que el plan corrompe esta entre las que su instancia declara.
+
+    Si no se cumple, la cota miente, y miente en el peor sitio: declara que los
+    dos criterios coinciden cuando difieren, **incluso en instancias de un solo
+    campo**, que la cota ni siquiera cuenta. Una auditoria externa lo midio: con
+    la contencion, cero mentiras en veinte mil casos; sin ella, un 13,8 %.
+
+    Se comprueba contra artefactos versionados -el plan de inyeccion y el
+    registro de la taxonomia- y no contra el ledger, que no se versiona. Es
+    justo lo que hace falta para que la cota no dependa de lo que promete no
+    necesitar.
+    """
+    faltas = []
+    for bloque in plan:
+        if bloque.get("excluir"):
+            continue
+        instancia = str(bloque.get("instance") or "")
+        declaradas = {str(c) for c in (campos or {}).get(instancia, ())} - {ROW_LEVEL}
+        if not declaradas:
+            # Sin campos declarados, `clasificar` usa la columna anotada por los
+            # dos caminos: los criterios coinciden y no hay nada que exigir.
+            continue
+        ajenas = columnas_del_bloque(bloque) - declaradas
+        if ajenas:
+            faltas.append(
+                f"{instancia}: el plan corrompe {', '.join(sorted(ajenas))}, "
+                f"que la instancia no declara ({', '.join(sorted(declaradas))})"
+            )
+    return faltas

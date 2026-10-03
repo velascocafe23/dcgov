@@ -35,6 +35,19 @@ from pathlib import Path
 
 MANIFIESTO = Path("docs/resultados/manifiesto.json")
 
+PENDIENTES = (
+    "docs/resultados/recalculo/ledger_publicable.csv",
+    "docs/resultados/recalculo/nativas.csv",
+)
+"""Entradas declaradas que **todavia no se han producido**.
+
+El paquete de recalculo se produce una sola vez, en la maquina que tiene los
+microdatos (`make exportar-recalculo`). Hasta entonces no existe, y eso no es un
+defecto del manifiesto sino un hecho del proyecto. La diferencia con saltarselas
+en silencio -que es como una ruta mal escrita firmaba la nada- es que aqui estan
+nombradas: el manifiesto las lleva en `entradas_pendientes` y quien lo lea ve lo
+que falta en vez de ver cuatro entradas donde deberia haber seis."""
+
 DERIVADAS = ("docs/resultados/aridad", "docs/resultados/sensibilidad")
 """Tablas que se derivan de artefactos versionados y se reproducen byte a byte."""
 
@@ -192,7 +205,35 @@ def cifras_de_corrida(directorio: str | Path) -> dict:
     return salida
 
 
-def construir(raiz: str | Path = ".", corrida: str = "docs/resultados/sesion4") -> dict:
+def _entradas(base: Path, entradas: dict | None = None) -> dict:
+    """Las entradas, con su suma. **Falla si una declarada no esta.**
+
+    La version anterior saltaba en silencio la que no existiera, de modo que una
+    ruta mal escrita en `ENTRADAS` firmaba la nada y el veredicto seguia saliendo
+    REPRODUCIDO. Una auditoria lo comprobo cambiando una letra del nombre del
+    registro de la taxonomia: el manifiesto bajo de cinco entradas a cuatro y no
+    protesto nadie. Una entrada que se declara y no se encuentra es un defecto
+    del manifiesto, no una entrada opcional.
+    """
+    entradas = ENTRADAS if entradas is None else entradas
+    faltan = [ruta for ruta in entradas if ruta not in PENDIENTES and not (base / ruta).exists()]
+    if faltan:
+        raise FileNotFoundError(
+            "ENTRADAS declara rutas que no existen, de modo que el manifiesto firmaria "
+            f"menos de lo que dice firmar: {', '.join(faltan)}"
+        )
+    return {
+        ruta: {"sha256": huella(base / ruta), "que_es": descripcion}
+        for ruta, descripcion in entradas.items()
+        if (base / ruta).exists()
+    }
+
+
+def construir(
+    raiz: str | Path = ".",
+    corrida: str = "docs/resultados/sesion4",
+    entradas: dict | None = None,
+) -> dict:
     """El manifiesto completo: entradas, cifras y entorno."""
     base = Path(raiz)
     return {
@@ -204,11 +245,10 @@ def construir(raiz: str | Path = ".", corrida: str = "docs/resultados/sesion4") 
             "fichero": "BD-EEVV-Nacimientos-2023.sav",
             "sha256": SHA256_FUENTE,
         },
-        "entradas": {
-            ruta: {"sha256": huella(base / ruta), "que_es": descripcion}
-            for ruta, descripcion in ENTRADAS.items()
-            if (base / ruta).exists()
-        },
+        "entradas": _entradas(base, entradas),
+        # Lo que falta por producir, nombrado. Un manifiesto que lista cuatro
+        # entradas donde deberia haber seis no dice que faltan dos.
+        "entradas_pendientes": [r for r in PENDIENTES if not (base / r).exists()],
         # La evidencia que sostiene las cifras, fichero a fichero y por glob y no
         # por lista a mano: las detecciones fila a fila, el recall por instancia
         # y las reglas que de verdad se aplicaron. Sin esto, vaciar

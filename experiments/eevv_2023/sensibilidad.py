@@ -41,6 +41,7 @@ from dcgov.evaluation import (
     campos_no_declarados,
     comparar,
     cota_desde_corrida,
+    premisa_de_la_cota,
     tabla_de_cotas,
     tabla_por_instancia,
     tabla_resumen,
@@ -89,6 +90,11 @@ def notas_de(corrida: Path) -> dict:
     return json.loads(notas.read_text(encoding="utf-8")) if notas.exists() else {}
 
 
+def plan_de(ruta_config: str | Path) -> list:
+    """Los bloques del plan de inyeccion. Es artefacto versionado."""
+    return yaml.safe_load(Path(ruta_config).read_text(encoding="utf-8")).get("plan", [])
+
+
 def campos_del_registro(ruta_modulo: str):
     return campos_por_instancia(cargar_registro(ruta_modulo))
 
@@ -111,6 +117,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ledger", default=base["ledger"], help="verdad-terreno de la corrida")
     parser.add_argument("--nativas", default=base["nativas"], help="CSV con row_id de violaciones nativas")
     parser.add_argument("--registro", default=base["registro"], help="registro de la taxonomia")
+    parser.add_argument(
+        "--config", default=str(CONFIG), help="plan de inyeccion; de el sale la premisa de la cota"
+    )
     parser.add_argument("--n-rows", dest="n_rows", type=int, default=None, help="filas del corpus")
     parser.add_argument("--umbral-cobertura", dest="umbral", type=float, default=0.5)
     parser.add_argument(
@@ -135,16 +144,41 @@ def main(argv: list[str] | None = None) -> int:
         # anterior de este guion salia aqui con codigo 2 y dejaba la pregunta del
         # revisor sin respuesta hasta que alguien bajara los microdatos, cuando
         # la respuesta estaba en el repositorio.
-        cotas = cotas_de(corrida, campos_del_registro(args.registro))
+        campos = campos_del_registro(args.registro)
+        cotas = cotas_de(corrida, campos)
         print("Sin la verdad-terreno no hay medicion completa. Pero hay cota, y sale de")
         print("lo que ya esta versionado: el detalle por instancia de la corrida.\n")
         if cotas:
             print(tabla_de_cotas(cotas).to_string(index=False), "\n")
             for c in cotas:
                 print(f"  {c}")
+
+        # La cota descansa en una premisa, y la premisa se comprueba. Sin esto,
+        # la cota es cierta en esta corrida y nadie puede saberlo: una auditoria
+        # externa construyo tres contraejemplos en los que la cota declara que
+        # los criterios coinciden y no coinciden, todos con instancias de un
+        # solo campo, que la cota ni siquiera cuenta.
+        faltas = premisa_de_la_cota(plan_de(args.config), campos)
+        if faltas:
+            print("\nLa cota NO se puede sostener: el plan corrompe columnas que su instancia")
+            print("no declara, y entonces el criterio estricto puede acertar donde el relajado")
+            print("no, incluso en instancias de un solo campo.\n", file=sys.stderr)
+            for falta in faltas:
+                print(f"  {falta}", file=sys.stderr)
+            return 2
+        if cotas:
+            print("\nLa premisa de la cota se comprueba contra el plan de inyeccion y el")
+            print("registro: ninguna instancia corrompe una columna que no declare, de modo")
+            print("que el admitido relajado contiene al estricto en todas ellas.")
+
         zanjado = bool(cotas) and not any(c.delta_posible for c in cotas)
         if args.salida and cotas:
-            destino = Path(args.salida)
+            # La cota y la medicion completa son dos tablas con esquemas
+            # distintos, y la auditoria encontro que compartir nombre de fichero
+            # convierte el manifiesto en una trampa: firmada la cota, correr la
+            # medicion el dia que exista el ledger deja el arbol en NO
+            # REPRODUCIDO. Cada una escribe con su nombre.
+            destino = Path(args.salida).with_name("cota.csv")
             destino.parent.mkdir(parents=True, exist_ok=True)
             tabla_de_cotas(cotas).to_csv(destino, index=False)
             print(f"\n-> {destino}")

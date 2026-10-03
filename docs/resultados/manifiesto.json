@@ -29,6 +29,10 @@
       "que_es": "el registro de la taxonomia: declara que columnas admite cada instancia, que es el criterio de acierto con el que se recompone la cifra publicada"
     }
   },
+  "entradas_pendientes": [
+    "docs/resultados/recalculo/ledger_publicable.csv",
+    "docs/resultados/recalculo/nativas.csv"
+  ],
   "evidencia": {
     "docs/resultados/sesion4/comparativa.csv": "1c35fa650e05495b7e4cd75e6ee745ade60321d28eb6a9e00515912b0fb507aa",
     "docs/resultados/sesion4/detecciones_L1.csv": "85831e5989a8fe53d9650856774efb5395cd5a1c120d31bc593cef72e148b8da",
@@ -48,7 +52,7 @@
     "docs/resultados/aridad/aridad_reglas_L2.csv": "52ec3f8a3a428c7abfd4773bd892d194dbe1a243a47f3e92fa3c163a960ffec0",
     "docs/resultados/aridad/aridad_reglas_L3.csv": "e1ae8f41e2df3d08d9f5b9a1ffc7269a057d018e9448f35f512626e6d3291176",
     "docs/resultados/aridad/aridad_resumen.json": "f4b6eb98ba617fe2241801a8cb08e8d2955400e5bc5bdd0fc2055909fc785878",
-    "docs/resultados/sensibilidad/sensibilidad.csv": "8f4a5fe26eedcc2ee44ba4f93a3b7b952f74b9d7825276a2b9a1577a15941fd7"
+    "docs/resultados/sensibilidad/cota.csv": "8f4a5fe26eedcc2ee44ba4f93a3b7b952f74b9d7825276a2b9a1577a15941fd7"
   },
   "resultados": {
     "ledger_checksum": "09c89895cac26477ee11a33e6edb97da43a633b5d41bff37cec9d32acf828239",
@@ -89,7 +93,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39",
-    "commit": "7acaa214750496a49db7af7f7eeececed9c54d09",
+    "commit": "e2383599d5aea0d67ef92b4621cfc17304715fe4",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",

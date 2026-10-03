@@ -28,9 +28,10 @@ una aridad alta como prueba de que la herramienta expreso la relacion-, y por es
 la tabla nombra la procedencia de las columnas en cada renglon.
 
 TRES COSAS QUE NO SE CONFUNDEN. La aridad sola no basta, porque una regla puede
-nombrar cuarenta columnas sin relacionar ninguna: `has_valid_schema` -la linea
+nombrar las treinta y nueve variables del fichero sin relacionar ninguna:
+`has_valid_schema` -la linea
 base L3- comprueba cada columna contra su tipo declarado, una por una. Contarla
-como una regla de cuarenta campos la convertiria en la linea mas multicampo del
+como una regla de treinta y nueve campos la convertiria en la linea mas multicampo del
 experimento, que es justo lo contrario de lo que hace. De ahi que cada regla
 salga con un `alcance` de tres valores -`una_columna`, `entre_columnas`,
 `por_columna`- y la pregunta del revisor se responda con `entre_columnas`.
@@ -167,7 +168,12 @@ class AridadDeRegla:
     alcance: str
     origen: str
     motivo: str = ""
-    """Por que la aridad quedo desconocida. Vacio cuando se pudo medir."""
+    """Por que la aridad quedo desconocida, **o que hay que saber de lo que si se leyo**.
+
+    Las dos cosas, y por eso no esta vacio cuando se pudo medir: la fila de L3
+    trae aridad 39 y el motivo de que su esquema nombre `row_id`, que la tabla
+    no declara. Un motivo sin aridad significa «no pude leerlo»; un motivo con
+    aridad significa «lo lei, y esto conviene saberlo»."""
 
     @property
     def multicampo(self) -> bool | None:
@@ -283,6 +289,16 @@ def aridad_de_regla(regla: Mapping, columnas_tabla: Iterable[str] = ()) -> Arida
         # proyecto y no una variable de la fuente, y la cifra salia 40 cuando el
         # DDI declara 39. Un esquema que nombra columnas que la tabla no tiene es
         # ademas un hecho que merece decirse, no uno que merece sumarse.
+        if not conocidas:
+            # El aviso de la CLI promete que sin esquema la aridad sale
+            # desconocida, y la rama de expresiones lo cumple. Esta no lo hacia:
+            # devolvia el recuento crudo del DDL, que es como el 40 de L3 -39
+            # variables mas `row_id`- se publicaba como si estuviera contrastado.
+            motivos.append(
+                f"el esquema esperado de {argumento!r} no se pudo contrastar: "
+                "no se recibio el esquema de la tabla"
+            )
+            continue
         if conocidas:
             ajenas = nombres - set(conocidas)
             if ajenas:

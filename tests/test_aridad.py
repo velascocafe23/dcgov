@@ -22,7 +22,7 @@ from dcgov.cli import campos_por_instancia
 from dcgov.contrato import cargar
 from dcgov.contrato.perfil import reglas_dqx
 from dcgov.evaluation.adjudicacion import reglas_por_columna
-from dcgov.evaluation.aridad import (  # noqa: F401
+from dcgov.evaluation.aridad import (
     DESCONOCIDO,
     ENTRE_COLUMNAS,
     ORIGEN_ESQUEMA,

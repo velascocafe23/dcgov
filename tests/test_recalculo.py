@@ -13,6 +13,7 @@ Las tres propiedades que este modulo vigila, y lo que se rompe si cada una cae:
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -441,7 +442,34 @@ def test_el_manifiesto_declara_el_paquete_de_recalculo_entre_sus_entradas():
 # --------------------------------------------- el criterio con el que se recalcula de verdad
 
 
-def test_el_recalculo_usa_el_criterio_de_acierto_del_registro(tmp_path):
+def test_recalcular_pasa_el_criterio_del_registro_y_no_None(monkeypatch, tmp_path):
+    """El hueco de verdad, que la primera correccion no cerro.
+
+    La prueba anterior llamaba a `evaluate` directamente y afirmaba en su
+    docstring que veria un `recalcular` que dejara de pasar `campos`. No lo
+    veia: las 23 pruebas de este fichero pasan `registro=None`. Esta intercepta
+    `evaluate` y comprueba que `recalcular` le entrega el criterio del registro.
+    """
+    import dcgov.recalculo as modulo
+
+    vistos = []
+    original = modulo.evaluate
+
+    def espia(*args, **kwargs):
+        vistos.append(kwargs.get("campos"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(modulo, "evaluate", espia)
+    corrida, paquete = corrida_sintetica(tmp_path)
+    recalcular(corrida, paquete, registro="dcgov.taxonomies.eevv_nacimientos_2023")
+    assert vistos, "si `recalcular` dejara de llamar a evaluate, esta prueba no probaria nada"
+    assert all(c for c in vistos), (
+        "recalcular tiene que pasar los campos del registro: con campos=None el criterio "
+        "de acierto no es el que produjo la cifra publicada"
+    )
+
+
+def test_el_criterio_relajado_y_el_estricto_no_dan_lo_mismo(tmp_path):
     """El hueco que la auditoria de QA encontro: las 21 pruebas de este fichero
     pasaban `registro=None`, de modo que `campos=None` y el criterio relajado
     -el que `make recalcular` usa de verdad- no se ejercia nunca.
@@ -486,4 +514,26 @@ def test_el_sidecar_no_arrastra_la_suma_del_fichero_que_se_leyo(tmp_path):
     sidecar = json.loads(Path(str(otro) + ".meta.json").read_text())
     assert sidecar["checksum_sha256"] == Ledger.load(otro).checksum(), (
         "el sidecar tiene que firmar lo que hay en SU fichero, no lo que firmaba el anterior"
+    )
+
+
+def test_la_exportacion_tampoco_arrastra_la_suma_del_fichero_que_se_leyo(tmp_path):
+    """El hermano de `save`, que la primera correccion dejo fuera. Lleva el mismo
+    comentario y tenia el mismo defecto latente, y es **el fichero que un tercero
+    recibe**: si su sidecar firmara otra cosa, el recalculo arrancaria creyendo
+    verificada una exportacion que no lo esta.
+    """
+    from dcgov.injection.ledger import Entry, Ledger
+
+    uno = tmp_path / "uno.csv"
+    Ledger([Entry(row_id="1", column="sexo", strategy="E01", instance="A2")]).save(uno)
+    releido = Ledger.load(uno)
+    assert "checksum_sha256" in releido.metadata, "el escenario del defecto exige esto"
+
+    exportado = tmp_path / "publicable.csv"
+    releido.exportar_publicable(exportado)
+    sidecar = json.loads(Path(str(exportado) + ".meta.json").read_text())
+    esperado = hashlib.sha256(exportado.read_bytes()).hexdigest()
+    assert sidecar["checksum_sha256"] == esperado, (
+        "el sidecar de la exportacion tiene que firmar SU fichero, no el que se leyo"
     )

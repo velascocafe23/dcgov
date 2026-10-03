@@ -25,10 +25,17 @@ make reproducir
 
 Eso corre, en este orden: la suite de pruebas; las tres demostraciones
 autocontenidas; el bloque de control; la compuerta de forma frente al banco
-adversario; la validación de los contratos contra ODCS v3.1.0 y el perfil de
-procedencia; **el recálculo de la tabla comparativa publicada**; y la
-verificación contra el manifiesto. Termina imprimiendo el entorno exacto en que
-corrió, para que se pueda pegar en un acta.
+adversario; la validación del contrato contra ODCS v3.1.0 y el perfil de
+procedencia; **la verificación contra el manifiesto**; la cota del criterio de
+acierto; el entorno exacto en que corrió, para pegarlo en un acta; y, al final,
+**el recálculo de la tabla comparativa publicada**.
+
+El recálculo va último a propósito, y **hoy sale en rojo**: el paquete que lo
+hace posible se produce una sola vez en la máquina que tiene los microdatos
+(`make exportar-recalculo`). Mientras no exista, ninguna cifra del capítulo de
+resultados es verificable por un tercero, y eso es lo que el rojo dice. Está al
+final para que lo que sí se puede verificar hoy —el manifiesto, la cota— llegue
+a verificarse antes de que la compuerta corte.
 
 Con contenedor, si lo que se quiere es descartar el entorno como explicación:
 

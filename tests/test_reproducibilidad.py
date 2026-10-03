@@ -49,8 +49,16 @@ def arbol(
     return tmp_path
 
 
+ENTRADAS_DE_PRUEBA = {"docs/preregistro.md": "lo que se fijo antes de medir"}
+"""El arbol sintetico declara las entradas que tiene.
+
+`construir` falla si una entrada declarada no existe -una ruta mal escrita
+firmaba la nada y el veredicto salia REPRODUCIDO-, de modo que un arbol de
+prueba no puede heredar la lista del proyecto."""
+
+
 def manifiesto_de(arbol_: Path) -> dict:
-    return construir(arbol_, "docs/resultados/corrida")
+    return construir(arbol_, "docs/resultados/corrida", entradas=ENTRADAS_DE_PRUEBA)
 
 
 def test_la_suma_de_la_fuente_primaria_es_la_que_verifica_la_preparacion():
@@ -205,3 +213,22 @@ def test_una_corrida_nueva_no_tiene_que_repetir_los_ficheros_de_la_publicada(tmp
     nuevo = arbol(tmp_path / "otro", recall_l2=0.0968 + 0.02, nombre="mi_corrida")
     informe = verificar(manifiesto, nuevo, "docs/resultados/mi_corrida")
     assert informe.reproducido, str(informe)
+
+
+def test_una_entrada_declarada_que_no_existe_hace_fallar_el_manifiesto(tmp_path):
+    """El hueco que una auditoria encontro cambiando una letra del nombre del
+    registro de la taxonomia: el manifiesto bajaba de cinco entradas a cuatro,
+    firmaba la nada y seguia saliendo REPRODUCIDO."""
+    base = arbol(tmp_path)
+    with pytest.raises(FileNotFoundError, match="no existen"):
+        construir(base, "docs/resultados/corrida", entradas={"docs/no_existe.md": "inventada"})
+
+
+def test_el_proyecto_declara_entradas_que_existen_todas():
+    """Y la misma comprobacion sobre la lista de verdad, que es la que importa."""
+    from dcgov.reproducibilidad import ENTRADAS, PENDIENTES
+
+    faltan = [r for r in ENTRADAS if not (RAIZ / r).exists()]
+    assert set(faltan) <= set(PENDIENTES), (
+        "una entrada que falta y no esta declarada como pendiente es una ruta mal escrita"
+    )
