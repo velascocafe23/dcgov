@@ -46,7 +46,7 @@ def buscar(inicio):
 def reemplazar(inicio, bloques):
     global x
     m = buscar(inicio)
-    x = x[: m.start()] + "".join(bloques) + x[m.end() :]
+    x = x[: m.start()] + "".join(bloques) + x[m.end():]
 
 
 def parrafos(texto):

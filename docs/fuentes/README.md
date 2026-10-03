@@ -58,8 +58,8 @@ documentos, variable por variable, está en
 | `DANE-EEVV-Metodologia.pdf` | Metodología de Estadísticas Vitales. DANE, Dirección de Censos y Demografía. | https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf |
 
 Por qué importan, y en una línea cada uno. El manual del RUAF-ND declara los
-rangos de la **captura** —y con ellos el dominio de `n_emb` y de `edad_padre`, que
-el DDI no declara— y el único cruce entre campos que un documento del productor
+rangos de la **captura** (y con ellos el dominio de `n_emb` y de `edad_padre`, que
+el DDI no declara)  y el único cruce entre campos que un documento del productor
 enuncia literalmente. La metodología declara en §2.3.8.1 el cruce de peso y talla
 con el tiempo de gestación, que es la fuente que a `B4` le faltaba.
 

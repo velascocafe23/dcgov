@@ -124,6 +124,46 @@ def intocable(parrafo: str) -> str:
     return ""
 
 
+PALABRAS_DE_TITULO = 15
+"""Mas palabras que esto y el texto no es un titulo, sea cual sea su estilo.
+
+`base.docx` trae cuarenta y seis titulos de nivel 4 y el mas largo tiene diez
+palabras. El margen es deliberado: no se trata de adivinar donde acaba un titulo,
+sino de distinguirlo de un parrafo de cien."""
+
+_ESTILO_DE_TITULO = re.compile(r'<w:pStyle w:val="(Ttulo|Titulo|Heading)(\d)"/>')
+
+
+def estilo_de_titulo(parrafo: str) -> str:
+    """El estilo de titulo del parrafo, o cadena vacia si no lleva uno."""
+    m = _ESTILO_DE_TITULO.search(parrafo)
+    return m.group(0) if m else ""
+
+
+def degrada_a_cuerpo(parrafo: str, nuevo: str) -> bool:
+    """Si este parrafo dejo de ser un titulo porque su texto nuevo es prosa.
+
+    EL DEFECTO QUE CIERRA. La cirugia del 4.1 fusiono subapartados: donde
+    `base.docx` tenia un titulo de nivel 4 seguido de su prosa, el markdown pasa a
+    traer prosa en la posicion del titulo. `ronda6` reescribia el texto y el
+    **estilo sobrevivia**, de modo que el documento salia con ocho parrafos de
+    entre setenta y siete y doscientas veinte palabras en negrita, con espaciado de
+    titulo y numerados como 4.1.1.1, 4.1.2.3, 4.1.4.2 y los demas. Es lo primero
+    que se ve al abrir el capitulo, y la tubería lo producia sin una sola queja.
+
+    Negarse no servia: habria dejado el texto viejo del titulo contradiciendo al
+    markdown, y el cotejo informando ocho diferencias que el editor no puede
+    resolver desde el markdown. De modo que el estilo sigue al contenido: el texto
+    lo manda el markdown, y un parrafo cuyo texto es prosa no es un titulo.
+    """
+    return bool(estilo_de_titulo(parrafo)) and len(nuevo.split()) > PALABRAS_DE_TITULO
+
+
+def a_cuerpo(parrafo: str) -> str:
+    """El parrafo con su estilo de titulo retirado, para que herede el de cuerpo."""
+    return _ESTILO_DE_TITULO.sub("", parrafo, count=1)
+
+
 def inborrable(parrafo: str, en_tabla: bool) -> str:
     """Por que este parrafo no se puede borrar, o cadena vacia si se puede.
 
@@ -396,6 +436,11 @@ def parrafo_nuevo(vecino: str, texto: str) -> str:
     ppr = _SECTPR.sub("", m.group(0)) if m else ""
     if ppr and not _PPR.search(ppr):  # el sectPr era todo el pPr
         ppr = ""
+    if len(texto.split()) > PALABRAS_DE_TITULO:
+        # El vecino puede ser un titulo, y entonces heredar su `pPr` convertiria el
+        # parrafo nuevo en un titulo de cien palabras: el mismo defecto que
+        # `degrada_a_cuerpo` cierra, por la puerta del alta en vez de la reescritura.
+        ppr = a_cuerpo(ppr)
     return "<w:p>" + ppr + _runs_del_markdown(texto, formato_predominante(vecino)) + "</w:p>"
 
 
@@ -446,6 +491,7 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
         "cambiados": 0,
         "borrados": 0,
         "anadidos": 0,
+        "degradados": 0,
         "saltados": 0,
         "sin_aplicar": 0,
     }
@@ -514,11 +560,19 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
                     f"formato mixto que el markdown no declara: {deseado[:90]}"
                 )
             else:
+                degradar = degrada_a_cuerpo(parrafo, deseado)
                 candidato = reemplazar_texto(parrafo, deseado)
                 # Que el reemplazo haya devuelto el texto pedido no se da por
                 # supuesto: un parrafo cuyos runs no admiten reescritura volveria
                 # igual, y contarlo como corregido mentiria en el recuento.
                 if texto_de(candidato) == sin_marcas(deseado):
+                    if degradar:
+                        candidato = a_cuerpo(candidato)
+                        cuenta["degradados"] += 1
+                        residuo.append(
+                            f"era un titulo y su texto nuevo es prosa, pasa a cuerpo: "
+                            f"{deseado[:70]}"
+                        )
                     parrafo = candidato
                     cuenta["cambiados"] += 1
                 else:
@@ -590,8 +644,9 @@ def main(argv: list[str] | None = None) -> int:
     ruta_xml.write_text(nuevo, encoding="utf8")
     print(
         f"ronda6: {cuenta['cambiados']} corregidos, {cuenta['borrados']} borrados, "
-        f"{cuenta['anadidos']} anadidos, {cuenta['iguales']} iguales, "
-        f"{cuenta['saltados']} intocables, {cuenta['sin_aplicar']} sin aplicar"
+        f"{cuenta['anadidos']} anadidos, {cuenta['degradados']} degradados a cuerpo, "
+        f"{cuenta['iguales']} iguales, {cuenta['saltados']} intocables, "
+        f"{cuenta['sin_aplicar']} sin aplicar"
     )
     for linea in cuenta["residuo"][:12]:
         print(f"  - {linea}")

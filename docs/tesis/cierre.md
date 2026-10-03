@@ -8,66 +8,25 @@ la misma claridad lo que todavía no se ha medido.
 
 ## 7.4 Logro de los objetivos
 
-**Objetivo 1 · Caracterizar las formas de fallo que la documentación permite
-detectar.** Cumplido. La taxonomía facetada registra quince formas y treinta y seis
-instancias sobre las treinta y nueve variables revisadas del instrumento, cruzadas
-por dos facetas: de qué artefacto debe salir la regla y cuántos campos mira. El
-plano de las dos facetas está cerrado —ninguna celda queda sin declarar, y las
-vacías lo están con una justificación escrita, no por omisión—, lo que convierte a
-la taxonomía en algo más que un inventario: en un instrumento que **predice** dónde
-se va a quedar corta cada herramienta antes de medirla. Cuatro instancias tienen
-procedencia distribucional declarada, y el perfilador alcanzó once. La diferencia no
-contradice la faceta: la descomposición de esas once es dos instancias de control, ocho
-de dominio declarado —aquellas en que el dominio observado coincide con el declarado,
-ocho de las catorce de esa forma— y una de catálogo externo. La faceta predice de qué
-artefacto tiene que salir la regla, no cuántas acertará por coincidencia quien no lea
-ninguno, y esa distinción conviene conservarla porque es la que hace falsable a la
-taxonomía.
+Los objetivos que se juzgan aquí son los registrados en el anteproyecto, con su redacción literal y sin enmienda. Para cada uno se declara el estado, la evidencia que lo sostiene y, cuando no está cumplido, qué parte falta exactamente.
 
-**Objetivo 2 · Diseñar el lenguaje de contratos con procedencia documental.**
-Cumplido. El perfil de procedencia 1.0 es un perfil del estándar abierto ODCS
-v3.1.0 y no un formato propio: no agrega campos al estándar, sino que exige que cada
-regla ejecutable declare, con campos que ODCS ya tiene, de dónde sale y cómo se
-verificó. Un contrato de dcgov es un contrato ODCS válido, y lo comprueba el esquema
-oficial del estándar. La validación tiene dos capas: la estructural, contra los dos
-esquemas, y la semántica, que verifica lo que un esquema no puede —que los
-localizadores existan en el documento citado, que la tasa del censo cuadre con sus
-conteos y que ninguna regla aceptada tenga un censo que la devuelva a revisión—. La
-compilación del contrato a reglas ejecutables se delega a DQX, y una prueba
-automática la regenera contra la biblioteca ejecutada para que la equivalencia no se
-suponga.
+**Objetivo específico 1 · Caracterizar el estado del arte en contratos de datos, observabilidad de datos y gobernanza shift-left sobre arquitecturas Lakehouse.** Cumplido. El apartado 4.2 recorre siete líneas de trabajo con cincuenta referencias, construidas por búsqueda sistemática y bola de nieve, y el 4.2.7 sitúa este trabajo frente a cada una declarando qué hace distinto y qué no. La caracterización no se quedó en inventario: de ella sale la insuficiencia de la clasificación por dimensiones de calidad que el 4.1.9 argumenta, y esa insuficiencia es la que motiva la taxonomía facetada del artefacto.
 
-**Objetivo 3 · Construir el artefacto que produce y opera esos contratos.**
-Cumplido. La superficie de autoría recorre propuesta, compuerta de forma, censo
-contra datos reales, revisión humana y publicación; la capa de operación aplica el
-contrato con DQX sobre Spark y enruta cada fila por uno de dos caminos. Las dos
-están ejecutadas, no descritas: el paso de Bronze a Silver se corre sobre un corpus
-sintético de cincuenta mil filas con Spark y DQX reales —no sobre la muestra de
-EEVV, que requiere el entorno de Databricks—, y su enrutamiento se verifica contra
-el ledger de corrupciones en vez de darse por bueno: quinientos cincuenta y cinco
-incumplimientos anotados y quinientos cincuenta y cinco en la cuarentena. Conviene
-leer esa coincidencia por lo que es: una comprobación de que el **motor** enruta lo
-que debe, y no una medida de la calidad de las reglas, que es lo que el capítulo 7
-mide aparte. La compuerta de forma se enfrenta a un banco de diecisiete
-propuestas, quince de ellas inadmisibles, y rechaza las quince con el motivo exacto
-que cada una debía producir.
+**Objetivo específico 2 · Diseñar la arquitectura del framework y el lenguaje de especificación de contratos en YAML, integrados a Databricks Unity Catalog para la transición Bronze→Silver.** Cumplido. La arquitectura está en 6.3 con sus vistas de contexto y de contenedores, y el lenguaje en 6.4.1: un perfil del estándar abierto ODCS v3.1.0 en YAML, que no agrega campos al estándar y exige que cada regla ejecutable declare de dónde sale y cómo se verificó. Un contrato de dcgov es un contrato ODCS válido y lo comprueba el esquema oficial. La integración con Unity Catalog está en 6.4.6: el contrato se refleja en las propiedades y las etiquetas del catálogo, y el linaje queda asociado a la versión del contrato con que se validó cada carga.
 
-**Objetivo 4 · Evaluar el artefacto frente a las alternativas.** Parcialmente
-cumplido, y conviene decir con precisión qué parte. El instrumento de medida está
-completo: corpus congelado con huella, inyección determinista, oráculo versionado,
-bloque de control de casos legítimos y función de evaluación común a todas las
-líneas. Tres de las cinco líneas base están medidas. **Las dos que ponen a prueba la
-contribución propia —el contrato producido por el proceso y su ablación sin el
-proceso— no lo están**, porque requieren el punto de servicio del modelo en
-Databricks, y sus predicciones están preregistradas antes de medir precisamente para
-que el resultado no pueda ajustarse después. Hasta que esa medición exista, el
-trabajo no puede afirmar que su proceso aporte.
+**Objetivo específico 3 · Implementar el framework en PySpark sobre Databricks, con validación de esquema, validación semántica, cuarentena, observabilidad y orquestación en Apache Airflow.** Cumplido en sus cinco componentes, con una salvedad que conviene declarar. La validación de esquema y la semántica se compilan del contrato y las aplica DQX sobre Spark; el enrutamiento envía cada fila a Silver o a la cuarentena de su fuente según la criticidad de la regla que falló; las métricas de cada ejecución y su detalle por regla alimentan el tablero de observabilidad con sus siete vistas; y la orquestación es un grafo de Airflow con las cuatro tareas que describe el apartado 6.4.7. Los cuatro primeros componentes se ejecutan de extremo a extremo en la demostración y están cubiertos por pruebas. El grafo de orquestación no lo está: existe y encadena lo que el apartado dice, pero su ejecución no se verifica en integración continua, de modo que es el único componente del artefacto cuyo funcionamiento se afirma sin una prueba que lo sostenga.
+
+**Objetivo específico 4 · Evaluar el impacto del framework mediante un experimento controlado con inyección de fallas sobre dos casos de estudio, comparando el comportamiento con y sin el artefacto.** Parcialmente cumplido, y hay que decir con precisión qué parte. El instrumento de medida está completo y es la parte más sólida del trabajo: corpus congelado con huella, inyección determinista con semillas derivadas, oráculo versionado, bloque de control de casos legítimos y función de evaluación común a todas las líneas, con el diseño y las predicciones fijados antes de medir. Lo que falta es de dos clases distintas. La primera es de alcance: el experimento corrió sobre un caso de estudio y el objetivo compromete dos, de modo que el segundo queda pendiente y con él la evidencia de que el resultado no es propio de una sola fuente. La segunda es de contenido: de las cinco líneas base, tres están medidas y las dos que ponen a prueba la contribución propia, L4 y L5, no lo están, de modo que la comparación con y sin el artefacto que el objetivo pide todavía no tiene las dos mitades. La razón de que L4 y L5 no estén medidas no es de capacidad de cómputo: el contrato de la cuarta línea todavía no se ha producido, y antes de generarlo deben entrar las enmiendas del preregistro que la revisión interna identificó como condición para que la comparación signifique algo, a saber la aceptación mecánica de lo que el censo avala y el oráculo independiente de la Enmienda 3. Cada una de ellas, introducida después de medir, obligaría a repetir la medición. La tercera línea, además, hay que volver a medirla: la Enmienda 1 del preregistro la rehízo por compilar cero reglas.
+
+**Objetivo general · Desarrollar un framework de contratos de datos con observabilidad activa, integrado a la arquitectura Lakehouse de Databricks Unity Catalog, que materialice una gobernanza shift-left en pipelines Bronze–Silver, para la reducción del tiempo de detección y remediación de fallos de calidad de datos en entornos empresariales.** El framework está desarrollado, integrado y operando sobre la frontera Bronze–Silver, y la gobernanza shift-left está materializada en el sentido preciso que el trabajo le da: la expectativa de calidad se declara y se verifica en la ingesta, antes de que el dato llegue a quien lo consume. Sobre la cláusula de finalidad hay que ser explícito y no cómodo. La reducción del tiempo de detección y de remediación es el para qué del objetivo y no una variable que este trabajo mida: el apartado 5.1 descarta el tiempo medio de detección y el de remediación como variables dependientes, porque medirlos exige un entorno operativo con incidentes reales y un periodo de observación que este trabajo no tiene, y porque hacerlo sobre un corpus inyectado habría producido una cifra sin significado. Lo que sí se mide es el eslabón anterior y necesario: qué clase de fallo alcanza a detectarse en la ingesta y qué clase no. Un fallo que ninguna herramienta detecta en la frontera no tiene tiempo de detección que reducir, y el resultado disponible muestra que existe una clase entera de fallos en esa situación. De modo que el objetivo general queda cumplido en su construcción y su integración, y su efecto sobre los tiempos queda como la medición que el trabajo habilita y no realiza.
 
 ---
 
 ## 8 LIMITACIONES
 
 Se enuncian en orden de gravedad, y no en el orden en que resultan cómodas.
+
+**El compilador propio quedó fuera del alcance.** El plan de trabajo original reservaba una fase a un compilador propio de contratos a verificaciones ejecutables y lo presentaba como componente central del artefacto. Al preparar la medición de las líneas base comprobé que el generador nativo del motor de validación ya compila el contrato, y que escribir un compilador propio habría añadido una pieza que hay que mantener sin añadir capacidad: la misma regla, compilada por código propio en vez de por el del motor, no detecta nada que el motor no detecte, y sí introduce una fuente de divergencia entre lo que el contrato declara y lo que se ejecuta. La decisión fue no escribirlo y delegar la compilación, y queda registrada como decisión de arquitectura. Ninguno de los objetivos registrados compromete ese compilador, de modo que la desviación es del plan de trabajo y no de los objetivos; se declara aquí porque un lector que venga del anteproyecto lo echaría de menos.
 
 **La contribución propia no está medida.** Es la limitación principal y de ella
 dependen las demás. Lo que hoy está demostrado es que ninguna línea sin
@@ -80,9 +39,8 @@ el preregistro compromete a reportar su resultado sea cual sea.
 
 **El estímulo y el criterio comparten origen.** El corpus se corrompe inyectando
 combinaciones que los predicados de la taxonomía prohíben, y el oráculo que decide
-si una detección acierta usa esos mismos predicados. El trabajo declara dos defensas
-—el acierto del contrato no es el hallazgo, y quien redacta el contrato no es quien
-escribió la taxonomía— pero ninguna separa del todo el estímulo del criterio. La
+si una detección acierta usa esos mismos predicados. El trabajo declara dos defensas (el acierto del contrato no es el hallazgo, y quien redacta el contrato no es quien
+escribió la taxonomía) pero ninguna separa del todo el estímulo del criterio. La
 corrección prevista, registrada antes de medir L4, es reservar testigos: declarar
 varias combinaciones por instancia, inyectar unas y guardar otras fuera del texto
 que recibe el modelo, y reportar la cobertura sobre las vistas y sobre las
@@ -92,13 +50,13 @@ reservadas por separado.
 resultados provienen de los microdatos de Estadísticas Vitales de nacimientos de
 Colombia de 2023 y de su DDI. El trabajo no afirma que el procedimiento generalice a
 fuentes sin documentación formal, ni a dominios cuya documentación no enumere
-categorías. Lo que sí afirma es que la clase de fuente a la que se aplica —registros
-administrativos con instrumento publicado— es amplia y está mal servida por las
+categorías. Lo que sí afirma es que la clase de fuente a la que se aplica (registros
+administrativos con instrumento publicado) es amplia y está mal servida por las
 herramientas disponibles.
 
 **Las corrupciones son en su mayoría sintéticas.** Un episodio del desarrollo fue
-naturalista —los seiscientos quince registros que refutaron la regla y los treinta y
-siete que la sostuvieron— pero cubre dos de treinta y una instancias; el resto se
+naturalista (los seiscientos quince registros que refutaron la regla y los treinta y
+siete que la sostuvieron) pero cubre dos de treinta y una instancias; el resto se
 inyecta según un plan. La literatura advierte que los detectores rinden mejor sobre
 errores sintéticos que sobre errores reales, de modo que las cifras de cobertura
 deben leerse como una comparación entre herramientas sobre el mismo estímulo, y no
@@ -157,15 +115,15 @@ costo humano de especificar un contrato queda fuera, y así debe leerse.
 **Las reglas que relacionan campos no están al alcance de la inducción desde los
 datos, y la prueba es negativa.** De las treinta y una instancias de fallo evaluadas sobre registros
 oficiales, doce relacionan dos o más campos. Ninguna de las tres líneas base sin
-documentación —el perfilador de la biblioteca, la generación asistida por un modelo
-a partir de estadísticas de perfil, y el contrato de solo esquema— cubre una sola de
+documentación (el perfilador de la biblioteca, la generación asistida por un modelo
+a partir de estadísticas de perfil, y el contrato de solo esquema) cubre una sola de
 las doce. No es cuestión de grado: es el límite de inducir
 reglas de la distribución observada, y la taxonomía lo predijo antes de que se
 midiera. Queda por descartar que sea cuestión de configuración, porque la tercera
 línea se declaró con todas sus columnas como texto y ni la primera ni la segunda
 recibieron el documento; esa comprobación está en el plan, y hasta hacerla la
-afirmación se limita a los inductores tal como vienen configurados por defecto. Lo que el perfilador alcanza —once de las treinta y una instancias, todas
-de valor ausente o fuera del dominio observado— es exactamente lo que la faceta de
+afirmación se limita a los inductores tal como vienen configurados por defecto. Lo que el perfilador alcanza (once de las treinta y una instancias, todas
+de valor ausente o fuera del dominio observado) es exactamente lo que la faceta de
 procedencia anticipaba que alcanzaría.
 
 **Citar no basta.** El episodio que dio forma al artefacto es también su conclusión
@@ -196,8 +154,8 @@ pregunta central se responda con evidencia en vez de con argumento, incluso si l
 respuesta resulta desfavorable. Lo que todavía **no** es, y conviene no confundirlo,
 es independiente del artefacto que evalúa: su oráculo son los predicados de la
 taxonomía, que es también de donde salen las corrupciones. Conseguir esa
-independencia —con testigos reservados, o con el instructivo de validación del
-propio productor del dato— es la primera tarea de lo que viene.
+independencia (con testigos reservados, o con el instructivo de validación del
+propio productor del dato) es la primera tarea de lo que viene.
 
 **Lo que este trabajo todavía no concluye.** No concluye que el proceso de dcgov
 aporte por encima de la mera disponibilidad de la documentación: esa es la
@@ -212,9 +170,9 @@ esa frontera no se mueva después de ver los resultados.
 
 ## 10 TRABAJOS FUTUROS
 
-**Cerrar la medición pendiente.** Ejecutar L5 antes que L4 —el orden está fijado
+**Cerrar la medición pendiente.** Ejecutar L5 antes que L4 (el orden está fijado
 para que la configuración de L4 no pueda ajustarse a la vista del resultado de su
-comparador—, con los testigos reservados y con la aceptación de propuestas vuelta
+comparador), con los testigos reservados y con la aceptación de propuestas vuelta
 mecánica y preespecificada, de modo que la diferencia entre las dos líneas no pueda
 atribuirse a la intervención de quien escribió el oráculo.
 

@@ -688,3 +688,64 @@ def test_resellar_se_niega_si_la_base_no_es_la_del_sello(tmp_path, capsys):
     assert extraer.main([str(ruta_xml), "resellar", str(ruta_md)]) == 1
     assert "no es la base" in capsys.readouterr().err
     assert "uno CORREGIDO" in ruta_md.read_text(encoding="utf8"), "no se pierde la correccion"
+
+
+# --- el estilo sigue al contenido ------------------------------------------
+
+TITULO4 = '<w:pPr><w:pStyle w:val="Ttulo4"/></w:pPr>'
+
+
+def test_un_titulo_cuyo_texto_pasa_a_prosa_deja_de_ser_titulo():
+    """Ocho parrafos del 4.1 salieron en negrita con doscientas veinte palabras.
+
+    La cirugia fusiono subapartados: donde `base.docx` tenia un titulo de nivel 4
+    seguido de su prosa, el markdown pasa a traer prosa en la posicion del titulo.
+    Se reescribia el texto y el estilo sobrevivia, de modo que el documento salia
+    con parrafos de cien palabras numerados como 4.1.1.1, y la tuberia no se
+    quejaba.
+    """
+    largo = " ".join(["palabra"] * 40) + "."
+    xml = cuerpo("<w:p>" + TITULO4 + run("Definicion y alcance") + "</w:p>")
+    nuevo, cuenta = ronda6.aplicar(xml, md(largo))
+    assert cuenta["cambiados"] == 1 and cuenta["degradados"] == 1
+    assert "Ttulo4" not in nuevo
+    assert any("pasa a cuerpo" in r for r in cuenta["residuo"]), "un cambio callado no sirve"
+    bien_formado(nuevo)
+
+
+def test_un_titulo_que_sigue_siendo_titulo_conserva_su_estilo():
+    """El veto es a la prosa, no a corregirle una errata a un titulo."""
+    xml = cuerpo("<w:p>" + TITULO4 + run("Definicion y alcanze") + "</w:p>")
+    nuevo, cuenta = ronda6.aplicar(xml, md("Definicion y alcance"))
+    assert cuenta["cambiados"] == 1 and cuenta["degradados"] == 0
+    assert '<w:pStyle w:val="Ttulo4"/>' in nuevo
+
+
+def test_el_umbral_tiene_margen_sobre_el_titulo_mas_largo():
+    """`base.docx` trae 46 titulos de nivel 4 y el mas largo tiene diez palabras."""
+    assert ronda6.PALABRAS_DE_TITULO == 15
+    diez = "Definicion el contrato como acuerdo formal entre productor y consumidor final"
+    assert len(diez.split()) == 11
+    xml = cuerpo("<w:p>" + TITULO4 + run("algo") + "</w:p>")
+    _, cuenta = ronda6.aplicar(xml, md(diez))
+    assert cuenta["degradados"] == 0, "un titulo de once palabras sigue siendo un titulo"
+
+
+def test_un_alta_de_prosa_no_hereda_el_estilo_de_titulo_del_vecino():
+    """El mismo defecto por la puerta del alta en vez de la reescritura."""
+    largo = " ".join(["palabra"] * 40) + "."
+    xml = cuerpo("<w:p>" + TITULO4 + run("Alcance del predicado") + "</w:p>")
+    nuevo, cuenta = ronda6.aplicar(xml, md("Alcance del predicado", largo))
+    assert cuenta["anadidos"] == 1
+    puesto = [m.group(0) for m in ronda6._PARRAFO.finditer(nuevo)][1]
+    assert "Ttulo4" not in puesto
+    assert '<w:pStyle w:val="Ttulo4"/>' in nuevo, "el titulo original sigue siendo titulo"
+
+
+def test_un_alta_corta_si_puede_heredar_el_titulo():
+    """Un subtitulo nuevo junto a otro subtitulo es lo que se quiere heredar."""
+    xml = cuerpo("<w:p>" + TITULO4 + run("Procedencia de la expectativa") + "</w:p>")
+    nuevo, cuenta = ronda6.aplicar(xml, md("Procedencia de la expectativa", "Forma e instancia"))
+    assert cuenta["anadidos"] == 1
+    puesto = [m.group(0) for m in ronda6._PARRAFO.finditer(nuevo)][1]
+    assert '<w:pStyle w:val="Ttulo4"/>' in puesto

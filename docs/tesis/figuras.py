@@ -63,7 +63,7 @@ BLOQUES = [
             ("a07_bloque_de_control", "Bloque de control: configuraciones poco frecuentes y legítimas.", FUENTE_TAX),
             ("a08_alcance_del_perfilador", "Instancias alcanzables por inducción frente a las que exigen documentación.", FUENTE_TAX),
         ],
-    ),
+   ),
     (
         "6",  # cierra el capitulo 6, tras la descripcion del artefacto
         "Figuras del proceso de autoría y de la operación",
@@ -88,7 +88,7 @@ BLOQUES = [
             ("d05_procedencia_en_la_cuarentena", "Lo que una fila desviada a cuarentena lleva consigo.", FUENTE_CORRIDA),
             ("d06_columnas_gobernadas", "Columnas del esquema de la fuente que gobierna el contrato.", FUENTE_CORRIDA),
         ],
-    ),
+   ),
     (
         "7",  # va en el capitulo 7, tras los resultados medidos
         "Figuras de los resultados y de la evaluación",
@@ -118,7 +118,7 @@ BLOQUES = [
             ("e04_verificacion_de_la_paleta", "Verificación de accesibilidad de la paleta de las figuras.", FUENTE_PROPIA),
             ("e05_trazabilidad", "Artefactos congelados y su huella.", FUENTE_PROPIA),
         ],
-    ),
+   ),
 ]
 
 # Donde entra cada bloque: el parrafo tras el cual se inserta.
@@ -146,7 +146,7 @@ def parrafo(texto, estilo="Normal", tam=22, italica=False, negrita=False, centra
         f'<w:r><w:rPr><w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/>'
         f'<w:b w:val="{str(negrita).lower()}"/><w:i w:val="{str(italica).lower()}"/>'
         f'<w:sz w:val="{tam}"/></w:rPr><w:t xml:space="preserve">{esc(texto)}</w:t></w:r></w:p>'
-    )
+   )
 
 
 def encabezado(texto, nivel=2):
@@ -162,7 +162,7 @@ def encabezado(texto, nivel=2):
     return (
         f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/>{negrita}</w:pPr>'
         f"<w:r>{negrita}<w:t>{esc(texto)}</w:t></w:r></w:p>"
-    )
+   )
 
 
 def _id_dibujo(nombre):
@@ -170,7 +170,7 @@ def _id_dibujo(nombre):
 
     No con `hash()`: esta aleatorizado por proceso y ADR-000 lo prohibe en todo el
     proyecto por esa razon. Aqui hacia que dos construcciones del mismo documento
-    produjeran identificadores distintos, de modo que el .docx no era reproducible
+    produjeran identificadores distintos, de modo que el.docx no era reproducible
     byte a byte y su huella no significaba nada.
     """
     return int.from_bytes(hashlib.blake2b(nombre.encode("utf8"), digest_size=4).digest(), "big") % 90000 + 1000
@@ -192,7 +192,7 @@ def imagen(rid, cx, cy, nombre):
         f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
         '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
         "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>"
-    )
+   )
 
 
 # --- una figura por pagina, y ninguna seccion nueva --------------------------------
@@ -208,7 +208,7 @@ def salto():
         '<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="0" w:after="0"/>'
         '<w:rPr><w:sz w:val="2"/></w:rPr></w:pPr>'
         '<w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:br w:type="page"/></w:r></w:p>'
-    )
+   )
 
 
 # --- numeracion continua: las tres de arquitectura ya ocupan 1, 2 y 3 ---------------
@@ -225,8 +225,8 @@ LLAMADAS = {
     "4": "La Figura {primera} inventaria las formas y la Figura {cierre} muestra el plano de las dos "
          "facetas cerrado, sin celdas sin declarar; la Figura {ultima} registra lo que un perfilador "
          "puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.",
-    "6": "Las Figuras {primera} a {medio} corresponden a la superficie de autoría —la {hallazgo} es la del "
-         "caso que dio forma al artefacto— y las Figuras {siguiente} a {ultima} a una ejecución del paso "
+    "6": "Las Figuras {primera} a {medio} corresponden a la superficie de autoría (la {hallazgo} es la del "
+         "caso que dio forma al artefacto) y las Figuras {siguiente} a {ultima} a una ejecución del paso "
          "de Bronze a Silver, cuya verificación contra el registro de corrupciones recoge la Figura "
          "{verificacion}.",
     "7": "La Figura {matriz} es la central del capítulo: lo que muestra no es cuánto detecta cada línea "
@@ -267,7 +267,7 @@ for clave, titulo, lead, figuras in BLOQUES:
             f'<Relationship Id="{rid}" '
             'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
             f'Target="media/{destino}"/>'
-        )
+       )
 
         texto_pie = f"Figura {siguiente}. {pie}"
         lista_figuras.append(texto_pie)
@@ -290,7 +290,7 @@ for clave, inicio in ANCLAS.items():
             destino = m
     if destino is None:
         raise SystemExit("ancla no encontrada: " + inicio)
-    x = x[: destino.end()] + inserciones[clave] + x[destino.end() :]
+    x = x[: destino.end()] + inserciones[clave] + x[destino.end():]
 
 # --- las tres figuras de arquitectura, al dia y a lo alto ---------------------------
 #
@@ -320,7 +320,7 @@ for destino, origen in DIAGRAMAS.items():
     patron = re.compile(
         r'(<wp:extent cx=")\d+(" cy=")\d+("/>(?:(?!</w:drawing>).)*?r:embed="' + rid + r'")',
         flags=re.S,
-    )
+   )
     x, n = patron.subn(rf"\g<1>{cx}\g<2>{cy}\g<3>", x)
     if not n:
         raise SystemExit(f"no se encontro el dibujo de {destino}")
@@ -330,7 +330,7 @@ for destino, origen in DIAGRAMAS.items():
         rf"\g<1>{cx}\g<2>{cy}\g<3>",
         x,
         flags=re.S,
-    )
+   )
 
 # Las secciones horizontales que quedaban, a vertical. No se borran: una seccion
 # lleva ademas sus encabezados y su numeracion, y quitarla de en medio tiene mas
@@ -349,7 +349,7 @@ def entrada_lista(texto):
         '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/></w:rPr></w:pPr>'
         '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/></w:rPr>'
         f'<w:t xml:space="preserve">{esc(texto)}</w:t></w:r></w:p>'
-    )
+   )
 
 
 # Las entradas van bajo LISTA DE FIGURAS de los preliminares, no donde aparezca

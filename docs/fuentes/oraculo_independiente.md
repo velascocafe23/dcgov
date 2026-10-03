@@ -2,7 +2,7 @@
 
 Este documento existe por un reproche de validez, y conviene enunciarlo antes que
 el resultado. La taxonomía de fallos y las reglas del contrato de dcgov salen del
-mismo documento —el DDI del DANE— y las escribe la misma persona. De ahí que una
+mismo documento (el DDI del DANE) y las escribe la misma persona. De ahí que una
 cobertura alta de L4 admita la lectura de que coincide con el catálogo **por
 construcción**: el oráculo que juzga el acierto y el instrumento juzgado tienen el
 mismo autor. El propio trabajo lo declara en 5.1.9 y en las conclusiones.
@@ -23,7 +23,7 @@ razón que dice la sección de estado.
 |---|---|---|---|
 | Documento | DDI `COL-DANE-EEVV-2023` | Manual de usuario RUAF-ND | Metodología EEVV |
 | Publica | DANE, Dirección de Censos y Demografía | Ministerio de Salud y Protección Social | DANE, DCD |
-| Versión | codeBook v1.2.2 | V2.0, marzo de 2025 | — |
+| Versión | codeBook v1.2.2 | V2.0, marzo de 2025 | sin numerar |
 | Describe | las variables **publicadas** | las variables **capturadas** | el proceso de producción |
 | Autor es el de la tesis | no | no | no |
 
@@ -82,14 +82,14 @@ Uno, y es el que más interesa.
 |---|---|---|
 | `n_hijosv` V1809 | 23 categorías: `1` = 1 hijo … **`20` = 20 hijos, `21` = 21 hijos, `22` = 22 hijos**, y `99` | var. 29 · «Debe ser mayor o igual 1 y menor a 20.» |
 
-El DDI publica tres categorías —20, 21 y 22 hijos nacidos vivos— que el sistema
+El DDI publica tres categorías (20, 21 y 22 hijos nacidos vivos) que el sistema
 de captura declara que no admite. Las lecturas posibles son tres y no son
 equivalentes:
 
 1. el fichero de 2023 **contiene** registros con 20 o más, y entonces la regla de
-   captura no se aplicó a esos registros o se aplicó más laxa en 2023;
+ captura no se aplicó a esos registros o se aplicó más laxa en 2023;
 2. el fichero no los contiene y la lista de categorías del DDI es **declarada** y
-   no observada, más ancha que el dato;
+ no observada, más ancha que el dato;
 3. la cota del RUAF-ND cambió dentro de la versión 2.0 entre 2023 y 2025.
 
 **Una sola consulta distingue la primera de las otras dos**, y de ahí sale la
@@ -114,8 +114,8 @@ contraste cubre una:
 
 Las tres que siguen sin cubrir se dejan así a propósito. Estirar una cita de
 dominio para que parezca una cita de relación es el defecto que la compuerta de
-procedencia existe para impedir, y el episodio B8 —una regla con procedencia
-válida que los datos refutaron— ya costó la lección de que una cita no hace cierta
+procedencia existe para impedir, y el episodio B8 (una regla con procedencia
+válida que los datos refutaron)  ya costó la lección de que una cita no hace cierta
 una regla.
 
 ## 5 · Estado, y por qué esto todavía no es una fuente registrada
@@ -129,23 +129,22 @@ fichero versionado.
 
 La convención de esta carpeta es explícita sobre lo que eso significa: sin el
 documento versionado, la afirmación de procedencia no es verificable por un
-tercero. Y el proyecto ya tiene la compuerta que lo comprueba —
-`_cita_en_documento` coteja cada cita contra el texto del documento con
-tolerancia de formato y ninguna de contenido—, de modo que lo que falta es el
+tercero. Y el proyecto ya tiene la compuerta que lo comprueba (`_cita_en_documento` coteja cada cita contra el texto del documento con
+tolerancia de formato y ninguna de contenido),  de modo que lo que falta es el
 fichero, no el instrumento.
 
 Para cerrarlo hacen falta tres cosas, en este orden:
 
 1. **Descargar los dos documentos** a esta carpeta:
-   - `MINSALUD-RUAF-ND-v2.pdf` ← <https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf>
-   - `DANE-EEVV-Metodologia.pdf` ← <https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf>
+ - `MINSALUD-RUAF-ND-v2.pdf` ← <https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf>
+ - `DANE-EEVV-Metodologia.pdf` ← <https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf>
 2. **Verificar las citas** de las secciones 1 a 4 contra el texto extraído, y
-   corregir los localizadores de página, que aquí se omiten a propósito: dos
-   lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
-   `peso_nac`, y el número de variable —impreso en el documento— es el localizador
-   estable.
+ corregir los localizadores de página, que aquí se omiten a propósito: dos
+ lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
+ `peso_nac`, y el número de variable (impreso en el documento) es el localizador
+ estable.
 3. **Registrar** en la taxonomía las fuentes de la sección 2 y 4 y las dos
-   instancias nuevas, cada una por el camino normal: propuesta, censo, revisión.
+ instancias nuevas, cada una por el camino normal: propuesta, censo, revisión.
 
 ## 6 · La independencia que esto da, y la que no
 

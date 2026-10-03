@@ -60,7 +60,7 @@ def cuerpo(t, italica=False, negrita=False, sangria=True):
         f'{ind}<w:jc w:val="both"/><w:rPr/></w:pPr>'
         + RUN.format(b=str(negrita).lower(), i=str(italica).lower(), t=esc(re.sub(r"\s+", " ", t.strip())))
         + "</w:p>"
-    )
+   )
 
 
 def txt(p):
@@ -79,13 +79,13 @@ def buscar(inicio, ocurrencia=0):
 def reemplazar(inicio, bloques, ocurrencia=0):
     global x
     m = buscar(inicio, ocurrencia)
-    x = x[: m.start()] + "".join(bloques) + x[m.end() :]
+    x = x[: m.start()] + "".join(bloques) + x[m.end():]
 
 
 def insertar_antes(inicio, bloques, ocurrencia=0):
     global x
     m = buscar(inicio, ocurrencia)
-    x = x[: m.start()] + "".join(bloques) + x[m.start() :]
+    x = x[: m.start()] + "".join(bloques) + x[m.start():]
 
 
 def mover_antes(inicio_origen, inicio_destino):
@@ -97,7 +97,7 @@ def mover_antes(inicio_origen, inicio_destino):
     global x
     m = buscar(inicio_origen)
     parrafo = m.group(0)
-    x = x[: m.start()] + x[m.end() :]
+    x = x[: m.start()] + x[m.end():]
     insertar_antes(inicio_destino, [parrafo])
 
 
@@ -180,11 +180,11 @@ def bibliografia():
     reemplazar(
         "Databricks. (2026). View data lineage",
         [cuerpo(r, sangria=False) for r in DATABRICKS],
-    )
+   )
     reemplazar(
         "Databricks Labs. (2026). DQX: Data quality framework",
         [cuerpo(r, sangria=False) for r in DATABRICKS_LABS],
-    )
+   )
     reemplazar("Wassenaar, T., Kumara, I.", [cuerpo(WASSER, sangria=False)])
     # Y las citas del cuerpo que apuntaban a lo que ya no se llama asi.
     # «Di Zio» es el apellido completo, y la cita lo partia por la particula: la
@@ -195,7 +195,7 @@ def bibliografia():
     sustituir_texto(
         "conservando metadatos que trazan cada verificación hasta el contrato de origen (Databricks Labs, 2026d)",
         "conservando metadatos que trazan cada verificación hasta el contrato de origen (Databricks Labs, 2026b)",
-    )
+   )
     sustituir_texto("roles diferenciados (Databricks Labs, 2026d)", "roles diferenciados (Databricks Labs, 2026a)")
     sustituir_texto("como el de Wassenaar et al. (2025)", "como el de Wasser et al. (2026)")
 
@@ -214,17 +214,17 @@ def citas_que_faltaban():
         "Su técnica de organización por excelencia es el modelado dimensional, que estructura la "
         "información en tablas de hechos y dimensiones conforme a esquemas de tipo estrella o copo de "
         "nieve, con el fin de hacer el análisis de negocio intuitivo y eficiente (Kimball y Ross, 2013).",
-    )
+   )
     sustituir_texto(
         "Por analogía con los pilares de la observabilidad de software, la observabilidad de datos",
         "Por analogía con los pilares de la observabilidad de software, tal como los sistematiza la "
         "práctica de la ingeniería de fiabilidad de sitio (Beyer et al., 2016), la observabilidad de datos",
-    )
+   )
     sustituir_texto(
         "Este procedimiento tiene precedente directo en la literatura de limpieza de datos.",
         "Este procedimiento tiene precedente directo en la literatura de limpieza de datos, que desde sus "
         "primeras sistematizaciones distingue la detección de la corrección de un dato sucio (Rahm y Do, 2000).",
-    )
+   )
 
 
 paso("J-18 · las tres entradas de la lista que ninguna cita invocaba", citas_que_faltaban)
@@ -273,21 +273,21 @@ def demuestra():
         "El resultado disponible no demuestra todavía que el proceso aporte: demuestra que el hueco "
         "existe,",
         "El resultado disponible no demuestra todavía que el proceso aporte: muestra que el hueco existe,",
-    )
+   )
     sustituir_texto(
         "The available result does not yet demonstrate that the process contributes: it demonstrates "
         "that the gap exists,",
         "The available result does not yet demonstrate that the process contributes: it shows that the "
         "gap exists,",
-    )
+   )
     sustituir_texto(
         "el caso de los seiscientos quince registros demuestra lo contrario",
         "el caso de los seiscientos quince registros lo refuta",
-    )
+   )
     sustituir_texto(
         "La instancia B8 demuestra que la independencia no es una formalidad en este dominio",
         "La instancia B8 es el contraejemplo que lo impide en este dominio",
-    )
+   )
 
 
 paso("N-09 · J-14 · los «demuestra», uno por uno", demuestra)
@@ -311,8 +311,8 @@ SEGUNDO = (
 )
 ORIGEN = (
     "Cuatro de esos cinco principios son derivaciones del marco. El segundo no: salió de un error propio. "
-    "En septiembre de 2026, al construir la taxonomía, escribí la instancia B8 —los hijos nacidos vivos no "
-    "pueden superar el número de embarazos—, la fundamenté con el localizador del instrumento y pasó la "
+    "En septiembre de 2026, al construir la taxonomía, escribí la instancia B8 (los hijos nacidos vivos no "
+    "pueden superar el número de embarazos),  la fundamenté con el localizador del instrumento y pasó la "
     "compuerta de procedencia. Era falsa."
 )
 
@@ -323,7 +323,7 @@ def principios():
     #    enumeracion. Se mueve intacto para no volver a teclear las cifras.
     m = buscar("Cuatro de los cinco principios de este diseño se siguen del estado del arte")
     original = m.group(0)
-    x = x[: m.start()] + x[m.end() :]
+    x = x[: m.start()] + x[m.end():]
     # 2. La glosa corta del segundo principio, por el reenvio al apartado que lo cuenta.
     sustituir_texto(
         "El segundo es que la documentación propone y los datos refutan: las reglas se derivan del "
@@ -331,7 +331,7 @@ def principios():
         "ellos, lección que dejaron las reglas que, aun con fuente documental, resultaron falsas frente a "
         "los datos oficiales (apartado 4.2).",
         SEGUNDO,
-    )
+   )
     # 3. Y el parrafo del origen detras de la enumeracion, con su primera frase
     #    rehecha para que enlace con lo que el lector acaba de leer.
     texto_original = txt(original)
@@ -340,9 +340,9 @@ def principios():
     # el parrafo en su sitio anterior cerraba el argumento; aqui lo repetia.
     resto = resto.replace(
         " Los otros cuatro son derivaciones del marco; este es el único que la literatura no me dio.", ""
-    )
+   )
     m2 = buscar("El primero de los cinco principios de este diseño es la anticipación")
-    x = x[: m2.end()] + cuerpo(ORIGEN + resto) + x[m2.end() :]
+    x = x[: m2.end()] + cuerpo(ORIGEN + resto) + x[m2.end():]
 
 
 paso("D-3 · los cinco principios antes del origen del segundo", principios)
@@ -375,7 +375,7 @@ ADR = [
         "verdad-terreno se firma y se verifica al cargar: un registro alterado falla en vez de producir "
         "métricas silenciosamente incorrectas. Y la regla que gobierna este informe: si una cifra no sale "
         "de un objetivo del archivo de construcción, no es reproducible y no entra al documento."
-    ),
+   ),
     (
         "ADR-002 · Estrategia de inyección frente a instancia de la taxonomía (18 de septiembre de 2026)",
         "Separa en dos capas con dos identificadores lo que el arnés mezclaba en una sola noción: el "
@@ -386,7 +386,7 @@ ADR = [
         "después de corromper, de modo que ninguna violación ya presente en los datos oficiales entre al "
         "registro como si hubiera sido inyectada. Alternativa descartada: conservar una sola noción y "
         "documentar la ambigüedad."
-    ),
+   ),
     (
         "ADR-003 · Compilación delegada a DQX y líneas base por origen de la especificación (18 de "
         "septiembre de 2026)",
@@ -397,17 +397,17 @@ ADR = [
         "modo que el motor de ejecución quede constante y la única variable sea de dónde sale la regla. "
         "Alternativa descartada: presentar la compilación como aporte propio, que habría sido refutable de "
         "inmediato."
-    ),
+   ),
     (
         "ADR-004 · Lenguaje de contratos: ODCS v3.1.0 con perfil de procedencia (18 de septiembre de 2026)",
         "El lenguaje es el estándar abierto más un perfil, y no un dialecto propio: la procedencia se "
         "declara con campos que el estándar ya tiene. La validación queda en dos capas, la estructural con "
-        "el esquema oficial y la semántica con lo que un esquema no puede verificar —los localizadores "
+        "el esquema oficial y la semántica con lo que un esquema no puede verificar (los localizadores "
         "contra el documento, la coherencia aritmética del censo y la compuerta según la cual ninguna "
-        "regla se acepta con un censo que la devuelve a revisión—. Alternativas descartadas: un lenguaje "
+        "regla se acepta con un censo que la devuelve a revisión).  Alternativas descartadas: un lenguaje "
         "propio, que obligaba a escribir el compilador ya retirado; y declarar la procedencia en campos "
         "nuevos de primer nivel, que el estándar rechaza y habría sido una bifurcación de hecho."
-    ),
+   ),
     (
         "ADR-005 · Arquitectura de operación: cuarentena por fuente, catálogo con linaje y orquestación "
         "(18 de septiembre de 2026)",
@@ -418,18 +418,18 @@ ADR = [
         "que las reglas agregadas a mano pasan el mismo censo que las propuestas. Alternativa descartada: "
         "una cuarentena común para todas las fuentes, que simplifica el tablero pero pierde el esquema de "
         "cada fuente y obliga a permisos más amplios."
-    ),
+   ),
     (
         "ADR-006 · Superficie de autoría: el proceso que produce el contrato (2 de octubre de 2026)",
         "Fija el recorrido de cuatro pasos y declara que ninguno es opcional. El proponente recibe como "
-        "única entrada la documentación instrumental y el esquema de la tabla —ni la taxonomía, ni el "
-        "registro de corrupciones, ni el corpus corrompido—, de modo que la independencia del contrato "
+        "única entrada la documentación instrumental y el esquema de la tabla (ni la taxonomía, ni el "
+        "registro de corrupciones, ni el corpus corrompido),  de modo que la independencia del contrato "
         "evaluado no descanse en una instrucción al modelo sino en lo que el código le entrega, con su "
         "huella registrada en cada corrida. El filtro de forma descarta y no enmienda, porque corregir "
         "allí la salida del modelo trasladaría al contrato el criterio de quien escribió el código del "
         "framework. Y el censo es compuerta y no informe, que es la decisión que los dos episodios de "
         "refutación empírica obligaron a tomar."
-    ),
+   ),
 ]
 
 
@@ -442,7 +442,7 @@ def anexo_adr():
         bloques.append(cuerpo(detalle, sangria=False))
     # Al final del ANEXO A, que es el ultimo contenido del documento.
     m = [mm for mm in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S)]
-    x = x[: m[-1].end()] + "".join(bloques) + x[m[-1].end() :]
+    x = x[: m[-1].end()] + "".join(bloques) + x[m[-1].end():]
 
 
 paso("D-4 Â· ANEXO B con las seis decisiones de arquitectura", anexo_adr)
@@ -482,18 +482,18 @@ def rondas():
     sustituir_texto(
         "Ese inventario pasó por tres rondas de revisión",
         "Ese inventario pasó por seis rondas de revisión",
-    )
+   )
     sustituir_texto(
         "la de un profesional de calidad de datos al día con el estado de la plataforma y la de un "
         "revisor de autoría del texto.",
         "la de un profesional de calidad de datos al día con el estado de la plataforma y la de un "
         "revisor de autoría del texto." + RONDAS,
-    )
+   )
     # Y el identificador de decision que el cuerpo nombraba sin referente.
     sustituir_texto(
         "ADR-002, del 18 de septiembre de 2026, lo retira",
         "ADR-002, del 18 de septiembre de 2026, lo retira (ANEXO B)",
-    )
+   )
 
 
 paso("A-10 · seis rondas y lo que las tres ultimas encontraron", rondas)

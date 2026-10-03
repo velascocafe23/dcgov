@@ -46,7 +46,7 @@ def cuerpo(t, italica=False, negrita=False, sangria=True):
         f'{ind}<w:jc w:val="both"/><w:rPr/></w:pPr>'
         + RUN.format(b=str(negrita).lower(), i=str(italica).lower(), t=esc(re.sub(r"\s+", " ", t.strip())))
         + "</w:p>"
-    )
+   )
 
 
 def txt(p):
@@ -63,7 +63,7 @@ def buscar(inicio, ocurrencia=0):
 def reemplazar(inicio, bloques, ocurrencia=0):
     global x
     m = buscar(inicio, ocurrencia)
-    x = x[: m.start()] + "".join(bloques) + x[m.end() :]
+    x = x[: m.start()] + "".join(bloques) + x[m.end():]
 
 
 def insertar_despues(inicio, bloques, ocurrencia=0):
@@ -76,7 +76,7 @@ def insertar_despues(inicio, bloques, ocurrencia=0):
     """
     global x
     m = buscar(inicio, ocurrencia)
-    x = x[: m.end()] + "".join(bloques) + x[m.end() :]
+    x = x[: m.end()] + "".join(bloques) + x[m.end():]
 
 
 def sustituir_texto(viejo, nuevo):
@@ -217,7 +217,7 @@ def causa():
         "vigilancia no supervisada de frescura, volumen y deriva, pero no el acuerdo que declara qué debe "
         "cumplirse ni de dónde sale esa exigencia, de modo que las métricas operativas siguen viviendo "
         "aparte",
-    )
+   )
 
 
 paso("R4-01 la causa de observabilidad, reformulada", causa)
@@ -261,30 +261,21 @@ def limitacion():
                 "por ausencia masiva de información y no por repetición de una entidad. Ambos hechos se "
                 "reportan en el capítulo de resultados, antes de las cifras que condicionan, y el rediseño "
                 "de A3 queda para el segundo caso de estudio."
-            )
+           )
         ],
-    )
+   )
 
 
 paso("N-02 la limitacion que el capitulo 7 ya cerro", limitacion)
 
 
-# ========== J-03 · la razon verdadera de que falten L4 y L5 ==========
-def razon_l4():
-    global x
-    antes = x
-    x = x.replace(
-        "porque requieren el punto de servicio del modelo en Databricks",
-        "porque el contrato de la cuarta línea todavía no se ha producido: antes de generarlo deben "
-        "entrar las enmiendas del preregistro —testigos reservados y aceptación mecánica— que la revisión "
-        "interna identificó como condición para que la comparación signifique algo, y cada una de ellas, "
-        "introducida después de medir, obligaría a repetir la medición",
-    )
-    if x == antes:
-        raise SystemExit("no encontrada la razon de L4/L5")
-
-
-paso("J-03 la razon verdadera de la ausencia de L4 y L5", razon_l4)
+# ========== J-03 · retirado ==========
+# El paso sustituia «porque requieren el punto de servicio del modelo en Databricks»
+# por la razon verdadera de que falten L4 y L5. Esa razon la dice ahora `cierre.md`
+# en el apartado del logro de los objetivos, de modo que el paso se quedo sin texto
+# que buscar y moria con «no encontrada la razon de L4/L5», arrastrando a ronda5 y a
+# figuras, que corren despues sobre el mismo documento. Un reemplazo cuyo objetivo ya
+# no existe no es una red de seguridad: es una construccion que no termina.
 # ========== A-02 · las reescrituras sustituyen, no se suman ==========
 def sin_duplicado():
     # El parrafo original abria anunciando cinco principios derivados del estado
@@ -294,7 +285,7 @@ def sin_duplicado():
         "El diseño obedece a cinco principios derivados del estado del arte y de la exploración empírica. "
         "El primero es la anticipación",
         "El primero de los cinco principios de este diseño es la anticipación",
-    )
+   )
 
 
 paso("A-02 el apartado de principios, sin decirlo dos veces", sin_duplicado)
@@ -307,7 +298,7 @@ def justificacion_limpia():
         "actividades de mayor valor agregado",
         "la trazabilidad de la expectativa que cada verificación comprueba, que hoy rara vez queda escrita "
         "en ninguna parte",
-    )
+   )
     # El parrafo del cierre repetia el hallazgo de las 91 reglas, que ya abre el apartado.
     reemplazar("Conviene, finalmente, precisar el alcance de la contribución a la luz de las capacidades", [])
 
@@ -346,7 +337,7 @@ L5 = [
 def ablacion():
     insertar = buscar("Cada herramienta evaluada constituye un tratamiento")
     global x
-    x = x[: insertar.end()] + "".join(cuerpo(p) for p in L5) + x[insertar.end() :]
+    x = x[: insertar.end()] + "".join(cuerpo(p) for p in L5) + x[insertar.end():]
 
 
 paso("P-09 por que L5 dejo de ser una linea humana", ablacion)
@@ -368,7 +359,7 @@ DEFECTOS = (
 def defectos():
     insertar = buscar("La principal amenaza a la validez interna es la circularidad")
     global x
-    x = x[: insertar.end()] + cuerpo(DEFECTOS) + x[insertar.end() :]
+    x = x[: insertar.end()] + cuerpo(DEFECTOS) + x[insertar.end():]
 
 
 paso("P-10 los cuatro defectos del instrumento, con nombre", defectos)
@@ -382,7 +373,7 @@ def sintesis():
         ". Lo que esa tradición no resuelve, y lo que este trabajo aborda, es de dónde salen las "
         "restricciones que se declaran: todas ellas admiten expresar una condición entre varias columnas, "
         "y ninguna sabe proponerla a partir del documento que define las variables",
-    )
+   )
 
 
 paso("P-04 la sintesis del marco, sin reivindicar lo retirado", sintesis)
@@ -396,7 +387,7 @@ def segundo_caso():
         "con el episodio naturalista y con el segundo caso de estudio",
         "con el episodio naturalista, y la validez externa se limita en consecuencia a una sola fuente "
         "documental",
-    )
+   )
     x = x.replace("a una fuente y a un segundo dominio", "a una sola fuente con instrumento publicado")
     if x == antes:
         raise SystemExit("no encontrado el segundo caso de estudio en 5.1.9")
@@ -421,14 +412,23 @@ RELEVOS = [
 
 
 def tic():
+    """Aligera el tic de «conviene» en las diez formas que lo traia el texto.
+
+    LA COMPUERTA COMPRUEBA EL RESULTADO Y NO EL NUMERO DE OPERACIONES. Antes
+    exigia cuatro relevos aplicados, y eso confunde dos cosas: que el paso no
+    haga nada por estar roto, que es el defecto que hay que cazar, y que no haga
+    nada porque el texto ya no traiga esas formas, que es el exito. Al reescribir
+    el apartado del logro de los objetivos quedaron tres, la construccion murio
+    con «solo 3 relevos aplicados» y arrastro a ronda5 y a figuras. Lo que
+    importa es que ninguna de las diez formas quede en el documento, y eso es
+    mas fuerte que contar: pasa con tres aplicados y falla si uno sobrevive.
+    """
     global x
-    cambiados = 0
     for viejo, nuevo in RELEVOS:
-        if viejo in x:
-            x = x.replace(viejo, nuevo)
-            cambiados += 1
-    if cambiados < 4:
-        raise SystemExit(f"solo {cambiados} relevos aplicados")
+        x = x.replace(viejo, nuevo)
+    quedan = [viejo for viejo, _ in RELEVOS if viejo in x]
+    if quedan:
+        raise SystemExit("el relevo no cuajo en: " + "; ".join(q[:40] for q in quedan))
 
 
 paso("A-06 el tic de redaccion, aligerado", tic)
@@ -449,7 +449,7 @@ def contribucion_unica():
         "La contribución del presente trabajo no es ese proceso, que converge con "
         "lo que ya se ha publicado, sino la exigencia de procedencia verificable que lo atraviesa: "
         "materializarla",
-    )
+   )
 
 
 paso("N-05 la contribucion, enunciada una sola vez", contribucion_unica)
@@ -469,7 +469,7 @@ def f1():
         "exactamente lo que la faceta de procedencia aísla; y el frente más próximo reporta su peor "
         "desempeño justo en la clase de regla que esa faceta señala como la más dependiente del "
         "documento.",
-    )
+   )
 
 
 paso("N-06 lo que el F1 sostiene de verdad", f1)
@@ -479,16 +479,16 @@ paso("N-06 lo que el F1 sostiene de verdad", f1)
 def orden_principios():
     global x
     nuevo = buscar("Cuatro de los cinco principios de este diseño se siguen del estado del arte")
-    bloque = x[nuevo.start() : nuevo.end()]
-    x = x[: nuevo.start()] + x[nuevo.end() :]
+    bloque = x[nuevo.start(): nuevo.end()]
+    x = x[: nuevo.start()] + x[nuevo.end():]
     viejo = buscar("El primero de los cinco principios de este diseño es la anticipación")
-    x = x[: viejo.start()] + bloque + x[viejo.start() :]
+    x = x[: viejo.start()] + bloque + x[viejo.start():]
     sustituir_texto(
         " Los otros cuatro principios, la anticipación, la procedencia obligatoria, la delegación de la "
         "ejecución y el gobierno humano, son derivaciones del marco; este es el único que la literatura "
         "no me dio.",
         " Los otros cuatro son derivaciones del marco; este es el único que la literatura no me dio.",
-    )
+   )
 
 
 paso("defecto 1 el apartado de principios, en su orden", orden_principios)
@@ -502,11 +502,11 @@ def validez():
         " La validez externa se limita a una fuente estadística con documentación instrumental rica y a "
         "un segundo dominio",
         "",
-    )
+   )
     x = x.replace(
         " La validez externa se limita a una sola fuente con instrumento publicado",
         "",
-    )
+   )
     if x == antes:
         raise SystemExit("no encontrada la segunda frase de validez externa")
 
@@ -522,7 +522,7 @@ def claves():
     x = x.replace(
         '"Databricks Labs. (2026d). DQX Studio.',
         '"Databricks Labs. (2026d). DQX Studio.',
-    )
+   )
 
 
 paso("defecto 4 claves de referencia sin colision", claves)
@@ -531,8 +531,8 @@ paso("defecto 4 claves de referencia sin colision", claves)
 # ========== reescrituras finales del revisor de autoria ==========
 P01 = (
     "Cuatro de los cinco principios de este diseño se siguen del estado del arte. El segundo no: salió de "
-    "un error propio. En septiembre de 2026, al construir la taxonomía, escribí la instancia B8 —los hijos "
-    "nacidos vivos no pueden superar el número de embarazos—, la fundamenté con el localizador del "
+    "un error propio. En septiembre de 2026, al construir la taxonomía, escribí la instancia B8 (los hijos "
+    "nacidos vivos no pueden superar el número de embarazos),  la fundamenté con el localizador del "
     "instrumento y pasó la compuerta de procedencia. Era falsa. El censo sobre la muestra de 50.001 "
     "registros la contradijo en 615 registros oficiales: 438 eran partos múltiples, en los que un único "
     "embarazo aporta dos o más nacidos vivos, y 177 partos simples compatibles con embarazos múltiples "
@@ -541,8 +541,8 @@ P01 = (
     "multiplicidad del embarazo: restringida a los primeros embarazos, la regla reformulada deja 37 "
     "violaciones sobre 20.674 registros evaluables, y esas sí contradicen al propio instrumento. Semanas "
     "más tarde la candidata K15, leyendo literalmente la misma documentación, resultó contradicha en el "
-    "96,4 % de la muestra. De esos dos episodios sale el principio que gobierna el artefacto entero —la "
-    "documentación propone y los datos refutan— y, con él, la decisión de que el censo no fuera un informe "
+    "96,4 % de la muestra. De esos dos episodios sale el principio que gobierna el artefacto entero (la "
+    "documentación propone y los datos refutan)  y, con él, la decisión de que el censo no fuera un informe "
     "sino una compuerta: lo que distingue a las dos versiones de B8 no es su procedencia, que es la misma, "
     "sino lo que los datos dicen de cada una. Los otros cuatro son derivaciones del marco; este es el "
     "único que la literatura no me dio."
@@ -558,8 +558,8 @@ P07 = (
     "retira, y una prueba impide que el registro global reaparezca. De la separación resultante se siguió "
     "además un hallazgo que no estaba previsto: ninguna de las diez estrategias de corrupción anulaba un "
     "valor, de modo que la instancia de control de valor ausente era inalcanzable y el control no "
-    "controlaba nada. Añadí la estrategia de anulación —un control que no puede ejecutarse no controla "
-    "nada— y al implementarla descubrí que la línea de órdenes escribía el corpus convirtiendo todo a "
+    "controlaba nada. Añadí la estrategia de anulación (un control que no puede ejecutarse no controla "
+    "nada)  y al implementarla descubrí que la línea de órdenes escribía el corpus convirtiendo todo a "
     "texto, lo que transformaba el nulo inyectado en la cadena «None»; sin esa corrección, la única "
     "estrategia que el control necesitaba habría quedado inoperante en silencio."
 )

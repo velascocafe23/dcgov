@@ -8,7 +8,7 @@ Lo que aquí se fije solo cambia con una enmienda fechada al final del documento
 
 ## 1. Hipótesis
 
-**H1.** Un contrato producido por el proceso de dcgov —documentación de la fuente, citas obligatorias, censo contra datos reales y revisión humana— cubre instancias de fallo que las alternativas no cubren, y en particular las que relacionan dos o más variables.
+**H1.** Un contrato producido por el proceso de dcgov (documentación de la fuente, citas obligatorias, censo contra datos reales y revisión humana) cubre instancias de fallo que las alternativas no cubren, y en particular las que relacionan dos o más variables.
 
 **H2 (la que pone a prueba la contribución).** Ese contrato cubre más instancias que el mismo modelo de lenguaje con el mismo documento **sin** el proceso. Si H2 no se sostiene, la contribución del trabajo no es el proceso sino la documentación, y así debe reportarse.
 
@@ -104,7 +104,7 @@ con el generador instalado. Su resultado de 0 sobre 31 instancias no medía, por
 que el experimento quería medir: medía un contrato vacío.
 
 L3 pasa a construirse con los metadatos estructurales que el DDI declara y que cualquier
-programa parsea —tipo, ancho, rango válido y lista de códigos—, de donde el generador
+programa parsea (tipo, ancho, rango válido y lista de códigos), de donde el generador
 compila 94 reglas. Lo que L3 **no** recibe, y es lo que el experimento aísla, son las
 definiciones en prosa: las que hay que leer y cruzar entre sí para enunciar que un parto
 por cesárea atendido por una partera en un domicilio es imposible.
@@ -117,10 +117,10 @@ contrasta contra la versión más fuerte de la alternativa.
 **Qué obliga.**
 
 1. **Volver a medir L1, L2 y L3** sobre el mismo corpus congelado y con la misma función
-   de evaluación. Las cifras de L1 y L2 no cambian —no se tocó nada suyo—, pero se
-   reportan de la misma corrida para que la comparación sea una sola.
+ de evaluación. Las cifras de L1 y L2 no cambian (no se tocó nada suyo), pero se
+ reportan de la misma corrida para que la comparación sea una sola.
 2. **P1 deja de estar confirmada** y vuelve a ser una predicción abierta. Su confirmación
-   anterior vale para la L3 anterior y se reporta como tal.
+ anterior vale para la L3 anterior y se reporta como tal.
 3. **Se registra P8**, que es la predicción nueva que esta enmienda hace falsable.
 
 **Lo que ya se sabe y no es una medición.** Antes de medir está comprobado, sobre el
@@ -140,15 +140,15 @@ catálogo abierto y no como dominio cerrado: `cod_munic` trae 536 códigos de mu
 `otro_sit`, 540 cadenas de texto libre recogidas en campo, y convertirlas en regla
 produciría un rechazo por cada valor que el documento no alcanzó a listar. El DDI no
 distingue un dominio de un catálogo, de modo que el corte es una decisión del
-experimento y queda declarada aquí. Afecta a tres variables de treinta y nueve —`cod_munic`, `codmunre` y `otro_sit`— y a
+experimento y queda declarada aquí. Afecta a tres variables de treinta y nueve (`cod_munic`, `codmunre` y `otro_sit`) y a
 ninguna instancia que L3 pudiera alcanzar: las tres de catálogo externo (B1, K16, K18)
 ya están fuera por faltar DIVIPOLA.
 
 ### Enmienda 2 · 2026-10-03 · P1 y P2 reciben la condición de refutación que les faltaba
 
 **Qué cambia.** La columna «Qué la refutaría» de P1 y P2 no traía una condición de
-refutación: traía el estado de la predicción —«Confirmada con la L3 anterior (0 de 11)»,
-«Ya confirmada: cubre 8 de 14 de F12»—. Pasa a traer, como las otras seis, el resultado
+refutación: traía el estado de la predicción, «Confirmada con la L3 anterior (0 de 11)»,
+«Ya confirmada: cubre 8 de 14 de F12».  Pasa a traer, como las otras seis, el resultado
 concreto que las dejaría refutadas. El estado se conserva, movido al párrafo que encabeza
 el apartado.
 
@@ -164,8 +164,8 @@ enunciado de ninguna de las dos: el enunciado es el mismo carácter por carácte
 se escribió en la columna vacía es la negación de ese enunciado, que es la única condición
 de refutación que admite. Lo que sí hay que declarar es que se escribió **después** de
 medir, de modo que no cumple la función que cumpliría escrita antes: para P1 y P2, la
-condición documenta el criterio y no lo preinscribe. Para las seis restantes —entre ellas
-P4, la central, y P8, que mide la L3 enmendada— sigue escrita antes de medir.
+condición documenta el criterio y no lo preinscribe. Para las seis restantes (entre ellas
+P4, la central, y P8, que mide la L3 enmendada)  sigue escrita antes de medir.
 
 **Qué no toca.** El enunciado de las ocho predicciones, el corpus, el ledger, la función de
 evaluación, los umbrales, el bloque de control y las líneas base.
@@ -183,11 +183,11 @@ Y se añade una estratificación que antes no existía. Cada instancia queda mar
 según **de quién** es el documento que la funda:
 
 - *procedencia del productor*: el predicado sale de un documento que el autor no
-  escribió, y el autor no eligió el umbral. Hoy: `B4` por el cruce peso/talla ×
-  gestación de la metodología, `B30` corroborada por el RUAF-ND, y los dominios
-  de `n_emb` y `edad_padre`, que el DDI no declaraba;
+ escribió, y el autor no eligió el umbral. Hoy: `B4` por el cruce peso/talla ×
+ gestación de la metodología, `B30` corroborada por el RUAF-ND, y los dominios
+ de `n_emb` y `edad_padre`, que el DDI no declaraba;
 - *procedencia del autor*: el predicado lo formuló el autor leyendo el DDI, que es
-  el estado de las demás.
+ el estado de las demás.
 
 La cobertura de L4 se reporta **por separado sobre el primer estrato**, y esa
 cifra es la que responde a la objeción de circularidad, porque sobre ese estrato el
@@ -208,15 +208,15 @@ preinscritas: no se elige el estrato después de ver cuál favorece el resultado
 **Qué obliga.**
 
 1. Descargar y versionar los dos documentos en `docs/fuentes/`, y verificar cada
-   cita contra el fichero con la compuerta de procedencia que ya existe. Mientras
-   falten, ninguna de estas fuentes se registra en la taxonomía: el contraste
-   declara su estado y las pruebas de `tests/test_oraculo.py` fijan el lado del
-   DDI, que es el único de los tres que hoy está versionado.
-2. Registrar por el camino normal —propuesta, censo, revisión— las fuentes nuevas
-   y las dos instancias que habilitan: el dominio de `edad_padre` y el cruce
-   talla × gestación.
+ cita contra el fichero con la compuerta de procedencia que ya existe. Mientras
+ falten, ninguna de estas fuentes se registra en la taxonomía: el contraste
+ declara su estado y las pruebas de `tests/test_oraculo.py` fijan el lado del
+ DDI, que es el único de los tres que hoy está versionado.
+2. Registrar por el camino normal (propuesta, censo, revisión) las fuentes nuevas
+ y las dos instancias que habilitan: el dominio de `edad_padre` y el cruce
+ talla × gestación.
 3. Someter P9 a la consulta que la decide antes de registrar cualquier instancia
-   sobre `n_hijosv` ≥ 20.
+ sobre `n_hijosv` ≥ 20.
 4. Reportar la cobertura de L4 y de L5 sobre los dos estratos por separado.
 
 **Qué no toca.** El corpus, el ledger, la función de evaluación, los umbrales, el

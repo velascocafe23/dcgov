@@ -49,7 +49,7 @@ def cuerpo(t, italica=False, negrita=False, sangria=True):
         f'{ind}<w:jc w:val="both"/><w:rPr/></w:pPr>'
         + RUN.format(b=str(negrita).lower(), i=str(italica).lower(), t=esc(re.sub(r"\s+", " ", t.strip())))
         + "</w:p>"
-    )
+   )
 
 
 def lista(t):
@@ -58,7 +58,7 @@ def lista(t):
         '<w:spacing w:lineRule="auto" w:line="360" w:before="0" w:after="120"/><w:jc w:val="both"/><w:rPr/></w:pPr>'
         + RUN.format(b="false", i="false", t=esc(re.sub(r"\s+", " ", t.strip())))
         + "</w:p>"
-    )
+   )
 
 
 def txt(p):
@@ -79,13 +79,13 @@ def buscar(inicio, ocurrencia=0):
 def reemplazar(inicio, bloques, ocurrencia=0):
     global x
     m = buscar(inicio, ocurrencia)
-    x = x[: m.start()] + "".join(bloques) + x[m.end() :]
+    x = x[: m.start()] + "".join(bloques) + x[m.end():]
 
 
 def insertar_tras(inicio, bloques, ocurrencia=0):
     global x
     m = buscar(inicio, ocurrencia)
-    x = x[: m.end()] + "".join(bloques) + x[m.end() :]
+    x = x[: m.end()] + "".join(bloques) + x[m.end():]
 
 
 aplicados = []
@@ -132,36 +132,30 @@ ESPECIFICOS = [
 ]
 
 
-def objetivos():
-    reemplazar("Desarrollar un framework de contratos de datos con observabilidad activa", [cuerpo(GENERAL), cuerpo(NOTA_OBJETIVO)])
-    reemplazar("Caracterizar el estado del arte en contratos de datos", [lista(ESPECIFICOS[0])])
-    reemplazar("Diseñar la arquitectura del framework y el lenguaje de especificación", [lista(ESPECIFICOS[1])])
-    reemplazar("Implementar el framework en PySpark sobre Databricks", [lista(ESPECIFICOS[2])])
-    reemplazar("Evaluar el impacto del framework mediante un experimento controlado", [lista(ESPECIFICOS[3])])
-
-
-paso("J-01/J-02 objetivos unificados", objetivos)
+# ========== J-01/J-02 · retirado: los objetivos no se reformulan ==========
+# El paso sustituia el objetivo general y los cuatro especificos del anteproyecto
+# por una redaccion propia, y anadia dos parrafos justificando la reformulacion.
+#
+# Los objetivos de un trabajo de grado son un compromiso registrado con la
+# universidad, y no los cambia el autor a mitad de camino: `base.docx` ya los trae
+# literales y con el mismo formato, de modo que lo correcto es no tocarlos. El
+# apartado del logro, en `cierre.md`, se juzga contra ellos y declara lo que no se
+# cumplio: el segundo caso de estudio que el objetivo 4 compromete, las dos lineas
+# base que faltan, y la clausula de finalidad del objetivo general -la reduccion de
+# los tiempos de deteccion y remediacion-, que es el para que y no una variable
+# que este trabajo mida.
 
 
 # ================================================== A-04/P-03 · el compilador retirado
-COMPILADOR = (
-    "Los objetivos específicos se reformularon, y conviene decir por qué. El plan original reservaba una "
-    "fase entera a un compilador propio de contratos a verificaciones ejecutables, y lo presentaba como "
-    "componente central del artefacto. Al preparar la medición de las líneas base comprobé que esa "
-    "capacidad ya existía en herramientas mantenidas: el generador nativo de DQX compila contratos ODCS "
-    "desde su versión 0.11, de diciembre de 2025, conservando los metadatos que trazan cada regla hasta "
-    "su contrato. Presentar la compilación como contribución original habría sido refutable en la primera "
-    "pregunta de la sustentación. Retiré el componente del alcance y trasladé la contribución al único "
-    "lugar que ninguna herramienta resuelve: de dónde salen las reglas que relacionan variables y cómo se "
-    "establece que son correctas antes de ejecutarlas."
-)
-
-
-def compilador():
-    insertar_tras("Evaluar el artefacto frente a las alternativas disponibles", [cuerpo(COMPILADOR)])
-
-
-paso("A-04 el compilador retirado del alcance", compilador)
+# ========== A-04 · retirado: la desviacion va en las limitaciones ==========
+# El paso insertaba un parrafo de prosa justo detras del objetivo especifico 4
+# para explicar que el compilador propio salio del alcance. Dos cosas estaban mal.
+# El anclaje: apuntaba al objetivo reformulado, que ya no existe. Y el sitio: un
+# parrafo de prosa entre los objetivos rompe el formato uniforme que la lista
+# tiene que tener, y la desviacion no es de los objetivos -ninguno de los cuatro
+# registrados compromete ese compilador- sino del plan de trabajo. Vive ahora en
+# el apartado de limitaciones de `cierre.md`, que es donde se declara lo que se
+# aparto del plan.
 
 
 # ======================================================= D-06 · ODCS vigente es la 3.2
@@ -173,7 +167,7 @@ def odcs():
         "cuya versión vigente a la fecha de este informe es la 3.2.0, que añade un bloque de contexto "
         "orientado a su consumo por modelos de lenguaje. Este trabajo fija la 3.1.0 por compatibilidad "
         "con el generador nativo que compila el contrato, y la elección queda registrada como tal",
-    )
+   )
     if x == antes:
         raise SystemExit("no encontrado: la version de ODCS")
 
@@ -182,13 +176,13 @@ paso("D-06 version vigente de ODCS", odcs)
 # =================================== A-02/P-01 · el principio que salio de un error propio
 PRINCIPIOS = (
     "Cuatro de los cinco principios de este diseño se siguen del estado del arte. El segundo no: salió de "
-    "un error propio. Al construir la taxonomía escribí la instancia B8 —los hijos nacidos vivos no pueden "
-    "superar el número de embarazos—, la fundamenté con el localizador del instrumento, pasó la compuerta "
+    "un error propio. Al construir la taxonomía escribí la instancia B8 (los hijos nacidos vivos no pueden "
+    "superar el número de embarazos),  la fundamenté con el localizador del instrumento, pasó la compuerta "
     "de procedencia y era falsa: el censo sobre la muestra la contradijo en 615 registros oficiales, en su "
     "mayoría partos múltiples y embarazos múltiples anteriores que el certificado no registra. Semanas más "
     "tarde la candidata K15, leyendo literalmente la misma documentación, resultó contradicha en el 96,4 % "
-    "de la muestra. De esos dos episodios sale el principio que gobierna el artefacto entero —la "
-    "documentación propone y los datos refutan— y, con él, la decisión de que el censo no fuera un informe "
+    "de la muestra. De esos dos episodios sale el principio que gobierna el artefacto entero (la "
+    "documentación propone y los datos refutan)  y, con él, la decisión de que el censo no fuera un informe "
     "sino una compuerta. Los otros cuatro principios, la anticipación, la procedencia obligatoria, la "
     "delegación de la ejecución y el gobierno humano, son derivaciones del marco; este es el único que la "
     "literatura no me dio."
@@ -245,11 +239,11 @@ paso("A-11/P-12 el ciclo como diseno", ciclo)
 # ============================== A-10/P-13 · lo que dejaron las rondas de revision
 REVISIONES = (
     "Ese inventario pasó por tres rondas de revisión crítica, y conviene decir qué dejaron. En la primera, "
-    "dos revisores con encargos separados —plataforma y metodología— encontraron trece hallazgos "
+    "dos revisores con encargos separados (plataforma y metodología)  encontraron trece hallazgos "
     "bloqueantes o mayores en la capa de operación, que cerré con dieciséis pruebas nuevas. El revisor de "
     "plataforma sostuvo que esa capa nunca había corrido contra Unity Catalog y tenía razón: cinco de los "
     "defectos eran precisamente los que una corrida local no podía encontrar, entre ellos que la capa "
-    "Silver se escribía con sobrescritura —la segunda carga borraba la primera— y que una conversión de "
+    "Silver se escribía con sobrescritura (la segunda carga borraba la primera)  y que una conversión de "
     "tipo sin su variante tolerante aborta la carga completa bajo el modo estricto de Spark 4. La segunda "
     "ronda, encargada de verificar esas correcciones y no de volver a revisar el trabajo, dejó nueve "
     "cerradas, seis parciales y una sin cerrar, y encontró seis defectos nuevos introducidos por las "
@@ -426,7 +420,7 @@ def posicion():
     insertar_tras(
         "Sobre ese diagnóstico se erige una tradición de validación automatizada",
         [cuerpo(POSICION_INTRO)] + [cuerpo(p) for p in POSICION] + [cuerpo(CONTRIBUCION)],
-    )
+   )
 
 
 paso("D-01/D-03/D-05/J-06 posicionamiento frente al estado de la practica", posicion)
@@ -436,7 +430,7 @@ paso("D-01/D-03/D-05/J-06 posicionamiento frente al estado de la practica", posi
 OBSERVABILIDAD = (
     "Conviene acotar qué significa aquí observabilidad activa, porque el término admite una lectura más "
     "amplia que la que este trabajo sostiene. Los métodos de detección de derivas que el marco conceptual "
-    "expone —las pruebas de distancia entre distribuciones y los índices de estabilidad— no se "
+    "expone (las pruebas de distancia entre distribuciones y los índices de estabilidad)  no se "
     "implementan ni se miden en este trabajo: se exponen porque delimitan lo que la observabilidad "
     "estadística puede ver, que es precisamente lo complementario de lo que el artefacto detecta. Lo que "
     "el artefacto observa es el comportamiento del contrato sobre cada carga: la tasa de cuarentena por "
@@ -459,11 +453,11 @@ CIERRES = {
     "[PENDIENTE — confirmar la muestra frente al archivo completo.]": (
         "La muestra se confirmó contra el archivo completo durante la preparación, y su huella criptográfica "
         "queda registrada junto al corpus."
-    ),
+   ),
     "[PENDIENTE — catálogo DIVIPOLA.]": (
         "Mientras el catálogo oficial de la División Político-Administrativa no esté disponible, esas "
         "instancias quedan fuera del experimento y así se reporta."
-    ),
+   ),
     "[PENDIENTE — umbral definitivo; valor provisional: 1 %.]": (
         "El umbral de retorno a revisión se fija en el 1 % de los registros evaluables, y la cifra no es "
         "convencional: con ese valor la versión original de la instancia B8, que es falsa, dispara con su "
@@ -471,21 +465,21 @@ CIERRES = {
         "violaciones nativas porque habría rechazado reglas correctas: los datos oficiales contienen errores "
         "reales, y las violaciones que subsisten en la regla reformulada son registros que contradicen al "
         "propio instrumento."
-    ),
+   ),
     "[PENDIENTE — modelo de lenguaje y versión, a fijar en la sesión 10.]": (
         "El modelo es el mismo para la segunda, la cuarta y la quinta línea, con temperatura cero, de modo "
         "que ninguna diferencia entre ellas pueda atribuirse al modelo; queda fijado en el preregistro."
-    ),
+   ),
     "[PENDIENTE — número de réplicas y umbrales preregistrados.]": (
         "Cada línea se mide con tres réplicas de semillas distintas y se reporta la mediana y el rango. "
         "Estos valores quedaron fijados en el preregistro antes de medir, y su modificación posterior exige "
         "una enmienda fechada en ese documento."
-    ),
+   ),
     "[PENDIENTE — protocolo de esfuerzo.]": (
         "El esfuerzo de especificación no se instrumenta en este trabajo y se declara como limitación: "
         "medirlo exige un protocolo cronometrado con personas ajenas al proyecto, que queda como trabajo "
         "futuro."
-    ),
+   ),
 }
 
 

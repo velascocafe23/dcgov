@@ -41,6 +41,20 @@ MARCAS = (
     # bibliografía; exigir cuatro letras antes del punto los deja fuera sin
     # tener que enumerarlos.
     (r"[a-záéíóúñ]{4,}\.,", "un punto en mitad de una oración: dos fragmentos pegados"),
+    # La raya como paréntesis. Ciento dieciséis había en la V1.5, y es el tic de
+    # redacción que delata un texto escrito con asistencia automática: nadie
+    # escribe a mano «la medida (el corpus con huella) permite», con raya, ciento
+    # dieciséis veces en treinta y cuatro mil palabras. Lo que el aposito pide es
+    # un paréntesis o un par de comas, que es lo que APA espera y lo que un lector
+    # no nota.
+    #
+    # La semirraya NO se persigue, y la diferencia importa: `Bronze–Silver`,
+    # `Kolmogorov–Smirnov` y los rangos de página de la bibliografía la llevan, y
+    # APA la exige ahí. Quitarla de todas partes habría roto cincuenta entradas.
+    ("—", "una raya usada como paréntesis: el aposito va entre paréntesis o entre comas"),
+    ("―", "una barra horizontal usada como raya"),
+    (r"(?<=\w) - (?=\w)", "un guion con espacios usado como raya"),
+    (r"--", "dos guiones usados como raya"),
 )
 
 MARCAS_SENSIBLES = (

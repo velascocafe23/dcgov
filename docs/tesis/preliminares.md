@@ -24,8 +24,8 @@ entre varios.
 
 A Andrés García, que hace mucho tiempo me mostró el maravilloso mundo de los
 datos. Hay personas que enseñan una herramienta y personas que enseñan a mirar; él
-fue de las segundas. De esa primera curiosidad —la de ver que detrás de una tabla
-hay un mundo que se puede preguntar— sale, por un camino largo, todo lo que viene
+fue de las segundas. De esa primera curiosidad (la de ver que detrás de una tabla
+hay un mundo que se puede preguntar) sale, por un camino largo, todo lo que viene
 después de esta página.
 
 A la Universidad Pontificia Bolivariana y a los docentes de la Maestría en Ciencia
@@ -44,8 +44,8 @@ relacione varias columnas es posible en todas ellas; proponerla es otra cosa. Ex
 ya trabajos que la generan con modelos de lenguaje, y rinden mal donde más importa:
 el mejor resultado publicado sobre contradicciones entre columnas está en torno a un
 F1 de 0,4. Y ninguno deriva la regla del documento del instrumento ni verifica que la
-cita que la sustenta exista. Ese modo de derivar reglas deja fuera una clase entera de fallos —los que solo
-existen en la relación entre varias variables— y los deja fuera por construcción, no
+cita que la sustenta exista. Ese modo de derivar reglas deja fuera una clase entera de fallos (los que solo
+existen en la relación entre varias variables) y los deja fuera por construcción, no
 por descuido: una herramienta que induce sus reglas de la distribución observada no
 puede detectar que un parto por cesárea fue atendido por una partera en un
 domicilio, porque cada uno de los tres valores es, por separado, perfectamente
@@ -81,15 +81,15 @@ modelo a partir de estadísticas cubre tres y el contrato de solo esquema ningun
 **Ninguna de las tres alcanza una sola de las doce instancias que relacionan dos o
 más campos**, que es la predicción que la taxonomía deriva de su faceta de procedencia y que el
 preregistro recoge como ya confirmada. Las dos
-líneas que ponen a prueba la contribución propia —el contrato producido por el
-proceso y su ablación sin el proceso— están especificadas y preregistradas, y su
+líneas que ponen a prueba la contribución propia (el contrato producido por el
+proceso y su ablación sin el proceso) están especificadas y preregistradas, y su
 medición queda pendiente.
 
 El resultado disponible no demuestra todavía que el proceso aporte: demuestra que el
 hueco existe, que es consistente en las seis relaciones distintas evaluadas y que
 coincide con lo que la taxonomía predijo. El
-trabajo entrega además un instrumento de medida reproducible —corpus con huella,
-inyección determinista y oráculo versionado— que permite que la pregunta se responda
+trabajo entrega además un instrumento de medida reproducible (corpus con huella,
+inyección determinista y oráculo versionado) que permite que la pregunta se responda
 con evidencia y no con argumento.
 
 **Palabras clave:** contratos de datos, calidad de datos, gobierno de datos,
@@ -108,8 +108,8 @@ language models already exists, and it performs poorly exactly where it matters 
 the best published result on cross-column contradictions sits around an F1 of 0.4. And
 none of it derives the rule from the instrument's documentation, nor verifies that the
 citation supporting it exists. This way of deriving rules leaves
-out an entire class of failures — those that exist only in the relationship between several
-variables — and it leaves them out by construction rather than by oversight. A tool
+out an entire class of failures (those that exist only in the relationship between several
+variables) and it leaves them out by construction rather than by oversight. A tool
 that induces its rules from the observed distribution cannot detect that a caesarean
 birth was attended by a midwife at home, because each of the three values is, on its
 own, perfectly valid. The information that turns the combination into a failure is
@@ -143,14 +143,13 @@ statistics covers three, and the schema-only contract covers none. **None of the
 three reaches a single one of the twelve instances that relate two or more fields**,
 which is the prediction the taxonomy derives from its provenance facet and that the
 preregistration records as already confirmed. The two baselines
-that test the work's own contribution — the contract produced by the process, and its
-ablation without the process — are specified and preregistered, and their measurement
+that test the work's own contribution (the contract produced by the process, and its
+ablation without the process) are specified and preregistered, and their measurement
 remains pending.
 
 The available result does not yet demonstrate that the process contributes: it
 demonstrates that the gap exists, that it is consistent across the six distinct
-relationships evaluated, and that it matches what the taxonomy predicted. The work further delivers a reproducible measurement instrument —
-a fingerprinted corpus, deterministic fault injection and a versioned oracle — that
+relationships evaluated, and that it matches what the taxonomy predicted. The work further delivers a reproducible measurement instrument (a fingerprinted corpus, deterministic fault injection and a versioned oracle) that
 allows the question to be answered with evidence rather than argument.
 
 **Keywords:** data contracts, data quality, data governance, provenance, medallion
@@ -216,8 +215,8 @@ explica por qué, sin salir de la tabla.
 
 La segunda es que **el documento también se equivoca, o más bien, la lectura del
 documento se equivoca**. Durante el desarrollo apareció el caso que terminó dando
-forma al artefacto. La definición de dos variables —número de hijos nacidos vivos y
-número de embarazos— sugiere de inmediato una regla: los hijos no pueden superar a
+forma al artefacto. La definición de dos variables (número de hijos nacidos vivos y
+número de embarazos) sugiere de inmediato una regla: los hijos no pueden superar a
 los embarazos. La regla cita el documento, es plausible y es falsa: una madre de
 gemelos primerizos tiene dos hijos y un solo embarazo. Sobre los registros oficiales
 la regla fallaba en seiscientos quince casos, ninguno de ellos erróneo. La
@@ -230,7 +229,7 @@ humana antes de gobernar nada.
 
 El trabajo persigue cuatro objetivos específicos. El primero, caracterizar qué
 formas de fallo permite detectar la documentación y cuáles no, con una taxonomía
-facetada que pueda predecir —antes de medir— dónde se va a quedar corta cada
+facetada que pueda predecir (antes de medir) dónde se va a quedar corta cada
 herramienta. El segundo, diseñar el lenguaje en el que esos contratos se escriben,
 como perfil de un estándar abierto y no como formato propio. El tercero, construir
 el artefacto que produce esos contratos y los opera sobre la frontera
@@ -243,8 +242,8 @@ sabe. El trabajo construye entonces un arnés de inyección: toma una muestra
 estratificada de registros oficiales, anota en un ledger con huella criptográfica
 qué registro se corrompió y según qué instancia, y mide a todas las herramientas
 contra ese mismo registro. Añade además un bloque de control de configuraciones
-raras pero legítimas —una madre primeriza de edad avanzada, un parto atendido por
-partera en zona rural dispersa— porque la mitad del valor de un detector semántico
+raras pero legítimas (una madre primeriza de edad avanzada, un parto atendido por
+partera en zona rural dispersa) porque la mitad del valor de un detector semántico
 está en no destruir información válida, y una herramienta que marca mucho no es
 necesariamente una herramienta que detecta bien.
 

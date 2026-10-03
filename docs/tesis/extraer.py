@@ -219,9 +219,9 @@ def _resellar(textos: list[str], ruta_md: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = argv if argv is not None else sys.argv[1:]
-    if len(argv) != 3 or argv[1] not in ("escribir", "comparar", "resellar"):
+    if len(argv) != 3 or argv[1] not in ("escribir", "comparar", "resellar", "sellar"):
         print(
-            "uso: extraer.py <docx|document.xml> escribir|resellar|comparar <informe.md>",
+            "uso: extraer.py <docx|document.xml> escribir|resellar|sellar|comparar <informe.md>",
             file=sys.stderr,
         )
         return 2
@@ -241,6 +241,27 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         ruta_md.write_text("\n\n".join(textos), encoding="utf8")
         print(f"{len(textos)} parrafos -> {ruta_md.name} · sello {_sellar(textos, ruta_md)}")
+        return 0
+
+    if modo == "sellar":
+        # «Ya lo resolvi, sella». Hace falta porque `resellar` vuelve a marcar la
+        # misma region en cada pasada: `git merge-file` informa conflicto cuando los
+        # dos lados cambiaron respecto de la base, y resolverlo en el lado de las
+        # correcciones no altera que el otro lado tambien cambio. Sin esta orden, un
+        # conflicto legitimo no tenia salida y se resolvia a mano y a ciegas.
+        if not ruta_md.exists():
+            print(f"sin {ruta_md}: nada que sellar.", file=sys.stderr)
+            return 1
+        contenido = ruta_md.read_text(encoding="utf8")
+        for marca in ("<<<<<<<", "=======\n", ">>>>>>>"):
+            if marca in contenido:
+                print(
+                    f"{ruta_md.name} todavia trae marcas de conflicto. Resuelvalas antes de\n"
+                    "sellar: sellar con marcas dentro entrega un documento con «<<<<<<<» impreso.",
+                    file=sys.stderr,
+                )
+                return 1
+        print(f"sellado: {len(textos)} parrafos de base · sello {_sellar(textos, ruta_md)}")
         return 0
 
     if modo == "resellar":
