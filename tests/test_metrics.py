@@ -1,4 +1,4 @@
-from dcgov.evaluation import comparison_table, evaluate
+from dcgov.evaluation import clasificar, comparison_table, evaluate
 from dcgov.injection.ledger import Entry, Ledger
 
 LEDGER = Ledger(
@@ -113,3 +113,28 @@ def test_falso_positivo_en_fila_corrompida_no_cuenta_como_fila_limpia():
     r = evaluate(ledger, [(1, "sexo"), (1, "area")], "x", n_rows=100)
     assert r.precision == 0.5
     assert r.false_positive_rate == 0.0
+
+
+DETECCIONES = [(1, "sexo"), (3, "area"), (9, "area"), (50, "peso"), (51, "peso")]
+
+
+def test_la_clasificacion_reproduce_la_precision_de_evaluate():
+    """La adjudicacion parte de `clasificar`: si las dos piezas se separan, la
+    precision ajustada corregiria una cifra distinta de la publicada."""
+    r = evaluate(LEDGER, DETECCIONES, "x", n_rows=100)
+    c = clasificar(LEDGER, DETECCIONES)
+    assert len(c.detecciones) == r.n_detections
+    assert len(c.validas) / len(c.detecciones) == r.precision
+    assert len(c.validas) + len(c.invalidas) == len(c.detecciones)
+
+
+def test_la_clasificacion_respeta_las_nativas_excluidas():
+    c = clasificar(LEDGER, DETECCIONES, excluidas=["50", "51"])
+    assert c.excluidas == frozenset({"50", "51"})
+    assert not {celda for celda in c.detecciones if celda[0] in {"50", "51"}}
+
+
+def test_la_clasificacion_usa_el_mapa_de_campos_de_la_instancia():
+    """Mismo criterio que evaluate: por fila dentro de las columnas de la instancia."""
+    assert clasificar(B6, [(5, "aten_par")], campos=CAMPOS_B6).invalidas == frozenset()
+    assert clasificar(B6, [(5, "aten_par")]).invalidas == frozenset({("5", "aten_par")})

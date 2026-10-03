@@ -1,6 +1,7 @@
 """La CLI de punta a punta: la ruta que usa `make reproduce-eevv`."""
 
 import hashlib
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -8,6 +9,7 @@ import yaml
 from conftest import eevv_sintetico
 
 from dcgov import cli
+from dcgov.evaluation.adjudicacion import FichaIncompleta
 from dcgov.injection.ledger import Entry, Ledger
 
 
@@ -158,6 +160,78 @@ def test_ledger_v1_alterado_se_rechaza(tmp_path):
     (tmp_path / "v1.csv.meta.json").write_text(json.dumps({"checksum_sha256": "0" * 64}))
     with pytest.raises(ValueError, match="v1"):
         Ledger.load(ruta)
+
+
+def test_adjudicacion_de_punta_a_punta_por_cli(experimento, capsys):
+    """inject -> muestrear-invalidas -> alguien llena la ficha -> precision-ajustada."""
+    ruta, config = experimento
+    cli.main(["inject", "--config", str(ruta)])
+    ledger = Ledger.load(config["output_ledger"])
+
+    # Detecciones de prueba: los aciertos del ledger mas ruido sobre filas limpias.
+    aciertos = ledger.to_frame().loc[lambda f: ~f["is_trap"], ["row_id", "column"]]
+    ruido = pd.DataFrame({"row_id": [str(700 + i) for i in range(20)], "column": ["sexo"] * 20})
+    ruta_det = ruta.parent / "det_mixtas.csv"
+    pd.concat([aciertos, ruido]).to_csv(ruta_det, index=False)
+
+    ficha_csv = ruta.parent / "ficha.csv"
+    assert (
+        cli.main(
+            [
+                "muestrear-invalidas",
+                "--ledger",
+                config["output_ledger"],
+                "--detections",
+                str(ruta_det),
+                "--tool",
+                "LP",
+                "--corpus",
+                config["output_data"],
+                "--salida",
+                str(ficha_csv),
+            ]
+        )
+        == 0
+    )
+    salida = capsys.readouterr().out
+    assert "invalidas" in salida and "ficha ->" in salida
+    assert ficha_csv.exists() and Path(str(ficha_csv) + ".meta.json").exists()
+
+    frame = pd.read_csv(ficha_csv, dtype=str, keep_default_na=False)
+    assert (frame["valor"] != "").all(), "con --corpus, cada caso trae su valor"
+    frame["veredicto"] = "falso_positivo"
+    frame.to_csv(ficha_csv, index=False)
+
+    assert cli.main(["precision-ajustada", "--ficha", str(ficha_csv)]) == 0
+    salida = capsys.readouterr().out
+    assert "precision cruda" in salida and "ajustada" in salida
+
+
+def test_precision_ajustada_falla_si_la_ficha_viene_sin_llenar(experimento):
+    ruta, config = experimento
+    cli.main(["inject", "--config", str(ruta)])
+    ledger = Ledger.load(config["output_ledger"])
+    ruta_det = ruta.parent / "det_ruido.csv"
+    pd.DataFrame({"row_id": [str(700 + i) for i in range(20)], "column": ["sexo"] * 20}).to_csv(
+        ruta_det, index=False
+    )
+    ficha_csv = ruta.parent / "vacia.csv"
+    cli.main(
+        [
+            "muestrear-invalidas",
+            "--ledger",
+            config["output_ledger"],
+            "--detections",
+            str(ruta_det),
+            "--tool",
+            "LP",
+            "--salida",
+            str(ficha_csv),
+        ]
+    )
+    assert ledger is not None
+    with pytest.raises(FichaIncompleta, match="sin veredicto"):
+        cli.main(["precision-ajustada", "--ficha", str(ficha_csv)])
 
 
 def test_el_corpus_escrito_conserva_los_nulos(tmp_path):

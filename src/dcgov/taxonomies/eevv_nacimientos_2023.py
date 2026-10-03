@@ -1095,11 +1095,25 @@ FORMAS: tuple[FormaFallo, ...] = (F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, 
 
 # --------------------------------------------------------------------------
 # Bloque C: casos legitimos. Definen el falso positivo por tipo.
+#
+# Criterio de admision de una familia, declarado en ADR-008 y verificado por
+# `tests/test_bloque_control.py`:
+#
+# 1. Legitimidad documental. La combinacion esta admitida por el DDI de la
+#    fuente, y el campo `fuente` de la familia da el localizador que lo dice.
+#    Sin eso, el caso seria una conjetura del autor sobre que es valido.
+# 2. Ninguna instancia del registro la marca. La compuerta lo comprueba sobre
+#    el ejemplo y el muestreo lo comprueba sobre cada fila elegida.
+# 3. Rareza. Es una combinacion de cola, no el caso modal del campo: lo que se
+#    mide es si una regla aprendida de la masa de los datos castiga la cola.
+# 4. Nombra al menos una instancia a la que se aproxima sin violarla. Una
+#    familia que no se acerca a ninguna no distingue una herramienta de otra.
 # --------------------------------------------------------------------------
 
-# Selectores del bloque C (aprobados por el autor en la sesion 3). Expresan el
-# patron del caso, no un ejemplo: con coincidencia exacta la poblacion de C1,
-# C5 y C6 en la muestra de 50.001 registros era cero.
+# Selectores del bloque C. Expresan el patron del caso, no un ejemplo: con
+# coincidencia exacta la poblacion de C1, C5 y C6 en la muestra de 50.001
+# registros era cero. C1 a C6 vienen de la sesion 3; C7 a C12 amplian el bloque
+# a peticion del jurado academico, con el cupo que argumenta ADR-008.
 
 
 def _entre(fila, campo, validos) -> bool:
@@ -1143,9 +1157,54 @@ def _sel_c6(f) -> bool:
     return _entre(f, "niv_edum", NIVELES_POSGRADO) and _entre(f, "edad_madre", {5, 6, 7, 8, 9})
 
 
+def _sel_c7(f) -> bool:
+    """Gestacion en la semana 37: t_ges 3 (28-37) con t_ges_agru_cie 4 (37-41)."""
+    return _v(f, "t_ges") == 3 and _v(f, "t_ges_agru_cie") == 4
+
+
+def _sel_c8(f) -> bool:
+    """Primer embarazo multiple: n_emb 1, mul_parto 2 o 3, y no mas hijos que nacidos.
+
+    No se exige la igualdad: la variable cuenta hijos nacidos VIVOS, de modo que
+    un parto doble con un solo nacido vivo tambien pertenece al caso.
+    """
+    mul = _v(f, "mul_parto")
+    hijos = _v(f, "n_hijosv")
+    return _v(f, "n_emb") == 1 and mul in (2, 3) and hijos is not None and 1 <= hijos <= mul
+
+
+def _sel_c9(f) -> bool:
+    """Apgar deprimido al minuto (1-3) y recuperado al quinto (8-10)."""
+    return _entre(f, "apgar1", {1, 2, 3}) and _entre(f, "apgar2", {8, 9, 10})
+
+
+def _sel_c10(f) -> bool:
+    """Madre no asegurada (seg_social 5) sin entidad administradora diligenciada.
+
+    Sin diligenciar cubre las tres formas en que la fuente lo expresa: la celda
+    vacia, la comilla que el DDI declara como categoria y el codigo 9.
+    """
+    sin_entidad = not _presente(f, "idclasadmi") or _v(f, "idclasadmi") is None
+    return _v(f, "seg_social") == 5 and sin_entidad
+
+
+def _sel_c11(f) -> bool:
+    """Ninguna consulta prenatal (numconsul 0) con gestacion a termino o mas (t_ges 4 o 5)."""
+    return _v(f, "numconsul") == 0 and _entre(f, "t_ges", {4, 5})
+
+
+def _sel_c12(f) -> bool:
+    """Sexo indeterminado: la tercera categoria declarada de la variable."""
+    return _v(f, "sexo") == 3
+
+
 CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     CasoLegitimo(
         id="C1_madre_mayor_primeriza",
+        fuente=_f(
+            "var V1801 edad_madre catgry 7-9; var V1809 n_hijosv catgry 1",
+            "7 De 40-44, 8 De 45-49, 9 De 50-54 Anos; 1 = 1 hijo",
+        ),
         selector=_sel_c1,
         nombre="Madre en grupo etario alto con un solo hijo",
         descripcion="Primer parto en edad avanzada. Raro, plenamente válido.",
@@ -1154,6 +1213,10 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C2_macrosomia_termino_o_postermino",
+        fuente=_f(
+            "var V1786 peso_nac catgry 8; var V1791 t_ges catgry 4-5",
+            "8 = 4.000 y mas; 4 De 38 a 41, 5 De 42 y mas",
+        ),
         selector=_sel_c2,
         nombre="Macrosomía en gestación a término o postérmino",
         descripcion=(
@@ -1166,6 +1229,11 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C3_partera_rural_domicilio",
+        fuente=_f(
+            "var V1794 tipo_parto catgry 1; var V1790 aten_par catgry 5; "
+            "var V1783 sit_parto catgry 2; var V1782 areanac catgry 3",
+            "1 Espontaneo; 5 Partera; 2 Domicilio; 3 Rural disperso",
+        ),
         selector=_sel_c3,
         nombre="Parto atendido por partera en domicilio rural",
         descripcion=(
@@ -1177,6 +1245,10 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C4_prematuro_extremo",
+        fuente=_f(
+            "var V1791 t_ges catgry 1-2; var V1786 peso_nac catgry 1-2",
+            "1 Menos de 22, 2 De 22 a 27; 1 Menos de 1.000, 2 1.000-1.499",
+        ),
         selector=_sel_c4,
         nombre="Prematuro extremo de muy bajo peso",
         descripcion="Gestación menor a 28 semanas con peso menor a 1.500 g.",
@@ -1189,6 +1261,10 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C5_alta_paridad_edad_alta",
+        fuente=_f(
+            "var V1801 edad_madre catgry 6-9; var V1809 n_hijosv catgry 5-22",
+            "6 De 35-39 en adelante; la variable admite hasta 22 hijos",
+        ),
         selector=_sel_c5,
         nombre="Alta paridad en grupo etario alto",
         descripcion="Cinco o más hijos nacidos vivos en madre de 35 años o más.",
@@ -1197,11 +1273,120 @@ CASOS_LEGITIMOS: tuple[CasoLegitimo, ...] = (
     ),
     CasoLegitimo(
         id="C6_posgrado_edad_alta",
+        fuente=_f(
+            "var V1803 niv_edum catgry 11-12; var V1801 edad_madre catgry 5-9",
+            "11 Maestria, 12 Doctorado; 5 De 30-34 Anos en adelante",
+        ),
         selector=_sel_c6,
         nombre="Nivel de posgrado en grupo etario alto",
         descripcion="Maestría o doctorado declarado por madre de 30 años o más.",
         ejemplo={"edad_madre": 7, "niv_edum": 12},
         tipos_que_no_debe_disparar=("B9_educacion_vs_edad",),
+    ),
+    CasoLegitimo(
+        id="C7_semana_37_frontera_cie",
+        selector=_sel_c7,
+        nombre="Gestación de 37 semanas, en el cruce de las dos codificaciones",
+        descripcion=(
+            "Las dos codificaciones del mismo hecho discrepan y ambas están "
+            "bien: la semana 37 cae en «De 28 a 37» de T_GES y en «De 37 a 41» "
+            "de la agrupación CIE. El par (3,4) es el único cruce legítimo."
+        ),
+        fuente=_f(
+            "var V1791 t_ges catgry 3; var V1792 t_ges_agru_cie catgry 4",
+            "t_ges 3 = De 28 a 37; t_ges_agru_cie 3 = De 28 a 36, 4 = De 37 a 41",
+        ),
+        ejemplo={"t_ges": 3, "t_ges_agru_cie": 4},
+        tipos_que_no_debe_disparar=("B3_ges_doble_codificacion", "F11_discrepancia_entre_codificaciones"),
+    ),
+    CasoLegitimo(
+        id="C8_primer_embarazo_multiple",
+        selector=_sel_c8,
+        nombre="Parto múltiple en el primer embarazo",
+        descripcion=(
+            "Gemelos o trillizos en un primer embarazo: ningún hijo nacido vivo "
+            "proviene de historia previa, y pueden ser menos que los nacidos del "
+            "parto. Es la configuración que la formulación original de B8 "
+            "marcaba como fallo en 438 registros de la muestra."
+        ),
+        fuente=_f(
+            "var V1795 mul_parto catgry 2-3; var V1811 n_emb; var V1809 n_hijosv",
+            "2 Doble, 3 Triple; embarazos incluido el presente; hijos nacidos vivos incluido el presente",
+        ),
+        ejemplo={"mul_parto": 2, "n_emb": 1, "n_hijosv": 2},
+        tipos_que_no_debe_disparar=("B8_hijos_vs_embarazos", "B14_mul_parto_dominio_declarado"),
+    ),
+    CasoLegitimo(
+        id="C9_apgar_recuperado",
+        selector=_sel_c9,
+        nombre="Apgar deprimido al minuto y recuperado al quinto",
+        descripcion=(
+            "Índice bajo al primer minuto que sube a rango normal al quinto. Es "
+            "la trayectoria que la reanimación busca, y la contraria a la que "
+            "B10 declara implausible."
+        ),
+        fuente=_f(
+            "var V1796 apgar1 catgry 01-10; var V1797 apgar2 catgry 01-10",
+            "01-10 al minuto; 01-10 a los cinco minutos",
+        ),
+        ejemplo={"apgar1": 2, "apgar2": 9},
+        tipos_que_no_debe_disparar=(
+            "B10_apgar_caida_implausible",
+            "B15_apgar1_dominio_declarado",
+            "B16_apgar2_dominio_declarado",
+        ),
+    ),
+    CasoLegitimo(
+        id="C10_no_asegurada_sin_entidad",
+        selector=_sel_c10,
+        nombre="Madre no asegurada sin entidad administradora",
+        descripcion=(
+            "Quien no está afiliada no tiene administradora que declarar, de "
+            "modo que la celda vacía es la respuesta correcta y no un dato "
+            "faltante. Es el complemento exacto de B26."
+        ),
+        fuente=_f(
+            "var V1812 seg_social catgry 5; var V1813 idclasadmi",
+            "5 No asegurado; la entidad administradora solo aplica a quien está afiliada",
+        ),
+        ejemplo={"seg_social": 5, "idclasadmi": None},
+        tipos_que_no_debe_disparar=(
+            "B2_regimen_vs_administradora",
+            "B26_no_asegurada_con_administradora",
+            "B27_excepcion_o_especial_con_eps",
+            "B28_contributivo_con_entidad_especial",
+        ),
+    ),
+    CasoLegitimo(
+        id="C11_sin_control_prenatal_a_termino",
+        selector=_sel_c11,
+        nombre="Gestación a término sin ninguna consulta prenatal",
+        descripcion=(
+            "Cero consultas es una categoría declarada del instrumento, no un "
+            "cero de relleno, y describe una barrera de acceso real. Una regla "
+            "de mínimo o de obligatoriedad sobre NUMCONSUL la marca."
+        ),
+        fuente=_f(
+            "var V1793 numconsul catgry 00; var V1791 t_ges catgry 4-5",
+            '00 = "Ninguna"; t_ges 4 = De 38 a 41, 5 = De 42 y más',
+        ),
+        ejemplo={"numconsul": 0, "t_ges": 4},
+        tipos_que_no_debe_disparar=("B5_controles_vs_gestacion", "B17_numconsul_dominio_declarado"),
+    ),
+    CasoLegitimo(
+        id="C12_sexo_indeterminado",
+        selector=_sel_c12,
+        nombre="Sexo indeterminado del nacido vivo",
+        descripcion=(
+            "Tercera categoría declarada de la variable. Es el caso que una "
+            "regla inducida del dominio observado marca cuando la ventana de "
+            "referencia no alcanzó a contener la categoría, que es el mecanismo "
+            "descrito en la nota de A2. Su población la acota la fuente y queda "
+            "por debajo del cupo por construcción."
+        ),
+        fuente=_f("var V1785 sexo catgry 3", "3 = Indeterminado"),
+        ejemplo={"sexo": 3},
+        tipos_que_no_debe_disparar=("A2_valor_fuera_de_dominio", "F2_valor_fuera_del_dominio"),
     ),
 )
 

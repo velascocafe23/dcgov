@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -92,6 +92,8 @@ VOLUMEN  ?= eevv
 VOL      := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/$(VOLUMEN)
 LINEAS   ?= L1+L2+L3+L4+L5
 DESTINO  ?= docs/resultados/sesion8
+CORRIDA  ?= docs/resultados/sesion4
+ADJUDICACION ?= docs/resultados/adjudicacion
 
 crear-volumen: ## Crear esquema y volumen en Unity Catalog (una sola vez)
 	-databricks schemas create $(ESQUEMA) $(CATALOGO)
@@ -117,12 +119,22 @@ lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L
 	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
 		--notebook-params lineas="$(LINEAS)"
 
+bloque-control: install ## El bloque de control y su auditoria, sobre corpus sintetico del DDI
+	$(BIN)/python experiments/control/run_bloque_control.py
+
+adjudicar-muestrear: install ## Muestra reproducible de las detecciones invalidas de una corrida
+	$(BIN)/python experiments/eevv_2023/adjudicacion.py muestrear \
+		--corrida $(CORRIDA) --salida $(ADJUDICACION)
+
+adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adjudicadas
+	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(ADJUDICACION)
+
 recoger: ## Traer del volumen los resultados de la ultima corrida (SALIDA=<marca de tiempo>)
 	@test -n "$(SALIDA)" || ( echo "uso: make recoger SALIDA=20261003T0130Z DESTINO=docs/resultados/sesion8"; exit 1 )
 	mkdir -p $(DESTINO)
 	databricks fs cp -r $(VOL)/resultados/$(SALIDA) $(DESTINO) --overwrite
 
-reproduce-all: test demo reproduce-eevv ## Regenerar todos los resultados publicados
+reproduce-all: test demo bloque-control reproduce-eevv ## Regenerar todos los resultados publicados
 
 clean: ## Borrar artefactos derivados (nunca data/raw)
 	rm -rf $(VENV) .pytest_cache .coverage build dist src/*.egg-info

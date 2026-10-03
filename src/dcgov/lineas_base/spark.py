@@ -70,11 +70,25 @@ def reglas_l2(ws: Any, spark: Any, stats: Any, modelo: str) -> list[dict]:
 
 
 def reglas_contrato(ws: Any, spark: Any, ruta_contrato: str) -> list[dict]:
-    """L3 y L4: compilacion del contrato con el generador nativo de DQX."""
+    """L3 y L4: compilacion del contrato con el generador nativo de DQX.
+
+    `generate_schema_validation` viene en True por defecto en DQX 0.16 y hay que
+    apagarlo, por dos razones de medicion y no de gusto. La regla que anade,
+    `has_valid_schema`, es la unica del contrato que mira la tabla entera; y
+    cuando falla, DQX atribuye el fallo a **todas** las columnas de la fila, de
+    modo que una sola discrepancia de esquema -el `row_id` leido como BIGINT,
+    por ejemplo- marcaria las cuarenta columnas de las cincuenta mil filas y la
+    linea base saldria con recall perfecto sin haber visto un solo fallo.
+
+    Apagarla es tambien lo que sostiene el hecho registrado en el preregistro,
+    que L3 compila 114 reglas y que ninguna mira mas de una columna. La deriva
+    de esquema no es cosa de las lineas base: la vigila `operacion.comprobar_esquema`.
+    """
     return _generador(ws, spark).generate_rules_from_contract(
         contract_file=ruta_contrato,
         generate_predefined_rules=True,
         process_text_rules=False,
+        generate_schema_validation=False,
     )
 
 

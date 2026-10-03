@@ -14,7 +14,8 @@ Tres operaciones que el experimento necesita y que no son inyeccion:
    para revision: tener localizador no prueba que la regla sea cierta. Es lo
    que ocurrio con B8 en la sesion 3.
 3. `seleccionar_trampas`: el bloque C. Registros reales, raros y legitimos,
-   que ninguna instancia debe marcar.
+   que ninguna instancia debe marcar. Su criterio de seleccion esta declarado
+   en el docstring de la funcion y su tamano, en `dcgov.injection.control`.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ import pandas as pd
 
 from ..seeds import rng
 from ..taxonomy import Registro
+from .control import CUPO_POR_FAMILIA
 from .ledger import ROW_LEVEL, Entry
 
 UMBRAL_REVISION_NATIVA = 0.01
@@ -60,11 +62,20 @@ def normalizar(frame: pd.DataFrame) -> pd.DataFrame:
     salida = frame.copy()
     salida.columns = [c.lower() for c in salida.columns]
     for col in salida.columns:
-        salida[col] = pd.Series([_como_texto(v) for v in salida[col]], index=salida.index, dtype=object)
+        salida[col] = pd.Series([como_texto(v) for v in salida[col]], index=salida.index, dtype=object)
     return salida
 
 
-def _como_texto(valor) -> str | None:
+def como_texto(valor) -> str | None:
+    """La representacion de una celda en el corpus, y por tanto el formato que
+    cualquier regla sobre esa celda tiene que hablar.
+
+    Es publica porque la usa tambien `contrato_desde_ddi`: el codigo que el DDI
+    escribe `05` se almacena `5`, y una regla construida con el codigo del
+    documento marcaria todos los registros de ese codigo por un artefacto del
+    preprocesamiento. Con una sola funcion, el contrato y el corpus no pueden
+    discrepar en silencio.
+    """
     if valor is None or (isinstance(valor, float) and pd.isna(valor)):
         return None
     if isinstance(valor, float) and valor.is_integer():
@@ -150,16 +161,37 @@ def censo_de_instancias(
 def seleccionar_trampas(
     frame: pd.DataFrame,
     registro: Registro,
-    cupo: int,
-    run_label: str,
+    cupo: int = CUPO_POR_FAMILIA,
+    run_label: str = "default",
     excluir: set | None = None,
 ) -> tuple[list[Entry], pd.DataFrame]:
     """Muestrea, por caso legitimo, hasta `cupo` registros reales que lo realizan.
 
-    Se excluyen las filas con violaciones nativas: una trampa debe ser
-    legitima respecto de todas las instancias, no solo de las que el caso
-    nombra. Devuelve las anotaciones del bloque C y el conteo por caso, que
-    decide si el intervalo de la tasa de falsos positivos es interpretable.
+    El criterio de seleccion es el que un jurado puede repetir, y son cuatro
+    reglas, ninguna de ellas a juicio del operador:
+
+    1. **Pertenencia.** La fila entra en una familia si su selector la reconoce.
+       El selector esta en el registro del dominio y cita el localizador del DDI
+       que admite la combinacion.
+    2. **Legitimidad respecto de todo el registro.** Se excluyen las filas con
+       violaciones nativas (`excluir`). Una trampa debe ser legitima respecto de
+       todas las instancias, no solo de las que su familia nombra.
+    3. **Cupo uniforme.** Hasta `cupo` filas por familia, el mismo numero para
+       todas. Una familia con menos poblacion aporta la que tiene y el conteo lo
+       declara en `suficiente`: queda por debajo del cupo, nunca se completa con
+       filas de otra.
+    4. **Exclusividad por orden de declaracion.** Una fila ya elegida no vuelve
+       a ofrecerse, de modo que la prioridad entre familias que se solapan la da
+       el orden en que el registro las declara. Asi el bloque no cuenta dos
+       veces el mismo registro al desglosar la tasa por familia.
+
+    El muestreo dentro de cada familia es una permutacion de `dcgov.seeds`
+    sembrada con la etiqueta de la corrida y el identificador de la familia: la
+    misma semilla da exactamente el mismo bloque, y dos familias no comparten
+    estado de azar.
+
+    Devuelve las anotaciones del bloque C y el conteo por familia, que decide si
+    el intervalo de la tasa de falsos positivos es interpretable.
     """
     excluir = set(excluir or set())
     entradas: list[Entry] = []
@@ -194,9 +226,22 @@ def seleccionar_trampas(
                 seleccionadas=len(elegidas),
                 cupo=cupo,
                 suficiente=len(elegidas) >= cupo,
+                cota_95=cota_superior_sin_detecciones(len(elegidas)),
             )
         )
     return entradas, pd.DataFrame(conteo)
+
+
+def cota_superior_sin_detecciones(n: int, confianza: float = 0.95) -> float:
+    """Cota superior de la tasa que sostiene una familia con cero detecciones.
+
+    Es la regla de tres exacta para una binomial sin exitos: con `n` casos y
+    ninguna deteccion, la tasa verdadera no supera 1 - (1 - c)^(1/n) al nivel
+    de confianza `c` por una sola cola. Va en el conteo porque es el numero que
+    decide si la familia puede sostener la afirmacion del preregistro, y una
+    familia que encogio deja de poder sostenerla sin que nada mas lo delate.
+    """
+    return 1.0 if n <= 0 else 1.0 - (1.0 - confianza) ** (1.0 / n)
 
 
 def cargar_contexto(divipola: str | Path | None = None) -> dict:

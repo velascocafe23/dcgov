@@ -131,7 +131,11 @@ def test_el_rango_declarado_se_describe_exacto_como_expresion():
 
     from dcgov.lineas_base.extraccion import patron_de_rango
 
-    for desde, hasta in ((1, 9), (1, 20), (1, 99), (5, 37), (1900, 2026), (10, 10)):
+    # Los dos rangos que empiezan en cero son `ultcurmad` y `ultcurpad` (0-99) y
+    # son los que el caso general no cubria: el tramo (0, 99) tiene extremos de
+    # distinta anchura, y al recorrerlos en paralelo el patron quedaba ^([0-9])$
+    # y rechazaba del 10 al 99 en todas las filas limpias.
+    for desde, hasta in ((1, 9), (1, 20), (1, 99), (5, 37), (1900, 2026), (10, 10), (0, 99), (0, 9)):
         patron = re.compile(patron_de_rango(desde, hasta))
         for n in range(0, 2100):
             assert bool(patron.fullmatch(str(n))) is (desde <= n <= hasta), (desde, hasta, n)
@@ -145,6 +149,25 @@ def test_el_dominio_declarado_viaja_como_patron_y_escapa_sus_codigos():
     patron = re.compile(patron_de_dominio(["1", "2", "9", "A.B"]))
     assert patron.fullmatch("1") and patron.fullmatch("A.B")
     assert not patron.fullmatch("3") and not patron.fullmatch("AXB"), "el punto no es comodin"
+
+
+def test_el_dominio_se_escribe_en_el_formato_en_que_el_corpus_guarda_los_codigos():
+    """El DDI escribe `05`; el corpus guarda `5`. El patron tiene que decir `5`.
+
+    Es el mismo hecho de formato que `INSTRUCCION_L5` le declara al modelo, y
+    sin aplicarlo tambien aqui L3 rechaza todos los registros de todo codigo que
+    el documento escribio con cero a la izquierda. Sobre EEVV son nueve columnas
+    y `mes` es una de ellas, de modo que la linea base rechazaria la mayor parte
+    del corpus limpio por un artefacto del preprocesamiento y no por un fallo.
+    """
+    import re
+
+    from dcgov.lineas_base.extraccion import patron_de_dominio
+
+    patron = re.compile(patron_de_dominio(["01", "02", "10", "11", "12"]))
+    assert patron.fullmatch("1") and patron.fullmatch("2") and patron.fullmatch("12")
+    assert not patron.fullmatch("01"), "el corpus nunca almacena el cero a la izquierda"
+    assert not patron.fullmatch("13")
 
 
 def test_l3_toma_del_ddi_obligatoriedad_dominio_rango_y_ancho():

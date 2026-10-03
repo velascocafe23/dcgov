@@ -143,16 +143,18 @@ MAX_DOMINIO = 60
 """Cuantas categorias declaradas se admiten como dominio cerrado de una variable.
 
 Por encima de esta cifra el DDI no esta declarando un dominio sino listando un
-catalogo abierto: `cod_munic` trae 536 codigos de municipio y `otro_sit`, 540
-cadenas de texto libre recogidas en campo. Convertir esas listas en una regla
-produciria un rechazo cada vez que apareciera un municipio o una redaccion que
-el documento no alcanzo a listar, que es un falso positivo y no una deteccion.
+catalogo abierto: `cod_munic` trae 536 codigos de municipio, `codmunre` 581 y
+`otro_sit`, 540 cadenas de texto libre recogidas en campo. Convertir esas listas
+en una regla produciria un rechazo cada vez que apareciera un municipio o una
+redaccion que el documento no alcanzo a listar, que es un falso positivo y no
+una deteccion.
 
 El corte no sale del documento -el DDI no distingue un dominio de un catalogo- y
 por tanto es una decision del experimento, declarada aqui y en el preregistro.
-Deja fuera dos variables de treinta y nueve y ninguna instancia de la taxonomia
-que L3 pudiera alcanzar: las tres de catalogo externo (B1, K16, K18) ya estan
-fuera del experimento por faltar DIVIPOLA.
+Deja fuera **tres** variables de treinta y nueve -`cod_munic`, `codmunre` y
+`otro_sit`- y ninguna instancia de la taxonomia que L3 pudiera alcanzar: las tres
+de catalogo externo (B1, K16, K18) ya estan fuera del experimento por faltar
+DIVIPOLA.
 """
 
 
@@ -167,7 +169,16 @@ def _tramos_de_rango(minimo: int, maximo: int) -> list[tuple[int, int]]:
     tramos = []
     while minimo <= maximo:
         paso = 0
-        while minimo % (10 ** (paso + 1)) == 0 and minimo + 10 ** (paso + 1) - 1 <= maximo:
+        while (
+            minimo % (10 ** (paso + 1)) == 0
+            and minimo + 10 ** (paso + 1) - 1 <= maximo
+            # Un tramo cuyos extremos no tienen el mismo numero de digitos no lo
+            # puede describir una sola expresion, y `_patron_de_tramo` lo trunca
+            # en silencio al recorrerlos en paralelo. Solo ocurre cuando el rango
+            # empieza en cero, que es el de `ultcurmad` y `ultcurpad` (0-99): sin
+            # esta guarda el patron queda ^([0-9])$ y rechaza del 10 al 99.
+            and len(str(minimo)) == len(str(minimo + 10 ** (paso + 1) - 1))
+        ):
             paso += 1
         tramos.append((minimo, minimo + 10**paso - 1))
         minimo += 10**paso
@@ -196,10 +207,25 @@ def patron_de_rango(minimo: str | int, maximo: str | int) -> str:
 
 
 def patron_de_dominio(valores: Iterable[str]) -> str:
-    """Expresion regular que acepta exactamente los codigos declarados."""
+    """Expresion regular que acepta exactamente los codigos declarados, **tal
+    como el corpus los almacena**.
+
+    El DDI escribe los codigos con ceros a la izquierda (`05` para Antioquia,
+    `01` para enero) y el preprocesamiento los guarda sin ellos. Construir el
+    patron con el codigo del documento marcaria todos los registros de ese
+    codigo por un artefacto del preprocesamiento y no por un fallo: sobre EEVV
+    afecta a nueve columnas, `mes` entre ellas, y bastaria para que la linea
+    base rechazara la mayor parte del corpus limpio.
+
+    Es el mismo hecho de formato que `INSTRUCCION_L5` le declara al modelo, y
+    aqui se aplica con la misma funcion que escribio el corpus, de modo que
+    contrato y datos no puedan discrepar en silencio.
+    """
     import re as _re
 
-    unicos = sorted({str(v) for v in valores if str(v).strip()})
+    from ..injection.preparacion import como_texto
+
+    unicos = sorted({como_texto(v) for v in valores if str(v).strip()} - {None})
     return "^(" + "|".join(_re.escape(v) for v in unicos) + ")$"
 
 

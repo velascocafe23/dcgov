@@ -85,7 +85,10 @@ compila de ahí **114 reglas** —39 de obligatoriedad, 1 de unicidad, 35 de dom
 rango y 39 de longitud— frente a las 0 de la versión anterior, y gobierna las 40
 columnas de la tabla.
 
-**Dos detalles que obligó la plataforma**, ambos verificados contra el generador:
+**Cuatro detalles que obligó la plataforma**, todos verificados ejecutando contra el
+generador instalado y no leyendo su documentación. Los dos últimos los encontró la
+verificación de extremo a extremo con Spark, después de escribir los dos primeros, y
+cada uno por separado habría bastado para que la medición dijera algo falso:
 
 1. **El dominio declarado viaja como patrón y no como lista.** DQX deriva de un contrato
    ODCS `is_not_null`, `is_unique`, `regex_match`, rango, longitud y formato de fecha;
@@ -95,6 +98,19 @@ columnas de la tabla.
    de cadenas contra un número aborta la carga en Spark con modo estricto, que es el
    defecto que la ronda 1 encontró. El rango se escribe como expresión regular exacta,
    con una prueba que la contrasta valor por valor contra el rango que describe.
+3. **El dominio se escribe en el formato en que el corpus guarda los códigos.** El DDI
+   los escribe con ceros a la izquierda —`05` para Antioquia, `01` para enero— y el
+   preprocesamiento los guarda sin ellos. Construido con el código del documento, el
+   patrón marcaba **1742 detecciones sobre 400 filas limpias, las 400 señaladas**, en
+   nueve columnas. Es el mismo hecho de formato que la instrucción de L5 ya le declara
+   al modelo, y aquí se aplica con la misma función que escribió el corpus.
+4. **La validación de esquema se apaga.** `generate_schema_validation` viene en `True`
+   por defecto: el camino de producción compilaba 115 reglas y la extra, `has_valid_schema`,
+   es la única que mira la tabla entera. Cuando falla, DQX atribuye el fallo a **todas**
+   las columnas de la fila, de modo que una sola discrepancia de esquema —el `row_id`
+   leído como entero, que es lo que el preparador escribe— habría dado a L3 cobertura
+   perfecta sin haber visto un solo fallo. Apagarla es lo que sostiene el hecho
+   registrado en el preregistro: 114 reglas y ninguna que mire más de una columna.
 
 **Alternativa descartada: tomar los tipos y los dominios de los datos observados.** Deja
 a L3 sin procedencia, como estaba, pero la vuelve casi un calco del perfilador de L1 y

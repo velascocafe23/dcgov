@@ -36,6 +36,87 @@ from ..injection.ledger import ROW_LEVEL, Ledger
 Cell = tuple[object, str]
 
 
+@dataclass(frozen=True)
+class Clasificacion:
+    """Las detecciones admitidas de una herramienta, separadas en validas e invalidas.
+
+    Se expone como pieza propia porque la adjudicacion manual tiene que partir de
+    exactamente las mismas detecciones invalidas que `evaluate` cuenta como
+    falsos positivos. Si la adjudicacion reimplementara el predicado, la
+    precision ajustada corregiria una cifra que ya no seria la publicada, y el
+    jurado no tendria forma de saberlo.
+    """
+
+    detecciones: frozenset
+    validas: frozenset
+    invalidas: frozenset
+    aciertos: frozenset
+    """Claves (fila, unidad) de verdad-terreno que la herramienta vio."""
+    unidades: Mapping
+    """Clave (fila, unidad) -> columnas admitidas, o None si la anotacion es de fila."""
+    etiqueta: Mapping
+    """Clave (fila, unidad) -> estrategias que la produjeron."""
+    columnas_por_fila: Mapping
+    excluidas: frozenset
+
+
+def clasificar(
+    ledger: Ledger,
+    detections: Iterable,
+    excluidas: Iterable | None = None,
+    campos: Mapping[str, Iterable[str]] | None = None,
+) -> Clasificacion:
+    """Aplica el criterio de acierto del experimento sin calcular ninguna metrica.
+
+    Los argumentos tienen el mismo significado que en `evaluate`, que delega aqui.
+    """
+    fuera = {_key(r) for r in (() if excluidas is None else excluidas)}
+    detected = {c for c in _as_cells(detections) if c[0] not in fuera}
+    columnas_por_fila: dict[str, set] = {}
+    for row, col in detected:
+        columnas_por_fila.setdefault(row, set()).add(col)
+
+    # Unidades de verdad-terreno: (fila, instancia o estrategia) -> columnas admitidas.
+    unidades: dict[tuple, set | None] = {}
+    etiqueta: dict[tuple, set] = {}
+    for e in ledger.corruptions:
+        clave = (_key(e.row_id), e.unidad)
+        if e.column == ROW_LEVEL:
+            unidades[clave] = None  # fila completa
+        elif unidades.get(clave, set()) is not None:
+            declaradas = set((campos or {}).get(e.instance, ())) - {ROW_LEVEL}
+            unidades[clave] = unidades.get(clave, set()) | (declaradas or {e.column})
+        etiqueta.setdefault(clave, set()).add(e.strategy)
+
+    validas_por_fila: dict[str, set | None] = {}
+    for (row, _), admitidas in unidades.items():
+        previas = validas_por_fila.get(row, set())
+        validas_por_fila[row] = None if admitidas is None or previas is None else previas | admitidas
+
+    def valida(cell: Cell) -> bool:
+        if cell[0] not in validas_por_fila:
+            return False
+        admitidas = validas_por_fila[cell[0]]
+        return admitidas is None or cell[1] in admitidas
+
+    def acertada(clave: tuple) -> bool:
+        vistas = columnas_por_fila.get(clave[0], set())
+        admitidas = unidades[clave]
+        return bool(vistas) if admitidas is None else bool(vistas & admitidas)
+
+    invalidas = {c for c in detected if not valida(c)}
+    return Clasificacion(
+        detecciones=frozenset(detected),
+        validas=frozenset(detected - invalidas),
+        invalidas=frozenset(invalidas),
+        aciertos=frozenset(c for c in unidades if acertada(c)),
+        unidades=unidades,
+        etiqueta=etiqueta,
+        columnas_por_fila=columnas_por_fila,
+        excluidas=frozenset(fuera),
+    )
+
+
 @dataclass
 class Result:
     """Resultado de una linea base sobre un corpus."""
@@ -102,44 +183,13 @@ def evaluate(
         campos: columnas que declara cada instancia ({id: campos}). Con el,
             el acierto se cuenta por fila dentro de esas columnas.
     """
-    fuera = {_key(r) for r in (() if excluidas is None else excluidas)}
-    detected = {c for c in _as_cells(detections) if c[0] not in fuera}
-    columnas_por_fila: dict[str, set] = {}
-    for row, col in detected:
-        columnas_por_fila.setdefault(row, set()).add(col)
-
-    # Unidades de verdad-terreno: (fila, instancia o estrategia) -> columnas admitidas.
-    unidades: dict[tuple, set | None] = {}
-    etiqueta: dict[tuple, tuple] = {}
-    for e in ledger.corruptions:
-        clave = (_key(e.row_id), e.unidad)
-        if e.column == ROW_LEVEL:
-            unidades[clave] = None  # fila completa
-        elif unidades.get(clave, set()) is not None:
-            declaradas = set((campos or {}).get(e.instance, ())) - {ROW_LEVEL}
-            unidades[clave] = unidades.get(clave, set()) | (declaradas or {e.column})
-        etiqueta.setdefault(clave, set()).add(e.strategy)
-
-    def acertada(clave: tuple) -> bool:
-        vistas = columnas_por_fila.get(clave[0], set())
-        admitidas = unidades[clave]
-        return bool(vistas) if admitidas is None else bool(vistas & admitidas)
-
-    validas_por_fila: dict[str, set | None] = {}
-    for (row, _), admitidas in unidades.items():
-        previas = validas_por_fila.get(row, set())
-        validas_por_fila[row] = None if admitidas is None or previas is None else previas | admitidas
-
-    def valida(cell: Cell) -> bool:
-        if cell[0] not in validas_por_fila:
-            return False
-        admitidas = validas_por_fila[cell[0]]
-        return admitidas is None or cell[1] in admitidas
+    clas = clasificar(ledger, detections, excluidas=excluidas, campos=campos)
+    detected, unidades, etiqueta = clas.detecciones, clas.unidades, clas.etiqueta
 
     trap_rows = {_key(e.row_id) for e in ledger.traps}
-    aciertos = {c for c in unidades if acertada(c)}
-    false_positives = {c for c in detected if not valida(c)}
-    trap_hits = trap_rows & set(columnas_por_fila)
+    aciertos = clas.aciertos
+    false_positives = clas.invalidas
+    trap_hits = trap_rows & set(clas.columnas_por_fila)
 
     recall = len(aciertos) / len(unidades) if unidades else 0.0
     precision = (len(detected) - len(false_positives)) / len(detected) if detected else 0.0
@@ -147,7 +197,7 @@ def evaluate(
     # proporcion de filas limpias con al menos una deteccion invalida. Antes
     # se dividian celdas entre filas y la tasa podia superar 1.
     filas_con_verdad = {row for row, _ in unidades}
-    filas_limpias = max(n_rows - len(fuera) - len(filas_con_verdad), 1)
+    filas_limpias = max(n_rows - len(clas.excluidas) - len(filas_con_verdad), 1)
     filas_fp = {row for row, _ in false_positives if row not in filas_con_verdad}
     fp_rate = len(filas_fp) / filas_limpias
     trap_rate = len(trap_hits) / len(trap_rows) if trap_rows else 0.0
@@ -155,7 +205,7 @@ def evaluate(
     rows: list[dict] = []
     for unidad in sorted({u for _, u in unidades}):
         claves = [c for c in unidades if c[1] == unidad]
-        hits = sum(1 for c in claves if acertada(c))
+        hits = sum(1 for c in claves if c in aciertos)
         type_recall = hits / len(claves) if claves else 0.0
         rows.append(
             {

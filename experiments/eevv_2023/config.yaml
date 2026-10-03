@@ -13,7 +13,11 @@ preparacion:
   muestra:                                 # [DECIDIR] null = archivo completo
     n: 50000
     estratos: [cod_dpto]
-  cupo_trampas: 150                        # [DECIDIR] piso del spike
+  # Cupo por familia del bloque de control (ADR-008). Con 300 casos y cero
+  # detecciones, la cota superior de la tasa de la familia al 95 % es 0,99 %, y
+  # cabe bajo el umbral de 1 % del preregistro; con los 150 del spike era
+  # 1,98 % y la afirmacion por familia no se podia ni sostener ni refutar.
+  cupo_trampas: 300
   umbral_revision_nativa: 0.01             # [DECIDIR] tasa nativa que devuelve una instancia a revision
   salida_censo: data/processed/eevv_2023_censo.csv
   salida_conteo_trampas: data/processed/eevv_2023_trampas_conteo.csv

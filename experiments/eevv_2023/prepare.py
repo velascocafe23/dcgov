@@ -11,7 +11,10 @@ Pasos, en este orden, y ninguno se salta:
    fila del corpus remita a una posicion del archivo oficial.
 5. Muestrea si la configuracion lo pide.
 6. Censa cada instancia: evaluables y violaciones nativas.
-7. Selecciona el bloque de trampas excluyendo las filas con violaciones nativas.
+7. Selecciona el bloque de control excluyendo las filas con violaciones
+   nativas, y reporta cuantos casos quedaron por familia y que puede sostener
+   cada una. El criterio de seleccion esta declarado en `seleccionar_trampas` y
+   el tamano, en ADR-008.
 
 Salidas en data/interim/ y data/processed/ (no versionadas). El censo y el
 conteo de trampas son los insumos de la seccion de diseno experimental.
@@ -32,6 +35,7 @@ from dcgov.injection.ledger import Ledger
 from dcgov.injection.preparacion import (
     cargar_contexto,
     censo_de_instancias,
+    cota_superior_sin_detecciones,
     normalizar,
     seleccionar_trampas,
     verificar_campos,
@@ -116,8 +120,20 @@ def main(argv: list[str] | None = None) -> int:
     a_revisar = censo.resumen.loc[censo.resumen["revisar"], "instance"].tolist()
     if a_revisar:
         print(f"\nREVISAR: fundamentadas con tasa nativa > {prep['umbral_revision_nativa']:.1%}: {a_revisar}")
-    print("\nBloque de trampas")
-    print(conteo.to_string(index=False))
+    print("\nBloque de control")
+    print(conteo.to_string(index=False, formatters={"cota_95": "{:.2%}".format}))
+    cupo = int(prep["cupo_trampas"])
+    print(
+        f"total: {int(conteo['seleccionadas'].sum())} casos en {len(conteo)} familias, "
+        f"cupo {cupo} por familia; cota agregada al 95 % con 0 detecciones: "
+        f"{cota_superior_sin_detecciones(int(conteo['seleccionadas'].sum())):.3%}"
+    )
+    cortas = conteo.loc[~conteo["suficiente"], "caso"].tolist()
+    if cortas:
+        # Una familia por debajo del cupo no invalida el bloque: cambia lo que su
+        # tasa puede sostener. Se reporta aqui para que el documento no la cite
+        # con el intervalo de las que si lo alcanzan.
+        print(f"POR DEBAJO DEL CUPO (su tasa lleva intervalo mas ancho): {cortas}")
     return 0
 
 

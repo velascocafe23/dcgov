@@ -3,6 +3,9 @@
 dcgov info     [--registro dcgov.taxonomies.eevv_nacimientos_2023]
 dcgov inject   --config experiments/eevv_2023/config.yaml
 dcgov evaluate --ledger data/processed/ledger.csv --detections runs/dqx.csv --tool DQX --n-rows N
+
+dcgov muestrear-invalidas --ledger ... --detections ... --tool L1 --salida ficha_L1.csv
+dcgov precision-ajustada  --ficha ficha_L1.csv
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from .evaluation.metrics import evaluate
 from .injection.injector import inject, registered
 from .injection.ledger import Ledger
 from .injection.preparacion import cargar_contexto
+from .injection.preparacion import cota_superior_sin_detecciones as _cota
 from .seeds import GLOBAL_SEED
 from .taxonomy import VERSION_MARCO, Registro
 
@@ -113,6 +117,20 @@ def _cmd_inject(args: argparse.Namespace) -> int:
         falta = "" if b["aplicadas"] >= b["solicitadas"] else "  << INCOMPLETO"
         inst = b["instance"] or "-"
         print(f"  {b['strategy']:<42} {inst:<30} {b['aplicadas']:>5}/{b['solicitadas']}{falta}")
+
+    control = ledger.metadata["bloque_control"]
+    print(f"\nbloque de control: {control['casos']} casos en {len(control['familias'])} familias")
+    for familia, n in control["familias"].items():
+        print(f"  {familia:<42} {n:>5}   cota al 95 % con 0 detecciones: {_cota(n):.2%}")
+    print(f"  sin proteccion: {control['sin_proteccion']}")
+    if control["sin_proteccion"]:
+        # El corpus queda escrito aposta: hace falta para diagnosticar. Lo que no
+        # puede es pasar por bueno, porque las corrupciones que recibio el bloque
+        # se miden despues como falsos positivos de la herramienta evaluada.
+        for fila, motivo in control["motivos"].items():
+            print(f"    fila {fila}: {motivo}")
+        print("\nEl bloque de control recibio corrupcion. El corpus no es valido para medir.")
+        return 1
     return 0
 
 
@@ -126,6 +144,83 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     print(result.summary())
     print()
     print(result.per_type.to_string(index=False))
+    return 0
+
+
+def _cmd_muestrear_invalidas(args: argparse.Namespace) -> int:
+    """Escribe la ficha de adjudicacion de una linea base.
+
+    Reutiliza el mismo filtro de nativas y el mismo mapa de campos que
+    `evaluate`: si la ficha partiera de otra clasificacion, la precision ajustada
+    corregiria una cifra distinta de la publicada.
+    """
+    from .evaluation.adjudicacion import (
+        ContextoFicha,
+        muestrear,
+        nativas_por_fila,
+        reglas_de_detecciones,
+        reglas_por_columna,
+    )
+    from .evaluation.metrics import clasificar
+
+    ledger = Ledger.load(args.ledger)
+    detections = pd.read_csv(args.detections, dtype=str)
+    pairs = list(zip(detections["row_id"], detections["column"]))
+    nativas = pd.read_csv(args.nativas, dtype=str) if args.nativas else None
+    campos = campos_por_instancia(cargar_registro(args.registro)) if args.registro else None
+    clas = clasificar(
+        ledger,
+        pairs,
+        excluidas=None if nativas is None else nativas["row_id"],
+        campos=campos,
+    )
+
+    contexto = ContextoFicha(
+        corpus=_leer(args.corpus) if args.corpus else None,
+        reglas=reglas_por_columna(yaml.safe_load(Path(args.reglas).read_text(encoding="utf-8")))
+        if args.reglas
+        else None,
+        reglas_por_deteccion=reglas_de_detecciones(detections),
+        nativas=nativas_por_fila(nativas) if nativas is not None else None,
+    )
+    ficha = muestrear(
+        clas,
+        ledger,
+        tool=args.tool,
+        contexto=contexto,
+        n=args.n_muestra,
+        margen=args.margen,
+        confianza=args.confianza,
+    )
+    ficha.save(args.salida)
+
+    meta = ficha.metadata
+    print(f"detecciones admitidas : {meta['n_detecciones']}")
+    print(f"  validas             : {meta['n_validas']}  (precision cruda {meta['precision_cruda']:.4f})")
+    print(f"  invalidas           : {meta['n_invalidas']}")
+    print(f"muestra               : {meta['n_muestra']} casos, semilla {meta['semilla_derivada']}")
+    for h, k in meta["muestra_por_estrato"].items():
+        print(f"  {h:<46} {k:>4} de {meta['poblacion_por_estrato'][h]}")
+    print(f"\nficha -> {args.salida}  (firma {ficha.checksum()[:16]}...)")
+    print("Llene la columna 'veredicto' de cada fila y luego corra 'dcgov precision-ajustada'.")
+    return 0
+
+
+def _cmd_precision_ajustada(args: argparse.Namespace) -> int:
+    from .evaluation.adjudicacion import Ficha, precision_ajustada
+
+    resultado = precision_ajustada(Ficha.load(args.ficha), confianza=args.confianza)
+    print(resultado.summary())
+    print()
+    print(resultado.por_estrato.to_string(index=False))
+    print(f"\nveredictos: {resultado.conteo}")
+    print(f"theta {resultado.theta:.4f} sobre {resultado.n_decidibles} decidibles")
+    print(f"tamano efectivo {resultado.n_efectivo:.1f}")
+    if args.salida:
+        pd.DataFrame([{k: v for k, v in vars(resultado).items() if k != "por_estrato"}]).to_csv(
+            args.salida, index=False
+        )
+        print(f"-> {args.salida}")
     return 0
 
 
@@ -196,6 +291,33 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--nativas", default=None, help="CSV con row_id de violaciones nativas a excluir")
     p_eval.add_argument("--registro", default=None, help="registro: acierto por fila en sus campos")
     p_eval.set_defaults(func=_cmd_evaluate)
+
+    p_muestra = sub.add_parser(
+        "muestrear-invalidas",
+        help="ficha de adjudicacion: muestra estratificada de las detecciones invalidas",
+    )
+    p_muestra.add_argument("--ledger", required=True)
+    p_muestra.add_argument("--detections", required=True)
+    p_muestra.add_argument("--tool", required=True)
+    p_muestra.add_argument("--salida", required=True, help="CSV de la ficha (se escribe tambien .meta.json)")
+    p_muestra.add_argument("--nativas", default=None, help="el mismo CSV que recibe 'evaluate'")
+    p_muestra.add_argument("--registro", default=None, help="el mismo registro que recibe 'evaluate'")
+    p_muestra.add_argument("--corpus", default=None, help="corpus corrompido: llena 'valor' y 'fila_json'")
+    p_muestra.add_argument("--reglas", default=None, help="YAML de verificaciones de la corrida")
+    p_muestra.add_argument(
+        "--n-muestra", dest="n_muestra", type=int, default=None, help="por defecto, el de --margen"
+    )
+    p_muestra.add_argument("--margen", type=float, default=0.04, help="semiamplitud sobre la precision")
+    p_muestra.add_argument("--confianza", type=float, default=0.95)
+    p_muestra.set_defaults(func=_cmd_muestrear_invalidas)
+
+    p_prec = sub.add_parser(
+        "precision-ajustada", help="precision ajustada con intervalo, desde una ficha adjudicada"
+    )
+    p_prec.add_argument("--ficha", required=True)
+    p_prec.add_argument("--confianza", type=float, default=None, help="por defecto, la de la ficha")
+    p_prec.add_argument("--salida", default=None, help="CSV con el resultado")
+    p_prec.set_defaults(func=_cmd_precision_ajustada)
 
     p_val = sub.add_parser("validar-contrato", help="validar un contrato contra ODCS v3.1.0 y el perfil")
     p_val.add_argument("contrato")

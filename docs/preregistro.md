@@ -133,6 +133,6 @@ catálogo abierto y no como dominio cerrado: `cod_munic` trae 536 códigos de mu
 `otro_sit`, 540 cadenas de texto libre recogidas en campo, y convertirlas en regla
 produciría un rechazo por cada valor que el documento no alcanzó a listar. El DDI no
 distingue un dominio de un catálogo, de modo que el corte es una decisión del
-experimento y queda declarada aquí. Afecta a dos variables de treinta y nueve y a
+experimento y queda declarada aquí. Afecta a tres variables de treinta y nueve —`cod_munic`, `codmunre` y `otro_sit`— y a
 ninguna instancia que L3 pudiera alcanzar: las tres de catálogo externo (B1, K16, K18)
 ya están fuera por faltar DIVIPOLA.

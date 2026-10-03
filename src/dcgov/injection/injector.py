@@ -35,6 +35,7 @@ import pandas as pd
 
 from ..seeds import rng
 from ..taxonomy import Instancia, Registro
+from .control import auditar
 from .ledger import ROW_LEVEL, Entry, Ledger
 
 Fila = dict
@@ -489,6 +490,10 @@ def inject(
         corrupted = pd.concat([corrupted.astype(object), extra[corrupted.columns].astype(object)])
 
     ledger.extend(trap_entries)
+    # La corrida audita su propio bloque de control y deja el veredicto en la
+    # metadata del ledger. Un bloque degradado tiene que viajar con el artefacto
+    # que contamina, no depender de que alguien se acuerde de revisarlo.
+    ledger.metadata["bloque_control"] = auditar(frame, corrupted, ledger).a_dict()
     return corrupted, ledger
 
 
