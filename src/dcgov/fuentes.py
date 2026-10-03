@@ -16,10 +16,32 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class VariableDDI:
+    """Lo que el DDI declara de una variable.
+
+    Las cuatro primeras son las que el arnes usaba desde la sesion 2. Las cuatro
+    ultimas son **metadatos estructurales**: el tipo declarado, el rango valido,
+    el ancho del campo y cuantos registros invalidos declara el documento. Las
+    expone la enmienda del 2 de octubre de 2026, que rehace la linea base L3 a
+    partir de lo que del documento se puede extraer **sin leerlo**.
+
+    La distincion importa y es la que el experimento mide. Estas cuatro se
+    recogen parseando el XML; lo que L4 necesita -que un parto por cesarea
+    atendido por una partera en un domicilio es imposible- esta en la prosa de
+    tres definiciones distintas y no hay parser que lo saque.
+    """
+
     id: str
     nombre: str
     etiqueta: str
     categorias: tuple[tuple[str, str], ...]
+    tipo: str = ""
+    """`varFormat/@type`: `character` o `numeric`."""
+    rango: tuple[str, str] | None = None
+    """`valrng/range/@min` y `@max`, cuando el DDI los declara."""
+    ancho: int | None = None
+    """`location/@width`: el ancho del campo en el fichero de ancho fijo."""
+    invalidos: int | None = None
+    """`sumStat type="invd"`: cuantos registros declara el documento sin valor."""
 
 
 def variables_ddi(path: str | Path, fichero: str) -> list[VariableDDI]:
@@ -39,7 +61,33 @@ def variables_ddi(path: str | Path, fichero: str) -> list[VariableDDI]:
             ((c.findtext(f"{ns}catValu") or "").strip(), (c.findtext(f"{ns}labl") or "").strip())
             for c in var.findall(f"{ns}catgry")
         )
-        salida.append(VariableDDI(var.get("ID", ""), var.get("name", "").lower(), etiqueta, categorias))
+        formato = var.find(f"{ns}varFormat")
+        ubicacion = var.find(f"{ns}location")
+        intervalo = var.find(f"{ns}valrng/{ns}range")
+        invalidos = None
+        for estadistico in var.findall(f"{ns}sumStat"):
+            if estadistico.get("type") == "invd" and (estadistico.text or "").strip().isdigit():
+                invalidos = int(estadistico.text.strip())
+        salida.append(
+            VariableDDI(
+                id=var.get("ID", ""),
+                nombre=var.get("name", "").lower(),
+                etiqueta=etiqueta,
+                categorias=categorias,
+                tipo=(formato.get("type", "") if formato is not None else ""),
+                rango=(
+                    (intervalo.get("min", ""), intervalo.get("max", ""))
+                    if intervalo is not None and intervalo.get("min") and intervalo.get("max")
+                    else None
+                ),
+                ancho=(
+                    int(ubicacion.get("width"))
+                    if ubicacion is not None and (ubicacion.get("width") or "").isdigit()
+                    else None
+                ),
+                invalidos=invalidos,
+            )
+        )
     return salida
 
 

@@ -103,11 +103,17 @@ def detecciones_gx(resultados: Iterable[Mapping], id_col: str = "row_id") -> Ext
 
 
 def contrato_desde_esquema(nombre: str, columnas: Iterable[str], tipo_fisico: str = "STRING") -> dict:
-    """Contrato ODCS v3.1.0 que solo declara el esquema: L3.
+    """Contrato ODCS v3.1.0 que solo declara el esquema: **L3 hasta la enmienda**.
 
     Es lo que produce cualquier herramienta que importa un contrato a partir de
     una tabla: nombres y tipos, sin reglas semanticas ni procedencia. DQX exige
     `physicalType` con un tipo de Unity Catalog en cada propiedad.
+
+    Se conserva porque es la L3 con la que se midieron los resultados publicados
+    en `docs/resultados/sesion4/`, y una medicion publicada tiene que poder
+    repetirse con el codigo que la produjo. **No es la L3 vigente**: compilada con
+    el generador nativo produce cero reglas, y por eso la enmienda del 2 de
+    octubre de 2026 a ADR-003 la sustituye por `contrato_desde_ddi`.
     """
     return {
         "apiVersion": "v3.1.0",
@@ -128,4 +134,162 @@ def contrato_desde_esquema(nombre: str, columnas: Iterable[str], tipo_fisico: st
                 ],
             }
         ],
+    }
+
+
+# ------------------------------------------------------------------ L3 desde el DDI
+
+MAX_DOMINIO = 60
+"""Cuantas categorias declaradas se admiten como dominio cerrado de una variable.
+
+Por encima de esta cifra el DDI no esta declarando un dominio sino listando un
+catalogo abierto: `cod_munic` trae 536 codigos de municipio y `otro_sit`, 540
+cadenas de texto libre recogidas en campo. Convertir esas listas en una regla
+produciria un rechazo cada vez que apareciera un municipio o una redaccion que
+el documento no alcanzo a listar, que es un falso positivo y no una deteccion.
+
+El corte no sale del documento -el DDI no distingue un dominio de un catalogo- y
+por tanto es una decision del experimento, declarada aqui y en el preregistro.
+Deja fuera dos variables de treinta y nueve y ninguna instancia de la taxonomia
+que L3 pudiera alcanzar: las tres de catalogo externo (B1, K16, K18) ya estan
+fuera del experimento por faltar DIVIPOLA.
+"""
+
+
+def _tramos_de_rango(minimo: int, maximo: int) -> list[tuple[int, int]]:
+    """Parte un rango de enteros en tramos que una sola expresion puede describir.
+
+    Cada tramo acaba en una frontera de potencia de diez, de modo que sus
+    extremos comparten prefijo y difieren solo en el ultimo digito: 1-99 se parte
+    en 1-9 y en nueve decenas. Es lo que permite escribir el rango como
+    expresion regular exacta en vez de enumerar sus valores uno por uno.
+    """
+    tramos = []
+    while minimo <= maximo:
+        paso = 0
+        while minimo % (10 ** (paso + 1)) == 0 and minimo + 10 ** (paso + 1) - 1 <= maximo:
+            paso += 1
+        tramos.append((minimo, minimo + 10**paso - 1))
+        minimo += 10**paso
+    return tramos
+
+
+def _patron_de_tramo(desde: int, hasta: int) -> str:
+    """La expresion de un tramo cuyos extremos tienen el mismo numero de digitos."""
+    piezas = []
+    for a, b in zip(str(desde), str(hasta)):
+        piezas.append(a if a == b else f"[{a}-{b}]")
+    return "".join(piezas)
+
+
+def patron_de_rango(minimo: str | int, maximo: str | int) -> str:
+    """Expresion regular que acepta exactamente los enteros del rango declarado.
+
+    El corpus se almacena como texto, de modo que el rango valido que el DDI
+    declara no se puede expresar como una comparacion numerica: sobre una columna
+    de cadenas, Spark en modo estricto aborta la carga en vez de evaluarla, que es
+    el defecto que la ronda 1 del comite encontro. Expresado como patron, el mismo
+    rango se verifica sin convertir nada.
+    """
+    tramos = _tramos_de_rango(int(minimo), int(maximo))
+    return "^(" + "|".join(_patron_de_tramo(a, b) for a, b in tramos) + ")$"
+
+
+def patron_de_dominio(valores: Iterable[str]) -> str:
+    """Expresion regular que acepta exactamente los codigos declarados."""
+    import re as _re
+
+    unicos = sorted({str(v) for v in valores if str(v).strip()})
+    return "^(" + "|".join(_re.escape(v) for v in unicos) + ")$"
+
+
+def contrato_desde_ddi(
+    nombre: str,
+    variables: Iterable,
+    columnas: Iterable[str],
+    clave: str = "row_id",
+    tipo_fisico: str = "STRING",
+    max_dominio: int = MAX_DOMINIO,
+) -> dict:
+    """Contrato ODCS v3.1.0 con lo que del documento se extrae sin leerlo: L3.
+
+    Es la linea base que separa dos cosas que hasta la enmienda del 2 de octubre
+    de 2026 estaban juntas. Un documento instrumental trae dos clases de
+    contenido: **metadatos estructurales** -el tipo de cada variable, su ancho, su
+    rango valido, su lista de codigos-, que cualquier programa parsea; y
+    **definiciones en prosa**, que hay que leer y cruzar entre si. L3 recibe los
+    primeros y nada mas.
+
+    Asi construida, L3 deja de ser la linea debil que cubria cero instancias y
+    pasa a alcanzar lo que un contrato de esquema bien escrito alcanza: campos
+    obligatorios, unicidad, tipos y dominios declarados. Y la prediccion de la
+    taxonomia queda contrastada contra una linea base fuerte: lo que ningun
+    metadato estructural puede expresar es que un parto por cesarea atendido por
+    una partera en un domicilio sea imposible, porque eso no esta en el tipo ni en
+    el dominio de ninguna de las tres columnas, sino en la relacion entre sus tres
+    definiciones.
+
+    De cada variable se toma:
+
+    - `required`, cuando el documento declara cero registros invalidos;
+    - `maxLength`, del ancho del campo;
+    - `pattern`, del rango valido si la variable es numerica, y de la lista de
+      codigos si es de caracter y la lista es un dominio cerrado.
+
+    El generador nativo de DQX deriva de ahi `is_not_null`, `is_unique`,
+    `regex_match` y la longitud. **No deriva pertenencia a lista**: no hay campo
+    de enumeracion en el esquema de ODCS del que lo haga, y por eso el dominio
+    declarado viaja como patron y no como lista.
+    """
+    por_nombre = {v.nombre: v for v in variables}
+    propiedades = []
+    for columna in columnas:
+        propiedad = {
+            "name": columna,
+            "logicalType": "string",
+            "physicalType": tipo_fisico,
+            "required": False,
+        }
+        if columna == clave:
+            # La clave de fila no esta en el DDI: es del arnes. Cualquier contrato
+            # de esta tabla la declararia obligatoria y unica, y de ahi sale la
+            # unica regla de L3 que mira la fila entera.
+            propiedad["required"] = True
+            propiedad["unique"] = True
+            propiedades.append(propiedad)
+            continue
+
+        variable = por_nombre.get(columna)
+        if variable is None:
+            propiedades.append(propiedad)
+            continue
+
+        propiedad["required"] = variable.invalidos == 0
+        opciones: dict = {}
+        if variable.ancho:
+            opciones["maxLength"] = variable.ancho
+        if variable.tipo == "numeric" and variable.rango:
+            opciones["pattern"] = patron_de_rango(*variable.rango)
+        elif variable.categorias and len(variable.categorias) <= max_dominio:
+            opciones["pattern"] = patron_de_dominio(codigo for codigo, _ in variable.categorias)
+        elif variable.tipo == "numeric":
+            opciones["pattern"] = rf"^\d{{1,{variable.ancho or 9}}}$"
+        if opciones:
+            propiedad["logicalTypeOptions"] = opciones
+        propiedades.append(propiedad)
+
+    return {
+        "apiVersion": "v3.1.0",
+        "kind": "DataContract",
+        "id": f"urn:dcgov:{nombre}:metadatos",
+        "version": "2.0.0",
+        "status": "draft",
+        "name": f"{nombre} (metadatos estructurales del DDI)",
+        "description": {
+            "purpose": (
+                "Linea base L3: lo que del documento instrumental se extrae sin leerlo. "
+                "Tipos, anchos, rangos validos y listas de codigos; ninguna definicion en prosa."
+            )
+        },
+        "schema": [{"name": nombre, "physicalType": "table", "properties": propiedades}],
     }

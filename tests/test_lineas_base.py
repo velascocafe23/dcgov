@@ -106,3 +106,116 @@ def test_la_entrada_de_l5_no_filtra_nada_del_experimento():
 
     prohibidas = ("instancia", "taxonom", "ledger", "inyec", "corromp", "trampa", "B8", "F12", "oracul")
     assert not any(p.lower() in INSTRUCCION_L5.lower() for p in prohibidas)
+
+
+# ------------------------------------------------- L3 desde los metadatos del DDI
+
+
+def _variable(nombre, **extra):
+    from dcgov.fuentes import VariableDDI
+
+    base = {"id": "V1", "nombre": nombre, "etiqueta": "", "categorias": ()}
+    return VariableDDI(**{**base, **extra})
+
+
+def test_el_rango_declarado_se_describe_exacto_como_expresion():
+    """La comprobacion que importa: la expresion acepta el rango y nada mas.
+
+    El corpus se guarda como texto, de modo que el rango valido del DDI no se
+    puede comparar como numero sin convertir, y convertir sobre una columna de
+    cadenas aborta la carga en Spark estricto. Expresado como patron se verifica
+    sin convertir, pero solo sirve si el patron es exacto: uno que acepte de mas
+    deja pasar fallos, y uno que acepte de menos inventa falsos positivos.
+    """
+    import re
+
+    from dcgov.lineas_base.extraccion import patron_de_rango
+
+    for desde, hasta in ((1, 9), (1, 20), (1, 99), (5, 37), (1900, 2026), (10, 10)):
+        patron = re.compile(patron_de_rango(desde, hasta))
+        for n in range(0, 2100):
+            assert bool(patron.fullmatch(str(n))) is (desde <= n <= hasta), (desde, hasta, n)
+
+
+def test_el_dominio_declarado_viaja_como_patron_y_escapa_sus_codigos():
+    import re
+
+    from dcgov.lineas_base.extraccion import patron_de_dominio
+
+    patron = re.compile(patron_de_dominio(["1", "2", "9", "A.B"]))
+    assert patron.fullmatch("1") and patron.fullmatch("A.B")
+    assert not patron.fullmatch("3") and not patron.fullmatch("AXB"), "el punto no es comodin"
+
+
+def test_l3_toma_del_ddi_obligatoriedad_dominio_rango_y_ancho():
+    from dcgov.lineas_base.extraccion import contrato_desde_ddi
+
+    variables = [
+        _variable("areanac", categorias=(("1", "a"), ("2", "b")), tipo="character", ancho=1, invalidos=0),
+        _variable("n_hijosv", tipo="numeric", rango=("1", "99"), ancho=2, invalidos=0),
+        _variable(
+            "otro_sit",
+            categorias=tuple((str(i), "x") for i in range(200)),
+            tipo="character",
+            ancho=30,
+            invalidos=7,
+        ),
+    ]
+    c = contrato_desde_ddi("eevv", variables, ["row_id", "areanac", "n_hijosv", "otro_sit"])
+    props = {p["name"]: p for p in c["schema"][0]["properties"]}
+
+    assert props["row_id"]["required"] and props["row_id"]["unique"]
+    assert props["areanac"]["logicalTypeOptions"]["pattern"] == "^(1|2)$"
+    assert props["areanac"]["logicalTypeOptions"]["maxLength"] == 1
+    assert props["n_hijosv"]["logicalTypeOptions"]["pattern"].startswith("^(1|2|3")
+    # El documento declara siete registros sin valor: la columna no es obligatoria.
+    assert props["otro_sit"]["required"] is False
+    # Y su lista de doscientas cadenas es un catalogo abierto, no un dominio:
+    # convertirla en regla produciria un rechazo por cada texto no listado.
+    assert "pattern" not in props["otro_sit"].get("logicalTypeOptions", {})
+
+
+def test_ninguna_regla_de_l3_puede_mirar_dos_columnas():
+    """La prediccion de la taxonomia, comprobada sobre el mecanismo y no sobre el dato.
+
+    L3 recibe todo lo que del documento se extrae sin leerlo. Lo que se verifica
+    aqui es anterior a cualquier medicion: de ese material no sale **ninguna**
+    regla que relacione dos campos, porque ningun metadato estructural describe
+    una relacion entre columnas. Con la L3 anterior esta prueba no significaba
+    nada, porque el contrato no producia ninguna regla.
+    """
+    import pathlib
+    import tempfile
+    from unittest.mock import MagicMock
+
+    import yaml
+    from databricks.labs.dqx.datacontract.contract_rules_generator import DataContractRulesGenerator
+
+    from dcgov.fuentes import variables_ddi
+    from dcgov.lineas_base.extraccion import contrato_desde_ddi
+
+    ddi = pathlib.Path("docs/fuentes/COL-DANE-EEVV-2023.xml")
+    if not ddi.exists():  # pragma: no cover - el DDI va versionado, pero por si acaso
+        import pytest
+
+        pytest.skip("falta el DDI versionado")
+
+    variables = variables_ddi(ddi, "F35")
+    columnas = ["row_id"] + [v.nombre for v in variables]
+    ruta = pathlib.Path(tempfile.mkdtemp()) / "l3.yaml"
+    ruta.write_text(yaml.safe_dump(contrato_desde_ddi("eevv", variables, columnas), allow_unicode=True))
+
+    reglas = DataContractRulesGenerator(workspace_client=MagicMock()).generate_rules_from_contract(
+        contract_file=str(ruta),
+        generate_predefined_rules=True,
+        process_text_rules=False,
+        generate_schema_validation=False,
+    )
+
+    def columnas_de(regla):
+        args = regla["check"].get("arguments", {})
+        return set(args.get("columns") or ([args["column"]] if args.get("column") else []))
+
+    assert len(reglas) > 100, "una linea base que no produce reglas no es una linea base"
+    assert all(len(columnas_de(r)) <= 1 for r in reglas)
+    assert {c for r in reglas for c in columnas_de(r)} == set(columnas), "toda columna gobernada"

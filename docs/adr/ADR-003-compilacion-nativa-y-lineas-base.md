@@ -44,3 +44,65 @@ La comparación L5 frente a L4 aísla así la contribución de la tesis: lo que 
 La instrucción declara un hecho de formato que es decisión del proyecto y no del productor: los códigos se almacenan sin ceros a la izquierda. Sin esa frase, una regla escrita con el código del DDI (`05`) marcaría todos los registros de ese código por un artefacto del preprocesamiento. L4 recibirá la misma instrucción.
 
 Se descarta la línea de reglas manuales humanas porque el autor, única persona disponible para escribirlas, conoce la taxonomía. Si más adelante se dispone de un ingeniero sin conocimiento del proyecto, puede incorporarse como L6; la función `aplicar_gx` se conserva para ese caso.
+
+## Enmienda · 2026-10-02 · L3 redefinida como el contrato que se extrae sin leer
+
+**Contexto.** La ronda 6 del comité dejó un solo criterio bloqueante, la evaluación, y
+el jurado señaló a L3 como su parte más débil: *«rehacer L3 como contrato con tipos y
+enumeraciones declaradas, y no solo con el esquema de la tabla»*.
+
+Tenía razón, y el defecto era peor de lo que parecía desde el informe. La L3 original
+declaraba cada columna como `string`, opcional y sin restricción alguna. Compilada con
+el generador nativo de DQX produce **cero reglas**, comprobado. De modo que su resultado
+—0 de 31 instancias— no era un hallazgo sobre los contratos sin procedencia: era un
+hallazgo sobre un contrato vacío. Y dejaba una asimetría que un jurado desmonta en una
+pregunta: el perfilador de L1 cubre 11 de 31 y un *contrato* cubre 0.
+
+**Decisión.** L3 pasa a construirse desde los **metadatos estructurales del documento
+instrumental**, y se redefine su papel:
+
+| Línea | Origen de las reglas | Qué representa |
+|---|---|---|
+| L3 (antes) | Contrato ODCS con el esquema de la tabla | Un contrato sin procedencia |
+| **L3 (ahora)** | **Contrato ODCS con los metadatos estructurales del DDI** | **El contrato con la procedencia que se extrae sin leer** |
+
+La distinción es la que el experimento necesita y la que la taxonomía ya suponía. Un
+documento instrumental trae dos clases de contenido:
+
+- **metadatos estructurales** —el tipo de cada variable, su ancho, su rango válido, su
+  lista de códigos—, que cualquier programa parsea del XML del DDI;
+- **definiciones en prosa**, que hay que leer, interpretar y cruzar entre sí.
+
+L3 recibe los primeros y nada más. L4 recibe el documento entero y lo recorre con el
+proceso. Lo que queda aislado entre las dos es exactamente la contribución: no «tener
+documentación» frente a «no tenerla», sino **lo que exige leerla**.
+
+**Qué produce.** `contrato_desde_ddi` toma de cada variable `required` (cuando el
+documento declara cero registros inválidos), `maxLength` (del ancho del campo) y
+`pattern` (del rango válido si es numérica, de la lista de códigos si es de carácter y
+la lista es un dominio cerrado). Sobre EEVV Nacimientos 2023 el generador nativo de DQX
+compila de ahí **114 reglas** —39 de obligatoriedad, 1 de unicidad, 35 de dominio o
+rango y 39 de longitud— frente a las 0 de la versión anterior, y gobierna las 40
+columnas de la tabla.
+
+**Dos detalles que obligó la plataforma**, ambos verificados contra el generador:
+
+1. **El dominio declarado viaja como patrón y no como lista.** DQX deriva de un contrato
+   ODCS `is_not_null`, `is_unique`, `regex_match`, rango, longitud y formato de fecha;
+   no deriva pertenencia a lista, porque el esquema de ODCS no tiene campo de
+   enumeración del que hacerlo.
+2. **El rango válido también.** El corpus se almacena como texto y comparar una columna
+   de cadenas contra un número aborta la carga en Spark con modo estricto, que es el
+   defecto que la ronda 1 encontró. El rango se escribe como expresión regular exacta,
+   con una prueba que la contrasta valor por valor contra el rango que describe.
+
+**Alternativa descartada: tomar los tipos y los dominios de los datos observados.** Deja
+a L3 sin procedencia, como estaba, pero la vuelve casi un calco del perfilador de L1 y
+no añade una línea base distinta. La diferencia entre las dos sería el mecanismo y no el
+origen de la especificación, que es justo lo que ADR-003 decidió que las líneas base
+midieran.
+
+**Consecuencia sobre el preregistro.** La predicción P1 estaba registrada como ya
+confirmada con la L3 anterior. Esa confirmación vale para aquella L3 y no para esta, de
+modo que **hay que volver a medir L1–L3** y reportar el resultado sea cual sea. La
+enmienda correspondiente queda fechada en `docs/preregistro.md`, antes de medir.

@@ -30,7 +30,7 @@ from dcgov.cli import campos_por_instancia, cargar_registro
 from dcgov.evaluation import comparison_table, evaluate
 from dcgov.injection.ledger import Ledger
 from dcgov.lineas_base import spark as lb
-from dcgov.lineas_base.extraccion import contrato_desde_esquema
+from dcgov.lineas_base.extraccion import contrato_desde_ddi
 
 dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
 dbutils.widgets.text("modelo_llm", "databricks/databricks-claude-sonnet-4-5")
@@ -75,10 +75,20 @@ if "L2" in LINEAS:
     reglas["L2"] = intentar("L2", lb.reglas_l2, ws, spark, stats, MODELO)
     notas["modelo_l2"] = MODELO
 if "L3" in LINEAS:
+    # L3 recibe los metadatos ESTRUCTURALES del DDI -tipo, ancho, rango valido y
+    # lista de codigos-, que cualquier programa parsea, y ninguna definicion en
+    # prosa. Es lo que separa lo que del documento se extrae sin leerlo de lo que
+    # exige leerlo, que es la variable que el experimento aisla (ADR-003,
+    # enmienda del 2 de octubre de 2026).
+    from dcgov.fuentes import variables_ddi
+
     ruta = f"{VOL}/contrato_l3.yaml"
     if not os.path.exists(ruta):
+        variables = variables_ddi(os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35")
         with open(ruta, "w") as f:
-            yaml.safe_dump(contrato_desde_esquema("eevv_2023", limpio.columns), f, sort_keys=False)
+            yaml.safe_dump(
+                contrato_desde_ddi("eevv_2023", variables, limpio.columns), f, sort_keys=False, allow_unicode=True
+            )
     reglas["L3"] = intentar("L3", lb.reglas_contrato, ws, spark, ruta)
 if "L4" in LINEAS:
     ruta = f"{VOL}/contrato_l4.yaml"

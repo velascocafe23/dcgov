@@ -158,7 +158,7 @@ Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_s
 |---|---|---|
 | L1 | Perfilador de DQX | Reglas inducidas de los datos |
 | L2 | Generación asistida por IA de DQX, con estadísticas | Un LLM que ve los datos, no el documento |
-| L3 | Contrato ODCS de solo esquema | Un contrato sin procedencia |
+| L3 | Contrato ODCS con los metadatos estructurales del DDI | El contrato con la procedencia que se extrae sin leer |
 | L4 | Contrato de dcgov (LLM + DDI + citas + censo + revisión) | La propuesta |
 | L5 | Mismo LLM y mismo DDI, sin el proceso de dcgov | Ablación de L4 |
 
@@ -170,9 +170,11 @@ Primera corrida limpia sobre EEVV Nacimientos 2023: 50.001 registros, 31 instanc
 |---|---|---|---|---|---|
 | L1 | 11/31 | 35,5 % | 56,4 % | 0,92 % | 0 |
 | L2 | 3/31 | 9,7 % | 100 % | 0 | 0 |
-| L3 | 0/31 | 0 | — | 0 | 0 |
+| L3 *(versión anterior)* | 0/31 | 0 | — | 0 | 0 |
 
 Ninguna de las tres cubre una relación entre campos: **0 de las 12 instancias que relacionan dos o más campos**. L4 y L5 están pendientes, y son las que ponen a prueba la contribución propia.
+
+Estas cifras corresponden a la **L3 anterior a la enmienda del 2 de octubre de 2026**, que compilaba cero reglas. La L3 vigente toma los metadatos estructurales del DDI y compila 114; volver a medir las tres líneas sobre el mismo corpus congelado es lo primero que queda por hacer, y hasta entonces esta tabla se lee con esa salvedad.
 
 Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/resultados/catalogo/`](docs/resultados/catalogo/), con su índice. Ninguna lleva cifras escritas a mano: todas se construyen desde lo que dejaron las corridas, de modo que repetir el experimento repite las figuras.
 
@@ -196,7 +198,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.4 · aprobado por los tres revisores, con el criterio de evaluación aún en 2 |
-| Línea base L3 | **a rehacer** · como contrato con tipos y enumeraciones, no solo con el esquema |
+| Línea base L3 | rehecha desde los metadatos del DDI · 114 reglas donde antes 0 · **pendiente de volver a medir** |
 | Precisión ajustada | **pendiente** · adjudicación manual de una muestra de las detecciones inválidas |
 | Segundo caso de estudio (USAFacts) | pendiente |
 
@@ -208,9 +210,13 @@ ordena el trabajo que queda: *«el bloqueo que queda no necesita medir L4 ni L5�
 
 **Lo que cierra el bloqueo**, y no depende de correr nada en Databricks:
 
-1. **Rehacer L3** como contrato con tipos y enumeraciones declaradas, y no solo con
-   el esquema de la tabla. Hoy cubre cero instancias, y así construida es una línea
-   base demasiado fácil de superar: el jurado lo dirá antes que nadie.
+1. **Volver a medir L1–L3.** L3 ya está rehecha: toma los metadatos estructurales que
+   el DDI declara —tipo, ancho, rango válido y lista de códigos— y el generador nativo
+   compila de ahí **114 reglas** donde la versión anterior compilaba **0**
+   ([ADR-003, enmienda](docs/adr/ADR-003-compilacion-nativa-y-lineas-base.md), y la
+   [enmienda 1 del preregistro](docs/preregistro.md), fechada antes de medir). Falta
+   correr `make lineas-base` y actualizar con esas cifras los apartados 5.1 y 7 del
+   informe, en una sola pasada.
 2. **Adjudicar a mano** una muestra de las detecciones que la función de evaluación
    cuenta como inválidas, y reportar la precisión ajustada. Es la otra mitad del
    criterio 5.

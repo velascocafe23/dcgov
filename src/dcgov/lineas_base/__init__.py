@@ -5,7 +5,7 @@ entre ellas es el origen de la especificacion, que es la variable de la tesis:
 
     L1  perfilador de DQX                       reglas inducidas de los datos
     L2  generacion asistida por IA de DQX       un LLM que solo ve estadisticas
-    L3  contrato ODCS del esquema, via DQX      contrato sin procedencia
+    L3  contrato ODCS de los metadatos del DDI  la procedencia que se extrae sin leer
     L4  contrato de dcgov, via DQX              especificacion con procedencia
     L5  mismo LLM y mismo DDI que L4, en DQX    ablacion de L4: sin el proceso de dcgov
 

@@ -13,6 +13,8 @@ evidencia del fenómeno, no como variables dependientes del experimento.
 | 2 | Taxonomía formal de fallos semánticos | `taxonomy.py` v1.0rc1 + registro EEVV | Marco conceptual | hecho |
 | 3 | Arnés completo de inyección | 10 estrategias, preparación EEVV, trampas | Diseño experimental | hecho |
 | 4 | Líneas base comparativas | runners L1–L5 en Databricks (ADR-003) | Estado del arte con cifras | código hecho · ejecución y documento pendientes |
+
+**2026-10-02 · L3 rehecha.** Toma los metadatos estructurales del DDI (tipo, ancho, rango válido, lista de códigos) en vez de un esquema vacío: el generador nativo compila 114 reglas donde antes compilaba 0. Enmiendas fechadas en [ADR-003](adr/ADR-003-compilacion-nativa-y-lineas-base.md) y en el [preregistro](preregistro.md). **Falta volver a medir L1–L3** con `make lineas-base` y actualizar los apartados 5.1 y 7 del informe con esas cifras, en una sola pasada.
 | 5 | Especificación del contrato | perfil ODCS con procedencia documental, JSON Schema | Capítulo de diseño, ADR-001 | |
 | 6 | Integración con el generador nativo de DQX (ADR-003) | contrato → DQX vía `generate_rules_from_contract` | Arquitectura C4 | alcance reducido |
 | 7 | Cuarentena y remediación trazable | aislamiento, metadata, linaje UC | Capítulo de diseño | |
