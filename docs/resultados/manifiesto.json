@@ -23,6 +23,10 @@
     "docs/preregistro.md": {
       "sha256": "e57461ad3cfdb963493f699e573d3c77ee77f22c12f9cb4826aa6068d880fda2",
       "que_es": "lo que se fijo antes de medir"
+    },
+    "src/dcgov/taxonomies/eevv_nacimientos_2023.py": {
+      "sha256": "b085db5ca092abefc62fd3de7c231261408837028a7b5debbd05c12d44ed354a",
+      "que_es": "el registro de la taxonomia: declara que columnas admite cada instancia, que es el criterio de acierto con el que se recompone la cifra publicada"
     }
   },
   "evidencia": {
@@ -36,7 +40,15 @@
     "docs/resultados/sesion4/por_instancia_L3.csv": "468850d5dbadd4fb494c2cfc3409e3a4157618833a4238c2ba2710283f6ab7aa",
     "docs/resultados/sesion4/reglas_L1.yaml": "aa2005465415a345e39fdaf69acf8c5e63d8509d9f2da4eb915d9f04723be64e",
     "docs/resultados/sesion4/reglas_L2.yaml": "45c1e89321552bced5e7680d4d89b9313ea33efee43e5bc0eadaa34c80eb59b6",
-    "docs/resultados/sesion4/reglas_L3.yaml": "4c76954ea6e984d0693a2deb81f1eb9c7429df15ab0f911e25981beba0ed376c"
+    "docs/resultados/sesion4/reglas_L3.yaml": "4c76954ea6e984d0693a2deb81f1eb9c7429df15ab0f911e25981beba0ed376c",
+    "docs/resultados/aridad/aridad_por_instancia_L1.csv": "74e0d5334be82ac6ae275aac3b7c302d41e91ac436551da7a4aedc7f1fb6ba37",
+    "docs/resultados/aridad/aridad_por_instancia_L2.csv": "68d1d33654560e573cfd21e063e553308ae80b03ec231791d8c69b8d076d8e6d",
+    "docs/resultados/aridad/aridad_por_instancia_L3.csv": "065475a5abf5932870dc288af80ff367a60e2898d2c46a45b2b433cc9d8d5e44",
+    "docs/resultados/aridad/aridad_reglas_L1.csv": "e25956cb412030d320a2189544f79bd3b5e274c3bbe235e44f52634294489a99",
+    "docs/resultados/aridad/aridad_reglas_L2.csv": "52ec3f8a3a428c7abfd4773bd892d194dbe1a243a47f3e92fa3c163a960ffec0",
+    "docs/resultados/aridad/aridad_reglas_L3.csv": "e1ae8f41e2df3d08d9f5b9a1ffc7269a057d018e9448f35f512626e6d3291176",
+    "docs/resultados/aridad/aridad_resumen.json": "f4b6eb98ba617fe2241801a8cb08e8d2955400e5bc5bdd0fc2055909fc785878",
+    "docs/resultados/sensibilidad/sensibilidad.csv": "8f4a5fe26eedcc2ee44ba4f93a3b7b952f74b9d7825276a2b9a1577a15941fd7"
   },
   "resultados": {
     "ledger_checksum": "09c89895cac26477ee11a33e6edb97da43a633b5d41bff37cec9d32acf828239",
@@ -77,7 +89,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39",
-    "commit": "3736ed89929077d5fae897a7f19010d1087064f0",
+    "commit": "7acaa214750496a49db7af7f7eeececed9c54d09",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",

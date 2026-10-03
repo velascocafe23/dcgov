@@ -35,11 +35,22 @@ from pathlib import Path
 
 MANIFIESTO = Path("docs/resultados/manifiesto.json")
 
+DERIVADAS = ("docs/resultados/aridad", "docs/resultados/sensibilidad")
+"""Tablas que se derivan de artefactos versionados y se reproducen byte a byte."""
+
 ENTRADAS = {
     "docs/fuentes/COL-DANE-EEVV-2023.xml": "la documentacion instrumental de la fuente (DDI)",
     "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": "el contrato con procedencia documental",
     "experiments/eevv_2023/config.yaml": "el plan de inyeccion que construye la verdad-terreno",
     "docs/preregistro.md": "lo que se fijo antes de medir",
+    # El criterio de acierto con el que se recompone la cifra publicada vive
+    # aqui: `campos_por_instancia` lo lee de este modulo. Sin firmarlo, un
+    # cambio en el registro -como el que la ronda 7 hizo- mueve lo que
+    # `make recalcular` recalcula sin que nada lo nombre como entrada cambiada.
+    "src/dcgov/taxonomies/eevv_nacimientos_2023.py": (
+        "el registro de la taxonomia: declara que columnas admite cada instancia, "
+        "que es el criterio de acierto con el que se recompone la cifra publicada"
+    ),
     "docs/resultados/recalculo/ledger_publicable.csv": (
         "la verdad-terreno sin las dos columnas de microdato, que es con lo que un "
         "tercero recalcula la tabla publicada sin descargar la fuente"
@@ -204,7 +215,19 @@ def construir(raiz: str | Path = ".", corrida: str = "docs/resultados/sesion4") 
         # `detecciones_L1.csv` dejaba la verificacion en verde: se comprobaba el
         # resumen y no lo que el resumen resume.
         "evidencia": {
-            f"{corrida}/{f.name}": huella(f) for f in sorted((base / corrida).iterdir()) if f.is_file()
+            **{f"{corrida}/{f.name}": huella(f) for f in sorted((base / corrida).iterdir()) if f.is_file()},
+            # Las tablas derivadas que se reproducen byte a byte desde artefactos
+            # versionados. Viven fuera de la corrida a proposito -anadirlas
+            # dentro la dejaria sin reproducir hasta volver a firmarla- y por eso
+            # habia que nombrarlas aqui: sostienen la afirmacion central del
+            # capitulo de resultados y nada las protegia.
+            **{
+                f"{derivada}/{f.name}": huella(f)
+                for derivada in DERIVADAS
+                if (base / derivada).is_dir()
+                for f in sorted((base / derivada).iterdir())
+                if f.is_file()
+            },
         },
         "resultados": cifras_de_corrida(base / corrida),
         "entorno_de_referencia": entorno(),
@@ -290,6 +313,9 @@ def verificar(manifiesto: dict, raiz: str | Path = ".", corrida: str | None = No
     declarada = set(manifiesto.get("evidencia", {})) if es_la_publicada else set()
     if declarada:
         presentes = {f"{publicada}/{f.name}" for f in ruta_corrida.iterdir() if f.is_file()}
+        for derivada in DERIVADAS:
+            if (base / derivada).is_dir():
+                presentes |= {f"{derivada}/{f.name}" for f in (base / derivada).iterdir() if f.is_file()}
         for extra in sorted(presentes - declarada):
             informe.discrepancias.append(f"{extra}: la corrida trae evidencia que el manifiesto no declara")
 

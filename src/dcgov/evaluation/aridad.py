@@ -254,6 +254,9 @@ def aridad_de_regla(regla: Mapping, columnas_tabla: Iterable[str] = ()) -> Arida
     columnas: set[str] = set()
     origenes: set[str] = set()
     motivos: list[str] = []
+    """Por que NO se pudo leer la regla. Cualquiera deja la aridad desconocida."""
+    notas: list[str] = []
+    """Hechos sobre lo que SI se leyo. No tocan la aridad."""
 
     for argumento in ARGUMENTOS_DE_COLUMNA:
         for valor in _como_lista(argumentos.pop(argumento, None)):
@@ -273,6 +276,25 @@ def aridad_de_regla(regla: Mapping, columnas_tabla: Iterable[str] = ()) -> Arida
         if nombres is None:
             motivos.append(f"el esquema esperado de {argumento!r} no se pudo leer como DDL de Spark")
             continue
+        # Se cuenta contra las columnas de la tabla, igual que la rama de
+        # expresiones. Sin esta interseccion las dos vias del modulo no
+        # coincidian en que es «una columna de la tabla»: el esquema de L3
+        # declara `row_id`, que es el indice posicional que pone el propio
+        # proyecto y no una variable de la fuente, y la cifra salia 40 cuando el
+        # DDI declara 39. Un esquema que nombra columnas que la tabla no tiene es
+        # ademas un hecho que merece decirse, no uno que merece sumarse.
+        if conocidas:
+            ajenas = nombres - set(conocidas)
+            if ajenas:
+                # Nota y no motivo: el esquema **si** se pudo leer, y lo que se
+                # dice es un hecho sobre lo leido. Meterlo en `motivos` dejaria
+                # la aridad desconocida, que es lo contrario de lo que pasa aqui:
+                # se sabe exactamente cuantas columnas de la tabla nombra.
+                notas.append(
+                    f"el esquema esperado de {argumento!r} nombra columnas que la tabla no "
+                    f"declara: {', '.join(sorted(ajenas))}"
+                )
+            nombres = nombres & set(conocidas)
         columnas |= nombres
         origenes.add(ORIGEN_ESQUEMA)
 
@@ -323,7 +345,21 @@ def aridad_de_regla(regla: Mapping, columnas_tabla: Iterable[str] = ()) -> Arida
                 "mira otra columna hace condicional una regla de una sola columna"
             )
         else:
-            columnas |= columnas_en_expresion(str(filtro), conocidas)
+            del_filtro = columnas_en_expresion(str(filtro), conocidas)
+            if not del_filtro:
+                # Misma exigencia que para la expresion de la regla, y por la
+                # misma razon. Un filtro que no nombra ninguna columna conocida
+                # o no es una condicion sobre la fila, o nombra la columna por
+                # una via que esta resolucion no ve. En los dos casos la regla
+                # queda **condicionada por algo que no se pudo leer**, y
+                # devolverla como regla limpia de una columna es contar
+                # «no pude leerla» como «mira una columna»: el defecto que este
+                # modulo existe para no cometer.
+                motivos.append(
+                    f"el filtro {filtro!r} no menciona ninguna columna del esquema declarado: "
+                    "la regla queda condicionada por algo que no se pudo leer"
+                )
+            columnas |= del_filtro
             origenes.add(ORIGEN_FILTRO)
 
     for argumento, valor in sorted(argumentos.items()):
@@ -348,7 +384,7 @@ def aridad_de_regla(regla: Mapping, columnas_tabla: Iterable[str] = ()) -> Arida
         aridad=aridad,
         alcance=_alcance(aridad, origenes),
         origen=_origen(origenes, motivos),
-        motivo="; ".join(motivos),
+        motivo="; ".join(motivos + notas),
     )
 
 

@@ -436,3 +436,54 @@ def test_el_manifiesto_declara_el_paquete_de_recalculo_entre_sus_entradas():
     de entrada que invalida toda cifra comparada despues."""
     assert "docs/resultados/recalculo/ledger_publicable.csv" in ENTRADAS
     assert "docs/resultados/recalculo/nativas.csv" in ENTRADAS
+
+
+# --------------------------------------------- el criterio con el que se recalcula de verdad
+
+
+def test_el_recalculo_usa_el_criterio_de_acierto_del_registro(tmp_path):
+    """El hueco que la auditoria de QA encontro: las 21 pruebas de este fichero
+    pasaban `registro=None`, de modo que `campos=None` y el criterio relajado
+    -el que `make recalcular` usa de verdad- no se ejercia nunca.
+
+    Con el registro puesto, una instancia multicampo detectada por una columna
+    hermana cuenta como acierto; sin el, no. Si el recalculo dejara de pasar
+    `campos`, esta prueba lo ve.
+    """
+    from dcgov.evaluation import evaluate
+    from dcgov.injection.ledger import Entry, Ledger
+
+    ledger = Ledger([Entry(row_id="1", column="tipo_parto", strategy="E01", instance="B6")])
+    detecciones = [("1", "aten_par")]  # columna hermana, no la corrompida
+    campos = {"B6": ("tipo_parto", "aten_par", "sit_parto")}
+
+    con = evaluate(ledger, detecciones, tool="L", n_rows=100, campos=campos)
+    sin = evaluate(ledger, detecciones, tool="L", n_rows=100, campos=None)
+    assert con.recall == 1.0, "con el registro, la columna hermana cuenta"
+    assert sin.recall == 0.0, "sin el registro, no"
+    assert con.recall != sin.recall, (
+        "si estas dos coincidieran, esta prueba no distinguiria que criterio usa el recalculo"
+    )
+
+
+def test_el_sidecar_no_arrastra_la_suma_del_fichero_que_se_leyo(tmp_path):
+    """Regresion del defecto que el commit anterior dice haber corregido y dejo
+    sin prueba: `save` splateaba la metadata al final, y un ledger venido de
+    `load` trae en su metadata el `checksum_sha256` del fichero que leyo. El
+    resultado era un fichero firmado por otro.
+    """
+    from dcgov.injection.ledger import Entry, Ledger
+
+    uno = tmp_path / "uno.csv"
+    Ledger([Entry(row_id="1", column="sexo", strategy="E01", instance="A2")]).save(uno)
+    releido = Ledger.load(uno)
+    assert "checksum_sha256" in releido.metadata, "el escenario del defecto exige esto"
+
+    releido.entries.append(Entry(row_id="2", column="ano", strategy="E01", instance="A2"))
+    otro = tmp_path / "otro.csv"
+    releido.save(otro)
+
+    sidecar = json.loads(Path(str(otro) + ".meta.json").read_text())
+    assert sidecar["checksum_sha256"] == Ledger.load(otro).checksum(), (
+        "el sidecar tiene que firmar lo que hay en SU fichero, no lo que firmaba el anterior"
+    )

@@ -37,7 +37,14 @@ import pandas as pd
 import yaml
 
 from dcgov.cli import campos_por_instancia, cargar_registro
-from dcgov.evaluation import campos_no_declarados, comparar, tabla_por_instancia, tabla_resumen
+from dcgov.evaluation import (
+    campos_no_declarados,
+    comparar,
+    cota_desde_corrida,
+    tabla_de_cotas,
+    tabla_por_instancia,
+    tabla_resumen,
+)
 from dcgov.injection.ledger import Ledger
 
 AQUI = Path(__file__).resolve().parent
@@ -82,6 +89,19 @@ def notas_de(corrida: Path) -> dict:
     return json.loads(notas.read_text(encoding="utf-8")) if notas.exists() else {}
 
 
+def campos_del_registro(ruta_modulo: str):
+    return campos_por_instancia(cargar_registro(ruta_modulo))
+
+
+def cotas_de(corrida: Path, campos) -> list:
+    """La cota por linea, desde `por_instancia_<linea>.csv`. Sin ledger."""
+    salida = []
+    for fichero in sorted(corrida.glob("por_instancia_*.csv")):
+        linea = fichero.stem.removeprefix("por_instancia_")
+        salida.append(cota_desde_corrida(pd.read_csv(fichero), campos, linea))
+    return salida
+
+
 def main(argv: list[str] | None = None) -> int:
     base = valores_de_config()
     parser = argparse.ArgumentParser(prog="sensibilidad", description=__doc__)
@@ -108,6 +128,33 @@ def main(argv: list[str] | None = None) -> int:
     # para enterarse de la otra mitad.
     faltan = [Path(r) for r in (args.ledger, args.nativas) if r and not Path(r).exists()]
     if faltan:
+        # Sin ledger no hay medicion, pero si hay una COTA, y la cota puede
+        # bastar. Los dos criterios solo pueden diferir en una instancia que
+        # declare dos o mas campos **y tenga aciertos**; si ninguna los tiene, la
+        # igualdad esta demostrada y no hace falta medir nada. La version
+        # anterior de este guion salia aqui con codigo 2 y dejaba la pregunta del
+        # revisor sin respuesta hasta que alguien bajara los microdatos, cuando
+        # la respuesta estaba en el repositorio.
+        cotas = cotas_de(corrida, campos_del_registro(args.registro))
+        print("Sin la verdad-terreno no hay medicion completa. Pero hay cota, y sale de")
+        print("lo que ya esta versionado: el detalle por instancia de la corrida.\n")
+        if cotas:
+            print(tabla_de_cotas(cotas).to_string(index=False), "\n")
+            for c in cotas:
+                print(f"  {c}")
+        zanjado = bool(cotas) and not any(c.delta_posible for c in cotas)
+        if args.salida and cotas:
+            destino = Path(args.salida)
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            tabla_de_cotas(cotas).to_csv(destino, index=False)
+            print(f"\n-> {destino}")
+        if zanjado:
+            print(
+                "\nLos dos criterios dan lo mismo en esta corrida: la eleccion de criterio no\n"
+                "favorece a ninguna linea. La medicion completa solo hara falta cuando alguna\n"
+                "linea cubra una instancia que relacione dos o mas campos."
+            )
+            return 0
         print("Falta la verdad-terreno de la corrida:", file=sys.stderr)
         for ruta in faltan:
             print(f"  {ruta}", file=sys.stderr)

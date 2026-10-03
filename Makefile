@@ -114,11 +114,17 @@ reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demo
 	$(BIN)/python experiments/demo/run_compuerta.py
 	$(BIN)/python experiments/control/run_bloque_control.py
 	$(BIN)/dcgov validar-contrato contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml --ddi docs/fuentes/COL-DANE-EEVV-2023.xml
-	$(MAKE) recalcular
 	$(BIN)/python -m dcgov.reproducibilidad verificar
+	$(BIN)/python experiments/eevv_2023/sensibilidad.py --corrida $(CORRIDA) --registro $(REGISTRO)
 	@echo
 	@echo "Entorno de esta reproduccion:"
 	@$(BIN)/python -m dcgov.reproducibilidad entorno
+	@echo
+	@# El recalculo va al final a proposito. Falla mientras el paquete no se haya
+	@# producido, y esa es la verdad; pero ponerlo antes dejaba inalcanzable la
+	@# verificacion del manifiesto, que si se puede hacer hoy. Un tercero merece
+	@# los dos veredictos, no solo el primero que falle.
+	$(MAKE) recalcular
 
 adoptar: install ## Arrancar dcgov sobre una fuente propia (FUENTE=plantilla/mi_fuente.yaml)
 	@test -n "$(FUENTE)" || ( echo "uso: make adoptar FUENTE=plantilla/mi_fuente.yaml"; \
@@ -136,6 +142,7 @@ CORRIDA  ?= docs/resultados/sesion4
 ADJUDICACION ?= docs/resultados/adjudicacion
 RECALCULO ?= docs/resultados/recalculo
 ARIDAD   ?= docs/resultados/aridad
+SENSIBILIDAD ?= docs/resultados/sensibilidad
 DDI      ?= docs/fuentes/COL-DANE-EEVV-2023.xml
 REGISTRO ?= dcgov.taxonomies.eevv_nacimientos_2023
 
@@ -174,9 +181,12 @@ adjudicar-muestrear: install ## Muestra reproducible de las detecciones invalida
 # una corrida con los dos criterios -celda estricta y campos declarados- y no
 # vuelve a correr ninguna linea base. Exige el ledger, que no se versiona: sin
 # el, el guion sale con codigo distinto de cero y nombra la orden que lo produce.
+# La salida va a $(SENSIBILIDAD) y no dentro de $(CORRIDA), por lo mismo que la
+# aridad: el manifiesto firma la evidencia de una corrida publicada fichero a
+# fichero, y anadirle uno derivado la deja sin reproducir.
 sensibilidad: install ## Comparar el criterio de acierto relajado contra el estricto sobre CORRIDA
 	$(BIN)/python experiments/eevv_2023/sensibilidad.py --corrida $(CORRIDA) \
-		--salida $(CORRIDA)/sensibilidad.csv
+		--registro $(REGISTRO) --salida $(SENSIBILIDAD)/sensibilidad.csv
 
 # El --ddi no es opcional por comodidad: sin el esquema real de la tabla, toda
 # regla que decide con una expresion SQL sale con aridad desconocida en vez de

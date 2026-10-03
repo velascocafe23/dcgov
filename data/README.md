@@ -28,8 +28,9 @@ La documentación instrumental correspondiente está en
 
 ## Qué sí se publica, y qué se le quita antes
 
-La verdad-terreno de la corrida —el ledger— **sí** se versiona, en
-[`docs/resultados/recalculo/`](../docs/resultados/recalculo/README.md), pero sin
+La verdad-terreno de la corrida —el ledger— **se versiona en cuanto se exporte**
+(`make exportar-recalculo`, una vez, en la máquina con los microdatos), en
+[`docs/resultados/recalculo/`](../docs/resultados/recalculo/README.md), y sin
 las dos columnas que transcriben celdas de este archivo: `original_value` e
 `injected_value`. Sin ellas, un tercero recalcula todas las cifras publicadas
 sin descargar nada; con ellas, el fichero redistribuiría microdato obtenido bajo

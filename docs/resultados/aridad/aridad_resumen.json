@@ -51,6 +51,6 @@
     "reglas_multicampo": 0,
     "reglas_por_columna": 1,
     "reglas_con_aridad_desconocida": 0,
-    "aridad_maxima": 40
+    "aridad_maxima": 39
   }
 ]

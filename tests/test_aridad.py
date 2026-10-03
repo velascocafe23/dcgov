@@ -22,7 +22,7 @@ from dcgov.cli import campos_por_instancia
 from dcgov.contrato import cargar
 from dcgov.contrato.perfil import reglas_dqx
 from dcgov.evaluation.adjudicacion import reglas_por_columna
-from dcgov.evaluation.aridad import (
+from dcgov.evaluation.aridad import (  # noqa: F401
     DESCONOCIDO,
     ENTRE_COLUMNAS,
     ORIGEN_ESQUEMA,
@@ -33,6 +33,7 @@ from dcgov.evaluation.aridad import (
     AridadDeRegla,
     ColumnaNoResuelta,
     LedgerAjeno,
+    _columnas_de_ddl,
     _main,
     analizar,
     analizar_corrida,
@@ -121,16 +122,21 @@ def test_ninguna_regla_de_l2_mira_mas_de_una_columna(columnas):
 
 
 def test_la_verificacion_de_esquema_de_l3_no_cuenta_como_regla_entre_columnas(columnas):
-    """L3 nombra cuarenta columnas y no relaciona ninguna.
+    """L3 nombra todas las variables del fichero y no relaciona ninguna.
 
     `has_valid_schema` compara cada columna con su tipo declarado, una por una.
-    Contarla como una regla de cuarenta campos convertiria a L3 en la linea mas
-    multicampo del experimento, que es lo contrario de lo que hace: es el error
-    simetrico al de contar una regla ilegible como univariada.
+    Contarla como una regla de treinta y nueve campos convertiria a L3 en la
+    linea mas multicampo del experimento, que es lo contrario de lo que hace: es
+    el error simetrico al de contar una regla ilegible como univariada.
+
+    Son **39** y no 40: el esquema de la regla nombra ademas `row_id`, que es el
+    indice posicional que pone este proyecto y no una variable de la fuente. La
+    primera version de esta prueba fijaba el 40, y fijaba el numero equivocado.
     """
     (aridad,) = aridad_de_reglas(reglas_publicadas("L3"), columnas)
     assert aridad.funcion == "has_valid_schema"
-    assert aridad.aridad == 40
+    assert aridad.aridad == 39
+    assert "row_id" in aridad.motivo
     assert aridad.origen == ORIGEN_ESQUEMA
     assert aridad.alcance == POR_COLUMNA
     assert aridad.multicampo is False
@@ -328,6 +334,21 @@ def test_un_esquema_esperado_ilegible_no_se_cuenta_a_medias(columnas):
 
 
 def test_un_esquema_esperado_con_tipos_anidados_se_lee_entero(columnas):
+    """Las comas de un STRUCT no separan columnas.
+
+    El lector se comprueba aparte del recuento porque son dos cosas: leer el DDL
+    entero, y despues contar contra las columnas que la tabla declara de verdad.
+    """
+    assert _columnas_de_ddl("sexo STRING, nido STRUCT<a: INT, b: INT>, ano STRING") == {
+        "sexo",
+        "nido",
+        "ano",
+    }
+
+
+def test_un_esquema_que_nombra_columnas_ajenas_lo_dice_y_no_las_suma(columnas):
+    """`nido` no esta en la tabla. Sumarla inflaria la aridad con algo que no es
+    una columna de la fuente, que es como el 40 de L3 incluia `row_id`."""
     aridad = aridad_de_regla(
         regla_de_prueba(
             "has_valid_schema",
@@ -335,7 +356,8 @@ def test_un_esquema_esperado_con_tipos_anidados_se_lee_entero(columnas):
         ),
         columnas,
     )
-    assert aridad.columnas == ("ano", "nido", "sexo")
+    assert aridad.columnas == ("ano", "sexo")
+    assert "nido" in aridad.motivo
     assert aridad.alcance == POR_COLUMNA
 
 

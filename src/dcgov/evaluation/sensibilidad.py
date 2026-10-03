@@ -231,3 +231,99 @@ def tabla_por_instancia(sensibilidades: Iterable[Sensibilidad]) -> pd.DataFrame:
     if not partes:
         return pd.DataFrame(columns=["Herramienta", *COLUMNAS_POR_INSTANCIA])
     return pd.concat(partes, ignore_index=True)
+
+
+# ------------------------------------------------------- la cota que no necesita el ledger
+
+
+@dataclass(frozen=True)
+class Cota:
+    """Lo que se puede afirmar del criterio **sin volver a medir**.
+
+    El criterio relajado y el estricto solo pueden diferir en una unidad de
+    verdad-terreno cuya instancia declare **dos o mas campos**: con uno solo, el
+    conjunto admitido es el mismo por los dos caminos. Y una unidad con cero
+    aciertos bajo el relajado tiene cero bajo el estricto, porque el admitido
+    relajado contiene al estricto.
+
+    De ahi se sigue una cota que se calcula con lo que ya esta versionado -el
+    `por_instancia_<linea>.csv` de la corrida y el registro de la taxonomia- y
+    sin el ledger, que no se versiona: **si ninguna instancia multicampo tiene
+    aciertos, los dos criterios dan exactamente lo mismo**, y la objecion del
+    revisor tiene efecto nulo sobre esa corrida.
+
+    Importa que exista esta vía y no solo la medición completa. La medición
+    exige el `.sav` del DANE, y mientras no se corra, la pregunta «¿el criterio
+    relajado favorece a la linea que usted propone?» se queda sin respuesta. La
+    cota la responde hoy, para las lineas ya medidas, con una desigualdad y no
+    con una promesa.
+    """
+
+    linea: str
+    instancias: int
+    multicampo: int
+    multicampo_con_aciertos: int
+    aciertos_en_multicampo: int
+
+    @property
+    def delta_posible(self) -> bool:
+        """¿Puede el criterio mover alguna cifra de esta linea?"""
+        return self.multicampo_con_aciertos > 0
+
+    def __str__(self) -> str:
+        if not self.delta_posible:
+            return (
+                f"{self.linea}: los dos criterios coinciden. De {self.instancias} instancias, "
+                f"{self.multicampo} relacionan dos o mas campos y ninguna tiene aciertos, "
+                "de modo que no hay unidad en la que el criterio pueda diferir."
+            )
+        return (
+            f"{self.linea}: el criterio PUEDE mover cifras. {self.multicampo_con_aciertos} de las "
+            f"{self.multicampo} instancias multicampo tienen aciertos "
+            f"({self.aciertos_en_multicampo} en total), y ahi los dos criterios pueden diferir. "
+            "Hace falta la medicion completa."
+        )
+
+
+def cota_desde_corrida(
+    por_instancia: pd.DataFrame,
+    campos: Mapping[str, Iterable[str]] | None,
+    linea: str = "?",
+) -> Cota:
+    """La cota de una linea, desde su `por_instancia_<linea>.csv` y el registro.
+
+    `por_instancia` tiene que traer `tipo` y `n_detected`, que es lo que el
+    cuaderno de lineas base escribe. No se toca el ledger ni el corpus.
+    """
+    faltan = {"tipo", "n_detected"} - set(por_instancia.columns)
+    if faltan:
+        raise ValueError(f"la tabla por instancia no trae {sorted(faltan)}")
+    multi = [
+        fila
+        for fila in por_instancia.itertuples(index=False)
+        if campos_declarados(campos, str(fila.tipo)) >= 2
+    ]
+    con_aciertos = [f for f in multi if int(f.n_detected) > 0]
+    return Cota(
+        linea=linea,
+        instancias=len(por_instancia),
+        multicampo=len(multi),
+        multicampo_con_aciertos=len(con_aciertos),
+        aciertos_en_multicampo=sum(int(f.n_detected) for f in con_aciertos),
+    )
+
+
+def tabla_de_cotas(cotas: Iterable[Cota]) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {
+                "linea": c.linea,
+                "instancias": c.instancias,
+                "multicampo": c.multicampo,
+                "multicampo_con_aciertos": c.multicampo_con_aciertos,
+                "aciertos_en_multicampo": c.aciertos_en_multicampo,
+                "criterio_puede_mover_cifras": c.delta_posible,
+            }
+            for c in cotas
+        ]
+    )
