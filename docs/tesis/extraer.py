@@ -50,6 +50,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from listas import entradas_de_las_listas  # noqa: E402
 from ronda6 import _CAMPO, ruta_del_sello, sello_de, sin_marcas  # noqa: E402
 
 MUESTRA = 12
@@ -69,13 +70,22 @@ def _xml_de(ruta: Path) -> str:
 
 
 def parrafos_de(ruta: Path) -> list[tuple[str, bool]]:
-    """Cada parrafo del documento con su texto y si lleva un campo."""
+    """Cada parrafo del documento con su texto y si su pagina la mide el PDF.
+
+    Eximidos son los que llevan un campo (las entradas del indice) y las entradas
+    de la lista de figuras y de tablas. Las segundas no llevan campo, de modo que
+    el cotejo las contaba como treinta correcciones sin aplicar; y es la misma
+    situacion que las primeras: su numero de pagina lo mide `listas.py` sobre el
+    PDF compuesto, de modo que es derivado por necesidad y el markdown lo trae
+    siempre de la composicion anterior."""
+    piezas = list(_PARRAFO.finditer(_xml_de(ruta)))
+    de_lista = set(entradas_de_las_listas(piezas))
     return [
         (
             html.unescape("".join(_TEXTO.findall(m.group(0)))).strip(),
-            bool(_CAMPO.search(m.group(0))),
+            bool(_CAMPO.search(m.group(0))) or n in de_lista,
         )
-        for m in _PARRAFO.finditer(_xml_de(ruta))
+        for n, m in enumerate(piezas)
     ]
 
 
@@ -275,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     faltan, eximidos = diferencias(parrafos, ruta_md.read_text(encoding="utf8").split("\n\n"))
-    eximidas = f" ({eximidos} parrafos con campo eximidos: sus paginas las mide el PDF)"
+    eximidas = f" ({eximidos} parrafos eximidos: su pagina la mide el PDF)"
     if not faltan:
         print(f"cotejo: el documento dice lo mismo que {ruta_md.name}{eximidas}")
         return 0

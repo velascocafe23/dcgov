@@ -52,6 +52,10 @@ python "$GUIONES/figuras.py"
 # los informaba como correcciones sin aplicar: tenia razon, y el sitio estaba mal.
 "$PY" "$GUIONES/espaciado.py" limpiar un/word/document.xml
 
+# Los rotulos sin figura. El documento arrastraba un «Ilustración 1» cuya imagen
+# ya no esta, numerado ademas en una serie distinta de la de las cuarenta figuras.
+"$PY" "$GUIONES/listas.py" huerfanas un/word/document.xml
+
 # Las correcciones hechas sobre el markdown. Va DESPUES de figuras.py y ANTES de
 # la tabla de contenido, y las dos cosas por la misma razon: el markdown se
 # extrajo del documento terminado, de modo que la correspondencia parrafo a
@@ -63,6 +67,7 @@ python "$GUIONES/tabla_de_contenido.py" ajustes un/word/settings.xml
 
 armar                                                      # pasada 1: medir
 python "$GUIONES/tabla_de_contenido.py" paginas un/word/document.xml "$PDF"
+"$PY" "$GUIONES/listas.py" paginas un/word/document.xml "$PDF"
 armar                                                      # pasada 2: con los numeros
 python "$GUIONES/tabla_de_contenido.py" comprobar un/word/document.xml "$PDF"
 
@@ -91,6 +96,10 @@ compuerta cotejo "$PY" "$GUIONES/extraer.py" "$DOCX" comparar "$GUIONES/informe.
 
 # Las paginas en blanco, medidas sobre el PDF y no supuestas.
 compuerta espaciado "$PY" "$GUIONES/espaciado.py" comprobar "$PDF"
+
+# Que cada entrada de la lista de figuras y de tablas anuncie la pagina en que
+# esta, medida sobre el PDF y no supuesta.
+compuerta listas "$PY" "$GUIONES/listas.py" comprobar un/word/document.xml "$PDF"
 
 # La bibliografia, contra el texto que de verdad salio y no contra el markdown.
 compuerta bibliografia "$PY" "$GUIONES/verificar_referencias.py" "$GUIONES/informe.md"

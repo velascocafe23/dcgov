@@ -1246,8 +1246,6 @@ De esas rondas sale además una observación de método que acepto sin reservas 
 
 
 
-Ilustración 1 Diseño de la solución
-
 RESULTADOS
 
 
