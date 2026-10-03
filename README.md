@@ -193,7 +193,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 518 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
+| Entorno reproducible y CI | listo · 542 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
@@ -206,7 +206,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, y el tablero AI/BI que las junta |
 | Reproducibilidad por terceros | listo · manifiesto, contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas, verificadas con `make encaje` |
-| Comité de revisión | siete rondas cerradas · más de cien hallazgos, cada uno con su acta (`revision/`) |
+| Comité de revisión | ocho rondas cerradas · la última, con seis profesores externos (`revision/actas/ronda-08.md`) |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.4 · aprobado por los tres revisores, con el criterio de evaluación aún en 2 |
@@ -219,6 +219,18 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 El informe V1.4 lo aprueban los tres revisores del comité, y el jurado lo deja en
 **4,0 sobre 5 con un solo criterio bloqueante**: la evaluación. Con una frase que
 ordena el trabajo que queda: *«el bloqueo que queda no necesita medir L4 ni L5»*.
+
+La **[ronda 8](revision/actas/ronda-08.md)** —seis profesores de ciencia de datos sin
+vínculo con el trabajo, tres proponiendo mejoras y tres calificando— es más dura: la
+califica en **3,0 / 5** por comunicación y **3,2 / 5** por valor práctico, y **ninguno de
+los seis recomienda sustentar hoy**. Lo que encontraron, en una línea: el anexo A promete
+reproducir el preregistro íntegro y entregaba sus predicciones y sus parámetros como
+encabezados vacíos, porque el guion de construcción descartaba toda tabla de markdown.
+Corregido, con una compuerta nueva —`docs/tesis/higiene.py`— que hace fallar la
+construcción si el documento lleva `[Completar]`, `[PENDIENTE]`, un párrafo entre
+corchetes o un apartado sin contenido. **Sobre la V1.4 entregada encuentra once defectos.**
+El documento hay que volver a construirlo, y la compuerta lo rechazará hasta que la portada
+tenga los datos del director.
 
 **Lo que cierra el bloqueo**, y no depende de correr nada en Databricks:
 
@@ -243,7 +255,12 @@ ordena el trabajo que queda: *«el bloqueo que queda no necesita medir L4 ni L5�
    cambiarlo, porque promete observabilidad activa sobre un artefacto que entrega un
    tablero de cuarentena y la acotación vive en la página sesenta. Si el título del
    anteproyecto aprobado es el actual, cambiarlo tiene trámite con su propio plazo.
-6. **Ensayo de sustentación.**
+6. **Ensayo de sustentación**, con la [presentación](docs/presentacion/) delante.
+7. **Reescribir el apartado 4.1** en la voz del 7.3 y a la mitad de largo. Es el único
+   capítulo donde la asistencia de IA se nota —once apartados consecutivos cerrando con el
+   mismo gancho, cinco bloques «El aporte… Su límite…» en serie— y es también donde viven
+   la hipótesis retirada que sigue enunciada en presente y cuatro páginas de aparato
+   matemático que el apartado 6.5 declara fuera de alcance.
 
 **Lo que queda fuera de la entrega**, declarado como tal y no omitido:
 

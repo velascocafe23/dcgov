@@ -512,12 +512,56 @@ ANEXO_INTRO = (
 )
 
 
+def _filas_de_tabla(bloque: str) -> list[str]:
+    """Una tabla de markdown, como una frase por fila.
+
+    EL DEFECTO QUE CIERRA. La version anterior hacia `continue` sobre toda linea
+    que empezara por `|`, de modo que **las tablas del preregistro se caian en
+    silencio**. El documento entregado decia «el preregistro se reproduce aqui
+    integro» y entregaba el apartado 4 sin ninguna de las predicciones P1 a P5 y
+    el apartado 6 como un encabezado vacio: justo las dos piezas que sostienen
+    la garantia de que nada se decidio despues de medir.
+
+    Un `.docx` admite tablas de verdad, pero el armado de este documento compone
+    parrafos y no celdas. Una frase por fila, con el encabezado delante de cada
+    valor, conserva la informacion entera y se lee: que es lo que el anexo tiene
+    que hacer.
+    """
+    filas = [l.strip() for l in bloque.splitlines() if l.strip().startswith("|")]
+    if len(filas) < 2:
+        return []
+    celdas = [[c.strip() for c in f.strip("|").split("|")] for f in filas]
+    encabezado = celdas[0]
+    cuerpo_tabla = [c for c in celdas[1:] if not set("".join(c)) <= set("-: ")]
+    salida = []
+    for fila in cuerpo_tabla:
+        partes = []
+        for i, valor in enumerate(fila):
+            valor = re.sub(r"\*\*(.+?)\*\*", r"\1", valor)
+            valor = re.sub(r"[`*]", "", valor).strip()
+            if not valor:
+                continue
+            titulo = encabezado[i] if i < len(encabezado) else ""
+            titulo = re.sub(r"[`*]", "", titulo).strip()
+            # La primera celda es el identificador y se enuncia sola; las demas
+            # llevan delante que columna eran, porque fuera de la rejilla el
+            # lector no puede saberlo.
+            partes.append(valor if i == 0 else (f"{titulo}: {valor}" if titulo else valor))
+        if partes:
+            salida.append(" · ".join(partes))
+    return salida
+
+
 def anexos():
     md = pathlib.Path("/home/claude/dcgov/docs/preregistro.md").read_text(encoding="utf8")
     piezas = [cuerpo(ANEXO_INTRO)]
     for bruto in md.split("\n\n"):
+        if bruto.strip().startswith("|"):
+            for fila in _filas_de_tabla(bruto):
+                piezas.append(lista(fila))
+            continue
         linea = re.sub(r"\s+", " ", bruto.strip())
-        if not linea or linea.startswith("---") or linea.startswith("|"):
+        if not linea or linea.startswith("---"):
             continue
         linea = re.sub(r"\*\*(.+?)\*\*", r"\1", linea)
         linea = re.sub(r"[`*]", "", linea)

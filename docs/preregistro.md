@@ -55,7 +55,7 @@ Se registran antes de medir. Las dos primeras ya tienen evidencia de L1–L3; la
 
 ## 5. Procedimiento
 
-1. El corpus y el ledger están fijados desde la sesión 4 (ledger `09c89895`, 50.001 registros, 3.100 corrompidos en 31 instancias, 900 casos de control).
+1. El corpus y el ledger están fijados desde la primera corrida de líneas base (ledger `09c89895`, 50.001 registros, 3.100 corrompidos en 31 instancias, 900 casos de control).
 2. **L4:** se ejecuta `make autoria` con `modo=evaluacion`. La revisión se limita a aceptar lo que el censo avala. Se guardan la entrada del modelo con su huella, su respuesta cruda, la cola de revisión y el acta.
 3. **L5:** se ejecuta la línea en `notebooks/lineas_base.py`, con el mismo modelo y el mismo documento, sin el proceso.
 4. Ambas se aplican al corpus corrompido con DQX y se evalúan con `evaluate(campos=...)`.
@@ -72,7 +72,7 @@ Se registran antes de medir. Las dos primeras ya tienen evidencia de L1–L3; la
 | Umbral de revisión del censo | 1 % | Con él, B8 original (1,24 %) dispara y la reformulada (0,18 %) no |
 | Umbral de cobertura | 50 % de los registros de la instancia | Evita atribuir cobertura a aciertos incidentales |
 | Réplicas | 3 por línea, con semillas distintas | Se reporta la mediana y el rango |
-| Muestra | 50.001 registros, estratificada por departamento | Fijada en la sesión 3 |
+| Muestra | 50.001 registros, estratificada por departamento | Fijada antes de la primera medición |
 
 ## 7. Qué no se decide aquí
 

@@ -51,6 +51,13 @@ python "$GUIONES/tabla_de_contenido.py" paginas un/word/document.xml "$PDF"
 armar                                                      # pasada 2: con los numeros
 python "$GUIONES/tabla_de_contenido.py" comprobar un/word/document.xml "$PDF"
 
+# Higiene del texto. El trabajo aplica compuertas a la bibliografia, a la tabla
+# de contenido y a las figuras, y no aplicaba ninguna a su propio texto: la V1.4
+# salio con cinco [Completar] en la portada, un [PENDIENTE] donde va la
+# contribucion y «sesion 13» en mitad del apartado de metricas. Un jurado no
+# necesita leer mas que eso para juzgar el acabado.
+"$PY" "$GUIONES/higiene.py" un/word/document.xml
+
 "$PY" - "$V" <<'PY'
 import html, pathlib, re, sys, zipfile
 v = sys.argv[1]
