@@ -700,3 +700,20 @@ def test_la_linea_de_comandos_acepta_un_ledger(tmp_path, columnas):
     assert codigo == 0
     tabla = pd.read_csv(tmp_path / "salida" / "aridad_por_instancia_LP.csv")
     assert list(tabla["procedencia_columnas"]) == [PROCEDENCIA_OBSERVADA]
+
+
+def test_sin_esquema_de_la_tabla_la_aridad_de_un_esquema_esperado_es_desconocida(columnas):
+    """La regresion del 40, que es la prueba mas barata que faltaba.
+
+    Una auditoria la pidio tres veces: con `if False:` en la rama que intersecta,
+    el 40 volvia y las 655 pruebas seguian en verde. El numero que este trabajo
+    señala como el error de contar sin contrastar no tenia prueba de regresion.
+    """
+    regla = reglas_publicadas("L3")[0]
+    sin_esquema = aridad_de_regla(regla, ())
+    assert sin_esquema.aridad is None, "sin esquema no hay contraste y la aridad no se sabe"
+    assert "expected_schema" in sin_esquema.motivo
+    assert sin_esquema.alcance == DESCONOCIDO
+
+    con_esquema = aridad_de_regla(regla, columnas)
+    assert con_esquema.aridad == 39, "con el esquema del DDI, las treinta y nueve variables"

@@ -332,6 +332,14 @@ def tabla_de_cotas(cotas: Iterable[Cota]) -> pd.DataFrame:
 # ------------------------------------------------- la premisa de la que depende la cota
 
 
+class FormaDesconocida(ValueError):
+    """Un bloque del plan cuyas columnas no se pueden determinar.
+
+    Se levanta en vez de devolver un conjunto incompleto: la premisa de la cota
+    existe para no suponer nada, y suponer que un bloque ilegible no corrompe
+    nada es exactamente la suposicion que la invalida."""
+
+
 CLAVES_DE_COLUMNA = ("column", "condition_column")
 """Claves del plan de inyeccion que nombran una columna que se corrompe."""
 
@@ -345,8 +353,26 @@ def columnas_del_bloque(bloque: Mapping) -> set[str]:
     """
     columnas = {str(bloque[c]) for c in CLAVES_DE_COLUMNA if bloque.get(c)}
     for combinacion in bloque.get("combinaciones") or ():
+        # `E02` construye su propuesta con `dict(...)`, y `dict()` acepta tanto un
+        # mapa como una lista de pares. Mirar solo el mapa dejaba pasar la
+        # segunda forma: una auditoria construyo con ella un plan valido para el
+        # motor e invisible para esta comprobacion, con un delta real de -100 %
+        # sobre una instancia de un solo campo. Se admiten las dos, y lo que no
+        # sea ninguna de las dos **no se da por bueno**.
         if isinstance(combinacion, Mapping):
             columnas |= {str(k) for k in combinacion}
+        elif isinstance(combinacion, (list, tuple)):
+            for par in combinacion:
+                if isinstance(par, (list, tuple)) and len(par) == 2:
+                    columnas |= {str(par[0])}
+                else:
+                    raise FormaDesconocida(
+                        f"la combinacion {combinacion!r} no es un mapa ni una lista de pares: "
+                        "no se puede saber que columnas corrompe, y darla por buena seria "
+                        "declarar comprobada una premisa que no se comprobo"
+                    )
+        else:
+            raise FormaDesconocida(f"la combinacion {combinacion!r} no tiene forma conocida; ver arriba")
     return columnas
 
 

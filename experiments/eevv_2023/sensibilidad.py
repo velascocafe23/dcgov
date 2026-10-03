@@ -38,6 +38,7 @@ import yaml
 
 from dcgov.cli import campos_por_instancia, cargar_registro
 from dcgov.evaluation import (
+    FormaDesconocida,
     campos_no_declarados,
     comparar,
     cota_desde_corrida,
@@ -145,6 +146,28 @@ def main(argv: list[str] | None = None) -> int:
         # revisor sin respuesta hasta que alguien bajara los microdatos, cuando
         # la respuesta estaba en el repositorio.
         campos = campos_del_registro(args.registro)
+
+        # La premisa PRIMERO. La version anterior imprimia la cota y su veredicto
+        # -«los dos criterios coinciden»- y solo despues comprobaba si podia
+        # sostenerlo, de modo que quien leyera la salida por un pipe veia la
+        # conclusion y no el rechazo. El rechazo iba ademas partido entre las dos
+        # salidas, cortado a mitad de frase.
+        try:
+            faltas = premisa_de_la_cota(plan_de(args.config), campos)
+        except FormaDesconocida as exc:
+            print(f"No se puede comprobar la premisa de la cota: {exc}", file=sys.stderr)
+            return 2
+        if faltas:
+            print(
+                "La cota NO se puede sostener: el plan corrompe columnas que su instancia\n"
+                "no declara, y entonces el criterio estricto puede acertar donde el relajado\n"
+                "no, incluso en instancias de un solo campo.\n",
+                file=sys.stderr,
+            )
+            for falta in faltas:
+                print(f"  {falta}", file=sys.stderr)
+            return 2
+
         cotas = cotas_de(corrida, campos)
         print("Sin la verdad-terreno no hay medicion completa. Pero hay cota, y sale de")
         print("lo que ya esta versionado: el detalle por instancia de la corrida.\n")
@@ -152,22 +175,7 @@ def main(argv: list[str] | None = None) -> int:
             print(tabla_de_cotas(cotas).to_string(index=False), "\n")
             for c in cotas:
                 print(f"  {c}")
-
-        # La cota descansa en una premisa, y la premisa se comprueba. Sin esto,
-        # la cota es cierta en esta corrida y nadie puede saberlo: una auditoria
-        # externa construyo tres contraejemplos en los que la cota declara que
-        # los criterios coinciden y no coinciden, todos con instancias de un
-        # solo campo, que la cota ni siquiera cuenta.
-        faltas = premisa_de_la_cota(plan_de(args.config), campos)
-        if faltas:
-            print("\nLa cota NO se puede sostener: el plan corrompe columnas que su instancia")
-            print("no declara, y entonces el criterio estricto puede acertar donde el relajado")
-            print("no, incluso en instancias de un solo campo.\n", file=sys.stderr)
-            for falta in faltas:
-                print(f"  {falta}", file=sys.stderr)
-            return 2
-        if cotas:
-            print("\nLa premisa de la cota se comprueba contra el plan de inyeccion y el")
+            print("\nLa premisa de la cota se comprobo contra el plan de inyeccion y el")
             print("registro: ninguna instancia corrompe una columna que no declare, de modo")
             print("que el admitido relajado contiene al estricto en todas ellas.")
 

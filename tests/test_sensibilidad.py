@@ -18,8 +18,10 @@ import pandas as pd
 import pytest
 
 from dcgov.evaluation import (
+    FormaDesconocida,
     campos_declarados,
     campos_no_declarados,
+    columnas_del_bloque,
     comparar,
     cota_desde_corrida,
     premisa_de_la_cota,
@@ -446,3 +448,146 @@ def test_una_instancia_sin_campos_declarados_no_puede_romper_la_premisa():
     construccion y no hay contencion que exigir."""
     plan = [{"strategy": "E01", "instance": "X", "column": "b", "n": 1}]
     assert premisa_de_la_cota(plan, {}) == []
+
+
+def test_una_combinacion_como_lista_de_pares_no_atraviesa_la_premisa():
+    """El camino de falsedad que la tercera auditoria encontro vivo.
+
+    `E02` construye su propuesta con `dict(...)`, y `dict()` acepta tanto un mapa
+    como una lista de pares. La premisa solo miraba el mapa, de modo que la
+    segunda forma -valida para el motor- la atravesaba, y con ella se construyo
+    un plan con delta real de -100 % sobre una instancia de un solo campo.
+    """
+    bloque = {"strategy": "E02", "instance": "X", "combinaciones": [[["a", "1"], ["z", "2"]]], "n": 1}
+    assert columnas_del_bloque(bloque) == {"a", "z"}
+    faltas = premisa_de_la_cota([bloque], {"X": ("a",)})
+    assert len(faltas) == 1 and "z" in faltas[0]
+
+
+def test_una_combinacion_de_forma_desconocida_no_se_da_por_buena():
+    """Suponer que un bloque ilegible no corrompe nada es la suposicion que
+    invalida la premisa, que existe para no suponer."""
+    bloque = {"strategy": "E02", "instance": "X", "combinaciones": ["a=1"], "n": 1}
+    with pytest.raises(FormaDesconocida, match="no tiene forma conocida"):
+        columnas_del_bloque(bloque)
+
+
+def test_la_premisa_cubre_la_columna_de_condicion():
+    bloque = {"strategy": "E08", "instance": "X", "condition_column": "z", "column": "a", "n": 1}
+    faltas = premisa_de_la_cota([bloque], {"X": ("a",)})
+    assert len(faltas) == 1 and "z" in faltas[0]
+
+
+def test_la_premisa_se_cumple_sobre_el_ledger_de_verdad():
+    """La premisa que la cota necesita es un hecho sobre el LEDGER, y lo que
+    `premisa_de_la_cota` mira es el plan. Esta prueba cierra esa distancia:
+    corre el plan real con el registro real y comprueba la premisa donde vive.
+    """
+    import yaml
+
+    from dcgov.cli import campos_por_instancia, cargar_registro
+    from dcgov.corpus import eevv_conforme
+    from dcgov.injection import inject
+
+    raiz = Path(__file__).resolve().parents[1]
+    config = yaml.safe_load((raiz / "experiments/eevv_2023/config.yaml").read_text())
+    registro = cargar_registro("dcgov.taxonomies.eevv_nacimientos_2023")
+    campos = campos_por_instancia(registro)
+    limpio = eevv_conforme(4_000, "pruebas:premisa")
+    plan = [dict(b, n=min(int(b.get("n", 1)), 5)) for b in config["plan"] if not b.get("excluir")]
+    _, ledger = inject(limpio, plan, run_label="pruebas:premisa", registro=registro)
+
+    assert ledger.corruptions, "sin corrupciones esta prueba no probaria nada"
+    assert campos_no_declarados(ledger, campos) == [], (
+        "alguna estrategia anota una columna que su instancia no declara: la cota "
+        "dejaria de ser valida y `premisa_de_la_cota` no lo veria, porque mira el plan"
+    )
+    assert premisa_de_la_cota(config["plan"], campos) == []
+
+
+# ------------------------------------------------------------ el guion, de extremo a extremo
+
+
+def _guion():
+    """Carga el guion publicado por ruta, como hace la prueba de cobertura."""
+    import importlib.util
+
+    ruta = Path(__file__).resolve().parents[1] / "experiments/eevv_2023/sensibilidad.py"
+    spec = importlib.util.spec_from_file_location("guion_sensibilidad", ruta)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+def _corrida_minima(tmp_path, columna_del_plan: str):
+    import yaml
+
+    corrida = tmp_path / "corrida"
+    corrida.mkdir()
+    pd.DataFrame(
+        [
+            {
+                "tipo": "X",
+                "estrategias": "E01",
+                "n_injected": 10,
+                "n_detected": 0,
+                "recall": 0.0,
+                "covered": False,
+            }
+        ]
+    ).to_csv(corrida / "por_instancia_L1.csv", index=False)
+    config = tmp_path / "config.yaml"
+    config.write_text(
+        yaml.safe_dump({"plan": [{"strategy": "E01", "instance": "X", "column": columna_del_plan, "n": 1}]})
+    )
+    return corrida, config
+
+
+def test_el_guion_se_niega_a_concluir_si_la_premisa_no_se_cumple(tmp_path, monkeypatch):
+    """La frase con la que el commit se presenta -«el guion se niega a concluir
+    si la premisa no se cumple»- no la fijaba ninguna prueba, y una mutacion que
+    cambiaba el codigo 2 por un 0 sobrevivia a las 655."""
+    guion = _guion()
+    corrida, config = _corrida_minima(tmp_path, columna_del_plan="ajena")
+    monkeypatch.setattr(guion, "campos_del_registro", lambda _: {"X": ("a",)})
+    salida = guion.main(
+        [
+            "--corrida",
+            str(corrida),
+            "--config",
+            str(config),
+            "--ledger",
+            str(tmp_path / "no_existe_ledger.csv"),
+            "--nativas",
+            str(tmp_path / "no_existe_nativas.csv"),
+            "--salida",
+            str(tmp_path / "s.csv"),
+        ]
+    )
+    assert salida == 2, "con la premisa rota, la cota no se puede sostener"
+    assert not (tmp_path / "cota.csv").exists(), "y no se escribe ninguna tabla"
+
+
+def test_con_la_premisa_cumplida_el_guion_zanja_y_escribe_la_cota(tmp_path, monkeypatch):
+    guion = _guion()
+    corrida, config = _corrida_minima(tmp_path, columna_del_plan="a")
+    monkeypatch.setattr(guion, "campos_del_registro", lambda _: {"X": ("a",)})
+    salida = guion.main(
+        [
+            "--corrida",
+            str(corrida),
+            "--config",
+            str(config),
+            "--ledger",
+            str(tmp_path / "no_existe_ledger.csv"),
+            "--nativas",
+            str(tmp_path / "no_existe_nativas.csv"),
+            "--salida",
+            str(tmp_path / "s.csv"),
+        ]
+    )
+    assert salida == 0
+    escrito = pd.read_csv(tmp_path / "cota.csv")
+    assert list(escrito["criterio_puede_mover_cifras"]) == [False], (
+        "la columna que un lector mira del CSV es esta, y no la vigilaba ninguna prueba"
+    )

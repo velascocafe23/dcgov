@@ -537,3 +537,14 @@ def test_la_exportacion_tampoco_arrastra_la_suma_del_fichero_que_se_leyo(tmp_pat
     assert sidecar["checksum_sha256"] == esperado, (
         "el sidecar de la exportacion tiene que firmar SU fichero, no el que se leyo"
     )
+
+
+def test_cero_cifras_comparadas_no_es_un_recalculo():
+    """La guarda contra el exito vacuo: «no poder verificar no es haber
+    verificado» tiene que valer tambien cuando no habia nada que verificar."""
+    from dcgov.recalculo import Informe
+
+    assert Informe().recalculado is False
+    vacio = Informe()
+    vacio.comparadas.append("L1.Recall")
+    assert vacio.recalculado is True
