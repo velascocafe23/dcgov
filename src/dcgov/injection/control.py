@@ -79,10 +79,34 @@ class Auditoria:
     familias: dict[str, int]
     sin_proteccion: tuple[str, ...] = ()
     motivos: dict[str, str] = field(default_factory=dict)
+    no_verificadas: tuple[str, ...] = ()
+    """Casos de control que la auditoria **no pudo mirar**.
+
+    Son los que no se localizan en el corpus: una clave que no normaliza igual a
+    los dos lados, o una fila que simplemente no esta. No son lo mismo que una
+    fila corrompida y por eso van aparte, pero cuentan igual para el veredicto:
+    la propiedad que el bloque sostiene es que ninguno de sus registros recibio
+    corrupcion, y de una fila que no se inspecciono eso no se puede afirmar.
+    """
 
     @property
     def intacto(self) -> bool:
-        return not self.sin_proteccion
+        """Intacto exige las dos cosas: nada corrompido y nada sin mirar.
+
+        EL DEFECTO QUE CIERRA. Los tres caminos operaban sobre la interseccion de
+        las claves de control con el indice del corpus. Una clave que no
+        normalizaba se caia de los tres a la vez -no habia fila que comparar, no
+        habia contenido que indexar- y el veredicto salia «intacto» sobre un
+        bloque que nadie habia mirado. Comprobado con un defecto hermano del
+        original: 39 % del bloque corrompido, `sin_proteccion = 0`, las pruebas
+        en verde. Una auditoria que no distingue «lo mire y esta bien» de «no lo
+        encontre» no es una auditoria.
+        """
+        return not self.sin_proteccion and not self.no_verificadas
+
+    @property
+    def verificadas(self) -> int:
+        return self.casos - len(self.no_verificadas)
 
     def a_dict(self) -> dict:
         """Forma serializable, para la metadata del ledger.
@@ -93,17 +117,29 @@ class Auditoria:
         """
         return {
             "casos": self.casos,
+            "verificadas": self.verificadas,
             "familias": dict(self.familias),
             "sin_proteccion": len(self.sin_proteccion),
             "filas_sin_proteccion": list(self.sin_proteccion[:20]),
+            "no_verificadas": len(self.no_verificadas),
+            "filas_no_verificadas": list(self.no_verificadas[:20]),
             "motivos": dict(list(self.motivos.items())[:20]),
         }
 
     def resumen(self) -> str:
         familias = ", ".join(f"{c}={n}" for c, n in self.familias.items())
-        estado = "intacto" if self.intacto else f"DEGRADADO: {len(self.sin_proteccion)} sin proteccion"
+        if self.intacto:
+            estado = "intacto"
+        else:
+            partes = []
+            if self.sin_proteccion:
+                partes.append(f"{len(self.sin_proteccion)} sin proteccion")
+            if self.no_verificadas:
+                partes.append(f"{len(self.no_verificadas)} sin verificar")
+            estado = "DEGRADADO: " + ", ".join(partes)
         return (
-            f"bloque de control: {self.casos} casos en {len(self.familias)} familias [{estado}]\n  {familias}"
+            f"bloque de control: {self.casos} casos en {len(self.familias)} familias, "
+            f"{self.verificadas} verificados [{estado}]\n  {familias}"
         )
 
 
@@ -137,6 +173,17 @@ def auditar(limpio: pd.DataFrame, corrupto: pd.DataFrame, ledger: Ledger) -> Aud
     columnas = [c for c in limpio.columns if c not in _COLUMNAS_ID]
     indice_limpio = {_clave(i): i for i in limpio.index}
     indice_corrupto = {_clave(i): i for i in corrupto.index}
+
+    # Antes de mirar nada: que casos de control se pueden mirar. Los tres caminos
+    # de abajo trabajan sobre la interseccion con el indice del corpus, de modo
+    # que un caso que no se localiza se cae de los tres a la vez y sale «intacto»
+    # sin que nadie lo haya inspeccionado. Esto lo nombra en vez de perderlo.
+    no_verificadas: dict[str, str] = {}
+    for clave in sorted(control - set(indice_limpio)):
+        no_verificadas[clave] = "no se localiza en el corpus limpio: no se pudo inspeccionar"
+    for clave in sorted(control & set(indice_limpio) - set(indice_corrupto)):
+        no_verificadas[clave] = "esta en el corpus limpio y no en el corrompido: la fila desaparecio"
+
     for clave in control & set(indice_limpio) & set(indice_corrupto):
         antes = limpio.loc[indice_limpio[clave]]
         despues = corrupto.loc[indice_corrupto[clave]]
@@ -157,9 +204,14 @@ def auditar(limpio: pd.DataFrame, corrupto: pd.DataFrame, ledger: Ledger) -> Aud
             if gemela is not None:
                 motivos.setdefault(gemela, f"duplicada por la fila agregada {nueva}")
 
+    # Una fila corrompida ya tiene su motivo; no se la cuenta ademas como no
+    # verificada, porque entonces el mismo hecho saldria dos veces en el informe.
+    sin_verificar = tuple(k for k in no_verificadas if k not in motivos)
+    motivos.update({k: v for k, v in no_verificadas.items() if k in sin_verificar})
     return Auditoria(
         casos=len(control),
         familias=familias(ledger),
-        sin_proteccion=tuple(sorted(motivos)),
+        sin_proteccion=tuple(sorted(k for k in motivos if k not in sin_verificar)),
         motivos=motivos,
+        no_verificadas=tuple(sorted(sin_verificar)),
     )

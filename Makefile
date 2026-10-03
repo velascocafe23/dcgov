@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto adoptar reproduce-eevv reproduce-all clean
+.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -149,6 +149,9 @@ bloque-control: install ## El bloque de control y su auditoria, sobre corpus sin
 adjudicar-muestrear: install ## Muestra reproducible de las detecciones invalidas de una corrida
 	$(BIN)/python experiments/eevv_2023/adjudicacion.py muestrear \
 		--corrida $(CORRIDA) --salida $(ADJUDICACION)
+
+cobertura-adjudicacion: install ## Medir por simulacion si el intervalo cubre lo que dice cubrir
+	$(BIN)/python experiments/adjudicacion/cobertura_del_intervalo.py --reps 2000
 
 adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adjudicadas
 	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(ADJUDICACION)

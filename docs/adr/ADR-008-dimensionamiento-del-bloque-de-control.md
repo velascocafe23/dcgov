@@ -96,3 +96,26 @@ El tercer camino es el que separa una auditoría de la propiedad de una prueba d
 **Negativas.** El bloque pasa de 900 a hasta 3.600 filas protegidas de 50.001, lo que reduce el universo disponible para inyectar; con 3.100 corrupciones el margen sigue siendo amplio, pero no es gratis. Cambiar el cupo cambia qué filas elige cada familia a partir de la segunda, porque la exclusividad del punto 4 depende de cuántas tomó la anterior: **el bloque de la sesión 4 no es un subconjunto del nuevo**, y hay que volver a preparar el corpus y volver a medir L1, L2 y L3 sobre él. Eso es materia de enmienda del preregistro, no de este ADR.
 
 **Riesgo abierto.** El censo de duplicados nativos marca como violación la segunda fila de cada par y no la primera, de modo que la primera puede entrar al bloque de control. Si el inyector copiara su gemela, el caso de control pasaría a ser un duplicado exacto sin recibir corrupción. La auditoría lo detecta por el tercer camino y lo reporta; cerrarlo exige retirar los dos miembros del par del universo de trampas, lo que cambia conteos ya publicados y queda anotado como pendiente.
+
+---
+
+## Enmienda del 2 de octubre de 2026 · La auditoría no puede declarar intacto lo que no miró
+
+**Motivo.** Un revisor de la ronda 7 construyó un defecto hermano del original —una clave de control que no normaliza igual a los dos lados— y obtuvo el peor resultado posible: **39 % del bloque corrompido, `sin_proteccion = 0`, las pruebas en verde.**
+
+**La causa.** Los tres caminos de la sección 4 trabajaban sobre la intersección de las claves de control con el índice del corpus. Una clave que no se localiza se cae de los tres a la vez: no hay fila que comparar, no hay contenido que indexar, y la anotación del ledger tampoco la alcanza. El veredicto salía «intacto» sobre un bloque que nadie había inspeccionado.
+
+Es exactamente el modo de fallo que este ADR documenta en su contexto, de vuelta por otra puerta. La corrección de entonces normalizó el identificador; lo que faltaba era que **no poder localizar un caso fuera un hallazgo y no un silencio**.
+
+**La decisión.** `auditar` separa dos cosas que no son la misma:
+
+- `sin_proteccion`: casos que recibieron corrupción por alguno de los tres caminos;
+- `no_verificadas`: casos que la auditoría **no pudo mirar** —no se localizan en el corpus limpio, o están en el limpio y no en el corrompido—.
+
+`intacto` exige que las dos estén vacías. De una fila que no se inspeccionó no se puede afirmar que no recibió corrupción. `Auditoria.verificadas` publica cuántos casos se miraron de cuántos hay, y el sidecar del ledger lo lleva: una corrida sana declara `verificadas == casos`.
+
+La CLI y la corrida autocontenida devuelven 1 en los dos casos, y lo dicen distinto a propósito. Ante corrupción: «el corpus no es válido para medir». Ante casos sin verificar: «no se puede afirmar que el corpus sea válido para medir». No se sabe que el bloque esté roto; se sabe que no se pudo comprobar que no lo esté, y confundir las dos cosas es el defecto que esta enmienda cierra.
+
+**Verificación.** `tests/test_bloque_control.py` añade el cuarto camino: un tercio del bloque desaparece del corpus —que es lo que cualquier fallo de normalización produce—, la auditoría lo reporta como `no_verificadas`, `sin_proteccion` queda vacío y el veredicto **no** es intacto. Una prueba más comprueba que un caso corrompido *y* ausente se cuenta una sola vez: contarlo en los dos cubos inflaría el informe y haría dudar del resto.
+
+**Pendientes que esta enmienda no cierra.** El duplicado nativo de la sección «Riesgo abierto» sigue abierto; el argumento del cupo de 300 sostiene la afirmación agregada y no la afirmación por familia, que con doce familias y corrección de Bonferroni exigiría n ≥ 546; y cuatro familias no pueden alcanzar el cupo en la fuente real. Los tres son materia de la enmienda 2 del preregistro, que sigue sin escribirse.

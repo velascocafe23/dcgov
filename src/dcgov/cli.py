@@ -122,14 +122,25 @@ def _cmd_inject(args: argparse.Namespace) -> int:
     print(f"\nbloque de control: {control['casos']} casos en {len(control['familias'])} familias")
     for familia, n in control["familias"].items():
         print(f"  {familia:<42} {n:>5}   cota al 95 % con 0 detecciones: {_cota(n):.2%}")
+    print(f"  verificados: {control.get('verificadas', control['casos'])} de {control['casos']}")
     print(f"  sin proteccion: {control['sin_proteccion']}")
-    if control["sin_proteccion"]:
+    print(f"  sin verificar: {control.get('no_verificadas', 0)}")
+    if control["sin_proteccion"] or control.get("no_verificadas"):
         # El corpus queda escrito aposta: hace falta para diagnosticar. Lo que no
         # puede es pasar por bueno, porque las corrupciones que recibio el bloque
         # se miden despues como falsos positivos de la herramienta evaluada.
         for fila, motivo in control["motivos"].items():
             print(f"    fila {fila}: {motivo}")
-        print("\nEl bloque de control recibio corrupcion. El corpus no es valido para medir.")
+        if control["sin_proteccion"]:
+            print("\nEl bloque de control recibio corrupcion. El corpus no es valido para medir.")
+        else:
+            # Se dice distinto a proposito: no se sabe que el bloque este roto,
+            # se sabe que no se pudo comprobar que no lo este, y confundir las
+            # dos cosas es el defecto que esta rama vino a cerrar.
+            print(
+                "\nLa auditoria no pudo inspeccionar parte del bloque de control. "
+                "No se puede afirmar que el corpus sea valido para medir."
+            )
         return 1
     return 0
 

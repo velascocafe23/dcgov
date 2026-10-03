@@ -100,13 +100,24 @@ def main(argv: list[str] | None = None) -> int:
     if cortas:
         print(f"por debajo del cupo en este corpus: {cortas}")
 
-    print(f"\nsin proteccion: {len(auditoria.sin_proteccion)}")
+    print(f"\nverificados: {auditoria.verificadas} de {auditoria.casos}")
+    print(f"sin proteccion: {len(auditoria.sin_proteccion)}")
+    print(f"sin verificar: {len(auditoria.no_verificadas)}")
     if not auditoria.intacto:
         for fila, motivo in sorted(auditoria.motivos.items()):
             print(f"  fila {fila}: {motivo}")
-        print("\nEl bloque de control recibio corrupcion. El corpus no es valido para medir.")
+        if auditoria.sin_proteccion:
+            print("\nEl bloque de control recibio corrupcion. El corpus no es valido para medir.")
+        else:
+            print(
+                "\nLa auditoria no pudo inspeccionar parte del bloque de control. "
+                "No se puede afirmar que el corpus sea valido para medir."
+            )
         return 1
-    print("El bloque de control quedo intacto: ninguna de sus filas recibio corrupcion.")
+    print(
+        f"El bloque de control quedo intacto: los {auditoria.casos} casos se inspeccionaron "
+        "y ninguno recibio corrupcion."
+    )
     return 0
 
 

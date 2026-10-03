@@ -91,6 +91,20 @@ ESTRATO_SIN_ANOTACION = "sin_anotacion"
 """El ledger no dice nada de esa fila. Es el estrato donde viven los falsos
 positivos de verdad y los fallos nativos no anotados."""
 
+ESTRATO_RESTO = "resto_colapsado"
+"""Los estratos que el reparto habria dejado sin casos, fundidos en uno.
+
+El nombre no puede chocar con el de una instancia de la taxonomia -que empiezan
+por letra y numero- ni con los dos de arriba."""
+
+MINIMO_POR_ESTRATO = 2
+"""Casos que todo estrato del diseño debe recibir.
+
+Dos y no uno: con un solo caso el estrato da su `theta_h` y no da varianza, de
+modo que el estimador tiene que colapsarlo con otros para estimarla y el
+intervalo se calcula sobre un diseño distinto del que se muestreo. Con dos,
+cada estrato del diseño admite su propia varianza."""
+
 # ------------------------------------------------------------------ ficha
 
 COLUMNAS_FIJAS = (
@@ -99,6 +113,7 @@ COLUMNAS_FIJAS = (
     "row_id",
     "columna",
     "estrato",
+    "estrato_declarado",
     "regla",
     "regla_origen",
     "mensaje",
@@ -263,6 +278,63 @@ def estratos_por_fila(ledger: Ledger) -> dict:
     for e in ledger.traps:
         estratos[_key(e.row_id)] = ESTRATO_CONTROL
     return estratos
+
+
+def colapsar_estratos(tamanos: Mapping, n: int, minimo: int = MINIMO_POR_ESTRATO) -> tuple[dict, dict]:
+    """Funde en uno los estratos a los que el reparto no llegaria.
+
+    Devuelve `(tamanos_finales, mapa)`, donde `mapa` lleva **todo** nombre
+    original a su nombre final; los estratos que no se tocan se mapean a si
+    mismos.
+
+    EL DEFECTO QUE CIERRA. Con reparto proporcional, un estrato cuya cuota es
+    menor que uno no recibe ningun caso. El estimador no podia hacer otra cosa
+    que renormalizar los pesos sobre los estratos representados, que equivale a
+    imputarles el `theta` global **con varianza cero**: la poblacion sin
+    representar entra en el punto y no entra en el intervalo. Con un 8,5 % de la
+    poblacion bajo esa imputacion, un intervalo nominal del 95 % cubria mucho
+    menos, y el estimador no tenia forma de saberlo porque la varianza que le
+    faltaba era precisamente la que no se habia medido.
+
+    La correccion va en el diseño y no en el estimador, que es donde se puede
+    corregir: si cada estrato del diseño recibe casos, no hay nada que imputar.
+    Se paga en ancho del intervalo -los estratos fundidos pierden la reduccion
+    de varianza que la estratificacion les daba- y se gana un intervalo que
+    cubre lo que dice cubrir. Un intervalo mas estrecho que no cubre no es mas
+    informativo: es falso.
+
+    La regla de parada es que **ningun estrato final quede por debajo de
+    `minimo`**. Se absorbe el mas pequeño primero, y se sigue absorbiendo
+    mientras el monton acumulado tampoco llegue, de modo que el resultado no
+    depende de en que orden se recorra el diccionario.
+    """
+    total = sum(tamanos.values())
+    if total <= 0 or n <= 0:
+        return dict(tamanos), {h: h for h in tamanos}
+
+    def cuota(poblacion: float) -> float:
+        return n * poblacion / total
+
+    restantes = sorted(tamanos, key=lambda h: (tamanos[h], h))
+    monton: list = []
+    while restantes:
+        if monton and cuota(sum(tamanos[h] for h in monton)) < minimo:
+            monton.append(restantes.pop(0))
+            continue
+        if cuota(tamanos[restantes[0]]) < minimo:
+            monton.append(restantes.pop(0))
+            continue
+        break
+
+    if len(monton) < 2:
+        # Un solo estrato corto no se funde consigo mismo. O no habia ninguno, o
+        # el unico que hay es el unico estrato que existe.
+        return dict(tamanos), {h: h for h in tamanos}
+
+    mapa = {h: (ESTRATO_RESTO if h in monton else h) for h in tamanos}
+    finales = {h: tamanos[h] for h in restantes}
+    finales[ESTRATO_RESTO] = sum(tamanos[h] for h in monton)
+    return finales, mapa
 
 
 def asignar(tamanos: Mapping, n: int) -> dict:
@@ -524,11 +596,21 @@ def muestrear(
         n = tamano_de_muestra(len(invalidas), precision_cruda, margen=margen, confianza=confianza)
     n = int(min(n, len(invalidas)))
 
-    estratos = estratos_por_fila(ledger)
-    por_estrato: dict = {}
+    declarados = estratos_por_fila(ledger)
+    por_declarado: dict = {}
     for celda in invalidas:
-        por_estrato.setdefault(estratos.get(celda[0], ESTRATO_SIN_ANOTACION), []).append(celda)
-    tamanos = {h: len(v) for h, v in por_estrato.items()}
+        por_declarado.setdefault(declarados.get(celda[0], ESTRATO_SIN_ANOTACION), []).append(celda)
+    tamanos_declarados = {h: len(v) for h, v in por_declarado.items()}
+
+    # El colapso va **antes** del reparto, no despues de medir: un estrato que no
+    # recibe casos obliga al estimador a imputarle el theta global con varianza
+    # cero, y eso no se puede arreglar aguas abajo.
+    tamanos, mapa = colapsar_estratos(tamanos_declarados, n)
+    por_estrato: dict = {}
+    for declarado, celdas in por_declarado.items():
+        por_estrato.setdefault(mapa[declarado], []).extend(celdas)
+    for celdas in por_estrato.values():
+        celdas.sort()
     asignacion = asignar(tamanos, n)
 
     generador = rng(etiqueta, global_seed=global_seed)
@@ -541,7 +623,7 @@ def muestrear(
         indices = generador.choice(len(poblacion), size=cuantos, replace=False)
         elegidas.extend(poblacion[int(i)] for i in sorted(indices))
 
-    frame = _construir_frame(elegidas, tool, estratos, ledger, contexto)
+    frame = _construir_frame(elegidas, tool, declarados, mapa, ledger, contexto)
     metadata = {
         "linea": tool,
         "etiqueta_semilla": etiqueta,
@@ -555,6 +637,12 @@ def muestrear(
         "n_muestra": len(frame),
         "precision_cruda": precision_cruda,
         "poblacion_por_estrato": dict(sorted(tamanos.items())),
+        # Los declarados viajan al lado para que se pueda ver que se fundio con
+        # que. El colapso es una decision del diseño y tiene que quedar a la
+        # vista en el sidecar, no deducirse de que un nombre no aparece.
+        "poblacion_por_estrato_declarado": dict(sorted(tamanos_declarados.items())),
+        "colapso_de_estratos": {h: d for h, d in sorted(mapa.items()) if h != d},
+        "minimo_por_estrato": MINIMO_POR_ESTRATO,
         "muestra_por_estrato": {h: k for h, k in sorted(asignacion.items()) if k},
         "ledger_checksum": ledger.checksum(),
         "n_excluidas": len(clasificacion.excluidas),
@@ -565,10 +653,19 @@ def muestrear(
 def _construir_frame(
     celdas: Iterable,
     tool: str,
-    estratos: Mapping,
+    declarados: Mapping,
+    mapa: Mapping,
     ledger: Ledger,
     contexto: ContextoFicha,
 ) -> pd.DataFrame:
+    """La ficha lleva los dos estratos: el del diseño y el que el ledger declara.
+
+    `estrato` es el del diseño, el que el estimador pondera. `estrato_declarado`
+    es la instancia que el ledger anota, que es lo que el adjudicador necesita
+    para juzgar el caso y lo que se perderia al fundir estratos. Guardar solo el
+    primero haria que el colapso borrara informacion del ledger; guardar solo el
+    segundo dejaria la ficha sin la variable con la que se estima.
+    """
     anotaciones = _anotaciones_por_fila(ledger)
     control = {_key(e.row_id) for e in ledger.traps}
     corpus = _corpus_por_fila(contexto.corpus)
@@ -582,7 +679,8 @@ def _construir_frame(
                 "linea": tool,
                 "row_id": fila_id,
                 "columna": columna,
-                "estrato": estratos.get(fila_id, ESTRATO_SIN_ANOTACION),
+                "estrato": mapa.get(_declarado(fila_id, declarados), _declarado(fila_id, declarados)),
+                "estrato_declarado": _declarado(fila_id, declarados),
                 "regla": regla,
                 "regla_origen": origen,
                 "mensaje": mensaje,
@@ -605,6 +703,10 @@ def _construir_frame(
             "la ficha no puede llevar dos filas con el mismo id"
         )
     return frame
+
+
+def _declarado(fila_id: str, declarados: Mapping) -> str:
+    return declarados.get(fila_id, ESTRATO_SIN_ANOTACION)
 
 
 def _id_caso(tool: str, fila: str, columna: str) -> str:
@@ -840,7 +942,12 @@ def _tabla_estratos(
     veredicto a los indecidibles, cada una de las dos cotas.
     """
     filas = []
-    for h in sorted(set(estratos)):
+    # Se recorren los estratos de la muestra **y** los que el sidecar declara. Un
+    # estrato declarado del que no salio ningun caso sale aqui con `n_h = 0`, que
+    # es como se ve que su poblacion quedo bajo imputacion. Recorriendo solo los
+    # de la muestra desaparecia del cuadro: no quedaba fila que mirar, y la unica
+    # señal era que dos totales no cuadraban.
+    for h in sorted(set(estratos) | set(poblacion)):
         en_h = estratos == h
         n_h = int((en_h & incluidos).sum())
         exitos_h = int((en_h & incluidos & exitos).sum())

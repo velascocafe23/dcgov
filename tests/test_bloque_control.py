@@ -189,6 +189,64 @@ def test_la_auditoria_ve_una_copia_de_un_caso_de_control(limpio, corrida):
     assert "duplicada" in auditoria.motivos[str(fila)]
 
 
+# --- El cuarto camino: lo que la auditoria no pudo mirar --------------------
+
+
+def test_un_caso_de_control_que_no_se_localiza_no_se_declara_intacto(limpio, corrida):
+    """El bloqueante de la ronda 7, con un defecto hermano del original.
+
+    Los tres caminos trabajan sobre la interseccion de las claves de control con
+    el indice del corpus. Una clave que no normaliza igual a los dos lados se
+    cae de los tres a la vez -no hay fila que comparar, no hay contenido que
+    indexar- y el veredicto salia «intacto» sobre un bloque que nadie habia
+    mirado. Aqui se simula perdiendo del corpus una parte del bloque, que es lo
+    que cualquier fallo de normalizacion produce.
+    """
+    corrupto, ledger = corrida
+    perdidas = [str(e.row_id) for e in ledger.traps[: len(ledger.traps) // 3]]
+    sin_ellas = corrupto.drop(index=[int(f) for f in perdidas])
+    limpio_sin = limpio.drop(index=[int(f) for f in perdidas])
+
+    auditoria = auditar(limpio_sin, sin_ellas, ledger)
+    assert set(auditoria.no_verificadas) == set(perdidas)
+    assert auditoria.sin_proteccion == (), "no estan corrompidas: estan sin mirar, y son cosas distintas"
+    assert not auditoria.intacto, (
+        "de una fila que no se inspecciono no se puede afirmar que no recibio corrupcion"
+    )
+    assert auditoria.verificadas == auditoria.casos - len(perdidas)
+    assert "sin verificar" in auditoria.resumen()
+
+
+def test_una_fila_del_bloque_que_desaparece_del_corrompido_se_reporta(limpio, corrida):
+    corrupto, ledger = corrida
+    fila = int(ledger.traps[0].row_id)
+    auditoria = auditar(limpio, corrupto.drop(index=[fila]), ledger)
+    assert auditoria.no_verificadas == (str(fila),)
+    assert "desaparecio" in auditoria.motivos[str(fila)]
+    assert not auditoria.intacto
+
+
+def test_lo_corrompido_y_lo_no_verificado_no_se_cuentan_dos_veces(limpio, corrida):
+    """Una fila alterada **y** ausente del limpio es un solo hecho. Contarla en
+    los dos cubos inflaria el informe y haria dudar del resto."""
+    corrupto, ledger = corrida
+    fila = int(ledger.traps[0].row_id)
+    contaminado = Ledger(
+        list(ledger.entries) + [Entry(row_id=fila, column="sexo", strategy="E01_valor_fuera_de_dominio")]
+    )
+    auditoria = auditar(limpio.drop(index=[fila]), corrupto, contaminado)
+    assert str(fila) in auditoria.sin_proteccion
+    assert str(fila) not in auditoria.no_verificadas
+
+
+def test_el_veredicto_en_la_metadata_declara_cuantas_se_verificaron(limpio, corrida):
+    corrupto, ledger = corrida
+    auditoria = auditar(limpio, corrupto, ledger)
+    datos = auditoria.a_dict()
+    assert datos["verificadas"] == datos["casos"], "en una corrida sana se mira el bloque entero"
+    assert datos["no_verificadas"] == 0
+
+
 # --- El criterio de seleccion ---------------------------------------------
 
 

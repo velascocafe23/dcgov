@@ -13,8 +13,10 @@ import yaml
 
 from dcgov.evaluation.adjudicacion import (
     ESTRATO_CONTROL,
+    ESTRATO_RESTO,
     ESTRATO_SIN_ANOTACION,
     INDECIDIBLE,
+    MINIMO_POR_ESTRATO,
     ORIGEN_COLUMNA,
     ORIGEN_DETECCION,
     VEREDICTOS,
@@ -25,6 +27,7 @@ from dcgov.evaluation.adjudicacion import (
     SinCasosDecidibles,
     VeredictoDesconocido,
     asignar,
+    colapsar_estratos,
     estratos_por_fila,
     muestrear,
     nativas_por_fila,
@@ -425,15 +428,36 @@ def test_el_estimador_pondera_por_el_tamano_del_estrato_en_la_poblacion(tmp_path
     assert pesos[ESTRATO_SIN_ANOTACION] > pesos[ESTRATO_CONTROL]
 
 
-def test_la_poblacion_de_un_estrato_sin_casos_sorteados_queda_declarada(tmp_path):
-    """Con reparto proporcional los estratos chicos pueden quedar sin representar.
+def test_ninguna_poblacion_queda_sin_representar(tmp_path):
+    """El defecto que cerro el colapso de estratos.
 
-    Esa poblacion hereda el theta global, y el resultado tiene que decir cuanta
-    es: si se callara, el lector no podria saber sobre que se extrapolo.
+    Un estrato sin casos sorteados obliga a imputarle el theta global **con
+    varianza cero**: su poblacion entra en el punto y no entra en el intervalo.
+    Con el colapso en el diseño no queda poblacion bajo esa imputacion, y la
+    advertencia que la declaraba no tiene nada que declarar.
     """
     r = precision_ajustada(adjudicar(ficha_de_prueba(n=3), ["atribucion"] * 3, tmp_path))
+    assert r.n_invalidas_representadas == r.n_invalidas
+    assert "heredan el theta global" not in r.summary()
+
+
+def test_si_quedara_poblacion_sin_representar_el_resultado_lo_dice(tmp_path):
+    """La advertencia se conserva como red: el colapso no puede con el caso
+    degenerado en que un estrato grande no recibe casos, y callarlo seria peor
+    que no haberlo evitado."""
+    ficha = adjudicar(ficha_de_prueba(n=3), ["atribucion"] * 3, tmp_path, nombre="huerfano.csv")
+    ficha.metadata["poblacion_por_estrato"] = {
+        **ficha.metadata["poblacion_por_estrato"],
+        "estrato_que_nadie_sorteo": 40,
+    }
+    ficha.metadata["n_invalidas"] = sum(ficha.metadata["poblacion_por_estrato"].values())
+    r = precision_ajustada(ficha)
     assert r.n_invalidas_representadas < r.n_invalidas
     assert "heredan el theta global" in r.summary()
+    huerfano = r.por_estrato.set_index("estrato").loc["estrato_que_nadie_sorteo"]
+    assert huerfano["n_h"] == 0 and huerfano["N_h"] == 40, (
+        "el estrato sin casos tiene que verse en el cuadro, no deducirse de un total que no cuadra"
+    )
 
 
 def test_el_tamano_efectivo_no_supera_los_casos_adjudicados(tmp_path):
@@ -507,12 +531,14 @@ def test_adjudicar_mas_casos_estrecha_el_intervalo(tmp_path):
     assert ancho(muchos) < ancho(pocos)
 
 
-def test_los_estratos_de_un_solo_caso_se_colapsan_para_la_varianza(tmp_path):
-    """Con n_h = 1 no hay varianza propia; darles cero subestimaria el intervalo."""
+def test_el_diseno_no_deja_estratos_de_un_solo_caso(tmp_path):
+    """Con n_h = 1 el estrato da theta y no da varianza, de modo que el intervalo
+    se calcularia sobre un diseño distinto del que se muestreo. El colapso los
+    evita en el reparto en vez de repararlos al estimar."""
     r = alternados(ficha_grande(6), tmp_path, "g6b.csv")
-    unitarios = r.por_estrato[r.por_estrato["n_h"] == 1]
-    assert len(unitarios) >= 2, "la muestra tiene que dejar varios estratos con un caso"
-    assert r.n_efectivo < r.n_decidibles, "el colapso aporta varianza, no la anula"
+    assert (r.por_estrato["n_h"] == 1).sum() == 0
+    assert (r.por_estrato["n_h"] >= MINIMO_POR_ESTRATO).all()
+    assert r.n_efectivo < r.n_decidibles, "la varianza del diseño sigue entrando"
     assert r.ic[0] < r.precision_ajustada < r.ic[1]
 
 
@@ -603,3 +629,109 @@ def test_sobre_las_detecciones_publicadas_sin_ledger_todas_son_invalidas():
 def test_nativas_por_fila_lee_el_censo_de_nativas():
     frame = pd.DataFrame({"row_id": ["7", "7", "8"], "instance": ["PB2_prueba", "PB1_prueba", "PB1_prueba"]})
     assert nativas_por_fila(frame) == {"7": "PB1_prueba+PB2_prueba", "8": "PB1_prueba"}
+
+
+# ------------------------------------------------------------------ colapso de estratos
+
+
+def test_ningun_estrato_final_queda_por_debajo_del_minimo():
+    """La propiedad que define el colapso. Sin ella el reparto deja estratos en
+    cero y el estimador no tiene mas remedio que imputarles el theta global."""
+    poblacion = {"grande": 500, "mediano": 200, **{f"chico{i}": 4 for i in range(20)}}
+    n = 60
+    tamanos, mapa = colapsar_estratos(poblacion, n)
+    reparto = asignar(tamanos, n)
+    assert all(k >= MINIMO_POR_ESTRATO for k in reparto.values()), reparto
+    assert all(k > 0 for k in reparto.values())
+
+
+def test_el_colapso_conserva_la_poblacion_y_mapea_todo_nombre():
+    poblacion = {"grande": 500, "mediano": 200, **{f"chico{i}": 4 for i in range(20)}}
+    tamanos, mapa = colapsar_estratos(poblacion, 60)
+    assert sum(tamanos.values()) == sum(poblacion.values())
+    assert set(mapa) == set(poblacion), "todo estrato original tiene que tener destino"
+    assert set(mapa.values()) <= set(tamanos)
+    assert mapa["grande"] == "grande"
+    assert mapa["chico0"] == ESTRATO_RESTO
+
+
+def test_no_se_colapsa_lo_que_no_hace_falta():
+    """Un reparto que ya alcanza a todos no se toca: fundir estratos cuesta la
+    reduccion de varianza que la estratificacion daba."""
+    poblacion = {"a": 100, "b": 100, "c": 100}
+    tamanos, mapa = colapsar_estratos(poblacion, 60)
+    assert tamanos == poblacion
+    assert mapa == {h: h for h in poblacion}
+
+
+def test_un_solo_estrato_corto_no_se_funde_consigo_mismo():
+    tamanos, mapa = colapsar_estratos({"unico": 7}, 3)
+    assert tamanos == {"unico": 7} and mapa == {"unico": "unico"}
+
+
+def test_el_colapso_no_depende_del_orden_del_diccionario():
+    poblacion = {"grande": 500, "mediano": 200, **{f"chico{i}": 4 for i in range(20)}}
+    revuelto = dict(sorted(poblacion.items(), reverse=True))
+    assert colapsar_estratos(poblacion, 60) == colapsar_estratos(revuelto, 60)
+
+
+def test_la_ficha_conserva_el_estrato_que_el_ledger_declara():
+    """El colapso es una decision del diseño y no puede borrar lo que el ledger
+    dice: el adjudicador juzga por la instancia, no por el estrato del reparto."""
+    ficha = ficha_de_prueba(n=3)
+    assert "estrato_declarado" in ficha.frame.columns
+    declarados = set(ficha.frame["estrato_declarado"])
+    assert declarados <= set(ficha.metadata["poblacion_por_estrato_declarado"])
+    assert ESTRATO_RESTO not in declarados
+    assert ficha.metadata["minimo_por_estrato"] == MINIMO_POR_ESTRATO
+
+
+def test_el_sidecar_declara_que_se_fundio_con_que():
+    ficha = ficha_de_prueba(n=3)
+    colapso = ficha.metadata["colapso_de_estratos"]
+    assert colapso, "este caso colapsa; si dejara de hacerlo, la prueba no prueba nada"
+    assert set(colapso.values()) == {ESTRATO_RESTO}
+    assert sum(ficha.metadata["poblacion_por_estrato"].values()) == sum(
+        ficha.metadata["poblacion_por_estrato_declarado"].values()
+    )
+
+
+def _simulacion():
+    """Carga el guion de cobertura por ruta.
+
+    Se carga el guion publicado y no se reescribe su bucle aqui: una prueba que
+    reimplementa lo que verifica comparte con ello los supuestos equivocados, y
+    es el modo de fallo que la ronda 7 encontro tres veces.
+    """
+    import importlib.util
+
+    ruta = Path(__file__).resolve().parents[1] / "experiments/adjudicacion/cobertura_del_intervalo.py"
+    spec = importlib.util.spec_from_file_location("cobertura_del_intervalo", ruta)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+def test_sin_colapso_el_intervalo_del_95_no_cubre_el_95():
+    """El defecto, medido. Con una cola larga de estratos pequeños el reparto
+    deja un cuarto de la poblacion sin representar, se le imputa el theta global
+    con varianza cero, y el intervalo nominal del 95 % cubre poco mas de la
+    mitad de las veces."""
+    import numpy as np
+
+    sim = _simulacion()
+    sin = sim.medir(80, 50, colapsar=False, reps=200, generador=np.random.default_rng(sim.SEMILLA))
+    assert sin["sin_representar"] > 0.2
+    assert sin["cobertura"] < 0.85, sin
+
+
+def test_con_colapso_el_intervalo_cubre_lo_que_dice_cubrir():
+    """Y la correccion, medida con el mismo guion: ninguna poblacion sin
+    representar y cobertura por encima del nominal, a costa de ancho."""
+    import numpy as np
+
+    sim = _simulacion()
+    generador = np.random.default_rng(sim.SEMILLA)
+    con = sim.medir(80, 50, colapsar=True, reps=200, generador=generador)
+    assert con["sin_representar"] == 0.0
+    assert con["cobertura"] >= 0.95, con

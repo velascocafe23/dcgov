@@ -71,3 +71,35 @@ Wilson y no **Wald** porque el estimador aquí vive cerca de los extremos: si ca
 **Negativas.** Introduce un paso manual en una cadena que hasta aquí era enteramente reproducible desde el `Makefile`: la ficha llena es un insumo humano, y `reproduce-all` no puede regenerarla. Se mitiga versionando las fichas adjudicadas junto a los resultados, de modo que la cifra sí se regenere desde ellas. Además, la precisión ajustada deja de ser comparable con las que publican los trabajos que no adjudican, y el informe tendrá que reportar las dos por eso.
 
 **Riesgo abierto.** El adjudicador es el autor, que conoce el plan de inyección y tiene interés en el resultado. El bloque de control, incluido como estrato propio, es la única mitigación interna: son filas legítimas cuyo veredicto esperado se conoce, y una tasa alta de `atribucion` o `nativa` sobre ellas indica un adjudicador que está rescatando de más. Una mitigación más fuerte —un segundo adjudicador independiente y un coeficiente de acuerdo— queda fuera del alcance de la entrega y se declara como tal.
+
+---
+
+## Enmienda del 2 de octubre de 2026 · Los estratos se colapsan antes de repartir
+
+**Motivo.** Un revisor de la ronda 7 midió por simulación la cobertura del intervalo y encontró que no cubre lo que dice cubrir. La causa está en el estimador tal como se describió arriba: con reparto proporcional, un estrato cuya cuota es menor que uno no recibe ningún caso, y el estimador no puede hacer otra cosa que renormalizar los pesos sobre los estratos representados. Eso equivale a imputar a los demás el `theta` global **con varianza cero**: su población entra en el punto estimado y no entra en el intervalo.
+
+**La medición.** `experiments/adjudicacion/cobertura_del_intervalo.py` reproduce la cifra. Perfil: unos pocos estratos grandes y una cola de instancias raras con un `theta` muy distinto, que es como reparte un ledger real. 2.000 réplicas por celda.
+
+| Estratos en la cola | Muestra | Población sin representar | Cobertura sin colapso | Cobertura con colapso |
+|---|---|---|---|---|
+| 10 | 120 | 1,4 % | 99,5 % | 99,5 % |
+| 25 | 100 | 5,4 % | 98,4 % | 99,4 % |
+| 45 | 70 | 12,6 % | **91,8 %** | 99,7 % |
+| 60 | 60 | 18,9 % | **74,5 %** | 99,8 % |
+| 80 | 50 | 25,6 % | **53,9 %** | 99,5 % |
+
+Un intervalo nominal del 95 % que cubre el 54 % de las veces no es conservador ni optimista: es falso.
+
+**La decisión.** `colapsar_estratos` funde en uno (`resto_colapsado`) los estratos a los que el reparto no llegaría, **antes** de repartir. La regla de parada es que ningún estrato del diseño quede por debajo de `MINIMO_POR_ESTRATO = 2`: se absorbe el más pequeño primero y se sigue absorbiendo mientras el montón acumulado tampoco llegue, de modo que el resultado no depende del orden de iteración.
+
+Dos y no uno porque con un solo caso el estrato da su `theta_h` y no da varianza, y el estimador tendría que colapsarlo *al estimar* —el intervalo se calcularía entonces sobre un diseño distinto del que se muestreó—.
+
+**Por qué en el diseño y no en el estimador.** Es donde se puede corregir. Si cada estrato del diseño recibe casos, no hay nada que imputar. Aguas abajo solo se puede declarar la imputación, que es lo que la versión anterior hacía.
+
+**Lo que cuesta.** Los estratos fundidos pierden la reducción de varianza que la estratificación les daba: el intervalo se ensancha entre un 1 % y un 5 % según el escenario. Queda además **conservador** —cubre por encima del nominal— y el informe debe decirlo en vez de presentarlo como exacto. Un intervalo más estrecho que no cubre no es más informativo: es falso.
+
+**Lo que se conserva.** La ficha lleva ahora las dos columnas: `estrato`, el del diseño, que es el que el estimador pondera, y `estrato_declarado`, la instancia que el ledger anota, que es por lo que el adjudicador juzga el caso. El sidecar declara `colapso_de_estratos`, `poblacion_por_estrato_declarado` y `minimo_por_estrato`: el colapso es una decisión del diseño y tiene que quedar a la vista, no deducirse de que un nombre no aparezca.
+
+La advertencia «heredan el theta global» se mantiene como red para el caso degenerado, y `_tabla_estratos` emite ahora una fila con `n_h = 0` por cada estrato declarado que no recibió casos. Antes esa fila no existía y la única señal era que dos totales no cuadraban.
+
+**Verificación.** `tests/test_adjudicacion.py` carga el guion de simulación publicado —no reimplementa su bucle: una prueba que reescribe lo que verifica comparte con ello los supuestos equivocados, que es el modo de fallo que la ronda 7 encontró tres veces— y comprueba que sin colapso la cobertura cae por debajo del 85 % y con colapso se sostiene sobre el 95 %.
