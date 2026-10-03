@@ -1,0 +1,305 @@
+# La campaña de medición, paso a paso
+
+Lo que falta para que el trabajo mida lo que su título promete. `REPRODUCIR.md`
+dice cómo un tercero reproduce lo ya publicado; esto dice qué queda por producir,
+en el orden en que hay que hacerlo y con la razón de ese orden.
+
+**El orden no es negociable y la razón es de validez.** Medir L4 antes de tener un
+oráculo independiente deja un resultado que hay que defender contra la declaración
+de circularidad del propio informe: como el contrato de dcgov se redacta del mismo
+documento del que salió la taxonomía, una cobertura alta admite la lectura de que
+coincide con el catálogo por construcción. Primero el oráculo, después la
+remedición que la Enmienda 1 ya obliga, y L4 al final.
+
+Cada paso dice qué correr, qué tiene que salir, y qué hacer si sale otra cosa.
+
+---
+
+## Bloque A · El oráculo independiente
+
+No necesita microdatos ni Databricks. Son dos ficheros y una verificación.
+
+### A1 · Descargar los dos documentos
+
+```
+docs/fuentes/MINSALUD-RUAF-ND-v2.pdf
+    https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf
+
+docs/fuentes/DANE-EEVV-Metodologia.pdf
+    https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf
+```
+
+Esos nombres exactos: los espera la entrada del inventario en
+[`docs/fuentes/README.md`](fuentes/README.md). Anote la fecha de descarga, que va
+en el campo `fecha_consulta` de cada `Fuente`.
+
+**Qué tiene que salir.** Nada todavía. Pero al correr las pruebas, una de ellas
+falla a propósito:
+
+```bash
+make test
+```
+
+> `MINSALUD-RUAF-ND-v2.pdf ya esta versionado: verifique las citas y retire el
+> estado de «pendiente» del documento de contraste.`
+
+Ese fallo es el recordatorio de A2, no un defecto. No lo silencie: desaparece
+cuando A2 esté hecho.
+
+### A2 · Verificar las citas contra el fichero
+
+El contraste de
+[`docs/fuentes/oraculo_independiente.md`](fuentes/oraculo_independiente.md) está
+transcrito de la fuente en línea y **no cotejado**: el contenedor donde se redactó
+no alcanza `minsalud.gov.co` ni la biblioteca técnica del DANE. Hay que cotejarlo.
+
+Son nueve citas y están todas en las secciones 1 a 4 de ese documento. Para cada
+una, compruebe que el texto aparece **literalmente** en el PDF y que el número de
+variable es el que dice.
+
+Las dos que más importan, porque de ellas cuelga lo demás:
+
+| Cita | Dónde | De qué cuelga |
+|---|---|---|
+| «Debe ser mayor o igual 1 y menor a 20» | RUAF-ND, var. 29 | la predicción P9 entera |
+| «El validador permite hacer cruces de valores lógicos relacionando variables como peso, talla del recién nacido, con tiempo de gestación, que tienen unos rangos válidos» | Metodología, §2.3.8.1 | la fuente de `B4` y la instancia talla × gestación |
+
+**Los localizadores de página se omitieron a propósito** y hay que ponerlos ahora:
+dos lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
+`peso_nac`. El número de variable, impreso en el documento, es el localizador
+estable; la página es secundaria y se anota al verificar.
+
+**Si una cita no aparece literalmente.** No la ajuste para que encaje. Retírela del
+contraste y anote en la sección 5 qué se buscó y qué se encontró en su lugar. Una
+cita que no está en el documento es el defecto que este proyecto ya publicó dos
+veces, y la compuerta de procedencia existe por eso.
+
+### A3 · Quitar el estado de «pendiente»
+
+Con las citas verificadas: en `oraculo_independiente.md`, reescriba la sección 5
+—que hoy declara que los documentos no están— y retire de la cabecera la frase
+«está pendiente de verificación carácter por carácter». En
+`docs/fuentes/README.md`, mueva la entrada de «Pendientes de versionar» al
+inventario normal, con la fecha de consulta.
+
+Luego:
+
+```bash
+make test        # la prueba del recordatorio ya no debe fallar
+make manifiesto  # los dos PDF son entradas nuevas del manifiesto
+```
+
+---
+
+## Bloque B · Los microdatos y la predicción P9
+
+Desde aquí hace falta el corpus. Un solo paso no es una orden.
+
+### B1 · Obtener el corpus
+
+Catálogo 843 del Archivo Nacional de Datos del DANE, archivo
+`BD-EEVV-Nacimientos-2023` (ZIP, 32,66 MB, requiere registro con correo).
+Descomprimir en `data/raw/`. El fichero que el arnés usa es el `.sav`.
+
+```bash
+sha256sum data/raw/BD-EEVV-Nacimientos-2023.sav
+```
+
+Tiene que dar exactamente:
+
+```
+e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da39
+```
+
+**Si no coincide, pare.** El productor republicó el archivo sin cambiar de nombre.
+Eso es un hallazgo sobre la fuente y no sobre este código: anote la suma que
+obtuvo y la fecha de descarga, y dígamelo antes de seguir. Todo lo que viene
+después mediría otra cosa, y las cifras publicadas dejarían de ser comparables.
+
+### B2 · Decidir P9
+
+```bash
+make p9
+```
+
+Esto es lo primero que se corre sobre los datos, y a propósito: es una predicción
+preinscrita y la respuesta no debe conocerse mientras se toca otra cosa.
+
+**Qué tiene que salir.** Una de dos, y las dos son resultados:
+
+- **P9 CONFIRMADA** — el fichero trae paridades de 20 o más, que el sistema de
+  captura declara inadmisibles. El conflicto entre los dos documentos del productor
+  alcanza al dato. Si además aparecen en la muestra, hay instancia nueva que
+  registrar en B4, con fuente en el RUAF-ND var. 29 y **no** en el DDI.
+- **P9 REFUTADA** — el fichero no trae ninguna. La lista de categorías del DDI es
+  declarada y no observada: más ancha que el dato. No hay instancia que registrar.
+
+En los dos casos, anote el resultado y la fecha en `docs/preregistro.md`, bajo la
+Enmienda 3. Una predicción cuyo resultado no se escribe es una predicción que no
+se hizo.
+
+### B3 · Preparar e inyectar
+
+```bash
+make reproduce-eevv
+```
+
+Verifica la huella, censa cada instancia, selecciona el bloque de control e
+inyecta según el plan. **Qué tiene que salir:** el censo con sus evaluables y sus
+violaciones nativas por instancia, y el conteo del bloque de control por familia.
+
+**Guarde esa salida.** El censo es insumo del capítulo de diseño experimental, y
+si alguna instancia sale con cero evaluables hay que decidir qué se hace con ella
+antes de medir, no después.
+
+### B4 · Registrar las fuentes y las instancias nuevas
+
+Ahora, y no antes: el censo es la compuerta.
+
+```bash
+make candidatas-eevv
+```
+
+Lo que hay que registrar, por el camino normal —propuesta, censo, revisión—:
+
+| Qué | Fuente | Estado |
+|---|---|---|
+| Fuente de `B4_peso_vs_gestacion` | Metodología §2.3.8.1 | el cruce ya está declarado; `B4` deja de estar sin fuente |
+| Instancia talla × gestación | Metodología §2.3.8.1 | nueva; el inventario de saturación la había descartado por heredar la falta de fuente de `B4` |
+| Dominio de `n_emb` en `B8` | RUAF-ND var. 31 | `B8` cita hoy `V1811`, que no declara dominio alguno |
+| Instancia de dominio sobre `edad_padre` | RUAF-ND var. 34 | nueva; estaba descartada por falta de fuente, no de expectativa |
+| Segunda fuente de `B30` | RUAF-ND var. 30 | corroboración; procedencia doble |
+| Instancia sobre `n_hijosv` ≥ 20 | RUAF-ND var. 29 | **solo si P9 salió confirmada y aparece en la muestra** |
+
+Y la estratificación que la Enmienda 3 preinscribe: cada instancia marcada según
+**de quién** es el documento que la funda. Las de la tabla de arriba quedan en el
+estrato de *procedencia del productor*; las demás, en el del autor.
+
+**Lo que no hay que registrar.** `B5` (controles × gestación), `B7` (paridad ×
+edad) y `B10` (caída del APGAR) siguen sin fuente del cruce. El RUAF-ND declara
+sus dominios por separado y ninguna relación entre ellos. Estirar una cita de
+dominio para que parezca una cita de relación es exactamente el defecto que la
+compuerta de procedencia impide, y el episodio B8 ya costó la lección de que una
+cita no hace cierta una regla.
+
+### B5 · Publicar el paquete de recálculo
+
+```bash
+make exportar-recalculo
+make manifiesto
+```
+
+Este paso es el que convierte su corrida en una corrida que **otros** pueden
+recalcular, y hoy `make reproducir` sale en rojo justamente porque falta. Se corre
+una vez, en la máquina que tiene los microdatos.
+
+---
+
+## Bloque C · La remedición en Databricks
+
+Hace falta un espacio de trabajo con Unity Catalog y la CLI autenticada.
+
+### C1 · Subir el corpus
+
+```bash
+make crear-volumen    # una sola vez
+make subir-eevv
+```
+
+El catálogo, el esquema y el volumen vienen por omisión como `az_dbk_sva`,
+`dcgov` y `eevv`. Si su espacio de trabajo usa otros, páselos a cada orden de
+este bloque: `make subir-eevv CATALOGO=mi_catalogo ESQUEMA=gobierno`.
+
+### C2 · Volver a medir L1, L2 y L3
+
+```bash
+make lineas-base LINEAS=L1+L2+L3
+make recoger SALIDA=<marca de tiempo> DESTINO=docs/resultados/<nombre>
+```
+
+**Esto no es opcional: lo obliga la Enmienda 1.** La L3 que midió 0 sobre 31
+instancias compilaba cero reglas, de modo que su cero no era un resultado sobre
+los metadatos estructurales sino la ausencia de reglas que evaluar. La L3 enmendada
+compila 94 reglas y no se ha medido, y hasta que se mida la tercera línea base no
+tiene cifra que sostenga una comparación.
+
+**Qué tiene que salir.** L1 y L3 son deterministas: si L1 no reproduce sus cifras
+anteriores, hay un defecto y hay que buscarlo antes de seguir. L2 tolera ±0,05.
+L3 **va a cambiar**, y eso es lo esperado.
+
+**Y qué decide.** P8 se contrasta aquí: la L3 enmendada debe cubrir instancias de
+dominio y de obligatoriedad de un solo campo, y **ninguna** de las que relacionan
+dos o más. Si cubre alguna multicampo, P8 queda refutada y hay que explicar con
+qué metadato estructural lo logró. P1 también se vuelve a contrastar: la Enmienda 1
+la reabrió.
+
+### C3 · Medir L5, y después L4
+
+```bash
+make lineas-base LINEAS=L5
+make lineas-base LINEAS=L4     # o make autoria, para producir el contrato primero
+make recoger SALIDA=<marca de tiempo> DESTINO=docs/resultados/<nombre>
+```
+
+**L5 antes que L4, y no por comodidad.** L5 es el mismo modelo con el mismo
+documento sin el proceso, de modo que es la línea que decide si el aporte es el
+proceso o la mera disponibilidad del documento. Medirla después de L4 invita a
+leerla a la luz del resultado que ya se conoce.
+
+En L4 la revisión **se limita a aceptar lo que el censo avala**. Aceptación
+mecánica: cualquier criterio que el autor aplique a mano en este punto reabre la
+circularidad por otra puerta.
+
+**Qué decide.** P3 (L4 cubre al menos una instancia de relación entre campos), P4
+—la central— (L4 cubre más instancias que L5), P5 (precisión de L4 no menor que la
+de L1), P6 (no más del 1 % del bloque de control) y P7 (el censo devuelve a
+revisión al menos una propuesta).
+
+**Si P4 se refuta**, el trabajo reporta un resultado negativo y discute qué parte
+del proceso no aportó. Está preinscrito y no es un fracaso: es el resultado.
+
+### C4 · Reportar por estrato
+
+Lo que la Enmienda 3 preinscribe y es la cifra que responde al jurado:
+
+```bash
+make aridad CORRIDA=docs/resultados/<nombre>
+make adjudicar-muestrear CORRIDA=docs/resultados/<nombre>
+```
+
+Las dos toman `CORRIDA` y por omisión apuntan a `docs/resultados/sesion4`, que es
+la corrida vieja: si no la pasa, medirá lo anterior y parecerá que funcionó.
+
+La cobertura de L4 y de L5 se reporta **por separado sobre los dos estratos**. La
+del estrato de procedencia del productor es la inmune a la objeción de
+circularidad, porque sobre ella el oráculo y el instrumento juzgado no tienen el
+mismo autor.
+
+Y la adjudicación convierte la precisión y la tasa de falsos positivos de cotas en
+estimaciones. Hoy el informe las publica como cotas —inferior la precisión,
+superior los falsos positivos— porque las dos salen del mismo conjunto de
+detecciones sin adjudicar.
+
+---
+
+## Lo que queda abierto después de todo esto
+
+El oráculo independiente reduce la superficie de la objeción de circularidad; no la
+elimina. La verdad-terreno sigue siendo el plan de inyección, derivado de los
+predicados de la taxonomía, de modo que mientras una instancia la formule el autor,
+la corrupción que la prueba también.
+
+Eliminarla pide una malla de validación escrita por el productor. La metodología
+del DANE declara en §2.4.5 que diseña instrumentos de edición y validación de
+datos, y los describe en §2.3.8.1, **sin publicarlos**. Pedir ese documento al DANE
+es la vía que queda, y es un trámite, no una tarea técnica.
+
+---
+
+## Lo que bloquea la entrega, y no lo desbloquea ninguna medición
+
+Los cinco `[Completar]` de la portada: nombre, correo, formación máxima, cédula e
+ID UPB del director. La compuerta de higiene de `docs/tesis/construir.sh` rechaza
+el documento mientras falten, y es correcto que lo haga. El anteproyecto los trae
+como «asesor UPB por confirmar», de modo que es lo único de esta lista que no
+depende de datos ni de código.

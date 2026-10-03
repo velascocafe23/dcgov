@@ -8,7 +8,7 @@ BIN    := $(VENV)/bin
 .PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 $(VENV): pyproject.toml
@@ -77,6 +77,9 @@ prepare-eevv: install-dane ## Verificar, censar y seleccionar trampas sobre EEVV
 		  echo "Descargar de microdatos.dane.gov.co (catalogo 843) y ver data/README.md"; \
 		  exit 1 )
 	$(BIN)/python experiments/eevv_2023/prepare.py
+
+p9: install-dane ## Decidir P9: si el fichero publicado contradice al sistema que lo captura
+	$(BIN)/python experiments/eevv_2023/p9.py
 
 candidatas-eevv: install ## Censar las reglas candidatas antes de registrarlas
 	$(BIN)/pip install -q pycountry

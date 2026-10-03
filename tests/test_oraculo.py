@@ -154,3 +154,44 @@ def test_el_contraste_declara_que_los_documentos_no_estan_versionados():
                 f"{pdf} ya esta versionado: verifique las citas y retire el estado "
                 "de «pendiente» del documento de contraste."
             )
+
+
+# --- P9: el comparador que decide el conflicto -----------------------------
+
+
+def test_p9_compara_en_numero_y_no_en_texto():
+    """El `.sav` trae los codigos como cadena, y «9» > «20» en orden lexicografico.
+
+    Comparar en texto habria contado toda paridad de 9 hijos como si superase la
+    cota de 20 del RUAF-ND, y P9 habria salido «confirmada» con 20.000 registros
+    que no la sostienen.
+    """
+    import pandas as pd
+
+    p9 = _p9()
+    serie = pd.Series(["1", "9", "19", "20", "21", "22", "99", "", None, "no_es_numero"])
+    marcadas = p9.excede(serie)
+    assert list(serie[marcadas]) == ["20", "21", "22"]
+
+
+def test_p9_no_cuenta_el_codigo_de_faltante():
+    """`99` es «sin informacion», no una paridad de 99 hijos.
+
+    Contarlo convertiria el codigo de faltante en la prueba del conflicto, que es
+    el defecto que la auditoria del bloque de control corrigio en otro sitio del
+    proyecto: una cosa es «lo mire y esta mal» y otra «no lo encontre».
+    """
+    import pandas as pd
+
+    p9 = _p9()
+    assert not p9.excede(pd.Series(["99"])).any()
+    assert p9.FALTANTE == "99" and p9.COTA_RUAF == 20
+
+
+def _p9():
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/eevv_2023"))
+    import p9
+
+    return p9

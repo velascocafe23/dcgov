@@ -229,3 +229,9 @@ make tablero-resultados CATALOGO=mi_catalogo ESQUEMA=gobierno
 El anexo metodológico de reproducibilidad, redactado para la monografía, está en
 [`docs/reproducibilidad.md`](docs/reproducibilidad.md). Este documento es el
 operativo: ahí se explica el régimen, aquí se ejecuta.
+
+Y lo que falta por **producir** —el oráculo independiente, la remedición que la
+Enmienda 1 obliga, y L5 y L4— está en
+[`docs/campana_de_medicion.md`](docs/campana_de_medicion.md), con el orden en que
+hay que hacerlo y la razón de ese orden. Este documento reproduce lo publicado;
+ese produce lo que falta.
