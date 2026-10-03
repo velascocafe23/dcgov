@@ -1,0 +1,46 @@
+{
+  "v": 4,
+  "createdOnFiles": { "v": 1, "at": "2026-10-03T04:40:00Z" },
+  "lists": "css",
+  "title": "Sustentación dcgov",
+  "order": [
+    "portada",
+    "problema",
+    "episodio",
+    "objetivo",
+    "vacio",
+    "propuesta",
+    "lenguaje",
+    "censo",
+    "experimento",
+    "matriz",
+    "cifras",
+    "nomedido",
+    "revision",
+    "reproducir",
+    "tablero",
+    "falta",
+    "cierre"
+  ],
+  "sections": {
+    "s1": { "description": "El problema: un dato puede estar mal sin que ninguno de sus valores lo esté.", "start": "portada" },
+    "s2": { "description": "La propuesta: la cadena del documento a la cuarentena.", "start": "propuesta" },
+    "s3": { "description": "La evidencia: qué se midió, qué dio y qué no está medido.", "start": "experimento" },
+    "s4": { "description": "El artefacto y lo que queda.", "start": "reproducir" }
+  },
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap"
+    },
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+    },
+    "ibm-plex-mono": {
+      "family": "IBM Plex Mono",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+    }
+  },
+  "designSystems": []
+}

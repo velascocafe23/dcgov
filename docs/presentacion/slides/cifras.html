@@ -1,0 +1,23 @@
+<section id="cifras" data-transition="fade" style="background:#EDEFF3;color:#141A24;font-family:'Source Serif 4', Georgia, serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#4A5566">Las cifras, con su salvedad</p>
+<h2 style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.08;letter-spacing:-2px">Lo que midieron las tres líneas que no leen el documento</h2>
+<table style="font-family:'Source Serif 4', Georgia, serif;font-size:32px;color:#141A24">
+<tr>
+<th style="width:16%;text-align:left;font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:500;color:#4A5566">Línea</th>
+<th style="width:18%;text-align:right;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:24px;font-weight:600;color:#4A5566">Instancias</th>
+<th style="width:16%;text-align:right;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:24px;font-weight:600;color:#4A5566">Recall</th>
+<th style="width:17%;text-align:right;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:24px;font-weight:600;color:#4A5566">Precisión</th>
+<th style="width:18%;text-align:right;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:24px;font-weight:600;color:#4A5566">FP limpias</th>
+<th style="width:15%;text-align:right;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:24px;font-weight:600;color:#4A5566">FP trampas</th>
+</tr>
+<tr><td style="font-family:'IBM Plex Mono', monospace">L1</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">11/31</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">35,5 %</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">56,4 %</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace;color:#9A6212">0,92 %</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0</td></tr>
+<tr><td style="font-family:'IBM Plex Mono', monospace">L2</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">3/31</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">9,7 %</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">100 %</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0</td></tr>
+<tr><td style="font-family:'IBM Plex Mono', monospace">L3</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0/31</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">—</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0</td><td style="text-align:right;font-family:'IBM Plex Mono', monospace">0</td></tr>
+</table>
+<div style="background:#F6EAD3;border-left:8px solid #9A6212;border-radius:12px;padding:36px 40px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:32px;font-weight:600;color:#9A6212">Estas cifras de L3 son de la versión anterior a la enmienda del 2 de octubre</p>
+<p style="font-size:30px;line-height:1.4">Esa L3 compilaba cero reglas: medía un contrato vacío. La vigente toma los metadatos estructurales del DDI y compila <b>94</b>. Volver a medir las tres líneas sobre el mismo corpus congelado es lo primero que queda, y hasta entonces esta tabla se lee con esa salvedad.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;font-family:'IBM Plex Mono', monospace;font-size:24px;color:#4A5566">L1 cubre 0,92 % de filas limpias: reglas inducidas de un mes marcan el primer valor legítimo que ese mes no trajo</p>
+<aside>Decir la salvedad antes de que la lean. La enmienda está fechada en el preregistro y es anterior a la medición nueva: ése es el punto, no se cambió nada después de ver un resultado. La precisión de L3 es «—» y no «0»: con cero detecciones no está definida.</aside>
+</section>

@@ -1,0 +1,23 @@
+<section id="lenguaje" data-transition="fade" style="background:#F7F8FA;color:#141A24;font-family:'Source Serif 4', Georgia, serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#4A5566">El lenguaje</p>
+<h2 style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.08;letter-spacing:-2px">ODCS v3.1.0 estándar, más un perfil de procedencia</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:stretch">
+<div style="flex:1;background:#141A24;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8FA9EA">dcgov-R001</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#EDEFF3">description: Un parto por cesárea no puede haber sido atendido por una partera en un domicilio.</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">authoritativeDefinitions:</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">— url: …xml#V1794 · «Tipo de parto: 2 = Cesárea»</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">— url: …xml#V1790 · «Atendido por: 5 = Partera»</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">— url: …xml#V1783 · «Sitio del parto: 2 = Domicilio»</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#8FA9EA">dcgovCenso · dcgovRevision · dcgovAutoria</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;justify-content:center">
+<p style="font-size:34px;line-height:1.4">Cada regla declara, con campos que el estándar ya prevé: <b>la cita textual</b> de su fuente, <b>las variables</b> que la sustentan, <b>el censo</b> contra datos reales, <b>la revisión</b> humana y <b>su autoría</b>.</p>
+<p style="font-size:30px;line-height:1.4;color:#4A5566">Sin campos inventados y sin bifurcar el estándar. Verificado contra el JSON Schema oficial de ODCS, contra <span style="color:#141A24">datacontract lint</span> y contra el generador nativo de DQX 0.16.</p>
+<p style="font-size:30px;line-height:1.4;color:#4A5566">El validador rechaza toda regla aceptada cuyo censo la devolvía a revisión: <b style="color:#141A24">no se puede firmar por encima de la compuerta</b>.</p>
+</div>
+</div>
+<aside>No leer el YAML entero: señalar las tres citas y decir que son tres porque la regla relaciona tres columnas. Si preguntan por el fork del estándar: no hay fork, son customProperties y authoritativeDefinitions, que ODCS ya define.</aside>
+</section>
