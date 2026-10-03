@@ -100,7 +100,7 @@ que el experimento quería medir: medía un contrato vacío.
 
 L3 pasa a construirse con los metadatos estructurales que el DDI declara y que cualquier
 programa parsea —tipo, ancho, rango válido y lista de códigos—, de donde el generador
-compila 114 reglas. Lo que L3 **no** recibe, y es lo que el experimento aísla, son las
+compila 94 reglas. Lo que L3 **no** recibe, y es lo que el experimento aísla, son las
 definiciones en prosa: las que hay que leer y cruzar entre sí para enunciar que un parto
 por cesárea atendido por una partera en un domicilio es imposible.
 
@@ -119,8 +119,10 @@ contrasta contra la versión más fuerte de la alternativa.
 3. **Se registra P8**, que es la predicción nueva que esta enmienda hace falsable.
 
 **Lo que ya se sabe y no es una medición.** Antes de medir está comprobado, sobre el
-generador y no sobre los datos, que de las 114 reglas que L3 compila **ninguna mira más
-de una columna**, y que las 40 columnas de la tabla quedan gobernadas. Es un hecho sobre
+generador y no sobre los datos, que de las 94 reglas que L3 compila **ninguna mira más
+de una columna**, y que quedan gobernadas las 32 columnas que el documento declara
+obligatorias; las siete que declara opcionales quedan sin regla, por lo que la enmienda
+de ADR-003 explica. Es un hecho sobre
 lo que el mecanismo puede expresar, anterior a lo que detecte; se registra aquí para que
 no se lea después como si fuera un resultado del experimento. Una prueba automática lo
 verifica en cada ejecución de la suite.

@@ -198,7 +198,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.4 · aprobado por los tres revisores, con el criterio de evaluación aún en 2 |
-| Línea base L3 | rehecha desde los metadatos del DDI · 114 reglas donde antes 0 · **pendiente de volver a medir** |
+| Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · **pendiente de volver a medir** |
 | Precisión ajustada | **pendiente** · adjudicación manual de una muestra de las detecciones inválidas |
 | Segundo caso de estudio (USAFacts) | pendiente |
 
@@ -212,7 +212,7 @@ ordena el trabajo que queda: *«el bloqueo que queda no necesita medir L4 ni L5�
 
 1. **Volver a medir L1–L3.** L3 ya está rehecha: toma los metadatos estructurales que
    el DDI declara —tipo, ancho, rango válido y lista de códigos— y el generador nativo
-   compila de ahí **114 reglas** donde la versión anterior compilaba **0**
+   compila de ahí **94 reglas** donde la versión anterior compilaba **0**
    ([ADR-003, enmienda](docs/adr/ADR-003-compilacion-nativa-y-lineas-base.md), y la
    [enmienda 1 del preregistro](docs/preregistro.md), fechada antes de medir). Falta
    correr `make lineas-base` y actualizar con esas cifras los apartados 5.1 y 7 del

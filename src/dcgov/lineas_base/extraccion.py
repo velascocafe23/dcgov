@@ -229,6 +229,22 @@ def patron_de_dominio(valores: Iterable[str]) -> str:
     return "^(" + "|".join(_re.escape(v) for v in unicos) + ")$"
 
 
+CODIGOS_DE_BLANCO = ('"', "'")
+"""Codigos con que el DDI declara que una celda puede ir vacia.
+
+El documento no declara la opcionalidad donde uno la buscaria -el recuento de
+registros invalidos es cero en treinta y ocho de las treinta y nueve variables,
+porque el faltante no se cuenta como invalido- sino en la lista de categorias:
+siete variables traen una categoria cuyo codigo es la comilla, y es la celda en
+blanco. Leerla es tan estructural como leer el ancho o el rango.
+"""
+
+
+def _blanco_declarado(variable) -> bool:
+    """El documento declara que esta variable puede ir en blanco."""
+    return any(codigo.strip() in CODIGOS_DE_BLANCO for codigo, _ in variable.categorias)
+
+
 def contrato_desde_ddi(
     nombre: str,
     variables: Iterable,
@@ -290,14 +306,39 @@ def contrato_desde_ddi(
             propiedades.append(propiedad)
             continue
 
-        propiedad["required"] = variable.invalidos == 0
+        # La obligatoriedad sale de DOS hechos del documento y no de uno. El
+        # recuento de invalidos es cero en treinta y ocho de las treinta y nueve
+        # variables, de modo que por si solo no extrae nada: constante-iza. Lo que
+        # de verdad declara la opcionalidad es la categoria de blanco, y siete
+        # variables la traen. Sin este segundo hecho el contrato exigia no-nulo
+        # justo donde el documento admite la celda vacia, y marcaba cuatro de cada
+        # cinco filas limpias -1863 detecciones falsas sobre 2000 filas- con lo que
+        # la precision de L3 habria medido la convencion de blancos del DANE.
+        propiedad["required"] = variable.invalidos == 0 and not _blanco_declarado(variable)
         opciones: dict = {}
+        # Una columna que el documento declara opcional no recibe dominio. No es
+        # una concesion: `regex_match`, que es la unica forma en que el generador
+        # nativo sabe expresar un dominio, **marca el nulo como fallo** -verificado
+        # ejecutando-, de modo que el dominio y la opcionalidad se contradicen en
+        # la misma columna. Entre las dos manda la opcionalidad, porque es la que
+        # el documento declara; el dominio de esas siete columnas queda fuera del
+        # alcance de L3 y asi se reporta, que es un hecho sobre lo que un contrato
+        # estructural alcanza y no un defecto de este.
+        if not propiedad["required"]:
+            propiedades.append(propiedad)
+            continue
         if variable.ancho:
             opciones["maxLength"] = variable.ancho
         if variable.tipo == "numeric" and variable.rango:
             opciones["pattern"] = patron_de_rango(*variable.rango)
         elif variable.categorias and len(variable.categorias) <= max_dominio:
-            opciones["pattern"] = patron_de_dominio(codigo for codigo, _ in variable.categorias)
+            opciones["pattern"] = patron_de_dominio(
+                codigo
+                for codigo, _ in variable.categorias
+                # El codigo de blanco no es un valor del dominio: es la ausencia
+                # de valor, y la expresa `required`.
+                if codigo.strip() not in CODIGOS_DE_BLANCO
+            )
         elif variable.tipo == "numeric":
             opciones["pattern"] = rf"^\d{{1,{variable.ancho or 9}}}$"
         if opciones:

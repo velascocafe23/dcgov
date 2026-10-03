@@ -239,6 +239,75 @@ def test_ninguna_regla_de_l3_puede_mirar_dos_columnas():
         args = regla["check"].get("arguments", {})
         return set(args.get("columns") or ([args["column"]] if args.get("column") else []))
 
-    assert len(reglas) > 100, "una linea base que no produce reglas no es una linea base"
+    assert len(reglas) > 80, "una linea base que no produce reglas no es una linea base"
     assert all(len(columnas_de(r)) <= 1 for r in reglas)
-    assert {c for r in reglas for c in columnas_de(r)} == set(columnas), "toda columna gobernada"
+    # Las siete columnas que el documento declara opcionales quedan sin dominio
+    # y sin obligatoriedad: estructuralmente no hay nada que exigirles.
+    sin_gobierno = set(columnas) - {c for r in reglas for c in columnas_de(r)}
+    assert sin_gobierno == {
+        "otro_sit",
+        "codpres",
+        "codptore",
+        "codmunre",
+        "area_res",
+        "idclasadmi",
+        "profesion",
+        # La unica variable sin recuento de invalidos en el documento, y por tanto
+        # opcional por la misma lectura.
+        "fecha_nacm",
+    }, "solo las columnas que el DDI declara opcionales quedan sin regla"
+
+
+def test_la_obligatoriedad_sale_de_la_categoria_de_blanco_y_no_del_recuento():
+    """Hallazgo bloqueante de la auditoria: `required` constante-izaba.
+
+    El DDI declara cero registros invalidos en treinta y ocho de las treinta y
+    nueve variables, porque el faltante no se cuenta como invalido sino que viaja
+    como una categoria cuyo codigo es la comilla. Leyendo solo el recuento, el
+    contrato exigia no-nulo en las siete variables donde el propio documento
+    admite la celda vacia, y marcaba cuatro de cada cinco filas limpias.
+
+    Lo que esta prueba fija es que la opcionalidad se lee de donde el documento la
+    declara, y que el codigo de blanco tampoco entra al dominio: no es un valor,
+    es la ausencia de valor.
+    """
+    from dcgov.lineas_base.extraccion import contrato_desde_ddi
+
+    variables = [
+        _variable("sin_blanco", categorias=(("1", "a"), ("9", "sin informacion")), invalidos=0),
+        _variable("con_blanco", categorias=(("1", "a"), ('"', "")), invalidos=0),
+    ]
+    props = {
+        p["name"]: p
+        for p in contrato_desde_ddi("eevv", variables, ["sin_blanco", "con_blanco"])["schema"][0][
+            "properties"
+        ]
+    }
+
+    assert props["sin_blanco"]["required"] is True
+    assert props["con_blanco"]["required"] is False
+    # Y no lleva dominio: el `regex_match` del generador marca el nulo como fallo,
+    # de modo que dominio y opcionalidad no caben en la misma columna.
+    assert "logicalTypeOptions" not in props["con_blanco"]
+
+
+def test_sobre_el_ddi_real_la_correccion_libera_siete_columnas():
+    """Las siete, nombradas, y el conteo que el preregistro tiene que citar."""
+    from dcgov.fuentes import variables_ddi
+    from dcgov.lineas_base.extraccion import contrato_desde_ddi
+
+    variables = variables_ddi("docs/fuentes/COL-DANE-EEVV-2023.xml", "F35")
+    columnas = ["row_id"] + [v.nombre for v in variables]
+    props = contrato_desde_ddi("eevv", variables, columnas)["schema"][0]["properties"]
+    opcionales = {p["name"] for p in props if not p["required"]}
+
+    assert opcionales == {
+        "otro_sit",
+        "codpres",
+        "codptore",
+        "codmunre",
+        "area_res",
+        "idclasadmi",
+        "profesion",
+        "fecha_nacm",
+    }, "fecha_nacm es la unica sin recuento de invalidos; las otras siete declaran el blanco"

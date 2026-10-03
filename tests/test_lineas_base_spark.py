@@ -39,7 +39,7 @@ import yaml
 from dcgov.fuentes import variables_ddi
 from dcgov.injection.preparacion import como_texto
 from dcgov.lineas_base import spark as lb
-from dcgov.lineas_base.extraccion import contrato_desde_ddi
+from dcgov.lineas_base.extraccion import CODIGOS_DE_BLANCO, _blanco_declarado, contrato_desde_ddi
 from dcgov.seeds import rng
 
 pytestmark = pytest.mark.spark
@@ -85,9 +85,12 @@ def corpus_limpio(variables, n: int = FILAS, etiqueta: str = "pruebas:l3:limpio"
     prueba siga valiendo cuando el DDI cambie: una variable nueva entra en el
     corpus y en el contrato por la misma lectura del documento.
 
-    No hay nulos: toda variable que el DDI declara sin registros invalidos sale
-    obligatoria en el contrato, y un nulo seria un fallo legitimo y no un falso
-    positivo.
+    La celda en blanco va como **nulo**, que es como la escribe el preprocesamiento
+    del experimento, y no como el caracter con que el DDI la codifica. La version
+    anterior de este generador metia ese caracter en el corpus como si fuera un
+    codigo mas, de modo que corpus y contrato coincidian por construccion y la
+    prueba no podia ver si la obligatoriedad estaba bien leida. La auditoria lo
+    llamo por su nombre: ahi no habia cobertura, habia un espejo.
     """
     g = rng(etiqueta)
     datos: dict = {"row_id": [str(i) for i in range(n)]}
@@ -96,8 +99,20 @@ def corpus_limpio(variables, n: int = FILAS, etiqueta: str = "pruebas:l3:limpio"
             desde, hasta = int(var.rango[0]), int(var.rango[1])
             datos[var.nombre] = [str(v) for v in g.integers(desde, hasta + 1, size=n)]
             continue
-        codigos = sorted({como_texto(c) for c, _ in var.categorias if str(c).strip()} - {None})
-        datos[var.nombre] = list(g.choice(codigos, size=n)) if codigos else [FECHA] * n
+        codigos = sorted(
+            {como_texto(c) for c, _ in var.categorias if c.strip() not in CODIGOS_DE_BLANCO} - {None}
+        )
+        if not codigos:
+            datos[var.nombre] = [FECHA] * n
+            continue
+        valores = list(g.choice(codigos, size=n))
+        if _blanco_declarado(var):
+            # Donde el documento admite la celda vacia, el corpus la trae vacia:
+            # es el caso que el contrato tiene que dejar pasar y el que la version
+            # anterior de esta prueba no podia ejercer.
+            en_blanco = g.random(n) < 0.3
+            valores = [None if vacia else v for v, vacia in zip(valores, en_blanco)]
+        datos[var.nombre] = valores
     return pd.DataFrame(datos)
 
 
@@ -167,14 +182,17 @@ def test_l3_detecta_los_cinco_fallos_que_sus_reglas_describen(variables, sesion)
     que es justo el modo de fallo que la precision del experimento mide.
 
     Los cinco se eligen para que cada uno active una sola regla y la atribucion
-    sea inequivoca: `fecha_nacm` excede su ancho pero no tiene dominio declarado,
+    sea inequivoca: `cod_munic` excede su ancho pero su lista es un catalogo abierto y no tiene dominio,
     y `edad_padre` cae fuera del rango sin cambiar de longitud.
     """
     marco = corpus_limpio(variables)
     _poner(marco, "10", "mes", "13")  # fuera del dominio declarado (01-12)
     _poner(marco, "20", "sexo", None)  # nulo en columna obligatoria
     _poner(marco, "30", "edad_padre", "7")  # fuera del rango declarado (13-999)
-    _poner(marco, "40", "fecha_nacm", FECHA + " 12:00")  # excede el ancho (10)
+    # El ancho se prueba sobre una columna OBLIGATORIA: `fecha_nacm` es la unica
+    # que el DDI deja sin recuento de invalidos, de modo que sale opcional y una
+    # columna opcional no lleva ninguna regla (ni dominio ni longitud).
+    _poner(marco, "40", "cod_munic", "0001")  # excede el ancho declarado (3)
     # La clave duplicada: una copia entera de la primera fila. Es la unica regla
     # de L3 que mira la fila y no la celda.
     marco = pd.concat([marco, marco[marco["row_id"] == "0"]], ignore_index=True)
@@ -187,7 +205,7 @@ def test_l3_detecta_los_cinco_fallos_que_sus_reglas_describen(variables, sesion)
         ("10", "mes"),
         ("20", "sexo"),
         ("30", "edad_padre"),
-        ("40", "fecha_nacm"),
+        ("40", "cod_munic"),
     ]
     # Y cada uno por la regla que le corresponde, no por otra que coincidio.
     assert set(extraccion.por_regla) == {
@@ -195,7 +213,7 @@ def test_l3_detecta_los_cinco_fallos_que_sus_reglas_describen(variables, sesion)
         "mes_invalid_pattern",
         "sexo_is_null",
         "edad_padre_invalid_pattern",
-        "fecha_nacm_too_long",
+        "cod_munic_too_long",
     }
     assert extraccion.sin_columnas == 0 and extraccion.omitidas == 0
 
@@ -280,7 +298,7 @@ def test_la_compilacion_de_produccion_no_trae_la_regla_de_esquema(variables, ses
     Esta prueba comprueba las dos mitades del hecho: que el camino de produccion
     no genera la regla, y que si se generara se comportaria como se describe.
     """
-    assert len(reglas) == 114
+    assert len(reglas) == 94
     assert not [r for r in reglas if r["check"]["function"] == "has_valid_schema"]
 
     df = sesion.createDataFrame([("1", "3")], "row_id string, mes string")

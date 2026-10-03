@@ -81,11 +81,11 @@ documentación» frente a «no tenerla», sino **lo que exige leerla**.
 documento declara cero registros inválidos), `maxLength` (del ancho del campo) y
 `pattern` (del rango válido si es numérica, de la lista de códigos si es de carácter y
 la lista es un dominio cerrado). Sobre EEVV Nacimientos 2023 el generador nativo de DQX
-compila de ahí **114 reglas** —39 de obligatoriedad, 1 de unicidad, 35 de dominio o
-rango y 39 de longitud— frente a las 0 de la versión anterior, y gobierna las 40
-columnas de la tabla.
+compila de ahí **94 reglas** —32 de obligatoriedad, 1 de unicidad, 29 de dominio o
+rango y 32 de longitud— frente a las 0 de la versión anterior, y gobierna las 32
+columnas que el documento declara obligatorias.
 
-**Cuatro detalles que obligó la plataforma**, todos verificados ejecutando contra el
+**Cinco detalles que obligó la plataforma**, todos verificados ejecutando contra el
 generador instalado y no leyendo su documentación. Los dos últimos los encontró la
 verificación de extremo a extremo con Spark, después de escribir los dos primeros, y
 cada uno por separado habría bastado para que la medición dijera algo falso:
@@ -110,7 +110,24 @@ cada uno por separado habría bastado para que la medición dijera algo falso:
    las columnas de la fila, de modo que una sola discrepancia de esquema —el `row_id`
    leído como entero, que es lo que el preparador escribe— habría dado a L3 cobertura
    perfecta sin haber visto un solo fallo. Apagarla es lo que sostiene el hecho
-   registrado en el preregistro: 114 reglas y ninguna que mire más de una columna.
+   registrado en el preregistro: ninguna regla que mire más de una columna.
+5. **Una columna opcional no recibe dominio.** `regex_match`, que es la única forma en
+   que el generador sabe expresar un dominio, **marca el nulo como fallo** —verificado
+   ejecutando—, de modo que el dominio y la opcionalidad se contradicen en la misma
+   columna. Manda la opcionalidad, porque es la que el documento declara. El dominio de
+   esas siete columnas queda fuera del alcance de L3, y eso es un hecho sobre lo que un
+   contrato estructural alcanza, no un defecto de este.
+
+**Y una corrección de fondo, encontrada por la auditoría y no por la construcción.** La
+obligatoriedad salía de `invd == 0`, el recuento de registros inválidos, que el DDI
+declara en cero para **treinta y ocho de las treinta y nueve** variables: no extraía
+nada, constante-izaba. El documento sí declara la opcionalidad, pero en otro sitio —en
+la lista de categorías, con una cuyo código es la comilla—, y siete variables la traen.
+El contrato exigía no-nulo justo donde el documento admite la celda vacía, y marcaba
+**1.863 detecciones falsas sobre 2.000 filas limpias, el 79 % de las filas**. Peor que
+perder cobertura: la habría **inventado**, acreditando a L3 una instancia de fila
+completa que ningún metadato estructural puede alcanzar. Corregido, L3 compila **94
+reglas**, y esa es la cifra que el preregistro cita.
 
 **Alternativa descartada: tomar los tipos y los dominios de los datos observados.** Deja
 a L3 sin procedencia, como estaba, pero la vuelve casi un calco del perfilador de L1 y
