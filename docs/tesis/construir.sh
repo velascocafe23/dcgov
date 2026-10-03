@@ -59,14 +59,37 @@ python "$GUIONES/tabla_de_contenido.py" paginas un/word/document.xml "$PDF"
 armar                                                      # pasada 2: con los numeros
 python "$GUIONES/tabla_de_contenido.py" comprobar un/word/document.xml "$PDF"
 
+# Las compuertas de salida. Se corren TODAS y se informa al final, en lugar de
+# cortar en la primera: con `set -e` la higiene tapaba al cotejo, de modo que cada
+# construccion revelaba un defecto, se corregia, y la siguiente revelaba el que
+# habia detras. Son dos minutos de construccion cada vuelta.
+FALLOS=""
+compuerta() {   # compuerta <nombre> <orden...>
+    local nombre="$1"; shift
+    echo "--- $nombre"
+    if ! "$@"; then FALLOS="$FALLOS $nombre"; fi
+}
+
 # Higiene del texto. El trabajo aplica compuertas a la bibliografia, a la tabla
 # de contenido y a las figuras, y no aplicaba ninguna a su propio texto: la V1.4
 # salio con cinco [Completar] en la portada, un [PENDIENTE] donde va la
 # contribucion y «sesion 13» en mitad del apartado de metricas. Un jurado no
 # necesita leer mas que eso para juzgar el acabado.
-"$PY" "$GUIONES/higiene.py" un/word/document.xml
+compuerta higiene "$PY" "$GUIONES/higiene.py" un/word/document.xml
 
 # El cotejo. Ya no vuelca el texto del documento sobre el markdown: el markdown es
 # ahora la superficie editable, y volcarlo encima borraria las correcciones que
 # ronda6 no supo aplicar. Coteja, informa el residuo y corta.
-"$PY" "$GUIONES/extraer.py" "$DOCX" comparar "$GUIONES/informe.md"
+compuerta cotejo "$PY" "$GUIONES/extraer.py" "$DOCX" comparar "$GUIONES/informe.md"
+
+# La bibliografia, contra el texto que de verdad salio y no contra el markdown.
+compuerta bibliografia "$PY" "$GUIONES/verificar_referencias.py" "$GUIONES/informe.md"
+
+if [ -n "$FALLOS" ]; then
+    echo
+    echo "compuertas en rojo:$FALLOS"
+    echo "$DOCX queda construido, y no se entrega asi."
+    exit 1
+fi
+echo
+echo "$DOCX: todas las compuertas en verde."

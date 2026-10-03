@@ -3,12 +3,11 @@
 
     python docs/tesis/ronda6.py un/word/document.xml docs/tesis/informe.md
 
-EL PROBLEMA QUE CIERRA. `construir.sh` termina volcando los parrafos del `.docx`
-a un markdown versionado, de modo que el markdown era un **derivado**: quien corregia
-el texto ahi -y es lo que hace cualquiera, porque es el unico sitio donde el
-documento se puede leer y buscar- veia su trabajo desaparecer en la construccion
-siguiente sin un aviso. Tres editores perdieron asi media jornada antes de que
-alguien se diera cuenta.
+EL PROBLEMA QUE CIERRA. `construir.sh` terminaba volcando los parrafos del
+`.docx` sobre el markdown, de modo que el markdown era un **derivado**: quien
+corregia el texto ahi -y es lo que hace cualquiera, porque es el unico sitio
+donde el documento se puede leer y buscar- veia su trabajo desaparecer en la
+construccion siguiente sin un aviso. Tres editores perdieron asi media jornada.
 
 La prosa seguia viviendo en `base.docx`, un binario, mas una pila de guiones de
 busqueda y reemplazo. Eso funciona para corregir una frase y no para reescribir
@@ -16,60 +15,78 @@ un capitulo: recortar cuatro mil palabras del marco conceptual no se expresa
 como un reemplazo.
 
 Este guion invierte la direccion. El markdown pasa a ser la superficie editable
-y el `.docx` el producto. La correspondencia es uno a uno -la extraccion escribe
+y el `.docx` el producto. La correspondencia es uno a uno -`extraer.py` escribe
 un parrafo de markdown por cada `<w:p>` del documento- de modo que alinear las
 dos listas y aplicar las diferencias es exacto, no aproximado.
 
-QUE SABE HACER, Y POR QUE SOLO ESO:
+QUE SABE HACER:
 
 - **reescribir** el texto de un parrafo conservando su formato;
-- **borrar** un parrafo que ya no esta en el markdown. Un recorte de capitulo es
-  esto y no otra cosa, y borrar no exige decidir nada: el parrafo entero sale.
-- **no** anade parrafos. Un parrafo nuevo necesita un estilo, y elegirlo a ciegas
-  produce un cuerpo donde iba un titulo. Se cuentan y se informan para que
-  alguien los ponga a mano.
+- **borrar** el parrafo que el markdown ya no trae. Un recorte de capitulo es
+  esto y nada mas, y borrar no exige decidir nada: el parrafo entero sale;
+- **anadir** el parrafo que el markdown trae de mas, heredando el `pPr` de su
+  vecino del mismo bloque. El estilo no se adivina: el parrafo de al lado lo
+  tiene, y es el unico candidato defendible.
+
+EL SELLO, y por que sustituyo a una cota. La primera version se negaba a correr
+cuando el markdown movia mas de un tercio de los parrafos, con el argumento de
+que «un markdown de otra version los toca casi todos». Es falso, y medirlo lo
+desmonto: `informe_v13.md`, de la version anterior, mueve el 4,5 % -las
+versiones consecutivas de una tesis son casi identicas- y la cota lo habria
+aplicado sobre el documento equivocado en silencio. De modo que ya no se estima:
+`extraer.py` sella la lista de parrafos de la que extrajo, y aqui se comprueba.
+Si el documento no es ese, esto no corre.
 
 LO QUE NO TOCA, y es lo que lo hace seguro. Un parrafo con un campo (`fldChar`,
 `instrText`) gobierna la tabla de contenido y sus referencias de pagina; uno con
 un dibujo lleva una figura cuyo texto no esta en el markdown. Esos no se
-reescriben ni se borran. Y para borrar hay tres vetos mas, porque borrar destruye
-y reescribir no:
+reescriben ni se borran. Y para borrar hay cuatro vetos mas, porque borrar
+destruye y reescribir no:
 
-- un parrafo que lleva un `sectPr`: ahi vive la orientacion y el margen de todo
-  lo que viene antes, y borrarlo reflota el bloque entero a la seccion siguiente;
-- un parrafo con un `bookmarkStart`: es el ancla a la que apunta un `PAGEREF` de
-  la tabla de contenido, y borrarla deja el indice apuntando a la nada;
-- un parrafo dentro de una tabla: Word exige al menos un `<w:p>` por celda, y
-  vaciarla produce un archivo que no abre.
+- un `sectPr`: ahi vive la orientacion y el margen de todo lo que viene antes, y
+  borrarlo reflota el bloque entero a la seccion siguiente;
+- un `bookmarkStart`: es el ancla a la que apunta un `PAGEREF` del indice;
+- una nota al pie o un comentario: borrar el parrafo deja la nota huerfana en
+  `footnotes.xml` o parte el rango del comentario, y Word pide reparar;
+- un parrafo dentro de una tabla: Word exige al menos un `<w:p>` por celda.
 
-Y se niega a correr si la alineacion no es clara: con mas de un tercio de los
-parrafos movidos, lo mas probable es que el markdown no corresponda a este
-documento, y aplicarlo lo destruiria en silencio.
+Y no aplana formato sin avisar. Si los runs con texto de un parrafo llevan
+formatos distintos -una cita en cursiva al final, un termino en negrita- y el
+markdown no lo declara con `**negrita**` o `*cursiva*`, se niega a reescribirlo:
+fundirlos en uno entregaria al jurado un parrafo en redonda donde habia una
+cita, y el recuento diria «corregido».
 """
 
 from __future__ import annotations
 
 import difflib
+import hashlib
 import html
 import re
 import sys
 from pathlib import Path
 
-LIMITE_DE_CAMBIO = 0.34
-"""Fraccion de parrafos que pueden moverse antes de que esto se niegue a correr.
-
-No es una tolerancia: es una comprobacion de que el markdown describe **este**
-documento. Una correccion de estilo toca decenas de parrafos; un markdown de
-otra version los toca casi todos."""
-
 _PARRAFO = re.compile(r"<w:p[ >].*?</w:p>", re.S)
-_TEXTO = re.compile(r"<w:t[^>]*>([^<]*)")
+_TEXTO = re.compile(r"<w:t(?:>|\s[^>]*>)([^<]*)")
+"""El texto de un run.
+
+Anclada a `<w:t>` o `<w:t ` a proposito. La version laxa -`<w:t[^>]*>`- casaba
+tambien con `<w:tab/>`, `<w:tbl>`, `<w:tc>` y `<w:tblGrid>`, de modo que un run
+que solo llevaba un tabulador pasaba por run de texto y se barria al reescribir
+el parrafo."""
+
 _RUN = re.compile(r"<w:r[ >].*?</w:r>", re.S)
+_RPR = re.compile(r"<w:rPr>.*?</w:rPr>", re.S)
+_PPR = re.compile(r"<w:pPr>.*?</w:pPr>", re.S)
+_SECTPR = re.compile(r"<w:sectPr[ >].*?</w:sectPr>|<w:sectPr[^>]*/>", re.S)
 _CAMPO = re.compile(r"<w:(fldChar|instrText)")
 _DIBUJO = re.compile(r"<w:(drawing|pict|object)")
 _SECCION = re.compile(r"<w:sectPr[ >/]")
 _MARCADOR = re.compile(r"<w:bookmarkStart[ >/]")
+_NOTA = re.compile(r"<w:(footnoteReference|endnoteReference)[ >/]")
+_COMENTARIO = re.compile(r"<w:comment(RangeStart|RangeEnd|Reference)[ >/]")
 _TABLA = re.compile(r"<(/?)w:tbl[ >]")
+_ENFASIS = re.compile(r"\*\*(.+?)\*\*|\*(.+?)\*", re.S)
 
 
 def texto_de(parrafo: str) -> str:
@@ -78,6 +95,24 @@ def texto_de(parrafo: str) -> str:
 
 def _normalizar(texto: str) -> str:
     return " ".join(texto.split())
+
+
+def sello_de(parrafos: list[str]) -> str:
+    """La huella de una lista de parrafos, para identificar un documento.
+
+    Sobre el texto normalizado y no sobre el XML: entre que `extraer.py` sella y
+    que esto comprueba no debe haber cambiado el texto, pero el XML puede haber
+    cambiado de forma sin que importe.
+    """
+    h = hashlib.blake2b(digest_size=16)
+    for p in parrafos:
+        h.update(_normalizar(p).encode("utf8"))
+        h.update(b"\x00")
+    return h.hexdigest()
+
+
+def ruta_del_sello(ruta_md: Path) -> Path:
+    return ruta_md.with_suffix(".sello")
 
 
 def intocable(parrafo: str) -> str:
@@ -103,6 +138,10 @@ def inborrable(parrafo: str, en_tabla: bool) -> str:
         return "lleva el fin de seccion (orientacion y margenes del bloque anterior)"
     if _MARCADOR.search(parrafo):
         return "lleva un marcador al que apunta la tabla de contenido"
+    if _NOTA.search(parrafo):
+        return "llama a una nota al pie, que quedaria huerfana en footnotes.xml"
+    if _COMENTARIO.search(parrafo):
+        return "parte el rango de un comentario"
     if en_tabla:
         return "esta dentro de una tabla (Word exige un parrafo por celda)"
     return ""
@@ -111,8 +150,10 @@ def inborrable(parrafo: str, en_tabla: bool) -> str:
 def _dentro_de_tabla(xml: str, piezas: list[re.Match[str]]) -> list[bool]:
     """Para cada parrafo, si cae dentro de un `<w:tbl>`.
 
-    Se cuenta la anidacion de aperturas y cierres de tabla que lo preceden; un
-    numero impar de aperturas sin cerrar lo pone dentro.
+    Se cuenta la profundidad de aperturas y cierres de tabla que lo preceden; una
+    profundidad mayor que cero lo pone dentro. Por profundidad y no por paridad:
+    con tablas anidadas la paridad vuelve a cero al cerrar la interior y dejaria
+    fuera lo que sigue dentro de la exterior.
     """
     cortes = [(m.start(), m.group(1) == "/") for m in _TABLA.finditer(xml)]
     dentro, nivel, i = [], 0, 0
@@ -128,27 +169,95 @@ def _escapar(texto: str) -> str:
     return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def _con(rpr: str, marca: str) -> str:
+    """El `rPr` con la marca de enfasis anadida, si no la traia ya.
+
+    Un titulo entero en negrita con una palabra en `**negrita**` no lleva dos
+    `<w:b/>`: Word lo tolera, pero un `rPr` con la etiqueta repetida es lo que
+    luego nadie entiende al abrir el XML."""
+    if marca in rpr:
+        return rpr
+    return rpr.replace("</w:rPr>", marca + "</w:rPr>") if rpr else f"<w:rPr>{marca}</w:rPr>"
+
+
+def _runs_del_markdown(texto: str, base: str) -> str:
+    """El texto del markdown como runs, traduciendo `**negrita**` y `*cursiva*`.
+
+    Sin esto los asteriscos entran crudos en el `.docx` y el jurado los lee. Un
+    asterisco sin pareja se queda como esta: es mas probable que sea prosa -una
+    llamada, un producto- que un enfasis a medio escribir.
+    """
+    piezas, cursor = [], 0
+    for m in _ENFASIS.finditer(texto):
+        if m.start() > cursor:
+            piezas.append((texto[cursor : m.start()], ""))
+        negrita, cursiva = m.group(1), m.group(2)
+        piezas.append((negrita, "<w:b/>") if negrita is not None else (cursiva, "<w:i/>"))
+        cursor = m.end()
+    if cursor < len(texto):
+        piezas.append((texto[cursor:], ""))
+
+    salida = []
+    for trozo, marca in piezas:
+        if not trozo:
+            continue
+        propio = _con(base, marca) if marca else base
+        salida.append(
+            f"<w:r>{propio}<w:t xml:space=\"preserve\">{_escapar(trozo)}</w:t></w:r>"
+        )
+    return "".join(salida)
+
+
+def _rprs_con_texto(parrafo: str) -> list[str]:
+    salida = []
+    for run in _RUN.findall(parrafo):
+        if _TEXTO.search(run):
+            m = _RPR.search(run)
+            salida.append(m.group(0) if m else "")
+    return salida
+
+
+def formatos_distintos(parrafo: str) -> int:
+    """Cuantos formatos de caracter distintos llevan los runs con texto."""
+    return len(set(_rprs_con_texto(parrafo)))
+
+
+def formato_predominante(parrafo: str) -> str:
+    """El `rPr` que gobierna el parrafo: el que mas runs de texto comparten.
+
+    No se le quita el enfasis. Quitarlo -lo que hacia la primera version de
+    esto- des-negritaba cualquier titulo al corregirle una errata, porque en un
+    titulo la negrita **es** el formato del parrafo y no un enfasis dentro de el.
+    Con empate gana el primero, que es el que abre el parrafo y por tanto el que
+    marca el tono.
+    """
+    rprs = _rprs_con_texto(parrafo)
+    return max(rprs, key=lambda r: (rprs.count(r), -rprs.index(r))) if rprs else ""
+
+
+def aplana_formato(parrafo: str, nuevo: str) -> bool:
+    """Si reescribir este parrafo con este texto perderia formato en silencio.
+
+    El markdown con `**` o `*` declara su formato y se le cree: el editor dijo
+    que queria eso. El markdown sin marcas sobre un parrafo de formato mixto es
+    el caso peligroso -una cita en cursiva que vuelve en redonda- y ahi se
+    prefiere un residuo visible a una perdida muda.
+    """
+    return formatos_distintos(parrafo) > 1 and not _ENFASIS.search(nuevo)
+
+
 def reemplazar_texto(parrafo: str, nuevo: str) -> str:
     """El parrafo con su texto cambiado y su formato intacto.
 
-    Se conserva el **primer** run con texto, con su `rPr`, y se eliminan los
-    demas que llevaban texto: el formato de un parrafo de cuerpo vive ahi, y
-    conservar los otros obligaria a repartir el texto nuevo entre ellos, que es
-    donde una division por posicion parte una palabra en dos tipografias. Los
-    runs sin texto se quedan: llevan saltos, tabulaciones o marcadores.
+    Se conserva el `pPr`, se emiten los runs que el markdown declara y se
+    eliminan los runs de texto viejos. Los runs sin texto se quedan: llevan
+    saltos, tabulaciones o marcadores.
     """
     runs = _RUN.findall(parrafo)
-    con_texto = [r for r in runs if _TEXTO.search(r)]
-    if not con_texto:
+    if not any(_TEXTO.search(r) for r in runs):
         return parrafo
-    portador = con_texto[0]
-    rpr = re.search(r"<w:rPr>.*?</w:rPr>", portador, re.S)
-    run_nuevo = (
-        "<w:r>"
-        + (rpr.group(0) if rpr else "")
-        + f'<w:t xml:space="preserve">{_escapar(nuevo)}</w:t>'
-        + "</w:r>"
-    )
+    nuevos = _runs_del_markdown(nuevo, formato_predominante(parrafo))
+
     salida, hecho = [], False
     resto = parrafo
     for run in runs:
@@ -157,24 +266,44 @@ def reemplazar_texto(parrafo: str, nuevo: str) -> str:
         if not _TEXTO.search(run):
             salida.append(run)
         elif not hecho:
-            salida.append(run_nuevo)
+            salida.append(nuevos)
             hecho = True
     salida.append(resto)
     return "".join(salida)
 
 
-def _plan(actuales: list[str], deseados: list[str]) -> tuple[dict[int, str], set[int], int]:
-    """Que parrafo se reescribe, cual se borra y cuantas altas quedan sin poner.
+def parrafo_nuevo(vecino: str, texto: str) -> str:
+    """Un parrafo con el texto dado y el formato de su vecino.
+
+    El `pPr` del vecino decide el estilo -cuerpo, vineta, numeracion- y es la
+    unica evidencia disponible: el parrafo de al lado dentro del mismo bloque
+    reescrito. Se le quita el `sectPr`, que no se hereda nunca: duplicarlo
+    partiria el documento en dos secciones donde habia una.
+    """
+    m = _PPR.search(vecino)
+    ppr = _SECTPR.sub("", m.group(0)) if m else ""
+    if ppr and not _PPR.search(ppr):  # el sectPr era todo el pPr
+        ppr = ""
+    return "<w:p>" + ppr + _runs_del_markdown(texto, formato_predominante(vecino)) + "</w:p>"
+
+
+def _plan(
+    actuales: list[str], deseados: list[str]
+) -> tuple[dict[int, str], set[int], dict[int, list[str]]]:
+    """Que parrafo se reescribe, cual se borra y que altas van detras de cual.
 
     Un `replace` de distinta longitud se descompone: los primeros parrafos se
-    emparejan uno a uno y el excedente es un borrado o un alta, segun de que
-    lado sobre. Tratarlo entero como «sin aplicar» -lo que hacia la version
-    anterior- dejaba sin aplicar el caso mas comun de una reescritura de
-    capitulo: un bloque de ocho parrafos que se convierte en tres.
+    emparejan uno a uno, y el excedente es un borrado o un alta segun de que lado
+    sobre. Con el excedente del lado del markdown, la primera version emparejaba
+    por posicion y dejaba el resto sin aplicar, lo que **sobrescribia el ultimo
+    parrafo del bloque con el texto del penultimo** y perdia uno de verdad: la
+    compuerta ejecutable del 4.1.9 desaparecio asi del documento construido. Las
+    altas van ahora detras del ultimo parrafo emparejado del bloque, que es donde
+    el markdown las pone.
     """
     reescrituras: dict[int, str] = {}
     borrados: set[int] = set()
-    altas = 0
+    altas: dict[int, list[str]] = {}
     cotejo = difflib.SequenceMatcher(None, actuales, deseados, autojunk=False)
     for etiqueta, i1, i2, j1, j2 in cotejo.get_opcodes():
         if etiqueta == "equal":
@@ -183,7 +312,11 @@ def _plan(actuales: list[str], deseados: list[str]) -> tuple[dict[int, str], set
         for k in range(comunes):
             reescrituras[i1 + k] = deseados[j1 + k]
         borrados.update(range(i1 + comunes, i2))
-        altas += (j2 - j1) - comunes
+        sobran = [deseados[k] for k in range(j1 + comunes, j2) if deseados[k].strip()]
+        if sobran:
+            # Detras del ultimo parrafo del bloque: el emparejado si lo hay, y si
+            # no, el parrafo anterior al bloque (-1 si el bloque abre el cuerpo).
+            altas.setdefault(i1 + comunes - 1, []).extend(sobran)
     return reescrituras, borrados, altas
 
 
@@ -199,11 +332,23 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
         "iguales": len(actuales) - len(reescrituras) - len(borrados),
         "cambiados": 0,
         "borrados": 0,
+        "anadidos": 0,
         "saltados": 0,
-        "sin_aplicar": altas,
+        "sin_aplicar": 0,
     }
+    residuo: list[str] = []
+
+    def poner_altas(n: int, vecino: str) -> None:
+        for texto in altas.pop(n, []):
+            if not vecino:
+                cuenta["sin_aplicar"] += 1
+                residuo.append(f"alta sin vecino del que heredar estilo: {texto[:90]}")
+                continue
+            salida.append(parrafo_nuevo(vecino, texto))
+            cuenta["anadidos"] += 1
 
     salida, pendientes = [], 0
+    poner_altas(-1, piezas[0].group(0) if piezas else "")
     for n, m in enumerate(piezas):
         salida.append(xml[pendientes : m.start()])
         pendientes = m.end()
@@ -212,28 +357,48 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
             motivo = inborrable(parrafo, en_tabla[n])
             if motivo:
                 cuenta["saltados"] += 1
+                residuo.append(f"no se borra porque {motivo}: {actuales[n][:90]}")
             else:
                 cuenta["borrados"] += 1
+                poner_altas(n, parrafo)
                 continue  # el parrafo entero sale del XML
         elif n in reescrituras:
             motivo = intocable(parrafo)
+            deseado = reescrituras[n]
             if motivo:
                 cuenta["saltados"] += 1
+            elif aplana_formato(parrafo, deseado):
+                cuenta["sin_aplicar"] += 1
+                residuo.append(
+                    f"formato mixto que el markdown no declara: {deseado[:90]}"
+                )
             else:
-                deseado = reescrituras[n]
                 candidato = reemplazar_texto(parrafo, deseado)
                 # Que el reemplazo haya devuelto el texto pedido no se da por
                 # supuesto: un parrafo cuyos runs no admiten reescritura volveria
-                # igual, y contarlo como corregido mentiria en el recuento y en
-                # la razon de cambio que decide si esto se niega a correr.
-                if texto_de(candidato) == deseado:
+                # igual, y contarlo como corregido mentiria en el recuento.
+                if texto_de(candidato) == sin_marcas(deseado):
                     parrafo = candidato
                     cuenta["cambiados"] += 1
                 else:
                     cuenta["sin_aplicar"] += 1
+                    residuo.append(f"la reescritura no cuajo: {deseado[:90]}")
         salida.append(parrafo)
+        poner_altas(n, parrafo)
     salida.append(xml[pendientes:])
+    for sobrantes in altas.values():  # vecino intocable o bloque sin ancla
+        cuenta["sin_aplicar"] += len(sobrantes)
+        residuo.extend(f"alta sin sitio donde ponerse: {t[:90]}" for t in sobrantes)
+    cuenta["residuo"] = residuo
     return "".join(salida), cuenta
+
+
+def sin_marcas(texto: str) -> str:
+    """El texto sin las marcas de enfasis, que es lo que queda en el `<w:t>`.
+
+    El cotejo la necesita tambien: comparar el markdown con `**` crudo contra el
+    documento, donde esas marcas ya son `<w:b/>`, daba cuatro diferencias falsas."""
+    return _ENFASIS.sub(lambda m: m.group(1) if m.group(1) is not None else m.group(2), texto)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -248,37 +413,41 @@ def main(argv: list[str] | None = None) -> int:
 
     xml = ruta_xml.read_text(encoding="utf8")
     parrafos_md = ruta_md.read_text(encoding="utf8").split("\n\n")
-    total = len(_PARRAFO.findall(xml))
 
-    nuevo, cuenta = aplicar(xml, parrafos_md)
-    movidos = cuenta["cambiados"] + cuenta["borrados"] + cuenta["sin_aplicar"]
-    if total and movidos / total > LIMITE_DE_CAMBIO:
+    ruta_sello = ruta_del_sello(ruta_md)
+    if not ruta_sello.exists():
         print(
-            f"el markdown mueve {movidos} de {total} parrafos "
-            f"({movidos / total:.0%}, por encima del {LIMITE_DE_CAMBIO:.0%}).\n"
-            "Lo mas probable es que no corresponda a este documento, y aplicarlo lo\n"
-            "destruiria en silencio. Compruebe que el markdown salio de la construccion\n"
-            "anterior y no de otra version.",
+            f"sin {ruta_sello.name}: no se sabe de que documento salio {ruta_md.name},\n"
+            "y aplicarlo sobre otro lo destruiria. Sellelo con:\n"
+            f"  extraer.py {ruta_xml} escribir {ruta_md}",
+            file=sys.stderr,
+        )
+        return 1
+    esperado = ruta_sello.read_text(encoding="utf8").split()[0]
+    presente = sello_de([texto_de(m.group(0)) for m in _PARRAFO.finditer(xml)])
+    if presente != esperado:
+        print(
+            f"{ruta_md.name} no salio de este documento.\n"
+            f"  sello del markdown: {esperado}\n"
+            f"  sello del documento: {presente}\n"
+            "Aplicarlo lo destruiria en silencio. Si los guiones de ronda cambiaron lo\n"
+            "que escriben, vuelva a sellar y rehaga las correcciones sobre la base nueva:\n"
+            f"  extraer.py {ruta_xml} escribir {ruta_md}",
             file=sys.stderr,
         )
         return 1
 
+    nuevo, cuenta = aplicar(xml, parrafos_md)
     ruta_xml.write_text(nuevo, encoding="utf8")
     print(
-        f"ronda6: {cuenta['cambiados']} parrafos corregidos desde el markdown, "
-        f"{cuenta['borrados']} borrados, {cuenta['iguales']} iguales, "
+        f"ronda6: {cuenta['cambiados']} corregidos, {cuenta['borrados']} borrados, "
+        f"{cuenta['anadidos']} anadidos, {cuenta['iguales']} iguales, "
         f"{cuenta['saltados']} intocables, {cuenta['sin_aplicar']} sin aplicar"
     )
-    if cuenta["sin_aplicar"]:
-        print(
-            "  Las altas de parrafo no se aplican solas: anadir un parrafo exige\n"
-            "  decidir su estilo. Pongalas a mano en base.docx o en un guion de ronda."
-        )
-    if cuenta["saltados"]:
-        print(
-            "  Los intocables llevan un campo, una figura, un fin de seccion o un\n"
-            "  marcador del indice. Su texto en el markdown se ignoro a proposito."
-        )
+    for linea in cuenta["residuo"][:12]:
+        print(f"  - {linea}")
+    if len(cuenta["residuo"]) > 12:
+        print(f"  ... y {len(cuenta['residuo']) - 12} mas")
     return 0
 
 

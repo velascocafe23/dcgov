@@ -140,137 +140,137 @@ TABLA DE CONTENIDO
 
 1INTRODUCCIÓN2
 
-2PLANTEAMIENTO DEL PROBLEMA6
+2PLANTEAMIENTO DEL PROBLEMA3
 
-2.1PROBLEMA6
+2.1PROBLEMA3
 
-2.1.1Planteamiento6
+2.1.1Planteamiento3
 
-2.1.2Causas6
+2.1.2Causas3
 
-2.1.3Evidencias7
+2.1.3Evidencias4
 
-2.2JUSTIFICACIÓN8
+2.2JUSTIFICACIÓN5
 
-3OBJETIVOS11
+3OBJETIVOS8
 
-3.1OBJETIVO GENERAL.11
+3.1OBJETIVO GENERAL.8
 
-3.2OBJETIVOS ESPECÍFICOS11
+3.2OBJETIVOS ESPECÍFICOS8
 
-4MARCO REFERENCIAL13
+4MARCO REFERENCIAL9
 
-4.1MARCO CONCEPTUAL13
+4.1MARCO CONCEPTUAL9
 
-4.1.1Ciencia de Datos como campo de conocimiento13
+4.1.1Ciencia de Datos como campo de conocimiento9
 
-4.1.2Ingeniería de Datos16
+4.1.2Ingeniería de Datos12
 
-4.1.3Arquitecturas de datos analíticas19
+4.1.3Arquitecturas de datos analíticas15
 
-4.1.4Calidad de datos23
+4.1.4Calidad de datos19
 
-4.1.5El paradigma shift-left27
+4.1.5El paradigma shift-left23
 
-4.1.6Observabilidad de datos29
+4.1.6Observabilidad de datos25
 
-4.1.7Fundamentos matemáticos de la detección de derivas30
+4.1.7Fundamentos matemáticos de la detección de derivas26
 
-4.1.8Contratos de datos33
+4.1.8Contratos de datos29
 
-4.1.9Taxonomía de fallos de calidad en la frontera Bronze–Silver36
+4.1.9Taxonomía de fallos de calidad en la frontera Bronze–Silver32
 
-4.2ESTADO DEL ARTE40
+4.2ESTADO DEL ARTE36
 
-4.2.1Validación de datos a gran escala y deuda técnica41
+4.2.1Validación de datos a gran escala y deuda técnica37
 
-4.2.2Arquitecturas Lakehouse y formatos transaccionales44
+4.2.2Arquitecturas Lakehouse y formatos transaccionales38
 
-4.2.3Observabilidad de datos y detección de derivas45
+4.2.3Observabilidad de datos y detección de derivas39
 
-4.2.4Gobernanza de datos y arquitecturas descentralizadas46
+4.2.4Gobernanza de datos y arquitecturas descentralizadas40
 
-4.2.5Contratos de datos: el frente emergente46
+4.2.5Contratos de datos: el frente emergente40
 
-4.2.6Detección de errores y generación automática de reglas47
+4.2.6Detección de errores y generación automática de reglas41
 
-4.2.7Discusión48
+4.2.7Discusión42
 
-5METODOLOGÍA59
+5METODOLOGÍA44
 
-5.1DISEÑO EXPERIMENTAL DE LA FASE DE EVALUACIÓN60
+5.1DISEÑO EXPERIMENTAL DE LA FASE DE EVALUACIÓN45
 
-5.1.1Enfoque de la evaluación60
+5.1.1Enfoque de la evaluación45
 
-5.1.2Corpus y unidad de análisis60
+5.1.2Corpus y unidad de análisis45
 
-5.1.3Generación de la verdad-terreno61
+5.1.3Generación de la verdad-terreno46
 
-5.1.4Instancias incluidas63
+5.1.4Instancias incluidas47
 
-5.1.5Violaciones nativas y bloque de control64
+5.1.5Violaciones nativas y bloque de control48
 
-5.1.6Separación entre la verdad-terreno y el detector evaluado66
+5.1.6Separación entre la verdad-terreno y el detector evaluado50
 
-5.1.7Tratamientos y métricas68
+5.1.7Tratamientos y métricas52
 
-5.1.8Réplicas y análisis70
+5.1.8Réplicas y análisis53
 
-5.1.9Amenazas a la validez70
+5.1.9Amenazas a la validez53
 
-6DISEÑO DE LA SOLUCIÓN72
+6DISEÑO DE LA SOLUCIÓN55
 
-6.1VISIÓN GENERAL72
+6.1VISIÓN GENERAL55
 
-6.2PRINCIPIOS DE DISEÑO72
+6.2PRINCIPIOS DE DISEÑO55
 
-6.3ARQUITECTURA73
+6.3ARQUITECTURA56
 
-6.3.1Contexto73
+6.3.1Contexto56
 
-6.3.2Contenedores y recorrido de una carga76
+6.3.2Contenedores y recorrido de una carga56
 
-6.4COMPONENTES78
+6.4COMPONENTES58
 
-6.4.1El contrato de datos78
+6.4.1El contrato de datos58
 
-6.4.2La superficie de autoría78
+6.4.2La superficie de autoría59
 
-6.4.3Validación y enrutamiento80
+6.4.3Validación y enrutamiento59
 
-6.4.4Cuarentena por fuente80
+6.4.4Cuarentena por fuente59
 
-6.4.5Observabilidad80
+6.4.5Observabilidad60
 
-6.4.6Integración con Unity Catalog81
+6.4.6Integración con Unity Catalog60
 
-6.4.7Orquestación con Apache Airflow81
+6.4.7Orquestación con Apache Airflow60
 
-6.5CICLO DE VIDA DEL CONTRATO81
+6.5CICLO DE VIDA DEL CONTRATO61
 
-6.6MODO OPERATIVO Y PROTOCOLO DE EVALUACIÓN84
+6.6MODO OPERATIVO Y PROTOCOLO DE EVALUACIÓN61
 
-7RESULTADOS99
+7RESULTADOS63
 
-7.1DESARROLLO DE LA METODOLOGÍA99
+7.1DESARROLLO DE LA METODOLOGÍA63
 
-7.1.1Fases 1–2. Identificación del problema y definición de objetivos99
+7.1.1Fases 1–2. Identificación del problema y definición de objetivos63
 
-7.1.2Fase 3. Diseño y desarrollo99
+7.1.2Fase 3. Diseño y desarrollo63
 
-7.1.3Fases 4–5. Demostración y evaluación100
+7.1.3Fases 4–5. Demostración y evaluación64
 
-7.2LOGRO DE OBJETIVOS117
+7.2LOGRO DE OBJETIVOS64
 
-7.3LIMITACIONES DEL PROYECTO119
+7.3LIMITACIONES DEL PROYECTO64
 
-8CONCLUSIONES122
+8CONCLUSIONES65
 
-9TRABAJOS FUTUROS124
+9TRABAJOS FUTUROS66
 
-10REFERENCIAS125
+10REFERENCIAS67
 
-11ANEXOS131
+11ANEXOS72
 
 
 
@@ -552,6 +552,10 @@ Ciencia de Datos como campo de conocimiento
 
 Para situar el trabajo basta una distinción. Donoho (2017) describe la Ciencia de Datos como un campo que contiene a la estadística y le añade el escalamiento computacional, y su tipología excluye de manera explícita la construcción de los sistemas que mueven y distribuyen los datos. Esa componente excluida es la Ingeniería de Datos. Ahí se inscribe este trabajo: no en el método que aprende de los datos, sino en la capa que decide cuáles le llegan.
 
+Que la frontera de ingesta sea el objeto y no un preliminar es una conclusión de la propia literatura del campo. Sculley et al. (2015) mostraron que en un sistema de aprendizaje automático en producción el código del modelo es una fracción pequeña del total, y que la deuda técnica se concentra en las dependencias de datos, que a diferencia de las dependencias de código no las declara ningún compilador y por tanto nadie verifica. Polyzotis et al. (2017) sitúan en la gestión de datos —y no en el algoritmo— el conjunto dominante de problemas abiertos de la analítica en producción. Y Breck et al. (2019) extraen de ahí la consecuencia operativa: la validación tiene que ocurrir cuando el dato entra, porque después el error ya se propagó a todo lo que de él depende.
+
+De esa consecuencia se sigue qué tipo de conocimiento produce este trabajo. Reis y Housley (2022) describen el ciclo de vida de la ingeniería de datos como la cadena que convierte el dato crudo en dato utilizable, y ubican en ella los controles de calidad; este trabajo examina un solo eslabón de esa cadena, el paso de Bronze a Silver, y en él una sola pregunta: con qué evidencia se justifica cada regla que decide si un registro pasa. Lo que se aporta no es un método estadístico nuevo ni un modelo, sino un artefacto y la medición de su comportamiento; el capítulo 5 fija el diseño con que esa medición se hace y el 4.2 lo sitúa frente a lo ya publicado.
+
 Ingeniería de Datos
 
 Definición y alcance
@@ -572,7 +576,7 @@ El data warehouse, surgido entre las décadas de 1980 y 1990, centralizó datos 
 
 Formatos de tabla transaccionales abiertos
 
-La capa que hace posible el Lakehouse son los formatos de tabla transaccionales abiertos: especificaciones no propietarias que organizan los archivos de datos junto a un registro de transacciones que les confiere garantías de base de datos. El formato que adopto es Delta Lake. De su registro de transacciones se derivan las propiedades ACID, que el almacenamiento de objetos no ofrece por sí mismo; el viaje en el tiempo, que permite consultar el estado de una tabla en una versión anterior; y el cumplimiento de esquema (schema enforcement), que rechaza las escrituras cuya estructura no corresponde a la de la tabla. Ese cumplimiento de esquema importa sobre todo por lo que deja fuera: comprueba la forma del dato y no dice nada de su contenido.
+La capa que hace posible el Lakehouse son los formatos de tabla transaccionales abiertos: especificaciones no propietarias que organizan los archivos de datos junto a un registro de transacciones que les confiere garantías de base de datos. El formato que adopto es Delta Lake (Armbrust et al., 2020). De su registro de transacciones se derivan las propiedades ACID, que el almacenamiento de objetos no ofrece por sí mismo; el viaje en el tiempo, que permite consultar el estado de una tabla en una versión anterior; y el cumplimiento de esquema (schema enforcement), que rechaza las escrituras cuya estructura no corresponde a la de la tabla. Ese cumplimiento de esquema importa sobre todo por lo que deja fuera: comprueba la forma del dato y no dice nada de su contenido.
 
 La arquitectura medallion
 
@@ -584,7 +588,7 @@ Calidad de datos
 
 Calidad y validación
 
-La calidad de datos es la aptitud del dato para el uso que se pretende darle. Wang y Strong (1996) desplazaron el criterio desde la exactitud hacia el consumidor: un dato es de calidad en la medida en que sirve a la tarea de quien lo usa. El vocabulario dimensional que de ahí proviene —exactitud, completitud, consistencia, validez, unicidad y oportunidad— se emplea en este informe con carácter descriptivo, y el apartado 4.2 expone por qué no sirve como criterio para clasificar fallos.
+La calidad de datos es la aptitud del dato para el uso que se pretende darle. Wang y Strong (1996) desplazaron el criterio desde la exactitud hacia el consumidor: un dato es de calidad en la medida en que sirve a la tarea de quien lo usa. El vocabulario dimensional que de ahí proviene —exactitud, completitud, consistencia, validez, unicidad y oportunidad— se emplea en este informe con carácter descriptivo, y el apartado 4.1.9 expone por qué no sirve como criterio para clasificar fallos.
 
 La validación verifica que el dato cumple un conjunto de reglas declaradas antes de aceptarlo. Se divide en dos, y la división ordena el trabajo entero. La validación de esquema comprueba la forma: que estén las columnas esperadas, con sus tipos y sus nombres. La validación semántica comprueba el contenido: que los valores caigan en los rangos permitidos, que satisfagan reglas lógicas y que no se contradigan entre campos. La primera responde si el dato tiene la estructura correcta; la segunda, si el dato tiene sentido. La plataforma resuelve la primera con el cumplimiento de esquema de Delta Lake. La segunda es la que queda abierta.
 
@@ -642,7 +646,7 @@ Un contrato de datos es un acuerdo formal y explícito entre quien produce los d
 
 Origen y evolución del concepto
 
-El concepto es reciente, y ahí está parte de su interés: lo sitúa en la frontera del conocimiento de la Ingeniería de Datos. Surgió en los círculos profesionales de la disciplina hacia 2021, impulsado entre otros por Andrew Jones —autor, en 2023, de la primera obra publicada sobre la materia— y por Chad Sanderson, que señalaron la ausencia de acuerdos explícitos entre productor y consumidor como causa raíz de una clase amplia de fallos de confiabilidad. Su paso más significativo ocurrió en noviembre de 2023, cuando el proyecto Bitol, de la Linux Foundation, liberó el Open Data Contract Standard (ODCS) a partir de una plantilla interna de PayPal. Este trabajo fija la versión 3.1.0 por compatibilidad con el generador nativo que compila el contrato, y deja la elección registrada como tal; el apartado 4.2.5 examina la versión vigente y lo que añade. Que la estandarización esté ocurriendo entre 2023 y 2025 significa que el objeto de estudio se consolida mientras se lo estudia y que la literatura arbitrada todavía no lo ha recogido, lo que es a la vez el riesgo y la razón de aportar evidencia formal y empírica sobre él.
+El concepto es reciente, y ahí está parte de su interés: lo sitúa en la frontera del conocimiento de la Ingeniería de Datos. Surgió en los círculos profesionales de la disciplina hacia 2021, impulsado entre otros por Andrew Jones —autor, en 2023, de la primera obra publicada sobre la materia— y por Chad Sanderson, que señalaron la ausencia de acuerdos explícitos entre productor y consumidor como causa raíz de una clase amplia de fallos de confiabilidad. Su paso más significativo ocurrió en noviembre de 2023, cuando el proyecto Bitol, de la Linux Foundation, liberó el Open Data Contract Standard (ODCS) a partir de una plantilla interna de PayPal. El examen de la especificación, de su versión y de lo que deja fuera corresponde a 4.2.5; el apartado 4.2.5 examina la versión vigente y lo que añade. Que la estandarización esté ocurriendo entre 2023 y 2025 significa que el objeto de estudio se consolida mientras se lo estudia y que la literatura arbitrada todavía no lo ha recogido, lo que es a la vez el riesgo y la razón de aportar evidencia formal y empírica sobre él.
 
 Arquitecturas de datos descentralizadas como contexto
 
@@ -655,6 +659,8 @@ Un contrato se compone de cinco elementos. El esquema define la forma estructura
 Representación de contratos
 
 Un contrato tiene que ser legible por una persona y por una máquina a la vez, y de ahí la elección del formato. Se especifica en YAML, lenguaje de serialización declarativo que el Open Data Contract Standard adopta y que se ha vuelto estándar de facto en la materia. Su validez se comprueba con JSON Schema, que verifica que el documento esté bien formado y traiga los campos requeridos. Quedan así dos verificaciones encajadas, y conviene no confundirlas: JSON Schema valida el contrato, y el contrato valida los datos.
+
+Una especificación abierta admite extenderse de dos maneras que no son equivalentes. Un perfil añade restricciones y campos propios dentro de los puntos de extensión que la especificación reserva para ello, de modo que un documento conforme al perfil sigue siendo conforme a la especificación y cualquier herramienta que la implemente lo sigue leyendo. Una bifurcación cambia la especificación misma, y lo que produce ya no es conforme: gana libertad y pierde el ecosistema. Lo que este trabajo aporta sobre ODCS es un perfil en ese sentido estricto —el perfil de procedencia, que el apartado 6.4.1 especifica—, y no un dialecto propio; la distinción importa porque de ella depende que el contrato siga compilando con el generador nativo del motor de validación. Conviene no confundir este sentido de «perfil» con el del perfilador de datos, que es el programa que induce reglas observando una muestra.
 
 Síntesis conceptual: convergencia de contratos, observabilidad y gobernanza shift-left
 
@@ -684,7 +690,7 @@ De esta ordenación se sigue una predicción falsable, anterior a toda medición
 
 Alcance del predicado
 
-Sobre la procedencia se superpone una segunda faceta, el alcance del predicado, que dice sobre qué se evalúa la regla y, por tanto, qué le exige al motor que haya de ejecutarla: un solo campo de una fila, varios campos de la misma fila, la relación entre filas de una tabla, el contraste contra un artefacto externo o la comparación entre la carga actual y las anteriores. La faceta sirve para dos cosas: traza la correspondencia entre la taxonomía y lo que los motores de validación disponibles pueden ejecutar, y junto con la procedencia define el plano sobre el que se afirma el cierre de la clasificación.
+Sobre la procedencia se superpone una segunda faceta, el alcance del predicado, que dice sobre qué se evalúa la regla y, por tanto, qué le exige al motor que haya de ejecutarla: un solo campo de una fila, varios campos de la misma fila, la relación entre filas de una tabla, el contraste contra un artefacto externo o la comparación entre la carga actual y las anteriores. Al número de campos sobre los que se evalúa una regla lo llamo su aridad, y es la magnitud en que esta faceta se mide: aridad uno cuando la regla mira un solo campo, aridad mayor que uno cuando relaciona varios, y aridad desconocida cuando su expresión no se puede contrastar contra el esquema de la tabla. La faceta sirve para dos cosas: traza la correspondencia entre la taxonomía y lo que los motores de validación disponibles pueden ejecutar, y junto con la procedencia define el plano sobre el que se afirma el cierre de la clasificación.
 
 Forma e instancia
 
@@ -1638,6 +1644,16 @@ Unidad experimental: la instancia de la taxonomía (31 evaluables en EEVV 2023; 
 
 Unidad de detección: el par formado por el registro y la instancia vulnerada. Una detección acierta cuando señala el registro corrompido por alguna de las columnas que la instancia declara (apartado 5.1.2 del informe).
 
+L1 · Origen de las reglas: Perfilador de DQX · Medida: ya medida
+
+L2 · Origen de las reglas: IA de DQX con estadísticas del perfil · Medida: ya medida
+
+L3 · Origen de las reglas: Contrato ODCS con los metadatos estructurales del DDI · Medida: pendiente de volver a medir (enmienda 1)
+
+L4 · Origen de las reglas: Contrato de dcgov: LLM + DDI + citas + censo + revisión · Medida: pendiente
+
+L5 · Origen de las reglas: Mismo LLM y mismo DDI, sin el proceso · Medida: pendiente
+
 Todas ejecutan en DQX sobre el mismo corpus corrompido y se evalúan con la misma función. L4 y L5 usan el mismo modelo y comparten el enunciado del problema palabra por palabra, verificado por una prueba automática.
 
 3. Variables dependientes
@@ -1648,15 +1664,43 @@ Todas ejecutan en DQX sobre el mismo corpus corrompido y se evalúan con la mism
 
 Se registran antes de medir. Las dos primeras ya tienen evidencia de L1–L3; las demás son las que el experimento pone a prueba.
 
+P1 · Predicción: Ninguna línea que no lea las definiciones en prosa (L1, L2, L3) cubre una instancia que relacione dos o más variables · Qué la refutaría: Confirmada con la L3 anterior (0 de 11). Se vuelve a medir con la L3 enmendada, que sí recibe los metadatos estructurales del documento
+
+P2 · Predicción: L1 cubre instancias de dominio declarado solo cuando el dominio observado coincide con el declarado, y no las de alta cardinalidad · Qué la refutaría: Ya confirmada: cubre 8 de 14 de F12, y ninguna de las de 11 o más categorías
+
+P3 · Predicción: L4 cubre al menos una instancia de relación entre campos · Qué la refutaría: Que L4 no cubra ninguna: la contribución no alcanzaría su objetivo
+
+P4 · Predicción: L4 cubre más instancias que L5 · Qué la refutaría: Que L5 iguale o supere a L4: el aporte sería la documentación, no el proceso
+
+P5 · Predicción: La precisión de L4 no es menor que la de L1 · Qué la refutaría: Que L4 marque más registros válidos que el perfilador
+
+P6 · Predicción: L4 no señala más del 1 % del bloque de control · Qué la refutaría: Que lo supere: el contrato acusaría casos legítimos raros
+
+P7 · Predicción: El censo devuelve a revisión al menos una propuesta de L4 · Qué la refutaría: Que ninguna se devuelva: la compuerta no estaría ejerciendo función en este caso
+
+P8 · Predicción: La L3 enmendada cubre instancias de dominio y de obligatoriedad de un solo campo, y ninguna de las que relacionan dos o más · Qué la refutaría: Que cubra alguna multicampo: la predicción de la faceta de alcance quedaría refutada y habría que explicar con qué metadato estructural lo logró
+
 P4 es la predicción central. Si se refuta, el trabajo reporta un resultado negativo y discute qué parte del proceso no aportó.
 
 5. Procedimiento
 
-1. El corpus y el ledger quedan fijados antes de ejecutar cualquiera de las dos líneas (ledger 09c89895, 50.001 registros, 3.100 corrompidos en 31 instancias, 900 casos de control), de modo que L4 y L5 se miden sobre exactamente el mismo material corrompido que L1, L2 y L3. 2. L4: se ejecuta make autoria con modo=evaluacion. La revisión se limita a aceptar lo que el censo avala. Se guardan la entrada del modelo con su huella, su respuesta cruda, la cola de revisión y el acta. 3. L5: se ejecuta la línea en notebooks/lineas_base.py, con el mismo modelo y el mismo documento, sin el proceso. 4. Ambas se aplican al corpus corrompido con DQX y se evalúan con evaluate(campos=...). 5. Los resultados se versionan en docs/resultados/ junto con las reglas generadas.
+1. El corpus y el ledger están fijados desde la primera corrida de líneas base (ledger 09c89895, 50.001 registros, 3.100 corrompidos en 31 instancias, 900 casos de control). 2. L4: se ejecuta make autoria con modo=evaluacion. La revisión se limita a aceptar lo que el censo avala. Se guardan la entrada del modelo con su huella, su respuesta cruda, la cola de revisión y el acta. 3. L5: se ejecuta la línea en notebooks/lineas_base.py, con el mismo modelo y el mismo documento, sin el proceso. 4. Ambas se aplican al corpus corrompido con DQX y se evalúan con evaluate(campos=...). 5. Los resultados se versionan en docs/resultados/ junto con las reglas generadas.
 
 Orden de ejecución: L5 antes que L4, para que la configuración de L4 no pueda ajustarse a la vista del resultado de su comparador.
 
 6. Parámetros fijados antes de medir
+
+Modelo · Valor: databricks-claude-sonnet-4-5 · Justificación: El mismo para L2, L4 y L5
+
+Temperatura · Valor: 0 · Justificación: Reduce la varianza entre réplicas
+
+Umbral de revisión del censo · Valor: 1 % · Justificación: Con él, B8 original (1,24 %) dispara y la reformulada (0,18 %) no
+
+Umbral de cobertura · Valor: 50 % de los registros de la instancia · Justificación: Evita atribuir cobertura a aciertos incidentales
+
+Réplicas · Valor: 3 por línea, con semillas distintas · Justificación: Se reporta la mediana y el rango
+
+Muestra · Valor: 50.001 registros, estratificada por departamento · Justificación: Fijada antes de la primera medición
 
 7. Qué no se decide aquí
 
@@ -1668,7 +1712,23 @@ Circularidad. El oráculo usa los predicados de las instancias, y el contrato ev
 
 Enmiendas
 
-(Ninguna. Cada cambio posterior a la primera medición se registra aquí con su fecha y su motivo.)
+Enmienda 1 · 2026-10-02 · L3 se rehace desde los metadatos del DDI, antes de volver a medir
+
+Qué cambia. La línea base L3 dejaba cada columna declarada como texto, opcional y sin restricción. Compilada con el generador nativo de DQX produce cero reglas, comprobado con el generador instalado. Su resultado de 0 sobre 31 instancias no medía, por tanto, lo que el experimento quería medir: medía un contrato vacío.
+
+L3 pasa a construirse con los metadatos estructurales que el DDI declara y que cualquier programa parsea —tipo, ancho, rango válido y lista de códigos—, de donde el generador compila 94 reglas. Lo que L3 no recibe, y es lo que el experimento aísla, son las definiciones en prosa: las que hay que leer y cruzar entre sí para enunciar que un parto por cesárea atendido por una partera en un domicilio es imposible.
+
+Por qué, y por qué ahora. La razón es de validez y no de forma: una línea base artificialmente débil convierte el resultado en un hombre de paja, y la afirmación del trabajo solo pesa si se contrasta contra la versión más fuerte de la alternativa.
+
+Qué obliga.
+
+1. Volver a medir L1, L2 y L3 sobre el mismo corpus congelado y con la misma función de evaluación. Las cifras de L1 y L2 no cambian —no se tocó nada suyo—, pero se reportan de la misma corrida para que la comparación sea una sola. 2. P1 deja de estar confirmada y vuelve a ser una predicción abierta. Su confirmación anterior vale para la L3 anterior y se reporta como tal. 3. Se registra P8, que es la predicción nueva que esta enmienda hace falsable.
+
+Lo que ya se sabe y no es una medición. Antes de medir está comprobado, sobre el generador y no sobre los datos, que de las 94 reglas que L3 compila ninguna mira más de una columna, y que quedan gobernadas las 32 columnas que el documento declara obligatorias; las siete que declara opcionales quedan sin regla, por lo que la enmienda de ADR-003 explica. Es un hecho sobre lo que el mecanismo puede expresar, anterior a lo que detecte; se registra aquí para que no se lea después como si fuera un resultado del experimento. Una prueba automática lo verifica en cada ejecución de la suite.
+
+Lo que esta enmienda no toca. El corpus, el ledger, la función de evaluación, el umbral de cobertura, el bloque de control ni ninguna de las demás líneas base.
+
+Decisión del corte de dominio. Una lista de más de 60 categorías se trata como catálogo abierto y no como dominio cerrado: cod_munic trae 536 códigos de municipio y otro_sit, 540 cadenas de texto libre recogidas en campo, y convertirlas en regla produciría un rechazo por cada valor que el documento no alcanzó a listar. El DDI no distingue un dominio de un catálogo, de modo que el corte es una decisión del experimento y queda declarada aquí. Afecta a tres variables de treinta y nueve —cod_munic, codmunre y otro_sit— y a ninguna instancia que L3 pudiera alcanzar: las tres de catálogo externo (B1, K16, K18) ya están fuera por faltar DIVIPOLA.
 
 
 
