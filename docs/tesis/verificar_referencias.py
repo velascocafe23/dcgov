@@ -26,7 +26,7 @@ No verifica que la fuente diga lo que la cita le atribuye. Eso lo hace una perso
 leyendo la fuente, y es lo que hubo que hacer con las cinco citas de literatura
 anadidas en las rondas 4 y 6.
 
-Uso:  python docs/tesis/verificar_referencias.py docs/tesis/informe_v13.md
+Uso:  python docs/tesis/verificar_referencias.py docs/tesis/informe.md
 """
 
 from __future__ import annotations
@@ -170,7 +170,7 @@ def verificar(ruta: Path) -> list[str]:
 
 
 if __name__ == "__main__":
-    ruta = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/tesis/informe_v13.md")
+    ruta = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/tesis/informe.md")
     problemas = verificar(ruta)
     for p in problemas:
         print("  ·", p)

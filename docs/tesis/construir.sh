@@ -44,6 +44,14 @@ python "$GUIONES/ronda3.py"  >/dev/null
 python "$GUIONES/ronda4.py"  >/dev/null
 python "$GUIONES/ronda5.py"  >/dev/null
 python "$GUIONES/figuras.py"
+
+# Las correcciones hechas sobre el markdown. Va DESPUES de figuras.py y ANTES de
+# la tabla de contenido, y las dos cosas por la misma razon: el markdown se
+# extrajo del documento terminado, de modo que la correspondencia parrafo a
+# parrafo solo vale cuando las figuras ya estan puestas; y los numeros de pagina
+# hay que medirlos sobre el documento ya recortado, no sobre el anterior.
+"$PY" "$GUIONES/ronda6.py" un/word/document.xml "$GUIONES/informe.md"
+
 python "$GUIONES/tabla_de_contenido.py" ajustes un/word/settings.xml
 
 armar                                                      # pasada 1: medir
@@ -58,12 +66,7 @@ python "$GUIONES/tabla_de_contenido.py" comprobar un/word/document.xml "$PDF"
 # necesita leer mas que eso para juzgar el acabado.
 "$PY" "$GUIONES/higiene.py" un/word/document.xml
 
-"$PY" - "$V" <<'PY'
-import html, pathlib, re, sys, zipfile
-v = sys.argv[1]
-x = zipfile.ZipFile(f"Informe_Final_MCD_UPB_Velasco_{v}.docx").read("word/document.xml").decode("utf8")
-ps = ["".join(re.findall(r"<w:t[^>]*>([^<]*)", m.group(0))) for m in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S)]
-destino = pathlib.Path(f"/home/claude/dcgov/docs/tesis/informe_{v.lower().replace('_','')}.md")
-destino.write_text("\n\n".join(html.unescape(p).strip() for p in ps), encoding="utf8")
-print(f"{len(ps)} parrafos -> {destino.name}")
-PY
+# El cotejo. Ya no vuelca el texto del documento sobre el markdown: el markdown es
+# ahora la superficie editable, y volcarlo encima borraria las correcciones que
+# ronda6 no supo aplicar. Coteja, informa el residuo y corta.
+"$PY" "$GUIONES/extraer.py" "$DOCX" comparar "$GUIONES/informe.md"

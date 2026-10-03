@@ -53,7 +53,7 @@ paleta: install ## Verificar la paleta de las figuras contra las siete comprobac
 	$(BIN)/python -m dcgov.resultados.paleta
 
 referencias: ## La compuerta sobre la bibliografia del informe construido
-	$(BIN)/python docs/tesis/verificar_referencias.py docs/tesis/informe_v14.md
+	$(BIN)/python docs/tesis/verificar_referencias.py docs/tesis/informe.md
 
 encaje: install ## Que cada figura quepa en la caja de la pagina vertical
 	$(BIN)/python -m dcgov.resultados.encaje docs/resultados/catalogo/informe
