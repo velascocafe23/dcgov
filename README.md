@@ -36,7 +36,11 @@ make demo-pipeline       # el paso Bronze–Silver de verdad, con Spark y DQX en
 make compuerta           # la compuerta de forma frente al banco adversario, con veredicto
 make paleta              # verifica la paleta de las figuras bajo las tres dicromacias
 make catalogo            # regenera las 37 figuras del informe desde los datos de las corridas
+make encaje              # comprueba que cada figura quepa en la caja de la página vertical
+make referencias         # la compuerta sobre la bibliografía del informe construido
 ```
+
+El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), que arma el `.docx` desde la plantilla, lo convierte y **repite la vuelta**: la tabla de contenido no se puede escribir antes de saber cuántas páginas ocupa cada capítulo, y eso solo se sabe con el PDF hecho. La construcción no termina si una sola entrada de la tabla no coincide con la página en que ese apartado cae de verdad.
 
 `make demo` genera un corpus sintético, le inyecta un fallo estructural y uno semántico, y evalúa dos líneas base contra la misma verdad-terreno. El perfilador ve uno de los dos tipos; el contrato ve los dos. Es la tesis entera en miniatura.
 
@@ -55,7 +59,7 @@ make catalogo            # regenera las 37 figuras del informe desde los datos d
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
 | OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas, preregistro escrito, L4 y L5 listas para correr · falta ejecutarlas y el segundo caso |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V0_7.docx`](docs/tesis/).
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_4.docx`](docs/tesis/) · 148 páginas, 40 figuras, una sola orientación vertical.
 
 ## El lenguaje de contratos
 
@@ -94,7 +98,9 @@ El paso de Bronze a Silver ([ADR-005](docs/adr/ADR-005-arquitectura-de-operacion
 - métricas por ejecución y detalle por regla, con la versión del contrato como dimensión;
 - propiedades y etiquetas en Unity Catalog, y linaje a nivel de columna por leer y escribir **por nombre de tabla, nunca por ruta**;
 - un DAG de Airflow por fuente ([`orquestacion/`](orquestacion/)) que detiene la carga si el contrato no es válido;
-- un tablero de seis vistas ([`observabilidad/`](observabilidad/)) que responde, entre otras, la pregunta del ciclo de vida: la versión nueva del contrato, ¿detectó más o solo molestó más?
+- **el recenso**, que vuelve a correr el censo contra la carga entrante en vez del corpus original y devuelve qué reglas dejaron de describir la fuente. La tasa se mide sobre las filas que no incumplen ninguna otra regla y la cobertura sobre la carga entera: es lo que separa «la fuente cambió» de «el lote vino sucio»;
+- **la remediación**, que mueve el estado de una fila en cuarentena dejando constancia de quién y cuándo, y la devuelve a la carga siguiente por reproceso. Una cuarentena que no se vacía no es una cola de trabajo: es una tabla que nadie abre a los dos meses;
+- un tablero de nueve vistas ([`observabilidad/`](observabilidad/)) que responde, entre otras, la pregunta del ciclo de vida: la versión nueva del contrato, ¿detectó más o solo molestó más?
 
 ## Estructura
 
@@ -120,6 +126,9 @@ notebooks/
   autoria.py        Produce el contrato de L4 con la superficie de autoría.
   pipeline_bronze_silver.py   Validación, enrutamiento y métricas en Databricks.
   lineas_base.py    Ejecución de L1–L5 contra la verdad-terreno.
+revision/
+  comite/           Briefs de los cinco revisores y la rúbrica común.
+  actas/            Un acta por ronda, con lo aceptado, lo discutido y lo corregido.
 docs/
   adr/              Registros de decisión arquitectónica (ADR-000 a ADR-006).
   arquitectura/     Diagramas C4 y ciclo de vida del contrato (.dot, .png, .svg).
@@ -127,7 +136,7 @@ docs/
   fuentes/          Documentación instrumental de las fuentes (DDI) e inventario de saturación.
   preregistro.md    Qué se compara y qué resultado refutaría la hipótesis, fijado antes de medir.
   resultados/       Resultados versionados de cada corrida citada en el informe.
-  tesis/            Informe, presentaciones y discurso de avance.
+  tesis/            Informe, guiones de construcción y compuertas del documento.
   reproducibilidad.md
   ROADMAP.md        Plan de trabajo, deuda abierta y hallazgos por sesión.
 ```
@@ -171,7 +180,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 395 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
+| Entorno reproducible y CI | listo · 405 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
@@ -181,11 +190,54 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Arquitectura | diseñada · C4, cuarentena por fuente, Unity Catalog con linaje, Airflow (ADR-005) |
 | Superficie de autoría | listo · contexto, filtro de forma, censo y revisión (ADR-006) |
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
-| Tablero de observabilidad | listo · siete vistas sobre las tablas de métricas (`observabilidad/`) |
-| Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas (`docs/resultados/catalogo/`) |
-| Comité de revisión | dos rondas cerradas · 19 hallazgos corregidos con prueba (`revision/`) |
+| Tablero de observabilidad | listo · nueve vistas, incluida la del recenso (`observabilidad/`) |
+| Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas, verificadas con `make encaje` |
+| Comité de revisión | seis rondas cerradas · más de cien hallazgos, cada uno con su acta (`revision/`) |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
+| Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
+| Informe | V1.4 · aprobado por los tres revisores, con el criterio de evaluación aún en 2 |
+| Línea base L3 | **a rehacer** · como contrato con tipos y enumeraciones, no solo con el esquema |
+| Precisión ajustada | **pendiente** · adjudicación manual de una muestra de las detecciones inválidas |
 | Segundo caso de estudio (USAFacts) | pendiente |
+
+## Qué falta
+
+El informe V1.4 lo aprueban los tres revisores del comité, y el jurado lo deja en
+**4,0 sobre 5 con un solo criterio bloqueante**: la evaluación. Con una frase que
+ordena el trabajo que queda: *«el bloqueo que queda no necesita medir L4 ni L5»*.
+
+**Lo que cierra el bloqueo**, y no depende de correr nada en Databricks:
+
+1. **Rehacer L3** como contrato con tipos y enumeraciones declaradas, y no solo con
+   el esquema de la tabla. Hoy cubre cero instancias, y así construida es una línea
+   base demasiado fácil de superar: el jurado lo dirá antes que nadie.
+2. **Adjudicar a mano** una muestra de las detecciones que la función de evaluación
+   cuenta como inválidas, y reportar la precisión ajustada. Es la otra mitad del
+   criterio 5.
+3. **Ampliar el bloque de control**, que hoy tiene 900 casos, 40 de los cuales
+   quedaron sin protección por un defecto del instrumento ya corregido.
+
+**Lo que cierra el documento**, y es decisión del autor y de su director:
+
+4. **Una lectura en voz alta de principio a fin.** Es lo que encuentra las frases que
+   no cierran, y en seis rondas han aparecido tres.
+5. **Portada con director** y **la decisión del título**. El jurado recomienda
+   cambiarlo, porque promete observabilidad activa sobre un artefacto que entrega un
+   tablero de cuarentena y la acotación vive en la página sesenta. Si el título del
+   anteproyecto aprobado es el actual, cambiarlo tiene trámite con su propio plazo.
+6. **Ensayo de sustentación.**
+
+**Lo que queda fuera de la entrega**, declarado como tal y no omitido:
+
+- **Medir L4 y L5**, que son las que ponen a prueba la contribución propia. Están
+  implementadas y preregistradas; falta producir el contrato y correrlas.
+- **El segundo caso de estudio** (USAFacts), que tendrá su propio preregistro.
+- **El catálogo DIVIPOLA**, sin el cual B1, K16 y K18 quedan fuera del experimento.
+- **El costo humano de especificar un contrato**, con protocolo cronometrado y
+  personas ajenas al proyecto. Es la variable que más le importa a quien tenga que
+  decidir si adopta esto, y la que este trabajo dejó fuera.
+- **La capa de gobierno**: propietarios, permisos diferenciados sobre Silver y sobre
+  la cuarentena, y una ruta de publicación del contrato que exija revisión.
 
 ## El comité de revisión
 
@@ -193,7 +245,6 @@ Antes de que el trabajo llegue al jurado lo leen cinco revisores, cada uno desde
 
 `make referencias` ejecuta sobre el informe construido la misma clase de compuerta que el artefacto aplica a las reglas del contrato: toda cita con entrada, toda entrada citada, una sola secuencia alfabética, letras consecutivas por autor y año, y ningún marcador de pendiente. Existe porque la ronda 5 encontró en la bibliografía del informe el mismo modo de fallo que el trabajo denuncia —una cita bien formada y falsa— y la ronda 6 encontró el segundo.
 
-La segunda ronda verificó las correcciones de la primera y encontró **seis defectos que esas correcciones habían introducido**, tres de ellos bloqueantes. Es la parte del proceso que más valor tiene y la que conviene no saltarse.
 
 ## Reproducibilidad
 
