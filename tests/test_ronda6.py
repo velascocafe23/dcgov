@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -36,8 +37,39 @@ def run(texto: str, rpr: str = "") -> str:
     return f"<w:r>{rpr}<w:t>{texto}</w:t></w:r>"
 
 
+_CABECERA = (
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n'
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
+)
+"""La cabecera real de un `document.xml`, con declaracion y espacios de nombres.
+
+El ayudante no la llevaba, y eso hizo pasar la prueba del alta al principio del
+cuerpo con el documento destruido: sin declaracion no habia preambulo delante del
+cual colar el parrafo, y sin espacios de nombres `ET.fromstring` no se podia usar
+para comprobarlo. La prueba afirmaba el orden de los textos con la misma
+expresion regular que ignora la anidacion, y salia en verde."""
+
+
 def cuerpo(*parrafos: str) -> str:
-    return "<w:document><w:body>" + "".join(parrafos) + "</w:body></w:document>"
+    return _CABECERA + "<w:body>" + "".join(parrafos) + "</w:body></w:document>"
+
+
+def bien_formado(xml: str) -> ET.Element:
+    """El XML analizado de verdad. Revienta si el guion lo partio."""
+    return ET.fromstring(xml)
+
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def parrafos_del_cuerpo(xml: str) -> list[str]:
+    """Los parrafos que de verdad cuelgan de `<w:body>`, por el arbol y no por regex."""
+    raiz = bien_formado(xml)
+    return [
+        " ".join("".join(t.itertext()) for t in par.iter(W + "t")).strip()
+        for par in raiz.find(W + "body").findall(W + "p")
+    ]
 
 
 def md(*parrafos: str) -> list[str]:
@@ -164,12 +196,19 @@ def test_el_alta_detras_de_un_intocable_se_informa_en_vez_de_colarse():
     assert "pie de figura nuevo" in nuevo
 
 
-def test_el_alta_al_principio_del_cuerpo_se_pone():
+def test_el_alta_al_principio_del_cuerpo_cae_dentro_del_cuerpo():
+    """El alta de clave -1 se emitia antes del preambulo del XML.
+
+    El parrafo quedaba delante de `<?xml?>` y de `<w:document>`, el fichero no
+    abria -«unbound prefix»- y `ronda6` informaba exito y devolvia 0. Lo contenia
+    la compuerta siguiente; ejecutado solo, como su propia linea de uso invita,
+    destruia el documento en silencio.
+    """
     xml = cuerpo(p(run("primero")))
     nuevo, cuenta = ronda6.aplicar(xml, md("titulo nuevo", "primero"))
     assert cuenta["anadidos"] == 1
-    textos = [ronda6.texto_de(m.group(0)) for m in ronda6._PARRAFO.finditer(nuevo)]
-    assert textos == ["titulo nuevo", "primero"]
+    assert nuevo.startswith("<?xml"), "el preambulo va primero"
+    assert parrafos_del_cuerpo(nuevo) == ["titulo nuevo", "primero"]
 
 
 def test_un_parrafo_vacio_del_markdown_no_crea_un_parrafo():
@@ -396,3 +435,175 @@ def test_el_escapado_sobrevive_al_viaje():
     assert cuenta["cambiados"] == 1
     assert "&amp;" in nuevo and "&lt;no" in nuevo
     assert ronda6.texto_de(nuevo) == "Bronze & Silver <no es una etiqueta>"
+
+
+# --- lo que la segunda pasada de evaluacion encontro -----------------------
+
+
+def test_todo_lo_que_sale_de_aplicar_es_xml_valido():
+    """La red de seguridad que faltaba.
+
+    Las pruebas afirmaban el orden de los textos con la misma expresion regular
+    que el guion usa, de modo que un documento partido pasaba: la expresion no
+    mira la anidacion. Aqui se analiza el arbol.
+    """
+    casos = [
+        (cuerpo(p(run("uno")), p(run("dos"))), md("cero", "uno", "dos")),          # alta al principio
+        (cuerpo(p(run("uno")), p(run("dos"))), md("uno", "medio", "dos")),         # alta en medio
+        (cuerpo(p(run("uno")), p(run("dos"))), md("uno", "dos", "final")),         # alta al final
+        (cuerpo(p(run("uno")), p(run("dos")), p(run("tres"))), md("uno")),         # dos bajas
+        (cuerpo(p(run("uno"))), md("uno **fuerte** y *suave*")),                   # enfasis
+        (cuerpo(SECCION, p(run("tras la seccion"))), md("fin", "nuevo", "tras la seccion")),
+    ]
+    for xml, parrafos in casos:
+        nuevo, _ = ronda6.aplicar(xml, parrafos)
+        bien_formado(nuevo)
+
+
+def test_no_pone_un_alta_dentro_del_campo_del_indice():
+    """La tabla de contenido del documento real es UN campo del parrafo 70 al 137.
+
+    Un parrafo colado ahi dentro lo descarta Word al refrescar el campo, y el
+    editor no sabria por que su correccion no aparece.
+    """
+    abre = p("<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r>", run("TOC"))
+    medio = p(run("1. Introduccion\t7"))
+    cierra = p("<w:r><w:fldChar w:fldCharType=\"end\"/></w:r>", run("fin"))
+    xml = cuerpo(abre, medio, cierra, p(run("cuerpo")))
+    nuevo, cuenta = ronda6.aplicar(xml, md("TOC", "1. Introduccion\t7", "colado", "fin", "cuerpo"))
+    assert cuenta["anadidos"] == 0
+    assert cuenta["sin_aplicar"] == 1
+    assert "colado" not in nuevo
+    assert any("dentro de un campo" in r for r in cuenta["residuo"])
+    bien_formado(nuevo)
+
+
+def test_el_alta_tras_el_campo_cerrado_si_entra():
+    """El veto es al interior del campo, no a todo lo que venga despues."""
+    cierra = p("<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r>",
+               "<w:r><w:fldChar w:fldCharType=\"end\"/></w:r>", run("indice"))
+    xml = cuerpo(cierra, p(run("cuerpo")))
+    nuevo, cuenta = ronda6.aplicar(xml, md("indice", "nuevo", "cuerpo"))
+    assert cuenta["anadidos"] == 1
+    assert "nuevo" in nuevo
+    bien_formado(nuevo)
+
+
+@pytest.mark.parametrize(
+    "texto", ["la afirmacion ***central*** del trabajo", "**a *b* c**"],
+    ids=["triple", "anidado"],
+)
+def test_se_niega_al_enfasis_que_no_sabe_traducir(texto):
+    """`***x***` fugaba asteriscos al documento y el cotejo no podia verlo.
+
+    La expresion lo casaba como negrita de `*x` y dejaba el cierre suelto, de modo
+    que el jurado leia `*x*`; y como el cotejo compara el markdown ya desmarcado,
+    los dos lados decian lo mismo y la compuerta salia en verde.
+    """
+    assert ronda6.marcas_dudosas(texto)
+    xml = cuerpo(p(run("algo")))
+    nuevo, cuenta = ronda6.aplicar(xml, md(texto))
+    assert cuenta["cambiados"] == 0 and cuenta["sin_aplicar"] == 1
+    assert "*" not in ronda6.texto_de(nuevo)
+    assert nuevo == xml
+
+
+def test_una_marca_ajena_no_levanta_el_veto_de_los_otros_formatos():
+    """El veto comparaba «hay alguna marca», no «sobreviven los formatos».
+
+    Con tres formatos y un `**` puesto en otro sitio, el parrafo perdia el
+    subindice y la cursiva, se contaba como corregido y no dejaba residuo.
+    """
+    sub = "<w:rPr><w:vertAlign w:val=\"subscript\"/></w:rPr>"
+    xml = cuerpo(p(run("H"), run("2", sub), run("O es agua", CURSIVA)))
+    nuevo, cuenta = ronda6.aplicar(xml, md("**H** 2 O es agua"))
+    assert cuenta["cambiados"] == 0
+    assert cuenta["sin_aplicar"] == 1
+    assert "subscript" in nuevo and "<w:i/>" in nuevo
+    assert any("formato mixto" in r for r in cuenta["residuo"])
+
+
+def test_el_sello_vacio_da_un_mensaje_y_no_una_traza(tmp_path, capsys):
+    ruta_xml, ruta_md = _sellar(tmp_path, cuerpo(p(run("uno"))))
+    ronda6.ruta_del_sello(ruta_md).write_text("   \n", encoding="utf8")
+    ruta_md.write_text("uno corregido", encoding="utf8")
+    assert ronda6.main([str(ruta_xml), str(ruta_md)]) == 1
+    assert "esta vacio" in capsys.readouterr().err
+    assert "uno corregido" not in ruta_xml.read_text(encoding="utf8")
+
+
+def test_el_cotejo_no_exime_un_pie_de_figura(tmp_path):
+    """La exencion preguntaba por `intocable()`, que cubre campos y figuras.
+
+    Eran 42 parrafos de figura de mas, y con ellos una correccion sobre un pie de
+    figura salia en verde, contada entre las «entradas de indice eximidas».
+    """
+    documento = [("uno", False), ("Figura 7. Censo de violaciones nativas.", False), ("tres", False)]
+    faltan, eximidos = extraer.diferencias(
+        documento, ["uno", "Figura 7. TEXTO QUE EL EDITOR CORRIGIO", "tres"]
+    )
+    assert eximidos == 0
+    assert len(faltan) == 1 and "EDITOR CORRIGIO" in faltan[0]
+
+
+def test_el_cotejo_si_exime_la_entrada_del_indice():
+    documento = [("uno", False), ("4.1MARCO CONCEPTUAL13", True), ("tres", False)]
+    faltan, eximidos = extraer.diferencias(documento, ["uno", "4.1MARCO CONCEPTUAL9", "tres"])
+    assert (faltan, eximidos) == ([], 1)
+
+
+def test_el_cotejo_ve_el_parrafo_que_el_editor_vacio():
+    """El falso «todo igual» de la primera version, con la cabecera real."""
+    documento = [("uno", False), ("TEXTO QUE EL EDITOR QUISO BORRAR", False), ("tres", False)]
+    faltan, _ = extraer.diferencias(documento, ["uno", "", "tres"])
+    assert len(faltan) == 1 and "QUISO BORRAR" in faltan[0]
+
+
+# --- resellar: llevar las correcciones a una base nueva --------------------
+
+
+def test_escribir_no_sobrescribe_un_markdown_con_correcciones(tmp_path, capsys):
+    """«escribir» era la unica salida cuando un guion de ronda cambiaba, y borraba
+    las correcciones: la misma destruccion de trabajo que esta tuberia dejo de hacer."""
+    ruta_xml, ruta_md = _sellar(tmp_path, cuerpo(p(run("uno"))))
+    ruta_md.write_text("uno corregido a mano", encoding="utf8")
+    assert extraer.main([str(ruta_xml), "escribir", str(ruta_md)]) == 1
+    assert ruta_md.read_text(encoding="utf8") == "uno corregido a mano"
+    assert "resellar" in capsys.readouterr().err
+
+
+def test_resellar_lleva_las_correcciones_a_la_base_nueva(tmp_path):
+    """El caso real: `ronda3.py` aprendio a emitir una fila y el sello caduco."""
+    ruta_xml, ruta_md = _sellar(tmp_path, cuerpo(p(run("uno")), p(run("dos"))))
+    ruta_md.write_text("uno corregido\n\ndos", encoding="utf8")
+
+    # El guion de ronda ahora emite un parrafo mas.
+    ruta_xml.write_text(cuerpo(p(run("uno")), p(run("dos")), p(run("fila nueva"))), encoding="utf8")
+    assert ronda6.main([str(ruta_xml), str(ruta_md)]) == 1, "el sello caducado detiene ronda6"
+
+    assert extraer.main([str(ruta_xml), "resellar", str(ruta_md)]) == 0
+    assert ruta_md.read_text(encoding="utf8").split("\n\n") == ["uno corregido", "dos", "fila nueva"]
+    assert ronda6.main([str(ruta_xml), str(ruta_md)]) == 0
+    assert "uno corregido" in ruta_xml.read_text(encoding="utf8")
+    assert "fila nueva" in ruta_xml.read_text(encoding="utf8")
+
+
+def test_resellar_con_conflicto_no_sella_y_deja_las_marcas(tmp_path, capsys):
+    """Sellar con un conflicto sin resolver entregaria un documento con `<<<<<<<` dentro."""
+    ruta_xml, ruta_md = _sellar(tmp_path, cuerpo(p(run("uno")), p(run("dos"))))
+    sello_viejo = ronda6.ruta_del_sello(ruta_md).read_text(encoding="utf8")
+    ruta_md.write_text("uno segun el editor\n\ndos", encoding="utf8")
+    ruta_xml.write_text(cuerpo(p(run("uno segun el guion")), p(run("dos"))), encoding="utf8")
+
+    assert extraer.main([str(ruta_xml), "resellar", str(ruta_md)]) == 1
+    assert "<<<<<<<" in ruta_md.read_text(encoding="utf8")
+    assert ronda6.ruta_del_sello(ruta_md).read_text(encoding="utf8") == sello_viejo
+    assert "conflicto" in capsys.readouterr().err
+    assert ronda6.main([str(ruta_xml), str(ruta_md)]) == 1, "sin resolver, la construccion no sigue"
+
+
+def test_resellar_sin_base_lo_dice_en_vez_de_fusionar_a_ciegas(tmp_path, capsys):
+    ruta_xml, ruta_md = _sellar(tmp_path, cuerpo(p(run("uno"))))
+    extraer.ruta_de_la_base(ruta_md).unlink()
+    assert extraer.main([str(ruta_xml), "resellar", str(ruta_md)]) == 1
+    assert "no hay base" in capsys.readouterr().err

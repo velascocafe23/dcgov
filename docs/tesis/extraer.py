@@ -26,12 +26,18 @@ De modo que ya no vuelca. Coteja, y si el documento no dice lo que dice el
 markdown, informa la diferencia y falla. La diferencia es exactamente la lista de
 correcciones que no entraron: lo que hay que poner a mano.
 
-LO QUE EL COTEJO NO CUENTA: los parrafos que llevan un campo. Sus numeros de
-pagina los mide `tabla_de_contenido.py` sobre el PDF y los escribe en el
-documento, de modo que son **derivados por necesidad** y el markdown los trae
+LO QUE EL COTEJO NO CUENTA: los parrafos que llevan un campo, y **solo** esos.
+Sus numeros de pagina los mide `tabla_de_contenido.py` sobre el PDF y los escribe
+en el documento, de modo que son derivados por necesidad y el markdown los trae
 siempre viejos. Contarlos ponia 54 entradas del indice en una lista titulada
 «correcciones que van a mano», que es lo unico que el editor no puede hacer con
 ellas, y dejaba la compuerta en rojo para siempre.
+
+La exencion se preguntaba antes por `intocable()`, que cubre los campos **y las
+figuras**. Eran 42 parrafos de figura de mas, y con ellos una correccion sobre un
+pie de figura salia en verde, contada entre las «entradas de indice eximidas». El
+pie de figura si es texto que el editor escribe y que alguien tiene que aplicar;
+que `ronda6` no sepa reescribirlo es una razon para informarlo, no para callarlo.
 """
 
 from __future__ import annotations
@@ -44,7 +50,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ronda6 import intocable, ruta_del_sello, sello_de, sin_marcas  # noqa: E402
+from ronda6 import _CAMPO, ruta_del_sello, sello_de, sin_marcas  # noqa: E402
 
 MUESTRA = 12
 """Cuantas diferencias se imprimen. Las demas se cuentan.
@@ -67,7 +73,7 @@ def parrafos_de(ruta: Path) -> list[tuple[str, bool]]:
     return [
         (
             html.unescape("".join(_TEXTO.findall(m.group(0)))).strip(),
-            bool(intocable(m.group(0))),
+            bool(_CAMPO.search(m.group(0))),
         )
         for m in _PARRAFO.finditer(_xml_de(ruta))
     ]
@@ -119,28 +125,117 @@ def diferencias(
     return salida, eximidos
 
 
+def ruta_de_la_base(ruta_md: Path) -> Path:
+    """Donde se guarda la extraccion pristina, que es la base de la fusion.
+
+    Sin ella, volver a sellar exige rehacer a mano las correcciones sobre la base
+    nueva: es lo que costo una fusion a tres bandas la primera vez que `ronda3.py`
+    cambio lo que escribe. Con ella, `resellar` la hace solo."""
+    return ruta_md.with_suffix(".base.md")
+
+
+def _sellar(textos: list[str], ruta_md: Path) -> str:
+    sello = sello_de(textos)
+    ruta_del_sello(ruta_md).write_text(sello + "\n", encoding="utf8")
+    ruta_de_la_base(ruta_md).write_text("\n\n".join(textos), encoding="utf8")
+    return sello
+
+
+def _resellar(textos: list[str], ruta_md: Path) -> int:
+    """Lleva las correcciones del markdown a la base nueva, y vuelve a sellar.
+
+    Un guion de ronda que cambie lo que escribe invalida el sello, y hasta aqui la
+    unica salida era volver a extraer -lo que borra las correcciones- o fusionar a
+    mano. La fusion es a tres bandas y mecanica: base, la extraccion pristina de
+    la ultima vez que se sello; nuestro, el markdown con las correcciones; suyo,
+    la extraccion de ahora.
+
+    Con un conflicto no se sella. Las marcas se dejan en el fichero para que
+    alguien decida, y mientras el sello siga siendo el viejo `ronda6` no corre:
+    mas vale una construccion detenida que un documento con `<<<<<<<` dentro.
+    """
+    import subprocess
+
+    ruta_base = ruta_de_la_base(ruta_md)
+    if not ruta_base.exists():
+        print(
+            f"sin {ruta_base.name}: no hay base con la que fusionar. Este markdown se sello\n"
+            "antes de que la base se guardara; fusionelo a mano esta vez.",
+            file=sys.stderr,
+        )
+        return 1
+    nueva = ruta_md.parent / (ruta_md.stem + ".nueva.md")
+    nueva.write_text("\n\n".join(textos), encoding="utf8")
+    try:
+        fusion = subprocess.run(
+            ["git", "merge-file", "-p", "-L", "correcciones", "-L", "base anterior",
+             "-L", "guiones actuales", str(ruta_md), str(ruta_base), str(nueva)],
+            capture_output=True, text=True,
+        )
+        if fusion.returncode < 0:
+            print(f"la fusion no corrio: {fusion.stderr.strip()}", file=sys.stderr)
+            return 1
+        fundido = fusion.stdout
+        if "<<<<<<<" in fundido:
+            ruta_md.write_text(fundido, encoding="utf8")
+            conflictos = fundido.count("<<<<<<<")
+            print(
+                f"{conflictos} conflicto(s) entre las correcciones y lo que los guiones escriben\n"
+                f"ahora. Estan marcados en {ruta_md.name} y NO se ha vuelto a sellar: resuelvalos\n"
+                "y repita esta orden. La construccion queda detenida hasta entonces, que es lo\n"
+                "correcto: un documento con marcas de conflicto dentro no se entrega.",
+                file=sys.stderr,
+            )
+            return 1
+        ruta_md.write_text(fundido, encoding="utf8")
+    finally:
+        nueva.unlink(missing_ok=True)
+    sello = _sellar(textos, ruta_md)
+    print(
+        f"resellado: {len(textos)} parrafos de base, {len(fundido.split(chr(10) * 2))} en "
+        f"{ruta_md.name} · sello {sello}"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = argv if argv is not None else sys.argv[1:]
-    if len(argv) != 3 or argv[1] not in ("escribir", "comparar"):
-        print("uso: extraer.py <docx|document.xml> escribir|comparar <informe.md>", file=sys.stderr)
+    if len(argv) != 3 or argv[1] not in ("escribir", "comparar", "resellar"):
+        print(
+            "uso: extraer.py <docx|document.xml> escribir|resellar|comparar <informe.md>",
+            file=sys.stderr,
+        )
         return 2
     origen, modo, ruta_md = Path(argv[0]), argv[1], Path(argv[2])
     parrafos = parrafos_de(origen)
     textos = [t for t, _ in parrafos]
 
     if modo == "escribir":
+        if ruta_md.exists():
+            print(
+                f"{ruta_md.name} ya existe, y «escribir» lo sobrescribiria con el texto del\n"
+                "documento: es exactamente la destruccion de trabajo que esta tuberia dejo de\n"
+                "hacer. Para volver a sellar conservando las correcciones:\n"
+                f"  extraer.py {origen} resellar {ruta_md}",
+                file=sys.stderr,
+            )
+            return 1
         ruta_md.write_text("\n\n".join(textos), encoding="utf8")
-        sello = sello_de(textos)
-        ruta_del_sello(ruta_md).write_text(sello + "\n", encoding="utf8")
-        print(f"{len(textos)} parrafos -> {ruta_md.name} · sello {sello}")
+        print(f"{len(textos)} parrafos -> {ruta_md.name} · sello {_sellar(textos, ruta_md)}")
         return 0
+
+    if modo == "resellar":
+        if not ruta_md.exists():
+            print(f"sin {ruta_md}: nada que resellar. Arranquelo con «escribir».", file=sys.stderr)
+            return 1
+        return _resellar(textos, ruta_md)
 
     if not ruta_md.exists():
         print(f"sin {ruta_md}: nada que cotejar. Arranquelo con «escribir».", file=sys.stderr)
         return 1
 
     faltan, eximidos = diferencias(parrafos, ruta_md.read_text(encoding="utf8").split("\n\n"))
-    eximidas = f" ({eximidos} entradas de indice eximidas: sus paginas las mide el PDF)"
+    eximidas = f" ({eximidos} parrafos con campo eximidos: sus paginas las mide el PDF)"
     if not faltan:
         print(f"cotejo: el documento dice lo mismo que {ruta_md.name}{eximidas}")
         return 0

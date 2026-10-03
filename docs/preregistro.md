@@ -38,12 +38,14 @@ Todas ejecutan en DQX sobre el mismo corpus corrompido y se evalúan con la mism
 
 ## 4. Predicciones
 
-Se registran antes de medir. Las dos primeras ya tienen evidencia de L1–L3; las demás son las que el experimento pone a prueba.
+Se registran antes de medir, y cada una con la condición que la refutaría: una predicción sin ella no es falsable y no pertenece a un preregistro.
+
+Las dos primeras ya tienen evidencia de L1–L3 y se vuelven a medir con la L3 enmendada: P1 quedó confirmada con la L3 anterior (0 de 11 instancias multicampo cubiertas por las tres líneas) y P2 también (L1 cubre 8 de 14 instancias de F12 y ninguna de las de once o más categorías). Las demás son las que el experimento pone a prueba.
 
 | # | Predicción | Qué la refutaría |
 |---|---|---|
-| P1 | Ninguna línea que no lea las definiciones en prosa (L1, L2, L3) cubre una instancia que relacione dos o más variables | Confirmada con la L3 anterior (0 de 11). **Se vuelve a medir con la L3 enmendada**, que sí recibe los metadatos estructurales del documento |
-| P2 | L1 cubre instancias de dominio declarado solo cuando el dominio observado coincide con el declarado, y no las de alta cardinalidad | Ya confirmada: cubre 8 de 14 de F12, y ninguna de las de 11 o más categorías |
+| P1 | Ninguna línea que no lea las definiciones en prosa (L1, L2, L3) cubre una instancia que relacione dos o más variables | Que alguna de las tres cubra una instancia multicampo: la afirmación central del trabajo quedaría refutada, y habría que explicar con qué evidencia la cubrió sin leer el documento |
+| P2 | L1 cubre instancias de dominio declarado solo cuando el dominio observado coincide con el declarado, y no las de alta cardinalidad | Que cubra una instancia cuyo dominio declarado no aparezca entero en la muestra, o una de alta cardinalidad: el perfilador estaría leyendo el dominio de algún sitio que no son los datos |
 | P3 | **L4 cubre al menos una instancia de relación entre campos** | Que L4 no cubra ninguna: la contribución no alcanzaría su objetivo |
 | P4 | **L4 cubre más instancias que L5** | Que L5 iguale o supere a L4: el aporte sería la documentación, no el proceso |
 | P5 | La precisión de L4 no es menor que la de L1 | Que L4 marque más registros válidos que el perfilador |
@@ -138,3 +140,29 @@ distingue un dominio de un catálogo, de modo que el corte es una decisión del
 experimento y queda declarada aquí. Afecta a tres variables de treinta y nueve —`cod_munic`, `codmunre` y `otro_sit`— y a
 ninguna instancia que L3 pudiera alcanzar: las tres de catálogo externo (B1, K16, K18)
 ya están fuera por faltar DIVIPOLA.
+
+### Enmienda 2 · 2026-10-03 · P1 y P2 reciben la condición de refutación que les faltaba
+
+**Qué cambia.** La columna «Qué la refutaría» de P1 y P2 no traía una condición de
+refutación: traía el estado de la predicción —«Confirmada con la L3 anterior (0 de 11)»,
+«Ya confirmada: cubre 8 de 14 de F12»—. Pasa a traer, como las otras seis, el resultado
+concreto que las dejaría refutadas. El estado se conserva, movido al párrafo que encabeza
+el apartado.
+
+**Por qué, y por qué esto no es mover la portería.** Una predicción sin condición de
+refutación no es falsable, y un preregistro que admita una deja de servir para lo que
+existe: no se puede comprobar después si el resultado la contradijo. El reproche vino de
+una evaluación adversaria del documento construido, que lo encontró en la página en que el
+jurado lo lee.
+
+Las dos predicciones **ya estaban medidas** cuando se enmienda esto, y por eso conviene ser
+explícito sobre qué se hizo y qué no. No se relajó ningún criterio ni se cambió el
+enunciado de ninguna de las dos: el enunciado es el mismo carácter por carácter, y lo que
+se escribió en la columna vacía es la negación de ese enunciado, que es la única condición
+de refutación que admite. Lo que sí hay que declarar es que se escribió **después** de
+medir, de modo que no cumple la función que cumpliría escrita antes: para P1 y P2, la
+condición documenta el criterio y no lo preinscribe. Para las seis restantes —entre ellas
+P4, la central, y P8, que mide la L3 enmendada— sigue escrita antes de medir.
+
+**Qué no toca.** El enunciado de las ocho predicciones, el corpus, el ledger, la función de
+evaluación, los umbrales, el bloque de control y las líneas base.

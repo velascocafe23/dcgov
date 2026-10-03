@@ -165,6 +165,25 @@ def _dentro_de_tabla(xml: str, piezas: list[re.Match[str]]) -> list[bool]:
     return dentro
 
 
+def _campo_abierto_tras(piezas: list[re.Match[str]]) -> list[bool]:
+    """Para cada parrafo, si al terminar queda un campo abierto.
+
+    Un campo de Word puede abarcar muchos parrafos: la tabla de contenido de este
+    documento es **un solo campo** que va del parrafo 70 al 137. Lo que importa
+    para decidir si un alta puede ponerse detras del parrafo n no es si n lleva un
+    campo, sino si el `begin` de alguno sigue sin su `end`.
+    """
+    salida, nivel = [], 0
+    for m in piezas:
+        for tipo in re.findall(r'<w:fldChar[^>]*w:fldCharType="(\w+)"', m.group(0)):
+            if tipo == "begin":
+                nivel += 1
+            elif tipo == "end":
+                nivel = max(0, nivel - 1)
+        salida.append(nivel > 0)
+    return salida
+
+
 def _escapar(texto: str) -> str:
     return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -235,15 +254,72 @@ def formato_predominante(parrafo: str) -> str:
     return max(rprs, key=lambda r: (rprs.count(r), -rprs.index(r))) if rprs else ""
 
 
+def marcas_dudosas(texto: str) -> str:
+    """Por que el enfasis de este texto no se puede traducir, o cadena vacia.
+
+    `**negrita**` y `*cursiva*` son todo lo que el markdown de este informe sabe
+    decir, y ahi se queda. Las dos formas que no sabe decir no se adivinan:
+
+    - `***asi***`, que querria negrita y cursiva a la vez. La expresion de
+      enfasis lo casa como negrita de `*asi` y deja el asterisco de cierre
+      suelto, de modo que el jurado lee `*asi*` en el documento. Y no lo ve
+      nadie: el cotejo compara el markdown ya desmarcado contra el documento, y
+      los dos dicen lo mismo.
+    - un `*` dentro de un par, que seria enfasis anidado.
+    """
+    if "***" in texto:
+        return "«***» pediria negrita y cursiva a la vez, que no se sabe traducir"
+    for m in _ENFASIS.finditer(texto):
+        dentro = m.group(1) if m.group(1) is not None else m.group(2)
+        if "*" in dentro:
+            return "enfasis anidado"
+    return ""
+
+
+def _descomponer(rpr: str) -> tuple[str, frozenset[str]]:
+    """El `rPr` separado en lo que el markdown no sabe decir y lo que si.
+
+    Lo primero es el formato de fondo -tipografia, cuerpo, subindice-, y lo
+    segundo la negrita y la cursiva. La separacion importa porque solo lo segundo
+    se puede declarar en el markdown, y porque comparar los `rPr` como cadenas
+    daria por perdido un formato que solo cambio de orden de atributos.
+    """
+    adornos = frozenset(m.group(1) for m in re.finditer(r"<w:(b|i)(?:\s[^>]*)?/>", rpr))
+    fondo = re.sub(r"<w:(b|i)(?:\s[^>]*)?/>", "", rpr)
+    if fondo in ("<w:rPr></w:rPr>", "<w:rPr/>"):
+        # Un `rPr` que solo llevaba la cursiva no es un fondo distinto de no
+        # llevar `rPr`: es el mismo fondo con un adorno. Sin esta normalizacion,
+        # un parrafo en redonda con una cita en cursiva parecia tener dos fondos
+        # y el veto se levantaba aunque el markdown declarase la cursiva.
+        fondo = ""
+    return fondo, adornos
+
+
 def aplana_formato(parrafo: str, nuevo: str) -> bool:
     """Si reescribir este parrafo con este texto perderia formato en silencio.
 
-    El markdown con `**` o `*` declara su formato y se le cree: el editor dijo
-    que queria eso. El markdown sin marcas sobre un parrafo de formato mixto es
-    el caso peligroso -una cita en cursiva que vuelve en redonda- y ahi se
-    prefiere un residuo visible a una perdida muda.
+    Dos preguntas, y en este orden. La primera: si los runs con texto no comparten
+    el mismo formato de fondo, el markdown no puede expresar la diferencia -no
+    tiene manera de decir «esto en otra tipografia», «esto en subindice»- y
+    reescribir lo perderia. La segunda: si lo comparten, lo unico que los
+    distingue es la negrita y la cursiva, y entonces basta comprobar que el
+    markdown declare las que hay.
+
+    No basta preguntar si el markdown trae **alguna** marca, que es lo que hacia
+    la primera version: un parrafo con un subindice, una cursiva y un `**` puesto
+    en otro sitio levantaba el veto entero y perdia los otros dos sin residuo.
     """
-    return formatos_distintos(parrafo) > 1 and not _ENFASIS.search(nuevo)
+    partes = [_descomponer(r) for r in _rprs_con_texto(parrafo)]
+    if len({fondo for fondo, _ in partes}) > 1:
+        return True
+    todos = [adornos for _, adornos in partes]
+    # Solo los adornos que **distinguen** unos runs de otros hay que declarar: el
+    # que llevan todos es el formato del parrafo y lo conserva `formato_predominante`.
+    # De un titulo entero en negrita no se exige que el markdown diga `**`.
+    comunes = frozenset.intersection(*todos) if todos else frozenset()
+    distintivos = {a for adornos in todos for a in adornos} - comunes
+    declarados = {"b" if m.group(1) is not None else "i" for m in _ENFASIS.finditer(nuevo)}
+    return not distintivos <= declarados
 
 
 def reemplazar_texto(parrafo: str, nuevo: str) -> str:
@@ -324,6 +400,7 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
     """El XML con el texto del markdown aplicado, y el recuento de lo hecho."""
     piezas = list(_PARRAFO.finditer(xml))
     en_tabla = _dentro_de_tabla(xml, piezas)
+    campo_abierto_tras = _campo_abierto_tras(piezas)
     actuales = [texto_de(m.group(0)) for m in piezas]
     deseados = [_normalizar(p) for p in parrafos_md]
 
@@ -344,10 +421,24 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
                 cuenta["sin_aplicar"] += 1
                 residuo.append(f"alta sin vecino del que heredar estilo: {texto[:90]}")
                 continue
+            if n >= 0 and campo_abierto_tras[n]:
+                # Entre el `begin` y el `end` de un campo. El indice del documento
+                # real es un campo solo que va del parrafo 70 al 137: un parrafo
+                # colado ahi dentro lo descarta Word al refrescar el campo, y el
+                # editor no sabria por que su correccion no aparece.
+                cuenta["sin_aplicar"] += 1
+                residuo.append(f"alta dentro de un campo (indice o referencia): {texto[:90]}")
+                continue
             salida.append(parrafo_nuevo(vecino, texto))
             cuenta["anadidos"] += 1
 
     salida, pendientes = [], 0
+    if piezas:
+        # El preambulo del XML va PRIMERO. Emitir aqui un alta de clave -1, antes
+        # de el, dejaba el parrafo delante de `<?xml?>` y de `<w:document>`: el
+        # fichero no abria, y ronda6 informaba exito y devolvia 0.
+        salida.append(xml[: piezas[0].start()])
+        pendientes = piezas[0].start()
     poner_altas(-1, piezas[0].group(0) if piezas else "")
     for n, m in enumerate(piezas):
         salida.append(xml[pendientes : m.start()])
@@ -365,8 +456,12 @@ def aplicar(xml: str, parrafos_md: list[str]) -> tuple[str, dict]:
         elif n in reescrituras:
             motivo = intocable(parrafo)
             deseado = reescrituras[n]
+            dudoso = marcas_dudosas(deseado)
             if motivo:
                 cuenta["saltados"] += 1
+            elif dudoso:
+                cuenta["sin_aplicar"] += 1
+                residuo.append(f"{dudoso}: {deseado[:90]}")
             elif aplana_formato(parrafo, deseado):
                 cuenta["sin_aplicar"] += 1
                 residuo.append(
@@ -423,16 +518,24 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
-    esperado = ruta_sello.read_text(encoding="utf8").split()[0]
+    sellado = ruta_sello.read_text(encoding="utf8").split()
+    if not sellado:
+        print(
+            f"{ruta_sello.name} esta vacio: no dice de que documento salio {ruta_md.name}.\n"
+            f"Vuelva a sellarlo con:  extraer.py {ruta_xml} escribir {ruta_md}",
+            file=sys.stderr,
+        )
+        return 1
+    esperado = sellado[0]
     presente = sello_de([texto_de(m.group(0)) for m in _PARRAFO.finditer(xml)])
     if presente != esperado:
         print(
             f"{ruta_md.name} no salio de este documento.\n"
             f"  sello del markdown: {esperado}\n"
             f"  sello del documento: {presente}\n"
-            "Aplicarlo lo destruiria en silencio. Si los guiones de ronda cambiaron lo\n"
-            "que escriben, vuelva a sellar y rehaga las correcciones sobre la base nueva:\n"
-            f"  extraer.py {ruta_xml} escribir {ruta_md}",
+            "Aplicarlo lo destruiria en silencio. Si un guion de ronda cambio lo que\n"
+            "escribe, lleve las correcciones a la base nueva y vuelva a sellar con:\n"
+            f"  extraer.py {ruta_xml} resellar {ruta_md}",
             file=sys.stderr,
         )
         return 1
