@@ -45,6 +45,13 @@ python "$GUIONES/ronda4.py"  >/dev/null
 python "$GUIONES/ronda5.py"  >/dev/null
 python "$GUIONES/figuras.py"
 
+# Las paginas en blanco, y va aqui y no mas abajo. La regla es estructural -un
+# parrafo vacio pegado a un salto de pagina no hace nada- y por tanto pertenece a
+# la construccion de la base, junto a los demas guiones de ronda. Puesta despues de
+# ronda6 separaba el documento del markdown en cuarenta y un parrafos, y el cotejo
+# los informaba como correcciones sin aplicar: tenia razon, y el sitio estaba mal.
+"$PY" "$GUIONES/espaciado.py" limpiar un/word/document.xml
+
 # Las correcciones hechas sobre el markdown. Va DESPUES de figuras.py y ANTES de
 # la tabla de contenido, y las dos cosas por la misma razon: el markdown se
 # extrajo del documento terminado, de modo que la correspondencia parrafo a
@@ -81,6 +88,9 @@ compuerta higiene "$PY" "$GUIONES/higiene.py" un/word/document.xml
 # ahora la superficie editable, y volcarlo encima borraria las correcciones que
 # ronda6 no supo aplicar. Coteja, informa el residuo y corta.
 compuerta cotejo "$PY" "$GUIONES/extraer.py" "$DOCX" comparar "$GUIONES/informe.md"
+
+# Las paginas en blanco, medidas sobre el PDF y no supuestas.
+compuerta espaciado "$PY" "$GUIONES/espaciado.py" comprobar "$PDF"
 
 # La bibliografia, contra el texto que de verdad salio y no contra el markdown.
 compuerta bibliografia "$PY" "$GUIONES/verificar_referencias.py" "$GUIONES/informe.md"

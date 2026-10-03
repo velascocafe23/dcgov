@@ -124,16 +124,6 @@ A la Universidad Pontificia Bolivariana y a los docentes de la Maestría en Cien
 
 
 
-
-
-
-
-
-
-
-
-
-
 TABLA DE CONTENIDO
 
 
@@ -276,8 +266,6 @@ TABLA DE CONTENIDO
 
 
 
-
-
 LISTA DE FIGURAS
 
 
@@ -378,28 +366,6 @@ Tabla 1. Correspondencia entre las fases de DSR, los objetivos específicos y su
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RESUMEN
 
 
@@ -438,8 +404,6 @@ Keywords: data contracts, data quality, data governance, provenance, medallion a
 
 
 
-
-
 INTRODUCCIÓN
 
 
@@ -465,8 +429,6 @@ Ese cuarto objetivo impuso la decisión metodológica más costosa del trabajo. 
 El documento está organizado de la manera que esa cadena sugiere. El capítulo 2 plantea el problema y lo sitúa con evidencia propia y ajena. El capítulo 3 fija los objetivos. El capítulo 4 recorre el estado del arte y delimita qué parte del problema sigue abierta. El capítulo 5 expone la metodología y el diseño experimental, con el preregistro de las predicciones y las amenazas reconocidas. El capítulo 6 describe el artefacto, pieza por pieza y con las decisiones de diseño que lo explican. El capítulo 7 presenta los resultados medidos y dice con la misma claridad qué no se ha medido todavía. Los capítulos 8 y 9 discuten los límites y concluyen.
 
 Conviene decir desde aquí lo que este trabajo no afirma. No afirma que un modelo de lenguaje escriba mejores reglas que una persona. No afirma que la documentación baste: el caso de los seiscientos quince registros lo refuta. Y no afirma todavía que su proceso aporte por encima de la mera disponibilidad del documento, porque esa es precisamente la comparación que queda por hacer y cuyo resultado, favorable o no, el preregistro compromete a reportar.
-
-
 
 PLANTEAMIENTO DEL PROBLEMA
 
@@ -519,8 +481,6 @@ Desde la perspectiva académica, el proyecto se inscribe en un campo de estudio 
 Desde la perspectiva práctica y organizacional, el proyecto ofrece una solución de aplicación directa para las organizaciones que gestionan volúmenes considerables de información en sus procesos analíticos. El artefacto propuesto habilita la identificación temprana y automatizada de las inconsistencias en la información, en contraste con los esquemas convencionales en los que tales inconsistencias se advierten únicamente cuando ya han incidido sobre decisiones, reportes o procesos derivados. De esta capacidad se desprenden beneficios tangibles: la reducción del esfuerzo destinado a la corrección de errores, el incremento de la confianza depositada en la información que respalda la toma de decisiones, y la trazabilidad de la expectativa que cada verificación comprueba, que hoy rara vez queda escrita en ninguna parte en lugar de la atención reactiva de incidentes. De manera complementaria, la solución contribuye a que las organizaciones evidencien el cumplimiento de las disposiciones normativas vigentes en materia de tratamiento y protección de datos, en tanto provee registros trazables y auditables sobre la gestión de la información, aspecto de creciente relevancia para los sectores regulados de la economía nacional.
 
 Desde la perspectiva profesional, el proyecto consolida la trayectoria de su autor en un área caracterizada por una elevada demanda y una limitada disponibilidad de talento especializado en Colombia y en la región latinoamericana. La iniciativa permite, asimismo, que la experiencia adquirida en el ejercicio profesional se transforme en una contribución original y formalizada para la disciplina, articulando el conocimiento práctico con el rigor propio de la investigación de posgrado.
-
-
 
 OBJETIVOS
 
@@ -932,10 +892,6 @@ Figura 11. Instancias alcanzables por inducción frente a las que exigen documen
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
-
-
-
 METODOLOGÍA
 
 
@@ -1067,12 +1023,6 @@ Amenazas a la validez
 La principal amenaza a la validez interna es la circularidad entre la verdad-terreno y el detector, atendida mediante el procedimiento descrito en 5.1.6. La validez de constructo se ve amenazada por la posibilidad de que los errores inyectados no representen los errores reales; la literatura advierte que las herramientas tienden a mostrar mayor efectividad sobre errores sintéticos que sobre errores reales (Abedjan et al., 2016), y el diseño responde a ello con el episodio naturalista, y la validez externa se limita en consecuencia a una sola fuente documental., y la generalización a fuentes sin documentación formal no se afirma. Finalmente, la validez de conclusión depende del número de réplicas y del tamaño de las poblaciones evaluables, que el censo previo informa para cada instancia y cada caso de control. Durante las primeras corridas se detectaron y corrigieron cuatro defectos del instrumento antes de producir la medición de referencia; el de mayor efecto dejaba sin protección a 40 de los 900 casos de control, que recibieron corrupciones y sesgaban la tasa medida sobre ese bloque. Cada corrección cuenta con una prueba de regresión que falla sin ella.
 
 Los nombro porque cada uno habría sesgado una cifra distinta del capítulo de resultados. El de mayor efecto comparaba el identificador de fila como texto contra su versión numérica, de modo que 40 de los 900 casos de control quedaron sin protección, recibieron corrupciones e inflaron la tasa de falsos positivos medida sobre ese bloque. El segundo heredaba el identificador de fila en los registros que la estrategia de duplicación generaba. El tercero dejaba el identificador fuera del contrato de la tercera línea base. El cuarto calculaba la tasa de falsos positivos dividiendo celdas entre filas, lo que la hacía incomparable con la tasa del bloque de control. Cada corrección cuenta con una prueba de regresión que falla sin ella.
-
-
-
-
-
-
 
 DISEÑO DE LA SOLUCIÓN
 
@@ -1298,14 +1248,6 @@ De esas rondas sale además una observación de método que acepto sin reservas 
 
 Ilustración 1 Diseño de la solución
 
-
-
-
-
-
-
-
-
 RESULTADOS
 
 
@@ -1516,8 +1458,6 @@ Las doce instancias que relacionan campos no son doce evidencias independientes.
 
 El esfuerzo de especificación no se midió. El objetivo general menciona la reducción del tiempo de detección y remediación, y el diseño experimental no lo instrumenta. Lo que el trabajo mide es cobertura, precisión y falsos positivos; el costo humano de especificar un contrato queda fuera, y así debe leerse.
 
-
-
 CONCLUSIONES
 
 Las reglas que relacionan campos no están al alcance de la inducción desde los datos, y la prueba es negativa. De las treinta y una instancias de fallo evaluadas sobre registros oficiales, doce relacionan dos o más campos. Ninguna de las tres líneas base sin documentación (el perfilador de la biblioteca, la generación asistida por un modelo a partir de estadísticas de perfil, y el contrato de solo esquema) cubre una sola de las doce. No es cuestión de grado: es el límite de inducir reglas de la distribución observada, y la taxonomía lo predijo antes de que se midiera. Queda por descartar que sea cuestión de configuración, porque la tercera línea se declaró con todas sus columnas como texto y ni la primera ni la segunda recibieron el documento; esa comprobación está en el plan, y hasta hacerla la afirmación se limita a los inductores tal como vienen configurados por defecto. Lo que el perfilador alcanza (once de las treinta y una instancias, todas de valor ausente o fuera del dominio observado) es exactamente lo que la faceta de procedencia anticipaba que alcanzaría.
@@ -1529,8 +1469,6 @@ La procedencia puede sobrevivir el recorrido completo. El trabajo muestra que el
 Un instrumento de medida vale lo que vale su oráculo. Buena parte del esfuerzo de este trabajo se fue en construir cómo medir, no en qué medir: corpus con huella criptográfica, inyección determinista reproducible en tres intérpretes, ledger que anota qué registro se corrompió y según qué instancia, bloque de control de casos legítimos, y una función de evaluación idéntica para todas las líneas. Ese instrumento es reproducible y está versionado, y eso es lo que permite que la pregunta central se responda con evidencia en vez de con argumento, incluso si la respuesta resulta desfavorable. Lo que todavía no es, y conviene no confundirlo, es independiente del artefacto que evalúa: su oráculo son los predicados de la taxonomía, que es también de donde salen las corrupciones. Conseguir esa independencia (con testigos reservados, o con el instructivo de validación del propio productor del dato) es la primera tarea de lo que viene.
 
 Lo que este trabajo todavía no concluye. No concluye que el proceso de dcgov aporte por encima de la mera disponibilidad de la documentación: esa es la comparación entre L4 y L5, está preregistrada y no está hecha. No concluye que un modelo de lenguaje escriba mejores reglas que una persona. Y no concluye que el procedimiento generalice a fuentes sin documentación formal. Decirlo aquí no es una cautela de formulario: un trabajo que declara con precisión lo que no puede afirmar vale más que uno que generaliza de más, y el preregistro existe justamente para que esa frontera no se mueva después de ver los resultados.
-
-
 
 TRABAJOS FUTUROS
 
@@ -1545,8 +1483,6 @@ La capa de gobierno. Propietarios, permisos diferenciados sobre Silver y sobre l
 El ciclo de vida del contrato. Hoy el artefacto produce un contrato y lo aplica. Lo que no resuelve todavía es qué pasa cuando la fuente cambia: cómo se detecta que una regla quedó obsoleta, cómo se propone su enmienda y cómo se mide si la versión nueva detectó más o solo molestó más. Las vistas del tablero están diseñadas para responder esa pregunta y la respuesta aún no se ha dado.
 
 El costo humano. Medir cuánto cuesta especificar un contrato con el artefacto frente a hacerlo a mano, con un protocolo cronometrado y personas ajenas al proyecto. Es la variable que el objetivo general insinúa y que este trabajo dejó fuera, y la que más le importa a quien tenga que decidir si adopta esto o no.
-
-
 
 REFERENCIAS
 
@@ -1651,44 +1587,6 @@ Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to
 Wasser, J., Kumara, I., Monsieur, G., Van Den Heuvel, W.-J. y Tamburri, D. A. (2026). Data Contracts in Data Mesh: A Systematic Gray Literature Review. En Business Modeling and Software Design (BMSD 2025), Lecture Notes in Business Information Processing, vol. 559 (pp. 21–38). Springer. https://doi.org/10.1007/978-3-031-98033-6_2
 
 Wohlin, C. (2014). Guidelines for snowballing in systematic literature studies and a replication in software engineering. Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE), Article 38, 1–10. https://doi.org/10.1145/2601248.2601268
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ANEXOS
 
