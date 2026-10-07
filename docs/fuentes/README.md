@@ -54,8 +54,8 @@ documentos, variable por variable, está en
 
 | Fichero esperado | Documento | Origen |
 |---|---|---|
-| `MINSALUD-RUAF-ND-v2.pdf` | Manual de usuario del módulo de nacimientos y defunciones, aplicativo web RUAF-ND v2. Ministerio de Salud y Protección Social, V2.0, marzo de 2025. | https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf |
-| `DANE-EEVV-Metodologia.pdf` | Metodología de Estadísticas Vitales. DANE, Dirección de Censos y Demografía. | https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf |
+| `MINSALUD-RUAF-ND.pdf` | Manual de usuarios del aplicativo web Registro Único de Afiliados, módulo de nacimientos y defunciones, RUAF-NDv2. Ministerio de Salud y Protección Social, **V3.0, junio de 2026**. | https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf |
+| `DANE-EEVV-Metodologia.pdf` | Metodología general de Estadísticas Vitales. DANE, Dirección de Censos y Demografía, septiembre de 2022. | https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodolog%C3%ADa.pdf |
 
 Por qué importan, y en una línea cada uno. El manual del RUAF-ND declara los
 rangos de la **captura** (y con ellos el dominio de `n_emb` y de `edad_padre`, que

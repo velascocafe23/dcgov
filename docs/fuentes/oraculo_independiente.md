@@ -21,9 +21,9 @@ razón que dice la sección de estado.
 
 | | D1 | D2 | D3 |
 |---|---|---|---|
-| Documento | DDI `COL-DANE-EEVV-2023` | Manual de usuario RUAF-ND | Metodología EEVV |
+| Documento | DDI `COL-DANE-EEVV-2023` | Manual de usuarios RUAF-ND | Metodología EEVV |
 | Publica | DANE, Dirección de Censos y Demografía | Ministerio de Salud y Protección Social | DANE, DCD |
-| Versión | codeBook v1.2.2 | V2.0, marzo de 2025 | sin numerar |
+| Versión | codeBook v1.2.2 | V3.0, junio de 2026 | septiembre de 2022 |
 | Describe | las variables **publicadas** | las variables **capturadas** | el proceso de producción |
 | Autor es el de la tesis | no | no | no |
 
@@ -136,8 +136,8 @@ fichero, no el instrumento.
 Para cerrarlo hacen falta tres cosas, en este orden:
 
 1. **Descargar los dos documentos** a esta carpeta:
- - `MINSALUD-RUAF-ND-v2.pdf` ← <https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf>
- - `DANE-EEVV-Metodologia.pdf` ← <https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf>
+ - `MINSALUD-RUAF-ND.pdf` ← <https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf>
+ - `DANE-EEVV-Metodologia.pdf` ← <https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodolog%C3%ADa.pdf>
 2. **Verificar las citas** de las secciones 1 a 4 contra el texto extraído, y
  corregir los localizadores de página, que aquí se omiten a propósito: dos
  lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para

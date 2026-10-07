@@ -148,7 +148,7 @@ def test_el_contraste_declara_que_los_documentos_no_estan_versionados():
     assert "pendiente de verificación carácter por carácter" in texto
     assert "no están en esta carpeta" in texto
     carpeta = DDI.parent
-    for pdf in ("MINSALUD-RUAF-ND-v2.pdf", "DANE-EEVV-Metodologia.pdf"):
+    for pdf in ("MINSALUD-RUAF-ND.pdf", "DANE-EEVV-Metodologia.pdf"):
         if (carpeta / pdf).exists():
             pytest.fail(
                 f"{pdf} ya esta versionado: verifique las citas y retire el estado "

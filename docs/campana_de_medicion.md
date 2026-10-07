@@ -22,11 +22,11 @@ No necesita microdatos ni Databricks. Son dos ficheros y una verificación.
 ### A1 · Descargar los dos documentos
 
 ```
-docs/fuentes/MINSALUD-RUAF-ND-v2.pdf
+docs/fuentes/MINSALUD-RUAF-ND.pdf
     https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf
 
 docs/fuentes/DANE-EEVV-Metodologia.pdf
-    https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodologia.pdf
+    https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodolog%C3%ADa.pdf
 ```
 
 Esos nombres exactos: los espera la entrada del inventario en
@@ -40,7 +40,7 @@ falla a propósito:
 make test
 ```
 
-> `MINSALUD-RUAF-ND-v2.pdf ya esta versionado: verifique las citas y retire el
+> `MINSALUD-RUAF-ND.pdf ya esta versionado: verifique las citas y retire el
 > estado de «pendiente» del documento de contraste.`
 
 Ese fallo es el recordatorio de A2, no un defecto. No lo silencie: desaparece
