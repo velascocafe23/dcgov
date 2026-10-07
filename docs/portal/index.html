@@ -209,6 +209,108 @@ ul.lista { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; max-widt
 ul.lista li { color: var(--tinta-media); }
 ul.lista li strong { color: var(--tinta); }
 
+/* ---------------------------------------------------------------- el taller */
+/* La parte que se usa, no la que se lee: controles con area de toque grande,
+   los avisos siempre en el mismo sitio y el resultado debajo del paso que lo
+   produce. Usa los mismos tokens que el resto de la pagina: un taller que
+   parece pegado de otra parte invita a desconfiar de lo que dice. */
+.taller { background: var(--superficie); }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: paso; }
+.paso { border-top: 1px solid var(--borde); padding-block: 1.6rem; display: grid; gap: 1rem; min-width: 0; }
+.taller .marco > *, .cuerpo-paso > * { min-width: 0; }
+.paso:last-child { border-bottom: 1px solid var(--borde); }
+.cabeza-paso { display: flex; align-items: center; gap: 0.75rem; }
+.cabeza-paso .numero {
+  font: 500 0.8125rem/1 var(--mono); width: 1.75rem; height: 1.75rem; flex: none;
+  display: grid; place-items: center; border: 1px solid var(--acento);
+  color: var(--acento); border-radius: 50%;
+}
+.cuerpo-paso { display: grid; gap: 1rem; min-width: 0; }
+
+.suelta {
+  display: grid; gap: 0.35rem; justify-items: center; text-align: center;
+  border: 1px dashed var(--borde); background: var(--papel);
+  padding: 1.75rem 1rem; cursor: pointer; border-radius: 3px;
+}
+.suelta:hover, .suelta.encima { border-color: var(--acento); background: var(--acento-suave); }
+.suelta:focus-within { outline: 2px solid var(--acento); outline-offset: 2px; }
+.suelta .grande { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+
+.campo { display: grid; gap: 0.35rem; min-width: 0; }
+.campo > .rotulo { display: block; }
+input[type="text"], input:not([type]), textarea, select {
+  font: 400 0.9375rem/1.5 var(--cuerpo); color: var(--tinta);
+  background: var(--papel); border: 1px solid var(--borde);
+  padding: 0.5rem 0.6rem; border-radius: 2px; width: 100%; min-width: 0;
+}
+#expresion, #columnas, .cita-loc, #locs, #doc-texto { font-family: var(--mono); font-size: 0.8125rem; }
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--acento); outline-offset: 1px;
+}
+input[type="file"] { font: 400 0.875rem/1.4 var(--cuerpo); border: 0; padding: 0; background: none; }
+.dos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+
+button {
+  font: 500 0.75rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--tinta-media); background: var(--papel); border: 1px solid var(--borde);
+  padding: 0.55rem 0.8rem; cursor: pointer; border-radius: 2px; justify-self: start;
+}
+button:hover:not(:disabled) { color: var(--acento); border-color: var(--acento); }
+button:disabled { opacity: 0.55; cursor: progress; }
+button.principal { color: var(--papel); background: var(--acento); border-color: var(--acento); }
+button.principal:hover:not(:disabled) { color: var(--papel); filter: brightness(1.12); }
+
+.cita-fila { display: grid; grid-template-columns: 7rem 1fr 2rem; gap: 0.5rem; margin-bottom: 0.5rem; }
+.cita-fila .quitar { padding: 0.35rem; font-size: 1rem; line-height: 1; }
+@media (max-width: 34rem) { .cita-fila { grid-template-columns: 1fr 1fr 2rem; } }
+
+.nota { font-size: 0.875rem; color: var(--tinta-media); min-height: 1.3em; max-width: 62ch; }
+.nota.bien { color: var(--conforme); }
+.nota.mal { color: var(--refuta); }
+
+.a-mano { border: 1px solid var(--borde); background: var(--papel); border-radius: 2px; }
+.a-mano > summary {
+  font: 500 0.75rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.7rem 0.85rem; cursor: pointer; color: var(--tinta-media);
+}
+.a-mano > summary:hover { color: var(--acento); }
+.formulario { display: grid; gap: 0.9rem; padding: 0 0.85rem 0.95rem; }
+
+.ficha-doc { display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 0; }
+.ficha-doc > div { display: grid; gap: 0.2rem; min-width: 0; }
+.ficha-doc dd { margin: 0; font-size: 0.9375rem; }
+.huella { word-break: break-all; font-size: 0.75rem; color: var(--tinta-media); }
+
+td .desc { font-size: 0.8125rem; color: var(--tinta-media); margin-top: 0.2rem; max-width: 42ch; }
+td.ejemplos code { color: var(--tinta-media); }
+td.ejemplos code + code::before { content: " · "; color: var(--borde); }
+
+ul.motivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--borde); }
+ul.motivos li {
+  background: var(--papel); padding: 0.6rem 0.75rem;
+  display: grid; gap: 0.3rem; grid-template-columns: 5.5rem 1fr; align-items: baseline;
+}
+ul.motivos .donde {
+  font: 500 0.625rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid var(--refuta); color: var(--refuta); background: var(--refuta-suave);
+  padding: 0.2rem 0.35rem; justify-self: start;
+}
+ul.motivos .donde.censo { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+ul.motivos .linea { grid-column: 2; font-size: 0.8125rem; word-break: break-word; }
+ul.motivos .porque { grid-column: 2; font-size: 0.875rem; color: var(--tinta-media); }
+@media (max-width: 34rem) {
+  ul.motivos li { grid-template-columns: 1fr; }
+  ul.motivos .linea, ul.motivos .porque { grid-column: 1; }
+}
+
+.barra { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+pre.json {
+  margin: 0; max-height: 26rem; overflow: auto; font-family: var(--mono); font-size: 0.75rem;
+  line-height: 1.55; background: var(--papel); border: 1px solid var(--borde);
+  padding: 0.85rem; border-radius: 2px; tab-size: 2;
+}
+
 footer { padding-block: 2.5rem 3rem; }
 footer .marco { display: grid; gap: 0.75rem; }
 footer p { font-size: 0.875rem; color: var(--tinta-media); }
@@ -222,12 +324,119 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
     <p class="tesis">Contratos de datos con procedencia documental en la frontera Bronze–Silver. <em>La documentación propone las reglas y los datos las refutan.</em></p>
     <div class="ficha">
       <div><span class="rotulo">Autor</span><span>Sebastián Velasco Ardila</span></div>
-      <div><span class="rotulo">Director</span><span>John Fernando Vargas</span></div>
       <div><span class="rotulo">Fuente del experimento</span><span>EEVV Nacimientos 2023 · DANE, catálogo 843</span></div>
       <div><span class="rotulo">Estado</span><span>Informe V1.4 · 542 pruebas · 8 rondas de revisión</span></div>
     </div>
   </div>
 </header>
+
+<section id="taller" class="taller">
+  <div class="marco">
+    <div class="encabeza">
+      <p class="rotulo">El taller · corre aquí, en su navegador</p>
+      <h2>Traiga un CSV y la documentación que lo define</h2>
+    </div>
+    <div class="prosa">
+      <p>Esta parte de la página no explica el artefacto: lo ejecuta. Suba sus datos y el texto que define sus variables, escriba reglas o pídaselas a Claude, y la página las pasa por las dos compuertas del trabajo &mdash;que la cita esté de verdad en el documento, y que los datos no refuten la regla&mdash; antes de armar un contrato ODCS v3.1.0 que se puede descargar.</p>
+      <p><strong>Nada sale de su navegador.</strong> El CSV se lee y se recorre en esta página; no hay servidor al que subirlo. Si le pide propuestas a Claude, lo que viaja es el texto de la documentación y los nombres de las columnas, nunca sus filas.</p>
+      <p class="glosa">El taller es una reimplementación en JavaScript de la parte determinista de <code>dcgov</code>, para que no haga falta instalar nada. La autoridad sigue siendo el Python del repositorio, y una prueba del repositorio (<code>tests/test_equivalencia_portal.py</code>) corre los mismos casos contra las dos implementaciones y falla si una respuesta difiere; otra toma el contrato que esta página produce y lo pasa por la compuerta real del artefacto. El evaluador de expresiones de aquí es mucho más pobre que Spark: lo que no sabe leer lo declara ilegible, y una regla que no se pudo comprobar no entra.</p>
+      <p><button type="button" id="ejemplo" class="principal">Cargar un ejemplo y verlo funcionar</button></p>
+    </div>
+
+    <ol class="pasos">
+      <li class="paso">
+        <div class="cabeza-paso"><span class="numero">1</span><h3>Los datos</h3></div>
+        <div class="cuerpo-paso">
+          <label id="suelta-csv" class="suelta" for="csv">
+            <span class="grande">Suelte aquí un CSV, o elíjalo</span>
+            <span class="glosa">Con cabecera. Separador por coma, punto y coma o tabulador: se detecta solo.</span>
+            <input type="file" id="csv" accept=".csv,text/csv,text/plain" hidden>
+          </label>
+          <p id="aviso-datos" class="nota"></p>
+          <div id="perfil"></div>
+        </div>
+      </li>
+
+      <li class="paso">
+        <div class="cabeza-paso"><span class="numero">2</span><h3>El documento que define las variables</h3></div>
+        <div class="cuerpo-paso">
+          <p class="glosa">El manual del instrumento, el diccionario de datos, la norma. En texto: <code>.txt</code>, <code>.md</code> o pegado abajo. De aquí salen las citas, y sin él no hay procedencia que comprobar.</p>
+          <div class="dos">
+            <label class="campo"><span class="rotulo">Un fichero de texto</span>
+              <input type="file" id="doc-fichero" accept=".txt,.md,.markdown,text/plain">
+            </label>
+            <div class="campo"><span class="rotulo">O pegue el texto</span>
+              <textarea id="doc-texto" rows="6" spellcheck="false" placeholder="Variable 29. NÚMERO DE HIJOS NACIDOS VIVOS: … Debe ser mayor o igual 1 y menor a 20."></textarea>
+              <button type="button" id="usar-texto">usar este texto</button>
+            </div>
+          </div>
+          <p id="aviso-doc" class="nota"></p>
+          <div id="documento-leido"></div>
+        </div>
+      </li>
+
+      <li class="paso">
+        <div class="cabeza-paso"><span class="numero">3</span><h3>Las reglas, y las compuertas</h3></div>
+        <div class="cuerpo-paso">
+          <div id="con-claude" hidden>
+            <p class="glosa">Claude puede leer el documento y proponer reglas. Lo que proponga pasa por la misma compuerta de citas que en el experimento: una cita que el documento no diga &mdash;aunque sólo cambie una cifra&mdash; no entra.</p>
+            <p><button type="button" id="pedir" class="principal">Pedirle propuestas a Claude</button></p>
+          </div>
+          <p id="sin-claude" class="glosa" hidden>En esta vista no se puede preguntarle a Claude. Las reglas se escriben a mano abajo, y las compuertas son las mismas.</p>
+
+          <details class="a-mano" open>
+            <summary>Escribir una regla a mano</summary>
+            <div class="formulario">
+              <label class="campo"><span class="rotulo">Expresión — una condición sobre la fila</span>
+                <input id="expresion" spellcheck="false" placeholder="n_hijosv &lt;= n_emb">
+              </label>
+              <label class="campo"><span class="rotulo">Qué dice, en palabras</span>
+                <input id="descripcion" placeholder="Los hijos nacidos vivos no pueden superar el número de embarazos.">
+              </label>
+              <div class="dos">
+                <label class="campo"><span class="rotulo">Dimensión</span>
+                  <select id="dimension">
+                    <option>consistency</option><option>conformity</option><option>completeness</option>
+                    <option>accuracy</option><option>coverage</option><option>timeliness</option><option>uniqueness</option>
+                  </select>
+                </label>
+                <label class="campo"><span class="rotulo">Columnas que relaciona</span>
+                  <input id="columnas" spellcheck="false" placeholder="n_hijosv, n_emb">
+                </label>
+              </div>
+              <div class="campo"><span class="rotulo">Citas — una por variable que la regla invoca</span>
+                <div id="citas"></div>
+                <button type="button" id="anadir-cita">añadir otra cita</button>
+              </div>
+              <p><button type="button" id="probar" class="principal">Pasarla por las compuertas</button></p>
+            </div>
+          </details>
+
+          <p id="aviso-reglas" class="nota"></p>
+          <div id="admitidas"></div>
+          <div id="rechazadas"></div>
+        </div>
+      </li>
+
+      <li class="paso">
+        <div class="cabeza-paso"><span class="numero">4</span><h3>El contrato</h3></div>
+        <div class="cuerpo-paso">
+          <p class="glosa">ODCS v3.1.0 con el perfil de procedencia 1.0. El perfil no agrega campos al estándar: la cita va en <code>authoritativeDefinitions</code>, el censo y la revisión en <code>customProperties</code>. Una regla de una sola columna cuelga de esa columna; una que relaciona dos o más va al nivel de la tabla.</p>
+          <p id="aviso-contrato" class="nota"></p>
+          <div id="contrato"></div>
+          <div id="reproches"></div>
+          <div class="ordenes">
+            <div class="orden">
+              <code>git clone https://github.com/velascocafe23/dcgov &amp;&amp; cd dcgov &amp;&amp; make install &amp;&amp; .venv/bin/dcgov validar-contrato contrato.json</code>
+              <button data-copiar="git clone https://github.com/velascocafe23/dcgov &amp;&amp; cd dcgov &amp;&amp; make install &amp;&amp; .venv/bin/dcgov validar-contrato contrato.json">Copiar</button>
+            </div>
+          </div>
+          <p class="glosa">Esa orden es la compuerta de verdad, la del artefacto: valida el contrato contra el esquema ODCS v3.1.0 y contra el perfil, vuelve a calcular el veredicto de cada censo a partir de sus conteos y rechaza el contrato si algo no cuadra. La huella del documento la coteja además contra el fichero cuando éste es un DDI (<code>--ddi</code>), como en el experimento; con un texto cualquiera queda en el contrato como prueba de qué versión se citó. El taller está escrito para que lo que sale de aquí pase esa orden, y una prueba del repositorio lo comprueba; si alguna vez no la pasara, el que tiene razón es el artefacto.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 
 <section>
   <div class="marco">
@@ -496,6 +705,10 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
     <p>Ninguna cifra de esta página está escrita a mano: todas salen de corridas registradas en el repositorio, y la que corresponde a una versión anterior del código lo dice donde aparece.</p>
   </div>
 </footer>
+
+<script src="nucleo.js"></script>
+<script src="ejemplo.js"></script>
+<script src="taller.js"></script>
 
 <script>
 // La matriz de cobertura, con los datos de la corrida de la sesion 4
