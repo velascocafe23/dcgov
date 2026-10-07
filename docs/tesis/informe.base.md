@@ -1714,7 +1714,7 @@ Qué no toca. El enunciado de las ocho predicciones, el corpus, el ledger, la fu
 
 Enmienda 3 · 2026-10-03 · Oráculo independiente, antes de medir L4 y L5
 
-Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia, junto al DDI que ya se usaba: el manual de usuario del módulo de nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social, V2.0) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los tres, variable por variable, está en [docs/fuentes/oraculo_independiente.md](fuentes/oraculo_independiente.md).
+Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia, junto al DDI que ya se usaba: el manual de usuarios del módulo de nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social, V3.0, junio de 2026) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los tres, variable por variable, está en [docs/fuentes/oraculo_independiente.md](fuentes/oraculo_independiente.md).
 
 Y se añade una estratificación que antes no existía. Cada instancia queda marcada según de quién es el documento que la funda:
 

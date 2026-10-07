@@ -42,6 +42,15 @@ _PARRAFO = re.compile(r"<w:p[ >].*?</w:p>", re.S)
 _TEXTO = re.compile(r"<w:t(?:>|\s[^>]*>)([^<]*)")
 _ROTULO = re.compile(r"^(Figura|Tabla)\s+(\d+)\.")
 _SERIE_AJENA = re.compile(r"^(Ilustración|Gráfico|Imagen)\s+\d+")
+_MARCO = re.compile(r"<w:pict\b.*?</w:pict>", re.S)
+_DENTRO_DEL_MARCO = re.compile(r"<w:txbxContent>(.*?)</w:txbxContent>", re.S)
+
+TABULADOR_DERECHO = 8505
+"""Donde cae el numero de pagina, en vigesimas de punto.
+
+8505 son 15,01 cm, el ancho util de la caja con los margenes de la plantilla. Es
+el mismo sitio en que la tabla de contenido pone los suyos, para que las tres
+listas del documento alineen sus numeros en la misma columna."""
 
 ENCABEZADOS = ("LISTA DE FIGURAS", "LISTA DE TABLAS")
 
@@ -164,6 +173,9 @@ def _con_pagina(parrafo: str, rotulo: str, pagina: int) -> str:
         return parrafo
     rpr = re.search(r"<w:rPr>.*?</w:rPr>", con_texto[0], re.S)
     escapado = rotulo.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    parrafo = _con_tabulador_derecho(parrafo)
+    runs = re.findall(r"<w:r[ >].*?</w:r>", parrafo, re.S)
+    con_texto = [r for r in runs if _TEXTO.search(r)]
     nuevo = (
         "<w:r>"
         + (rpr.group(0) if rpr else "")
@@ -183,6 +195,52 @@ def _con_pagina(parrafo: str, rotulo: str, pagina: int) -> str:
             hecho = True
     salida.append(resto)
     return "".join(salida)
+
+
+def marcos_vacios(xml: str) -> tuple[str, int]:
+    """Retira los marcos flotantes de la plantilla que no tienen nada dentro.
+
+    El documento arrastraba uno: un `<v:rect>` llamado «Text Box 65», de 167 por
+    112 puntos, colocado en posicion absoluta sobre la lista de figuras, con el
+    cuadro de texto vacio y sin imagen dentro. Tres mil cien caracteres de residuo
+    que se dibujaban encima de las cuatro primeras entradas, justo sobre la
+    columna donde van los numeros de pagina.
+
+    Solo se retira el que esta vacio: un marco con texto o con una imagen dentro
+    es contenido, aunque flote.
+    """
+    fuera = []
+    for m in _MARCO.finditer(xml):
+        dentro = _DENTRO_DEL_MARCO.search(m.group(0))
+        texto = "".join(re.findall(r"<w:t[^>]*>([^<]*)", dentro.group(1))) if dentro else ""
+        imagen = re.search(r"<w:drawing|<v:imagedata|<w:object", m.group(0))
+        if not texto.strip() and not imagen:
+            fuera.append(m.span())
+    if not fuera:
+        return xml, 0
+    salida, cursor = [], 0
+    for a, b in fuera:
+        salida.append(xml[cursor:a])
+        cursor = b
+    salida.append(xml[cursor:])
+    return "".join(salida), len(fuera)
+
+
+def _con_tabulador_derecho(parrafo: str) -> str:
+    """El parrafo con un tabulador de alineacion derecha y punteado.
+
+    Sin el, el numero queda pegado al final del rotulo y las entradas no alinean:
+    cada una acaba donde acaba su texto. Con el, los numeros caen todos en la
+    misma columna y los puntos llevan la vista, que es como esta compuesta la
+    tabla de contenido y lo que pide el formato."""
+    tabs = (
+        f'<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="{TABULADOR_DERECHO}"/></w:tabs>'
+    )
+    m = re.search(r"<w:pPr>(.*?)</w:pPr>", parrafo, re.S)
+    if not m:
+        return parrafo.replace("<w:p>", f"<w:p><w:pPr>{tabs}</w:pPr>", 1)
+    dentro = re.sub(r"<w:tabs>.*?</w:tabs>", "", m.group(1), flags=re.S)
+    return parrafo.replace(m.group(0), f"<w:pPr>{tabs}{dentro}</w:pPr>", 1)
 
 
 def huerfanas(documento: Path) -> list[str]:
@@ -206,16 +264,20 @@ def huerfanas(documento: Path) -> list[str]:
         if not any(vecinos):
             fuera.add(n)
             retirados.append(q[:70])
-    if not fuera:
-        return []
-    salida, pendientes = [], 0
-    for n, m in enumerate(piezas):
-        salida.append(xml[pendientes : m.start()])
-        pendientes = m.end()
-        if n not in fuera:
-            salida.append(m.group(0))
-    salida.append(xml[pendientes:])
-    documento.write_text("".join(salida), encoding="utf8")
+    if fuera:
+        salida, pendientes = [], 0
+        for n, m in enumerate(piezas):
+            salida.append(xml[pendientes : m.start()])
+            pendientes = m.end()
+            if n not in fuera:
+                salida.append(m.group(0))
+        salida.append(xml[pendientes:])
+        xml = "".join(salida)
+    xml, marcos = marcos_vacios(xml)
+    if marcos:
+        retirados.append(f"{marcos} marco(s) flotante(s) vacio(s) de la plantilla")
+    if fuera or marcos:
+        documento.write_text(xml, encoding="utf8")
     return retirados
 
 
