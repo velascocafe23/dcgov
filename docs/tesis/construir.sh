@@ -56,6 +56,10 @@ python "$GUIONES/figuras.py"
 # ya no esta, numerado ademas en una serie distinta de la de las cuarenta figuras.
 "$PY" "$GUIONES/listas.py" huerfanas un/word/document.xml
 
+# Los datos del director, desde portada.yaml y no desde el binario. Un campo vacio
+# se queda como [Completar] y la higiene lo rechaza: el guion no inventa nada.
+"$PY" "$GUIONES/portada.py" un/word/document.xml
+
 # Las correcciones hechas sobre el markdown. Va DESPUES de figuras.py y ANTES de
 # la tabla de contenido, y las dos cosas por la misma razon: el markdown se
 # extrajo del documento terminado, de modo que la correspondencia parrafo a

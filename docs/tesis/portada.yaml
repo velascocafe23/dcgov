@@ -1,0 +1,19 @@
+# Los datos de la portada que no están en el repositorio y hay que pedir.
+#
+# El anteproyecto registra al director como «asesor UPB por confirmar», de modo
+# que estos cinco campos no son un olvido: son información que todavía no existe.
+# La compuerta de higiene rechaza el documento mientras falten, y hace bien.
+#
+# Rellene y reconstruya. No hace falta tocar `base.docx`, que es un binario y no
+# deja rastro de quién cambió qué.
+
+director:
+  nombre: ""
+  correo: ""
+  formacion: ""      # formación máxima: Doctor en…, Magíster en…
+  cedula: ""
+  id_upb: ""
+
+# La fecha de la portada, en el formato que pide el formato de la UPB.
+# Se actualiza al entregar, no antes.
+fecha: "Medellín, 2026.09.18"

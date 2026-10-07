@@ -298,8 +298,16 @@ es la vía que queda, y es un trámite, no una tarea técnica.
 
 ## Lo que bloquea la entrega, y no lo desbloquea ninguna medición
 
-Los cinco `[Completar]` de la portada: nombre, correo, formación máxima, cédula e
-ID UPB del director. La compuerta de higiene de `docs/tesis/construir.sh` rechaza
-el documento mientras falten, y es correcto que lo haga. El anteproyecto los trae
-como «asesor UPB por confirmar», de modo que es lo único de esta lista que no
-depende de datos ni de código.
+Los cinco datos del director: nombre, correo, formación máxima, cédula e ID UPB.
+La compuerta de higiene rechaza el documento mientras falten, y es correcto que lo
+haga. El anteproyecto los trae como «asesor UPB por confirmar», de modo que es lo
+único de esta lista que no depende de datos ni de código: hay que pedírselos.
+
+Cuando los tenga, se rellenan en [`docs/tesis/portada.yaml`](tesis/portada.yaml) y
+se reconstruye. **No hay que abrir Word.** Vivían dentro de `base.docx`, que es un
+binario: el cambio no dejaba rastro en `git`, se perdía si alguien regeneraba la
+base, y era el único dato del trabajo que no estaba en un fichero de texto.
+
+El guion no inventa nada: un campo vacío se queda como `[Completar]`, la higiene
+lo sigue rechazando, y el mensaje dice cuáles faltan. Un nombre inventado en una
+portada es peor que un hueco declarado.

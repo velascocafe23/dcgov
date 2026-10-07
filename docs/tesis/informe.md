@@ -106,8 +106,6 @@ Ciudad y fecha
 
 
 
-[PÁGINA OPCIONAL]
-
 
 
 AGRADECIMIENTOS
