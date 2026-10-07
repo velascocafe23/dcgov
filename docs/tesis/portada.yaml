@@ -8,8 +8,8 @@
 # deja rastro de quién cambió qué.
 
 director:
-  nombre: ""
-  correo: ""
+  nombre: "John Fernando Vargas"
+  correo: "johnfdo.vargas@upb.edu.co"
   formacion: ""      # formación máxima: Doctor en…, Magíster en…
   cedula: ""
   id_upb: ""

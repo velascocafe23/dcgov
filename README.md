@@ -3,7 +3,7 @@
 Contratos de datos con procedencia documental y validación en la frontera Bronze–Silver de arquitecturas Lakehouse sobre Databricks.
 
 Artefacto de la tesis de Maestría en Ciencia de Datos de la Universidad Pontificia Bolivariana: *Diseño y evaluación de un framework de contratos de datos con observabilidad activa para la gobernanza shift-left de pipelines Bronze–Silver en Databricks*.
-Autor: Sebastián Velasco Ardila · Director: por confirmar.
+Autor: Sebastián Velasco Ardila · Director: John Fernando Vargas.
 
 ## Qué es y qué no es
 
