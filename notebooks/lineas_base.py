@@ -37,6 +37,7 @@ from dcgov.lineas_base.extraccion import contrato_desde_ddi
 dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
 dbutils.widgets.text("modelo_llm", "databricks/databricks-claude-sonnet-4-5")
 dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
+dbutils.widgets.text("contrato_l4", "contrato_l4.yaml")  # o contrato_l4_sin_reescritura.yaml (Enmienda 4)
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo_llm")
 # Se admite coma, punto y coma o signo mas como separador. La coma es la natural
@@ -104,11 +105,13 @@ if "L3" in LINEAS:
     notas["contrato_l3"] = {"origen": "metadatos estructurales del DDI (ADR-003, enmienda 2026-10-02)"}
     reglas["L3"] = intentar("L3", lb.reglas_contrato, ws, spark, ruta)
 if "L4" in LINEAS:
-    ruta = f"{VOL}/contrato_l4.yaml"
+    CONTRATO_L4 = dbutils.widgets.get("contrato_l4")
+    ruta = f"{VOL}/{CONTRATO_L4}"
     if os.path.exists(ruta):
         reglas["L4"] = intentar("L4", lb.reglas_contrato, ws, spark, ruta)
+        notas["L4"] = {"contrato": CONTRATO_L4}
     else:
-        notas["L4"] = "sin contrato_l4.yaml: se construye en las sesiones 5 y 10"
+        notas["L4"] = f"sin {CONTRATO_L4}: se construye con el job de autoria"
 
 for linea, checks in [(k, v) for k, v in reglas.items() if v is not None]:
     with open(f"{SALIDA}/reglas_{linea}.yaml", "w") as f:

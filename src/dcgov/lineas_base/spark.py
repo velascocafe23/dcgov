@@ -220,16 +220,13 @@ def aplicar_gx(df: Any, reglas: list[dict]) -> tuple[Extraccion, list[dict]]:
     return detecciones_gx(resultados), resultados
 
 
-INSTRUCCION_L5 = (
-    "Genera reglas de calidad de datos para la tabla de nacimientos descrita a "
-    "continuacion, a partir de su documentacion oficial (DDI del DANE). La "
-    "tabla almacena todos los valores como texto, y los codigos numericos sin "
-    "ceros a la izquierda: el codigo que el DDI escribe 05 aparece como 5.\n\n"
-)
-"""Encabezado fijo del texto que recibe L5, y el mismo que recibira L4. No
-menciona la taxonomia, los tipos de fallo ni el experimento: solo la tarea, el
-formato de almacenamiento (una decision de preprocesamiento del proyecto, no
-del productor) y la documentacion."""
+from ..autoria.contexto import INSTRUCCION_BASE as INSTRUCCION_L5  # noqa: E402
+
+"""Encabezado fijo del texto que recibe L5: EL MISMO objeto que recibe L4, y no
+una copia. La version anterior eran dos literales iguales en dos ficheros, con
+una prueba que vigilaba que no se separaran; desde la Enmienda 4 es una sola
+constante, de modo que un cambio de dialecto llega a las dos lineas o a ninguna.
+No menciona la taxonomia, los tipos de fallo ni el experimento."""
 
 
 def reglas_l5(ws: Any, spark: Any, texto_ddi: str, ruta_limpio: str, modelo: str) -> list[dict]:

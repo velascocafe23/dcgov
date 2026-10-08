@@ -191,6 +191,7 @@ def acta(propuestas, corrida) -> dict:
                 "censo": p.censo,
                 "revision": p.decision,
                 "descarte": p.descarte,
+                "paso": getattr(p, "paso", "individual"),
             }
             for p in propuestas
         ],

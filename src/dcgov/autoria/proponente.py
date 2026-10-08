@@ -15,9 +15,15 @@ from .contexto import ContextoBase
 
 
 class Proponente(Protocol):
-    """Devuelve la respuesta cruda del proponente ante un contexto base."""
+    """Devuelve la respuesta cruda del proponente ante un contexto base.
+
+    `preguntar` recibe un texto ya armado y devuelve la respuesta cruda; es lo
+    que usan la pasada de pares y la autocritica de la Enmienda 4. `__call__`
+    sigue siendo la primera llamada, con `contexto.prompt()`."""
 
     def __call__(self, contexto: ContextoBase) -> str: ...
+
+    def preguntar(self, texto: str) -> str: ...
 
 
 class ProponenteFijo:
@@ -30,13 +36,22 @@ class ProponenteFijo:
 
     nombre = "fijo"
 
-    def __init__(self, respuesta: str):
+    def __init__(self, respuesta: str, *siguientes: str):
         self.respuesta = respuesta
+        self.siguientes = list(siguientes)
+        """Respuestas para las llamadas posteriores a la primera, en orden; cuando
+        se agotan, el proponente responde con una lista vacia."""
         self.recibido: str | None = None
+        self.recibidos: list[str] = []
 
     def __call__(self, contexto: ContextoBase) -> str:
         self.recibido = contexto.prompt()
+        self.recibidos.append(self.recibido)
         return self.respuesta
+
+    def preguntar(self, texto: str) -> str:
+        self.recibidos.append(texto)
+        return self.siguientes.pop(0) if self.siguientes else "[]"
 
 
 def _espera_de(cliente) -> float | None:
@@ -104,12 +119,15 @@ class ProponenteLLM:
         return self.modelo
 
     def __call__(self, contexto: ContextoBase) -> str:
+        return self.preguntar(contexto.prompt())
+
+    def preguntar(self, texto: str) -> str:
         from databricks.sdk.service.serving import ChatMessage, ChatMessageRole
 
         punto = self.modelo.split("/")[-1]  # el prefijo de proveedor es de litellm, no del endpoint
         respuesta = self.cliente.serving_endpoints.query(
             name=punto,
-            messages=[ChatMessage(role=ChatMessageRole.USER, content=contexto.prompt())],
+            messages=[ChatMessage(role=ChatMessageRole.USER, content=texto)],
             temperature=self.temperatura,
             max_tokens=self.max_tokens,
         )
@@ -122,3 +140,10 @@ def ejecutar(proponente: Proponente, contexto: ContextoBase, modelo: str | None 
     respuesta = proponente(contexto)
     segundos = time.perf_counter() - inicio
     return respuesta, segundos, modelo or getattr(proponente, "nombre", "desconocido")
+
+
+def preguntar(proponente: Proponente, texto: str) -> tuple[str, float]:
+    """Una llamada posterior con un texto ya armado; devuelve respuesta y segundos."""
+    inicio = time.perf_counter()
+    respuesta = proponente.preguntar(texto)
+    return respuesta, time.perf_counter() - inicio

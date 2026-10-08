@@ -169,9 +169,11 @@ autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce e
 pipeline: desplegar ## Ejecutar el pipeline Bronze-Silver con validacion por contrato
 	databricks bundle run pipeline -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
-lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas)
+CONTRATO_L4 ?= contrato_l4.yaml
+
+lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas; CONTRATO_L4=... para L4)
 	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
-		--notebook-params lineas="$(LINEAS)"
+		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)"
 
 bloque-control: install ## El bloque de control y su auditoria, sobre corpus sintetico del DDI
 	$(BIN)/python experiments/control/run_bloque_control.py

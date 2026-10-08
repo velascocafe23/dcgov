@@ -140,7 +140,49 @@
     if (sinDeclarar.length) {
       return `la expresión usa columnas no declaradas: ${sinDeclarar.sort().join(", ")}`;
     }
+    if (esVacua(p.expresion)) return "la expresión se cumple en toda fila (X o no X): no afirma nada";
     return null;
+  }
+
+  /* Espejo de `expresion_normalizada` y `es_vacua` en propuesta.py (Enmienda 4). */
+  function expresionNormalizada(expresion) {
+    let e = String(expresion || "").toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+    e = e.replace(/\s*([=<>!(),])\s*/g, "$1").replace(/"/g, "");
+    while (e.startsWith("(") && e.endsWith(")") && balanceada(e.slice(1, -1))) e = e.slice(1, -1);
+    return e;
+  }
+
+  function balanceada(e) {
+    let n = 0;
+    for (const c of e) {
+      if (c === "(") n++;
+      else if (c === ")") { n--; if (n < 0) return false; }
+    }
+    return n === 0;
+  }
+
+  function esVacua(expresion) {
+    const e = expresionNormalizada(expresion);
+    const partes = e.split(/\bor\b/).map((x) => x.trim());
+    if (partes.length < 2) return false;
+    const vistos = new Set();
+    for (let parte of partes) {
+      parte = parte.replace(/^[()]+|[()]+$/g, "");
+      let m = parte.match(/^(\w+) is (not )?null$/);
+      if (m) {
+        const noNulo = Boolean(m[2]);
+        if (vistos.has(`${m[1]}|null|${!noNulo}`)) return true;
+        vistos.add(`${m[1]}|null|${noNulo}`);
+        continue;
+      }
+      m = parte.match(/^\s*(\w+)\s*(=|!=|<>)\s*('[^']*'|\w+)\s*$/);
+      if (m) {
+        const igual = m[2] === "=";
+        if (vistos.has(`${m[1]}|${m[3]}|${!igual}`)) return true;
+        vistos.add(`${m[1]}|${m[3]}|${igual}`);
+      }
+    }
+    return false;
   }
 
   // ------------------------------------------------------------------- datos
@@ -535,7 +577,7 @@
   }
 
   const api = {
-    normalizar, texto, citaEnDocumento, columnasUsadas, validar, DIMENSIONES,
+    normalizar, texto, citaEnDocumento, columnasUsadas, validar, DIMENSIONES, esVacua, expresionNormalizada,
     leerCsv, detectarSeparador, perfilar, evaluar, censar, veredictoDeCenso,
     contrato, reglaOdcs, reproches, huella, PERFIL,
     UMBRAL_CENSO, COBERTURA_MINIMA_CENSO,

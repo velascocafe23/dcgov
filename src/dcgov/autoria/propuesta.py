@@ -54,6 +54,8 @@ class Propuesta:
     censo: dict | None = None
     decision: dict | None = None
     descarte: str | None = None
+    paso: str = "individual"
+    """En que llamada nacio: individual, pares o reescrita (Enmienda 4)."""
 
     @property
     def localizadores(self) -> list[str]:
@@ -107,6 +109,67 @@ def _columnas_usadas(expresion: str, columnas: set[str]) -> set[str]:
     return {c for c in columnas if re.search(rf"\b{re.escape(c)}\b", sin_literales, re.I)}
 
 
+def expresion_normalizada(expresion: str) -> str:
+    """La expresion en una forma comparable: minusculas, espacios colapsados,
+    sin parentesis redundantes en los extremos y sin comillas dobles alrededor
+    de identificadores."""
+    e = " ".join(str(expresion or "").lower().split())
+    e = re.sub(r"\s*([=<>!(),])\s*", r"\1", e)
+    e = e.replace('"', "")
+    while e.startswith("(") and e.endswith(")") and _balanceada(e[1:-1]):
+        e = e[1:-1]
+    return e
+
+
+def _balanceada(e: str) -> bool:
+    n = 0
+    for c in e:
+        if c == "(":
+            n += 1
+        elif c == ")":
+            n -= 1
+            if n < 0:
+                return False
+    return n == 0
+
+
+_ATOMO = re.compile(r"^\s*(\w+)\s*(=|!=|<>)\s*('[^']*'|\w+)\s*$")
+
+
+def es_vacua(expresion: str) -> bool:
+    """Una expresion de la forma `X OR NOT X`, escrita como sea.
+
+    La propuesta 43 de la sesion 8 decia `n_hijosv != '1' OR n_hijosv = '1'`: se
+    cumple en toda fila, pasa el censo con cero violaciones y entra al contrato
+    sin afirmar nada. Un censo sobre corpus limpio no la distingue de una regla
+    correcta; esta comprobacion si. Reconoce disyunciones de atomos sobre la
+    misma columna y el mismo literal con comparadores opuestos, y disyunciones
+    `col IS NULL OR col IS NOT NULL`. No pretende decidir tautologias en
+    general: lo que no reconoce, lo deja pasar."""
+    e = expresion_normalizada(expresion)
+    partes = [x.strip() for x in re.split(r"\bor\b", e)]
+    if len(partes) < 2:
+        return False
+    vistos: set[tuple] = set()
+    for parte in partes:
+        parte = parte.strip("()")
+        m = re.match(r"^(\w+) is (not )?null$", parte)
+        if m:
+            clave = (m.group(1), "null", bool(m.group(2)))
+            if (m.group(1), "null", not clave[2]) in vistos:
+                return True
+            vistos.add(clave)
+            continue
+        m = _ATOMO.match(parte)
+        if m:
+            col, op, lit = m.groups()
+            igual = op == "="
+            if (col, lit, not igual) in vistos:
+                return True
+            vistos.add((col, lit, igual))
+    return False
+
+
 def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], documento: str = "") -> str | None:
     """Por que se descarta una propuesta, o None si pasa el filtro de forma.
 
@@ -150,7 +213,31 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
     sin_declarar = _columnas_usadas(p.expresion, columnas) - set(p.columnas)
     if sin_declarar:
         return f"la expresión usa columnas no declaradas: {', '.join(sorted(sin_declarar))}"
+    if es_vacua(p.expresion):
+        return "la expresión se cumple en toda fila (X o no X): no afirma nada"
     return None
+
+
+def descartar_duplicadas(propuestas: list) -> int:
+    """Marca como descartada toda propuesta viable cuya expresion normalizada
+    repita la de otra viable anterior. Devuelve cuantas marco.
+
+    Las propuestas 37 y 42 de la sesion 8 repetian la 15 y la 13 con otro
+    nombre; cada una pasaba el censo por su cuenta y entraba al contrato dos
+    veces. La primera aparicion se queda; las siguientes se descartan con el
+    numero de la que repiten, para que el acta lo diga."""
+    vistas: dict[str, int] = {}
+    n = 0
+    for i, p in enumerate(propuestas, 1):
+        if not p.viable:
+            continue
+        clave = expresion_normalizada(p.expresion)
+        if clave in vistas:
+            p.descarte = f"repite la expresión de la propuesta {vistas[clave]}"
+            n += 1
+        else:
+            vistas[clave] = i
+    return n
 
 
 _ARRANQUE_YAML = re.compile(r"^[ \t]*(?:(?:reglas|rules)[ \t]*:[ \t]*$|-[ \t]+\w+[ \t]*:)", re.M)
@@ -235,4 +322,5 @@ def parsear(respuesta: str, columnas, localizadores, documento: str = "") -> lis
         )
         p.descarte = _validar(p, columnas, localizadores, documento)
         salida.append(p)
+    descartar_duplicadas(salida)
     return salida

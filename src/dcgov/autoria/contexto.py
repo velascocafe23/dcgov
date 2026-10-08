@@ -19,12 +19,32 @@ INSTRUCCION_BASE = (
     "Genera reglas de calidad de datos para la tabla de nacimientos descrita a "
     "continuacion, a partir de su documentacion oficial (DDI del DANE). La "
     "tabla almacena todos los valores como texto, y los codigos numericos sin "
-    "ceros a la izquierda: el codigo que el DDI escribe 05 aparece como 5.\n\n"
+    "ceros a la izquierda: el codigo que el DDI escribe 05 aparece como 5. Un "
+    "valor ausente aparece como NULL o como cadena vacia. Las fechas viajan como "
+    "texto, normalmente con la forma dd/MM/yyyy.\n\n"
+    "Las expresiones se ejecutan en Spark SQL de Databricks con el modo ANSI "
+    "activo, y por eso:\n"
+    "- Para leer un numero o una fecha desde el texto usa TRY_CAST(columna AS INT) "
+    "o TRY_TO_DATE(columna, 'dd/MM/yyyy'). CAST y :: se descartan: un valor no "
+    "convertible aborta la ejecucion completa.\n"
+    "- Para expresiones regulares usa columna RLIKE 'patron'. El operador ~ no existe.\n"
+    "- Escribe cada condicion de modo que un registro al que la regla no aplica la "
+    "CUMPLA: antepon las salvedades, por ejemplo columna IS NULL OR columna = '' "
+    "OR columna = 'codigo de sin informacion' OR (...). Una condicion que devuelve "
+    "NULL sobre muchos registros no se puede evaluar y se descarta.\n"
+    "- Solo funciones estandar de Spark SQL, sin subconsultas ni otras tablas.\n\n"
 )
-"""Encabezado comun a L4 y L5. Describe la tarea y una decision de
-preprocesamiento del proyecto, no del productor. No menciona la taxonomia, los
-tipos de fallo ni el experimento: la unica diferencia entre ambas lineas debe
-ser el proceso, no el enunciado del problema."""
+"""Encabezado comun a L4 y L5. Describe la tarea y las decisiones de
+preprocesamiento y de ejecucion del proyecto, no del productor: el formato de
+almacenamiento y el dialecto en que las reglas van a correr. No menciona la
+taxonomia, los tipos de fallo, las instancias ni columnas concretas: la unica
+diferencia entre ambas lineas debe ser el proceso, no el enunciado del problema.
+
+La parte del dialecto la anade la Enmienda 4 (2026-10-08). En la sesion 8 el
+encabezado decia solo «expresion SQL», y nueve de 44 propuestas murieron en la
+compuerta de forma por `CAST` desnudo y por el operador `~` de PostgreSQL, dos de
+ellas entre campos. Declarar el motor no es una pista sobre el experimento; es
+decirle al modelo donde va a correr lo que escriba."""
 
 EXIGENCIA_PROCEDENCIA = """
 Cada regla debe cumplir tres condiciones, y una regla que no las cumpla sera descartada:
@@ -50,6 +70,31 @@ Responde unicamente con una lista YAML, sin texto antes ni despues, con esta for
 """
 """Lo que se agrega al contexto base en L4 y no en L5. La diferencia medible
 entre ambas lineas es este proceso: citas obligatorias, censo y revision."""
+
+PETICION_DE_PARES = """
+Ya se han propuesto reglas sobre variables individuales. Ahora propon UNICAMENTE
+reglas que relacionen dos o mas variables entre si: combinaciones de valores que el
+documento declara imposibles o exigidas, y condiciones bajo las que una variable
+debe o no debe tener valor segun otra. No repitas reglas de dominio de una sola
+variable. Cada regla debe citar, por cada variable que invoca, el identificador y la
+frase textual del documento que sostiene la relacion. Si el documento no sostiene
+ninguna relacion para un par de variables, no la propongas.
+"""
+"""La pasada de pares de la Enmienda 4 (2026-10-08). Va DESPUES del documento y
+de la exigencia de procedencia, en una segunda llamada con el mismo documento.
+No nombra ninguna variable ni ningun tipo de fallo: pide la clase de regla que la
+exigencia ya declaraba preferible y que el modelo, en una sola llamada, dejo en
+cinco de cuarenta y cuatro. Es parte del proceso, y L5 no la recibe."""
+
+PETICION_DE_REESCRITURA = """
+Las siguientes reglas que propusiste fueron descartadas por su forma, con el motivo
+que se indica. Reescribe cada una de modo que cumpla el motivo, sin cambiar lo que
+afirma ni sus citas. Si una no se puede reescribir sin cambiar lo que afirma,
+omitela. Responde con la misma lista YAML, solo con las reglas reescritas.
+"""
+"""La autocritica de la Enmienda 4. El modelo recibe sus propuestas descartadas y
+el motivo sintactico del descarte, y nada mas: ni datos, ni censo, ni que paso con
+las demas. La compuerta vuelve a decidir sobre lo reescrito."""
 
 
 @dataclass(frozen=True)
@@ -81,6 +126,21 @@ class ContextoBase:
         esquema = "\n\nColumnas de la tabla: " + ", ".join(self.columnas) + ".\n"
         exigencia = EXIGENCIA_PROCEDENCIA if con_procedencia else ""
         return self.instruccion + self.texto_ddi + esquema + exigencia
+
+    def prompt_de_pares(self) -> str:
+        """La segunda llamada: el mismo documento, y la peticion de relaciones."""
+        return self.prompt(con_procedencia=True) + PETICION_DE_PARES
+
+    def prompt_de_reescritura(self, descartadas: list[tuple[str, str]]) -> str:
+        """La autocritica: el documento, las descartadas y el motivo de cada una."""
+        lista = "".join(
+            f"\n- descartada por: {motivo}\n  regla:\n{_sangrar(texto)}\n" for texto, motivo in descartadas
+        )
+        return self.prompt(con_procedencia=True) + PETICION_DE_REESCRITURA + lista
+
+
+def _sangrar(texto: str, n: int = 4) -> str:
+    return "\n".join(" " * n + linea for linea in texto.strip().splitlines())
 
 
 def contexto_desde_ddi(ddi: str | Path, fichero: str, columnas) -> ContextoBase:
@@ -144,9 +204,24 @@ class Corrida:
     modelo: str
     propuestas: list = field(default_factory=list)
     segundos: float = 0.0
+    llamadas: list = field(default_factory=list)
+    """Una entrada por llamada al modelo: paso, huella de la entrada, caracteres,
+    segundos y cuantas propuestas trajo. La Enmienda 4 hace de la autoria varias
+    llamadas, y la huella de cada una es lo que permite reproducirla."""
+
+    def registrar(self, paso: str, entrada: str, segundos: float, propuestas: int) -> None:
+        self.llamadas.append(
+            {
+                "paso": paso,
+                "huella_entrada": huella_texto(entrada),
+                "caracteres_entrada": len(entrada),
+                "segundos": round(segundos, 1),
+                "propuestas": propuestas,
+            }
+        )
 
     def resumen(self) -> dict:
-        return {
+        salida = {
             "documento": self.contexto.documento,
             "fichero": self.contexto.fichero,
             "huella_documento": self.contexto.huella_documento,
@@ -156,3 +231,7 @@ class Corrida:
             "propuestas": len(self.propuestas),
             "segundos": round(self.segundos, 1),
         }
+        if self.llamadas:
+            salida["llamadas"] = list(self.llamadas)
+            salida["huella_conjunto"] = huella_texto("".join(x["huella_entrada"] for x in self.llamadas))
+        return salida

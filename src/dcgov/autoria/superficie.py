@@ -24,8 +24,18 @@ from pathlib import Path
 from . import censo as _censo
 from . import revision as _revision
 from .contexto import ContextoBase, Corrida
-from .proponente import Proponente, ejecutar
-from .propuesta import parsear
+from .proponente import Proponente, ejecutar, preguntar
+from .propuesta import descartar_duplicadas, parsear
+
+
+def _como_yaml(p) -> str:
+    import yaml
+
+    return yaml.safe_dump(
+        [{"descripcion": p.descripcion, "dimension": p.dimension, "columnas": list(p.columnas),
+          "citas": list(p.citas), "expresion": p.expresion}],
+        sort_keys=False, allow_unicode=True,
+    )
 
 
 class Superficie:
@@ -66,12 +76,71 @@ class Superficie:
             if not ddi.exists():
                 ddi = Path("docs/fuentes") / self.contexto.documento
             localizadores = {v.id for v in variables_ddi(ddi, self.contexto.fichero)}
+        self._localizadores = set(localizadores)
         self.respuesta, segundos, modelo = ejecutar(self.proponente, self.contexto, self.corrida.modelo)
         self.corrida.modelo, self.corrida.segundos = modelo, segundos
         self.propuestas = parsear(
             self.respuesta, self.contexto.columnas, localizadores, self.contexto.texto_ddi
         )
+        for p in self.propuestas:
+            p.paso = "individual"
+        self.corrida.registrar("individual", self.contexto.prompt(), segundos, len(self.propuestas))
         self.corrida.propuestas = self.propuestas
+        return self
+
+    def _incorporar(self, respuesta: str, paso: str) -> list:
+        nuevas = parsear(respuesta, self.contexto.columnas, self._localizadores, self.contexto.texto_ddi)
+        for p in nuevas:
+            p.paso = paso
+        self.propuestas.extend(nuevas)
+        # Las repetidas se juzgan contra TODO lo anterior, no solo contra la tanda.
+        descartar_duplicadas(self.propuestas)
+        self.corrida.propuestas = self.propuestas
+        return nuevas
+
+    def proponer_pares(self) -> Superficie:
+        """La segunda llamada de la Enmienda 4: solo relaciones entre variables.
+
+        El mismo documento y las mismas columnas; lo que cambia es la peticion.
+        Lo que vuelve pasa por la misma compuerta de forma y el mismo censo que
+        lo demas, y lo que repita una propuesta anterior se descarta como tal."""
+        texto = self.contexto.prompt_de_pares()
+        respuesta, segundos = preguntar(self.proponente, texto)
+        self.respuestas = getattr(self, "respuestas", {})
+        self.respuestas["pares"] = respuesta
+        nuevas = self._incorporar(respuesta, "pares")
+        self.corrida.segundos += segundos
+        self.corrida.registrar("pares", texto, segundos, len(nuevas))
+        return self
+
+    MOTIVOS_DE_FORMA = ("convierte tipos sin TRY_CAST", "no es una condición sobre la fila", "no se puede ejecutar")
+    """Los descartes que la autocritica puede devolver al modelo: los de forma
+    de la expresion. Una cita inventada, un localizador inexistente o una
+    columna no declarada no se devuelven: reescribirlos seria enmendar la
+    procedencia, y eso es justo lo que no se hace."""
+
+    def reescribir_descartadas(self) -> Superficie:
+        """La autocritica de la Enmienda 4: las descartadas por forma vuelven al
+        modelo con el motivo, y la compuerta vuelve a decidir.
+
+        El modelo no ve datos ni censo: ve su propia regla y una frase sobre su
+        sintaxis. Se reporta con y sin esta pasada."""
+        descartadas = [
+            (_como_yaml(p), p.descarte)
+            for p in self.propuestas
+            if p.descarte and any(m in p.descarte for m in self.MOTIVOS_DE_FORMA) and getattr(p, "paso", "") != "reescrita"
+        ]
+        self.respuestas = getattr(self, "respuestas", {})
+        if not descartadas:
+            self.respuestas["reescritura"] = ""
+            self.corrida.registrar("reescritura", "", 0.0, 0)
+            return self
+        texto = self.contexto.prompt_de_reescritura(descartadas)
+        respuesta, segundos = preguntar(self.proponente, texto)
+        self.respuestas["reescritura"] = respuesta
+        nuevas = self._incorporar(respuesta, "reescrita")
+        self.corrida.segundos += segundos
+        self.corrida.registrar("reescritura", texto, segundos, len(nuevas))
         return self
 
     # -- paso 3: el censo contrasta con los datos --------------------------------

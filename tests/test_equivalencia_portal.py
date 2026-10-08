@@ -197,6 +197,13 @@ CASOS = [
     ])),
     ("columna sin declarar en la expresión", propuesta(
         expresion="n_hijosv <= n_emb and edad_madre > 0")),
+    # Enmienda 4: la tautología de la sesión 8 y una disyunción legítima.
+    ("vacua: X o no X", propuesta(expresion="n_hijosv != '1' OR n_hijosv = '1'", columnas=["n_hijosv"],
+                                  citas=[{"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"}])),
+    ("vacua: nulo o no nulo", propuesta(expresion="(n_emb IS NULL) OR (n_emb IS NOT NULL)", columnas=["n_emb"],
+                                        citas=[{"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"}])),
+    ("no vacua: dos literales distintos", propuesta(expresion="n_hijosv = '1' OR n_hijosv = '2'", columnas=["n_hijosv"],
+                                                    citas=[{"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"}])),
 ]
 
 

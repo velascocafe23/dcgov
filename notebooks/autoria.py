@@ -92,13 +92,36 @@ from dcgov.fuentes import variables_ddi
 # La respuesta cruda se guarda ANTES de leerla: si el analisis falla, lo que el
 # modelo dijo queda en el volumen y no solo en una traza. La primera autoria con
 # respuesta de la sesion 8 fallo al leer y no dejo la respuesta en ningun sitio.
-try:
-    superficie.proponer(localizadores={v.id for v in variables_ddi(DDI, FICHERO)})
-finally:
-    os.makedirs(SALIDA, exist_ok=True)
+os.makedirs(SALIDA, exist_ok=True)
+
+
+def guardar_respuestas():
     with open(f"{SALIDA}/respuesta_cruda.txt", "w") as f:
         f.write(superficie.respuesta or "")
+    for paso, texto in getattr(superficie, "respuestas", {}).items():
+        with open(f"{SALIDA}/respuesta_{paso}.txt", "w") as f:
+            f.write(texto or "")
+
+
+# Enmienda 4 (2026-10-08): tres llamadas, cada una con su huella en el acta.
+#   1. individual: la de siempre;
+#   2. pares: el mismo documento, pidiendo solo relaciones entre variables;
+#   3. reescritura: las descartadas por forma vuelven con su motivo, y la
+#      compuerta decide otra vez. L4 se reporta con y sin esta tercera.
+# Cada respuesta se guarda ANTES de seguir: si una lectura falla, lo que el
+# modelo dijo queda en el volumen y no solo en una traza.
+try:
+    superficie.proponer(localizadores={v.id for v in variables_ddi(DDI, FICHERO)})
+    guardar_respuestas()
+    superficie.proponer_pares()
+    guardar_respuestas()
+    superficie.reescribir_descartadas()
+finally:
+    guardar_respuestas()
 superficie.censar()
+for paso in ("individual", "pares", "reescrita"):
+    de_este = [p for p in superficie.propuestas if p.paso == paso]
+    print(f"{paso:11s} {len(de_este):3d} propuestas, {sum(p.viable for p in de_este):3d} pasan la forma")
 
 print(f"modelo      {superficie.corrida.modelo} · {superficie.corrida.segundos:.1f} s")
 print(f"propuestas  {len(superficie.propuestas)} · {superficie.conteo()}")
@@ -169,12 +192,29 @@ for d in defectos:
 
 escribir(contrato, f"{SALIDA}/contrato_l4.yaml")
 escribir(contrato, f"{VOL}/contrato_l4.yaml")  # lo lee el notebook de lineas base
+
+# El contrato SIN la pasada de reescritura, para reportar L4 con y sin ella
+# (Enmienda 4): las mismas propuestas aceptadas, menos las que nacieron
+# reescritas. Se mide aparte con `make lineas-base LINEAS=L4 CONTRATO_L4=contrato_l4_sin_reescritura.yaml`.
+from dcgov.autoria import revision as _revision
+
+sin_reescritura = [p for p in superficie.propuestas if p.paso != "reescrita"]
+contrato_sin = _revision.publicar(
+    sin_reescritura, contexto, superficie.corrida.modelo,
+    tabla="eevv_2023", identificador="urn-dcgov-eevv-nacimientos-2023-sin-reescritura",
+    nombre="EEVV Nacimientos 2023 · contrato de dcgov, sin la pasada de reescritura", version="1.0.0",
+)
+escribir(contrato_sin, f"{SALIDA}/contrato_l4_sin_reescritura.yaml")
+escribir(contrato_sin, f"{VOL}/contrato_l4_sin_reescritura.yaml")
+print(f"reglas sin la reescritura: {sum(1 for p in sin_reescritura if (p.decision or {}).get('decision') == 'aceptada')}")
+
 with open(f"{SALIDA}/acta.json", "w") as f:
     json.dump(superficie.acta(), f, ensure_ascii=False, indent=1)
 with open(f"{SALIDA}/entrada_L4.txt", "w") as f:
     f.write(contexto.prompt())
-with open(f"{SALIDA}/respuesta_cruda.txt", "w") as f:
-    f.write(superficie.respuesta or "")
+with open(f"{SALIDA}/entrada_L4_pares.txt", "w") as f:
+    f.write(contexto.prompt_de_pares())
+guardar_respuestas()
 cola.to_csv(f"{SALIDA}/cola_revision.csv", index=False)
 
 print(f"\nreglas en el contrato: {len(superficie.aceptadas)}")

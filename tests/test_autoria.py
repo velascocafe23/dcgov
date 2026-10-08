@@ -421,3 +421,101 @@ def test_el_censo_exige_una_condicion_booleana(corpus):
     )
     censar(p, aplicador_duckdb(corpus), "m")
     assert not p.viable and "booleana" in p.descarte
+
+
+# -- Enmienda 4: vacuidad, duplicados, pasada de pares y autocritica ---------------
+
+PARES = """
+- descripcion: Si hay un solo hijo nacido vivo, no puede haber mas embarazos que uno.
+  dimension: consistency
+  columnas: [n_hijosv, n_emb]
+  citas:
+    - localizador: V1809
+      texto: "Numero de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    - localizador: V1811
+      texto: "Numero de embarazos"
+  expresion: "n_hijosv IS NULL OR n_emb IS NULL OR TRY_CAST(n_hijosv AS INT) <= TRY_CAST(n_emb AS INT)"
+"""
+
+VACUA = BUENA.replace(
+    '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
+    "\"tipo_parto != '2' OR tipo_parto = '2'\"",
+)
+
+
+def test_una_expresion_que_se_cumple_en_toda_fila_no_entra():
+    """La propuesta 43 de la sesión 8: una tautología que el censo no distingue
+    de una regla correcta."""
+    from dcgov.autoria.propuesta import es_vacua
+
+    assert es_vacua("n_hijosv != '1' OR n_hijosv = '1'")
+    assert es_vacua("(n_emb IS NULL) OR (n_emb IS NOT NULL)")
+    assert not es_vacua("n_hijosv = '1' OR n_hijosv = '2'")
+    assert not es_vacua("NOT (tipo_parto = '2' AND aten_par = '5')")
+    p = _una(VACUA)
+    assert not p.viable and "toda fila" in p.descarte
+
+
+def test_una_propuesta_que_repite_la_expresion_de_otra_se_descarta():
+    """Las propuestas 37 y 42 de la sesión 8 repetían la 15 y la 13 con otro nombre."""
+    dos = BUENA + BUENA.replace("Un parto por cesarea", "Cesarea con partera en casa")
+    props = parsear(dos, COLUMNAS, LOCALIZADORES)
+    assert props[0].viable
+    assert not props[1].viable and "repite la expresión de la propuesta 1" in props[1].descarte
+
+
+def test_la_pasada_de_pares_pide_relaciones_sin_nombrar_variables(contexto):
+    from dcgov.autoria.contexto import PETICION_DE_PARES
+
+    texto = contexto.prompt_de_pares()
+    assert texto.startswith(contexto.prompt()) and texto.endswith(PETICION_DE_PARES)
+    prohibidas = ("instancia", "taxonom", "ledger", "inyec", "corromp", "trampa", "B8", "oracul")
+    assert not any(x.lower() in PETICION_DE_PARES.lower() for x in prohibidas)
+    for col in COLUMNAS:
+        assert col not in PETICION_DE_PARES
+
+
+def test_la_pasada_de_pares_incorpora_y_registra_su_huella(contexto, corpus):
+    s = Superficie(contexto, ProponenteFijo(BUENA, PARES), aplicador_duckdb(corpus), muestra="prueba")
+    s.proponer(localizadores=LOCALIZADORES).proponer_pares().censar()
+    assert [p.paso for p in s.propuestas] == ["individual", "pares"]
+    assert all(p.viable for p in s.propuestas)
+    llamadas = s.corrida.resumen()["llamadas"]
+    assert [x["paso"] for x in llamadas] == ["individual", "pares"]
+    assert llamadas[0]["huella_entrada"] != llamadas[1]["huella_entrada"]
+    assert "huella_conjunto" in s.corrida.resumen()
+
+
+def test_la_autocritica_devuelve_solo_los_descartes_de_forma_y_la_compuerta_vuelve_a_decidir(contexto, corpus):
+    """El modelo ve su regla y el motivo sintáctico, nada más; y lo reescrito
+    pasa por la misma compuerta."""
+    con_cast = BUENA.replace(
+        '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
+        '"CAST(tipo_parto AS INT) <> 2 OR aten_par <> \'5\' OR sit_parto <> \'2\'"',
+    )
+    inventada = BUENA.replace("Sitio de la Parto: 2 = Domicilio", "el manual prohibe partos en casa con partera")
+    reescrita = BUENA.replace(
+        '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
+        '"TRY_CAST(tipo_parto AS INT) <> 2 OR aten_par <> \'5\' OR sit_parto <> \'2\'"',
+    )
+    prop = ProponenteFijo(con_cast + inventada, reescrita)
+    s = Superficie(contexto, prop, aplicador_duckdb(corpus), muestra="prueba")
+    s.proponer(localizadores=LOCALIZADORES).reescribir_descartadas().censar()
+
+    pasos = [(p.paso, p.viable) for p in s.propuestas]
+    assert pasos == [("individual", False), ("individual", False), ("reescrita", True)]
+    pedido = prop.recibidos[-1]
+    assert "TRY_CAST" in pedido and "CAST(tipo_parto" in pedido, "la descartada por forma vuelve con su motivo"
+    assert "partos en casa con partera" not in pedido, "la cita inventada NO se devuelve al modelo"
+    assert "censo" not in pedido.lower().split("reescribe")[-1]
+
+
+def test_sin_descartes_de_forma_la_autocritica_no_llama_al_modelo(contexto, corpus):
+    prop = ProponenteFijo(BUENA)
+    s = Superficie(contexto, prop, aplicador_duckdb(corpus), muestra="prueba")
+    s.proponer(localizadores=LOCALIZADORES).reescribir_descartadas()
+    assert len(prop.recibidos) == 1
+    assert s.corrida.resumen()["llamadas"][-1] == {
+        "paso": "reescritura", "huella_entrada": s.corrida.resumen()["llamadas"][-1]["huella_entrada"],
+        "caracteres_entrada": 0, "segundos": 0.0, "propuestas": 0,
+    }
