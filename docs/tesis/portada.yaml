@@ -10,7 +10,7 @@
 director:
   nombre: "John Fernando Vargas"
   correo: "johnfdo.vargas@upb.edu.co"
-  formacion: ""      # formación máxima: Doctor en…, Magíster en…
+  formacion: "Doctor en Ingeniería"      # formación máxima: Doctor en…, Magíster en…
   cedula: "77458520"
   id_upb: "13286"
 
