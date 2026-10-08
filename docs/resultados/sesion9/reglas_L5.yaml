@@ -1,0 +1,487 @@
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: cod_dpto
+      allowed:
+      - '5'
+      - '8'
+      - '11'
+      - '13'
+      - '15'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '23'
+      - '25'
+      - '27'
+      - '41'
+      - '44'
+      - '47'
+      - '50'
+      - '52'
+      - '54'
+      - '63'
+      - '66'
+      - '68'
+      - '70'
+      - '73'
+      - '76'
+      - '81'
+      - '85'
+      - '86'
+      - '88'
+      - '91'
+      - '94'
+      - '95'
+      - '97'
+      - '99'
+  filter: cod_dpto IS NOT NULL AND cod_dpto != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: areanac
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '9'
+  filter: areanac IS NOT NULL AND areanac != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: sit_parto
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '9'
+  filter: sit_parto IS NOT NULL AND sit_parto != ''
+- criticality: warn
+  check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: otro_sit
+      trim_strings: true
+  filter: sit_parto = '3'
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: sexo
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+  filter: sexo IS NOT NULL AND sexo != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: peso_nac
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+  filter: peso_nac IS NOT NULL AND peso_nac != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: talla_nac
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: talla_nac IS NOT NULL AND talla_nac != ''
+- criticality: error
+  check:
+    function: is_equal_to
+    arguments:
+      column: ano
+      value: '2023'
+  filter: ano IS NOT NULL AND ano != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: mes RLIKE '^(0[1-9]|1[0-2])$'
+      columns:
+      - mes
+  filter: mes IS NOT NULL AND mes != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: aten_par
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: aten_par IS NOT NULL AND aten_par != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: t_ges
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: t_ges IS NOT NULL AND t_ges != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: t_ges_agru_cie
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: t_ges_agru_cie IS NOT NULL AND t_ges_agru_cie != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(numconsul AS INT) IS NOT NULL AND TRY_CAST(numconsul AS
+        INT) >= 0 AND TRY_CAST(numconsul AS INT) <= 99
+      columns:
+      - numconsul
+  filter: numconsul IS NOT NULL AND numconsul != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: tipo_parto
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '9'
+  filter: tipo_parto IS NOT NULL AND tipo_parto != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: mul_parto
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '9'
+  filter: mul_parto IS NOT NULL AND mul_parto != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: apgar1 RLIKE '^(0[1-9]|10|99)$'
+      columns:
+      - apgar1
+  filter: apgar1 IS NOT NULL AND apgar1 != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: apgar2 RLIKE '^(0[1-9]|10|99)$'
+      columns:
+      - apgar2
+  filter: apgar2 IS NOT NULL AND apgar2 != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idhemoclas
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '9'
+  filter: idhemoclas IS NOT NULL AND idhemoclas != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idfactorrh
+      allowed:
+      - '1'
+      - '2'
+      - '9'
+  filter: idfactorrh IS NOT NULL AND idfactorrh != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idpertet
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: idpertet IS NOT NULL AND idpertet != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: edad_madre
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '99'
+  filter: edad_madre IS NOT NULL AND edad_madre != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: est_civm
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: est_civm IS NOT NULL AND est_civm != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: niv_edum RLIKE '^(0[1-9]|1[0-3]|99)$'
+      columns:
+      - niv_edum
+  filter: niv_edum IS NOT NULL AND niv_edum != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS
+        INT) >= 0 AND TRY_CAST(ultcurmad AS INT) <= 99
+      columns:
+      - ultcurmad
+  filter: ultcurmad IS NOT NULL AND ultcurmad != '' AND ultcurmad != '99'
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: codptore
+      allowed:
+      - '5'
+      - '8'
+      - '11'
+      - '13'
+      - '15'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '23'
+      - '25'
+      - '27'
+      - '41'
+      - '44'
+      - '47'
+      - '50'
+      - '52'
+      - '54'
+      - '63'
+      - '66'
+      - '68'
+      - '70'
+      - '73'
+      - '76'
+      - '81'
+      - '85'
+      - '86'
+      - '88'
+      - '91'
+      - '94'
+      - '95'
+      - '97'
+      - '99'
+  filter: codptore IS NOT NULL AND codptore != '' AND codptore != '"'
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: area_res
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '9'
+  filter: area_res IS NOT NULL AND area_res != '' AND area_res != '"'
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(n_hijosv AS INT) IS NOT NULL AND TRY_CAST(n_hijosv AS INT)
+        >= 1 AND TRY_CAST(n_hijosv AS INT) <= 99
+      columns:
+      - n_hijosv
+  filter: n_hijosv IS NOT NULL AND n_hijosv != ''
+- criticality: warn
+  check:
+    function: is_valid_date
+    arguments:
+      column: fecha_nacm
+      date_format: dd/MM/yyyy
+  filter: fecha_nacm IS NOT NULL AND fecha_nacm != '' AND TRY_CAST(n_hijosv AS INT)
+    > 1
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(n_emb AS INT) IS NOT NULL AND TRY_CAST(n_emb AS INT) >=
+        1 AND TRY_CAST(n_emb AS INT) <= 99
+      columns:
+      - n_emb
+  filter: n_emb IS NOT NULL AND n_emb != '' AND n_emb != '99'
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: seg_social
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '9'
+  filter: seg_social IS NOT NULL AND seg_social != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idclasadmi
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '9'
+  filter: idclasadmi IS NOT NULL AND idclasadmi != '' AND idclasadmi != '"'
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(edad_padre AS INT) IS NOT NULL AND TRY_CAST(edad_padre
+        AS INT) >= 13 AND TRY_CAST(edad_padre AS INT) <= 999
+      columns:
+      - edad_padre
+  filter: edad_padre IS NOT NULL AND edad_padre != '' AND edad_padre != '999'
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: niv_edup RLIKE '^(0[1-9]|1[0-3]|99)$'
+      columns:
+      - niv_edup
+  filter: niv_edup IS NOT NULL AND niv_edup != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(ultcurpad AS INT) IS NOT NULL AND TRY_CAST(ultcurpad AS
+        INT) >= 0 AND TRY_CAST(ultcurpad AS INT) <= 99
+      columns:
+      - ultcurpad
+  filter: ultcurpad IS NOT NULL AND ultcurpad != '' AND ultcurpad != '99'
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: profesion
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+  filter: profesion IS NOT NULL AND profesion != '' AND profesion != '"'
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: tipoformulario
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+  filter: tipoformulario IS NOT NULL AND tipoformulario != ''
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)
+      msg: Número de embarazos debe ser mayor o igual al número de hijos vivos
+      columns:
+      - n_emb
+      - n_hijosv
+  filter: n_emb IS NOT NULL AND n_emb != '' AND n_emb != '99' AND n_hijosv IS NOT
+    NULL AND n_hijosv != '' AND n_hijosv != '99' AND TRY_CAST(n_emb AS INT) IS NOT
+    NULL AND TRY_CAST(n_hijosv AS INT) IS NOT NULL
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: SUBSTRING(cod_munic, 1, 2) = cod_dpto OR SUBSTRING(cod_munic, 1,
+        1) = cod_dpto
+      msg: Código de municipio debe corresponder al departamento
+      columns:
+      - cod_munic
+      - cod_dpto
+  filter: cod_munic IS NOT NULL AND cod_munic != '' AND cod_dpto IS NOT NULL AND cod_dpto
+    != ''
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: SUBSTRING(codmunre, 1, 2) = codptore OR SUBSTRING(codmunre, 1, 1)
+        = codptore
+      msg: Código de municipio de residencia debe corresponder al departamento de
+        residencia
+      columns:
+      - codmunre
+      - codptore
+  filter: codmunre IS NOT NULL AND codmunre != '' AND codmunre != '"' AND codptore
+    IS NOT NULL AND codptore != '' AND codptore != '"'

@@ -359,6 +359,61 @@ que leyó el documento con el proceso, y la compuerta de forma le costó dos má
 real, es pequeño sobre esta fuente, y lo que lo limitó está identificado y es
 corregible en una corrida posterior declarada como enmienda.
 
+**Segunda iteración (sesión 9, Enmienda 4, 8 de octubre de 2026).** Autoría en
+tres llamadas con huella propia (individual 43 propuestas en 77 s, pares 26 en 49 s,
+reescritura 2 en 7 s; huella del conjunto `d7eb1fc4…d22f`): 71 propuestas, 56
+aceptadas, 13 entre campos en el contrato. Descartes por `CAST` o sintaxis: 4
+(antes 9). El censo devolvió **cuatro** propuestas, dos de ellas `n_emb >=
+n_hijosv` al 1,23 %. La reescritura no aportó nada: sus dos reglas volvieron a
+caer, y el contrato con y sin esa pasada mide idéntico.
+
+| | Recall | Precisión | FP limpias | FP control | Tipos | Entre campos |
+|---|---|---|---|---|---|---|
+| L4 iteración 1 (sesión 8) | 0,484 | 1,0 | 0 % | 0 % | 15/31 | 1/12 |
+| **L4 iteración 2** | **0,660** | 0,559 | 1,67 % | **6,9 %** | **20/31** | **4/12** |
+| L5 iteración 1 (sesión 8) | 0,452 | 1,0 | 0 % | 0 % | 14/31 | 0/12 |
+| L5 iteración 2 | 0,573 | **0,0065** | **100 %** | **100 %** | 18/31 | 3/12 |
+
+Tres hallazgos, y los tres van al informe con el mismo peso.
+
+1. *L5 con el dialecto declarado marcó el 100 % de las filas limpias.* Escribió
+   patrones `RLIKE '^(0[1-9]|1[0-2])$'` con ceros a la izquierda, que el encabezado
+   dice expresamente que la tabla no tiene, y sin censo nada lo detuvo: 390.587
+   detecciones, precisión 0,0065. Su cobertura de 18/31 y 3/12 es un artefacto de
+   marcarlo todo, y la métrica de cobertura **sola** no lo distingue; por eso la
+   tabla lleva precisión y falsos positivos al lado. La L5 comparable sigue siendo
+   la de la sesión 8 (14/31, precisión 1,0), y frente a ella L4 gana seis instancias
+   y tres relaciones entre campos con regla entre campos.
+2. *L4 subió a 20/31 y 4/12, pero la precisión bajó a 0,559 y los falsos positivos
+   sobre el bloque de control subieron a 6,9 %.* La causa está en el acta: dos
+   familias de reglas aceptadas con violaciones nativas del 0,72 % (`n_hijosv` ×
+   `fecha_nacm`) y del 0,93 % (`profesion` × `tipoformulario`), **por debajo del 1 %
+   del censo**, que sobre el corpus corrompido marcan esas mismas filas, dos celdas
+   cada una. El umbral del censo (1 %) y el presupuesto de falsos positivos sobre el
+   control (1 %) no son compatibles cuando las reglas tocan dos columnas; es un
+   hallazgo sobre el instrumento y queda para una enmienda posterior, no se toca
+   ahora.
+3. *B8 cuenta como cubierta y no debería leerse así.* Las dos reglas `n_emb >=
+   n_hijosv` las devolvió el censo (P13 en sustancia); la cobertura de B8 la
+   acredita una regla de `n_hijosv` × `fecha_nacm` que toca una de sus tres columnas.
+   La aridad lo marca como cota superior. Las instancias entre campos cubiertas con
+   una regla entre campos que las sostiene son tres: B29, B30 y B31.
+
+**Veredicto de las predicciones de la Enmienda 4, y de P3 a P7 en la iteración 2.**
+
+| | Veredicto | Cifra |
+|---|---|---|
+| P10 | corroborada | 4 descartes de dialecto; B23 y B24 cubiertas |
+| P11 | corroborada | 4/12 (3/12 con regla entre campos que las sostiene) |
+| P12 | **refutada en la letra** | L5 3/12, por reglas que marcan el 100 % de las filas |
+| P4 bis | corroborada | 20 frente a 18 (frente a 14 de la L5 sana de la sesión 8) |
+| P13 | corroborada en sustancia | el censo devolvió `n_emb >= n_hijosv` al 1,23 %; B8 acreditada por atribución |
+| P3 | corroborada | 4/12 |
+| P4 | corroborada | 20 > 18 |
+| P5 | **refutada** | 0,559 < 0,564 |
+| P6 | **refutada** | 6,9 % > 1 % |
+| P7 | corroborada | 4 devueltas a revisión |
+
 **Si P4 se refuta**, el trabajo reporta un resultado negativo y discute qué parte
 del proceso no aportó. Está preinscrito y no es un fracaso: es el resultado.
 
