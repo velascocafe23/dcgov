@@ -36,23 +36,23 @@ Datos del Director
 
 Nombre
 
-[Completar]
+John Fernando Vargas
 
 Correo electrónico
 
-[Completar]
+johnfdo.vargas@upb.edu.co
 
 Formación máxima del director
 
-[Completar]
+Doctor en Ingeniería
 
 Cédula
 
-[Completar]
+77458520
 
 ID UPB
 
-[Completar]
+13286
 
 Facultad/Institución/Empresa
 
@@ -326,7 +326,7 @@ Figura 27. Cobertura según cuántos campos mira la regla.
 
 Figura 28. Cobertura de detección y precisión de cada línea base.
 
-Figura 29. Resultados de las líneas base sobre el mismo corpus.
+Figura 29. Resultados de las líneas base sobre el mismo corpus, con las tres iteraciones de L4 y L5.
 
 Figura 30. Detección de la primera línea base en cada instancia.
 
@@ -340,7 +340,7 @@ Figura 34. Proporción de cada procedencia que queda cubierta.
 
 Figura 35. Precisión y falsos positivos de cada línea base.
 
-Figura 36. Predicciones del preregistro y su estado.
+Figura 36. Predicciones del preregistro y su veredicto.
 
 Figura 37. Estado de los cuatro objetivos específicos.
 
@@ -1190,11 +1190,11 @@ La construcción del artefacto alcanzó en esta fase sus tres componentes princi
 
 Fases 4–5. Demostración y evaluación
 
-La medición sobre el caso de EEVV Nacimientos 2023 se realizó sobre 50.001 registros, con 3.100 registros corrompidos en treinta y una instancias y 900 casos de control, sobre el ledger de la sesión 8 (suma 4ee089ab…565a), que sustituyó al de la primera corrida después de que cambiaran la preparación del corpus y la taxonomía; el perfilador y la generación asistida reprodujeron sobre él, instancia por instancia, las cifras de la corrida anterior, y esa coincidencia es la evidencia de que las dos corridas miden lo mismo. El perfilador de DQX (L1) cubrió 11 de las 31 instancias, con un recall de 35,5 %, una precisión de 56,4 % y falsos positivos en el 0,92 % de los registros limpios, sin señalar ningún caso de control. La generación asistida por un modelo de lenguaje a partir de estadísticas (L2) cubrió 4 instancias con precisión de 99,0 % y 404 detecciones, medida con el mismo tope de salida del modelo que las líneas que leen el documento. El contrato de metadatos estructurales del DDI (L3), rehecho por la Enmienda 1 del preregistro porque su versión anterior compilaba cero reglas y su cero sobre treinta y una instancias no era un resultado sino la ausencia de reglas que evaluar, compila noventa y cuatro reglas y cubrió 16 instancias con precisión de 100 %: todas las de dominio y de obligatoriedad de un solo campo que el DDI declara, y ninguna de las doce que relacionan dos o más campos, que es lo que la predicción P8 exigía. Ninguna de las tres líneas cubrió una instancia que relacione dos o más campos, resultado coherente con la predicción P1 de la taxonomía. Las instancias que alcanzó L1 corresponden a valores ausentes o fuera del dominio observado, y sus falsos positivos provienen íntegramente de dos reglas de obligatoriedad que el perfilador generó sobre variables con vacíos legítimos.
+La medición sobre el caso de EEVV Nacimientos 2023 se realizó sobre 50.001 registros, con 3.100 registros corrompidos en treinta y una instancias y 900 casos de control, sobre el ledger de la primera corrida completa (suma 4ee089ab…565a), que sustituyó al de la primera corrida después de que cambiaran la preparación del corpus y la taxonomía; el perfilador y la generación asistida reprodujeron sobre él, instancia por instancia, las cifras de la corrida anterior, y esa coincidencia es la evidencia de que las dos corridas miden lo mismo. El perfilador de DQX (L1) cubrió 11 de las 31 instancias, con un recall de 35,5 %, una precisión de 56,4 % y falsos positivos en el 0,92 % de los registros limpios, sin señalar ningún caso de control. La generación asistida por un modelo de lenguaje a partir de estadísticas (L2) cubrió 4 instancias con precisión de 99,0 % y 404 detecciones, medida con el mismo tope de salida del modelo que las líneas que leen el documento. El contrato de metadatos estructurales del DDI (L3), rehecho por la Enmienda 1 del preregistro porque su versión anterior compilaba cero reglas y su cero sobre treinta y una instancias no era un resultado sino la ausencia de reglas que evaluar, compila noventa y cuatro reglas y cubrió 16 instancias con precisión de 100 %: todas las de dominio y de obligatoriedad de un solo campo que el DDI declara, y ninguna de las doce que relacionan dos o más campos, que es lo que la predicción P8 exigía. Ninguna de las tres líneas cubrió una instancia que relacione dos o más campos, resultado coherente con la predicción P1 de la taxonomía. Las instancias que alcanzó L1 corresponden a valores ausentes o fuera del dominio observado, y sus falsos positivos provienen íntegramente de dos reglas de obligatoriedad que el perfilador generó sobre variables con vacíos legítimos.
 
 Las cifras de precisión y de falsos positivos de todas las líneas son cotas y no estimaciones: la precisión es una cota inferior y la tasa de falsos positivos una cota superior, porque las dos se calculan del mismo conjunto de detecciones contando como inválida toda detección que la verdad-terreno no anota, y entre ellas van tanto los falsos positivos auténticos como las detecciones que aciertan un fallo real no inyectado y las que señalan el registro correcto por la columna equivocada. Separar los tres casos exige adjudicar cada detección contra la documentación de la fuente, que es trabajo manual; el artefacto incluye el instrumento que lo registra y devuelve la precisión corregida con su intervalo de confianza, y las fichas de la última corrida están muestreadas (115 detecciones de L1, 1 de L2, 31 de L4 y 150 de L5) y pendientes de llenar. Hasta entonces, las cifras acotan el desempeño sin estimarlo.
 
-Las dos líneas que ponen a prueba la contribución propia se midieron en tres iteraciones sobre el mismo ledger, y las tres se reportan. La primera es la medición preinscrita (sesión 8, huella de la entrada del modelo 1cc9e724…8304); la segunda y la tercera son iteraciones declaradas en las Enmiendas 4 y 5 del preregistro, escritas cada una después de leer la anterior y antes de correrla, con sus propias predicciones y su propia huella. En las tres, L5 se corrió antes que L4, la revisión humana se limitó a aceptar lo que el censo avaló, y el modelo, la temperatura, el ledger, las treinta y una instancias, el bloque de control y la función de evaluación no cambiaron. La Enmienda 5 declara la tercera como última iteración sobre esta fuente.
+Las dos líneas que ponen a prueba la contribución propia se midieron en tres iteraciones sobre el mismo ledger, y las tres se reportan. La primera es la medición preinscrita (huella de la entrada del modelo 1cc9e724…8304); la segunda y la tercera son iteraciones declaradas en las Enmiendas 4 y 5 del preregistro, escritas cada una después de leer la anterior y antes de correrla, con sus propias predicciones y su propia huella. En las tres, L5 se corrió antes que L4, la revisión humana se limitó a aceptar lo que el censo avaló, y el modelo, la temperatura, el ledger, las treinta y una instancias, el bloque de control y la función de evaluación no cambiaron. La Enmienda 5 declara la tercera como última iteración sobre esta fuente.
 
 En la primera iteración el proceso recibió el DDI y una instrucción que decía «expresión SQL» sin fijar motor. De 44 propuestas, la compuerta de forma descartó nueve: siete por conversión de tipo con CAST desnudo, que bajo el modo estricto de Spark aborta la carga ante un valor no convertible, y dos por el operador de expresión regular de PostgreSQL; entre ellas iban las que cubrían los mínimos declarados de n_hijosv y n_emb y dos de las cinco propuestas entre campos. Las 35 restantes pasaron el censo con cero violaciones nativas sobre las 50.001 filas limpias y entraron al contrato. L4 cubrió 15 de 31 instancias con precisión de 100 %, 0 % de falsos positivos y 0 % sobre el bloque de control, y una de las doce entre campos (B29, sitio de parto «otro» sin la descripción que lo exige), que ninguna otra línea cubrió. L5, el mismo modelo con el mismo documento y sin el proceso, cubrió 14 con precisión de 100 % y ninguna entre campos; una de sus reglas quedó inaplicable por el mismo CAST desnudo que la compuerta de dcgov rechaza antes de ejecutar. P3, P4, P5 y P6 quedaron corroboradas, P4 por una sola instancia; P7 quedó refutada: el censo no devolvió ninguna propuesta, porque todo lo que el modelo propuso y el documento sostenía lo cumplían los datos oficiales, y la compuerta que ejerció función fue la de forma.
 
@@ -1208,7 +1208,7 @@ La cobertura entre campos de L4 se reporta también por estrato de procedencia, 
 
 Figuras de los resultados y de la evaluación
 
-Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5. La Figura 25, la matriz de cobertura, es la central del capítulo: lo que muestra no es cuánto detecta cada línea, sino dónde deja de detectar, y ese patrón solo aparece con las instancias ordenadas por las dos facetas de la taxonomía. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 40 documentan el rigor del procedimiento: el estado de las predicciones registradas antes de medir, el de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras y la trazabilidad de los artefactos congelados.
+Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las cinco últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras y la trazabilidad de los artefactos congelados. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 40 documentan el rigor del procedimiento.
 
 
 
@@ -1252,7 +1252,7 @@ Fuente: elaboración propia a partir de la corrida del experimento.
 
 
 
-Figura 29. Resultados de las líneas base sobre el mismo corpus.
+Figura 29. Resultados de las líneas base sobre el mismo corpus, con las tres iteraciones de L4 y L5.
 
 
 
@@ -1308,7 +1308,7 @@ Fuente: elaboración propia a partir de la corrida del experimento.
 
 
 
-Figura 36. Predicciones del preregistro y su estado.
+Figura 36. Predicciones del preregistro y su veredicto.
 
 
 
@@ -1558,11 +1558,11 @@ L1 · Origen de las reglas: Perfilador de DQX · Medida: ya medida
 
 L2 · Origen de las reglas: IA de DQX con estadísticas del perfil · Medida: ya medida
 
-L3 · Origen de las reglas: Contrato ODCS con los metadatos estructurales del DDI · Medida: medida (sesión 8, tras la enmienda 1)
+L3 · Origen de las reglas: Contrato ODCS con los metadatos estructurales del DDI · Medida: medida (una sola vez, tras la enmienda 1)
 
-L4 · Origen de las reglas: Contrato de dcgov: LLM + DDI + citas + censo + revisión · Medida: medida en tres iteraciones (sesiones 8, 9 y 10)
+L4 · Origen de las reglas: Contrato de dcgov: LLM + DDI + citas + censo + revisión · Medida: medida en tres iteraciones (iteraciones 1, 2 y 3)
 
-L5 · Origen de las reglas: Mismo LLM y mismo DDI, sin el proceso · Medida: medida en tres iteraciones (sesiones 8, 9 y 10)
+L5 · Origen de las reglas: Mismo LLM y mismo DDI, sin el proceso · Medida: medida en tres iteraciones (iteraciones 1, 2 y 3)
 
 Todas ejecutan en DQX sobre el mismo corpus corrompido y se evalúan con la misma función. L4 y L5 usan el mismo modelo y comparten el enunciado del problema palabra por palabra, verificado por una prueba automática.
 
@@ -1674,31 +1674,133 @@ Qué obliga.
 
 1. Descargar y versionar los dos documentos en docs/fuentes/, y verificar cada cita contra el fichero con la compuerta de procedencia que ya existe. Mientras falten, ninguna de estas fuentes se registra en la taxonomía: el contraste declara su estado y las pruebas de tests/test_oraculo.py fijan el lado del DDI, que es el único de los tres que hoy está versionado. 2. Registrar por el camino normal (propuesta, censo, revisión) las fuentes nuevas y las dos instancias que habilitan: el dominio de edad_padre y el cruce talla × gestación. 3. Someter P9 a la consulta que la decide antes de registrar cualquier instancia sobre n_hijosv ≥ 20. 4. Reportar la cobertura de L4 y de L5 sobre los dos estratos por separado.
 
+Resultado de P9 (7 de octubre de 2026, make p9 sobre el fichero con suma e6db2a92…da39). Refutada. De 515.549 filas del archivo completo, ninguna tiene n_hijosv ≥ 20 (0,0000 %); 4.485 llevan el código 99 de sin información y quedan fuera del conteo. Sobre la muestra del experimento, 50.001 filas, tampoco hay ninguna (466 con el 99). La lista de categorías 1 a 22 del DDI es por tanto declarada y no observada: más ancha que el dato. El conflicto entre el DDI y el manual del RUAF-ND se queda entre los documentos y no alcanza al fichero, y la instancia sobre n_hijosv ≥ 20 no se registra, como esta enmienda dejó escrito antes de mirar.
+
 Qué no toca. El corpus, el ledger, la función de evaluación, los umbrales, el bloque de control, las líneas base y el enunciado de las ocho predicciones anteriores. Ninguna instancia ya registrada cambia de predicado: lo que cambia es que algunas ganan una fuente que no tenían, o una segunda.
 
 Lo que esta enmienda no resuelve, y conviene no leer de más. La verdad-terreno del experimento sigue siendo el plan de inyección, derivado de los predicados de la taxonomía. Mientras una instancia la formule el autor, la corrupción que la prueba también. El estrato de procedencia del productor reduce la superficie de la objeción; no la elimina. Eliminarla exige una malla de validación escrita por el productor, y ninguno de los tres documentos publica una: la metodología del DANE declara en §2.4.5 que diseña instrumentos de edición y validación, y los describe en §2.3.8.1, sin publicarlos. Conseguir ese documento queda como la vía abierta.
 
-Enmienda 4 · 2026-10-08 · Segunda iteración de L4 y L5, escrita después de la sesión 8 y antes de correrla
+Enmienda 4 · 2026-10-08 · Segunda iteración de L4 y L5, escrita después de la iteración 1 y antes de correrla
 
-Qué la motiva. La sesión 8 dejó la medición preinscrita y ésta se publica tal cual: L4 15/31 y 1/12 entre campos; L5 14/31 y 0/12; P3, P4, P5 y P6 corroboradas, P4 por una instancia; P7 refutada. Tres revisiones independientes del acta coinciden en que lo que limitó a L4 ocurrió antes del censo: nueve de las 44 propuestas murieron en la compuerta de forma por el dialecto, porque la instrucción decía «expresión SQL» sin fijar motor, y entre ellas estaban dos de las cinco entre campos; el modelo gastó el esfuerzo en reglas de dominio de un solo campo y cuatro vacías; y cinco de las doce instancias entre campos tienen pista en el DDI que el proceso no explotó.
+Qué la motiva. La iteración 1 dejó la medición preinscrita, y ésta se publica tal cual: L4 15/31, 1/12 entre campos (B29); L5 14/31, 0/12; P3, P4, P5, P6 corroboradas, P4 por una instancia; P7 refutada. Tres revisiones independientes del acta de la autoría coinciden en que lo que limitó a L4 ocurre antes del censo: (a) nueve de las 44 propuestas murieron en la compuerta de forma por el dialecto, siete con CAST desnudo y dos con el operador ~ de PostgreSQL, porque la instrucción dice «expresión SQL» sin fijar motor, y entre ellas estaban las que cubrían B23 y B24 y dos de las cinco entre campos; (b) el modelo gastó el esfuerzo en 33 reglas de dominio de un solo campo y cuatro vacías (una tautología, dos duplicadas), que un censo sobre corpus limpio no distingue de reglas correctas; (c) seis de las doce instancias entre campos (B2, B6, B9, B26, B27, B28) exigen conocimiento que el DDI no declara, y cinco (B3, B29, B30, B31, B32) tienen pista en el DDI que el proceso no explotó.
 
-Qué cambia, en este orden. Un encabezado de dialecto compartido por L4 y L5 (Spark SQL en modo estricto, TRY_CAST y TRY_TO_DATE, RLIKE, la convención de valor ausente), que no nombra tipos de fallo, instancias ni columnas. Una pasada de pares en la superficie de autoría: una segunda llamada que pide únicamente reglas que relacionen variables cuyas definiciones se restrinjan mutuamente, sin nombrar ninguna; L5 no la recibe, porque es el mismo modelo sin el proceso. Una autocrítica de los descartes de forma, que se reporta con y sin ella. Y el descarte de propuestas vacuas o duplicadas. No cambian el modelo, la temperatura, el documento, la aceptación mecánica, el ledger, las instancias, el bloque de control ni la función de evaluación.
+Qué cambia, en este orden, y qué no.
 
-Predicciones nuevas. P10: con el dialecto declarado, la compuerta descarta menos de cinco propuestas por conversión o sintaxis, y L4 cubre B23 y B24. P11: la pasada de pares añade al menos una instancia entre campos además de B29. P12: L5 con el mismo dialecto sigue sin cubrir ninguna instancia entre campos. P4 bis: L4 cubre más instancias que L5 por más de una. P13: B8 sigue sin cubrirse, porque el censo devuelve la versión n_emb ≥ n_hijosv por los partos múltiples. La sesión 8 queda como medición 1; la de esta enmienda es la medición 2, con huella propia, y la tabla final lleva las dos columnas. P1 a P9 no se reescriben.
+1. Encabezado compartido de dialecto (INSTRUCCION_BASE, que reciben L4 y L5): Spark SQL de Databricks con modo ANSI; TRY_CAST y TRY_TO_DATE en lugar de CAST y ::; RLIKE en lugar de ~; la convención de ausente (NULL o cadena vacía) y de fecha como texto. Es preprocesamiento del proyecto, del mismo rango que «los códigos sin ceros a la izquierda». No nombra tipos de fallo, instancias ni columnas concretas. 2. Pasada de pares en la superficie de autoría: una segunda llamada, con el mismo documento y la lista de columnas, que pide únicamente reglas que relacionen dos o más variables cuyas definiciones se restrinjan mutuamente, sin nombrar ninguna. Es parte del proceso (hipótesis H1) y coherente con la preferencia que EXIGENCIA_PROCEDENCIA ya declaraba; L5 no la recibe, porque L5 es el mismo modelo sin el proceso, y la diferencia se declara aquí. 3. Autocrítica de los descartes de forma: las propuestas que la compuerta rechaza vuelven al modelo con el motivo sintáctico, y nada más (ni datos, ni censo), y la compuerta vuelve a decidir sobre lo reescrito. L4 se reporta con y sin esta pasada, porque reescribir sintaxis es ingeniería y no contribución. 4. Vacuidad y duplicado en el filtro de forma: una expresión que se reduce a X OR NOT X, o idéntica tras normalizar a otra ya admitida, se descarta con su motivo. No toca los umbrales del censo (1 % de violaciones nativas, 50 % de cobertura evaluable), que quedan como están. 5. Lo que no cambia: el modelo (databricks-claude-sonnet-4-5, temperatura 0), el documento, la aceptación mecánica en modo evaluación, el ledger, las 31 instancias, el bloque de control y la función de evaluación. El segundo documento del productor (manual del RUAF-ND como fuente con localizadores propios) queda como fase 2 de esta enmienda, condicionada a versionar el PDF y cotejar las citas (bloque A de la campaña), y se preinscribirá aparte cuando eso esté hecho.
+
+Predicciones nuevas, con su condición de refutación.
+
+P10 · Enunciado: Con el dialecto declarado, la compuerta de forma descarta menos de cinco propuestas de L4 por conversión o sintaxis, y L4 cubre B23 y B24 · Qué la refutaría: Cinco o más descartes de ese tipo, o que B23 o B24 sigan sin cubrirse: el dialecto no era la causa
+
+P11 · Enunciado: La pasada de pares añade al menos una instancia entre campos a L4, además de B29 · Qué la refutaría: Que L4 siga en 1/12: pedir relaciones no basta sobre este documento
+
+P12 · Enunciado: L5 con el mismo dialecto sigue sin cubrir ninguna instancia entre campos · Qué la refutaría: Que L5 cubra alguna: el dialecto, y no el proceso, sería lo que abre las relaciones
+
+P4 bis · Enunciado: L4 cubre más instancias que L5 por más de una · Qué la refutaría: Diferencia de una o ninguna: la ventaja de la iteración 1 era el margen de una regla
+
+P13 · Enunciado: B8 sigue sin cubrirse: la versión n_emb >= n_hijosv pasa la compuerta y el censo la devuelve por los partos múltiples de primer embarazo · Qué la refutaría: Que el censo la acepte (los datos no la refutan) o que el modelo proponga la versión con mul_parto
+
+Lo que esta enmienda no espera recuperar, y lo dice para que no parezca sorpresa: A1 (las reglas de dominio son ciegas al nulo por construcción, y el texto del DDI no declara obligatoriedad), A4 (un duplicado no es un predicado de fila), B25 (sin catálogo ISO 3166 en el documento) y B6 (tres campos sin sustento en el DDI).
+
+Cómo se reporta. La iteración 1 queda como medición 1 (preinscrita, huella 1cc9e724…8304). La corrida de esta enmienda es la medición 2, con huella propia por llamada y del conjunto, L5 primero y L4 después, y la tabla final del informe lleva las dos columnas. Las predicciones P1 a P9 no se reescriben.
 
 Enmienda 5 · 2026-10-08 · Tercera iteración: umbral del censo por celda y el manual como segundo documento
 
-Qué la motiva. La sesión 9 dejó a L4 en 20/31 y 4/12 con precisión 0,559 y 6,9 % sobre el bloque de control, y la causa está en el acta: dos familias de reglas de dos columnas con violaciones nativas del 0,72 % y del 0,93 % pasaron el censo por debajo del 1 % y marcan dos celdas por fila sobre el corpus corrompido. El presupuesto de falsos positivos es por celda y el umbral del censo era por fila. Y el manual del RUAF-ND, ya versionado y cotejado, declara literalmente al menos una relación entre campos (variable 30) que el DDI solo insinúa.
+Qué la motiva. La iteración 2 dejó a L4 en 20/31 y 4/12 con precisión 0,559 y 6,9 % sobre el bloque de control, y la causa está en el acta: dos familias de reglas con violaciones nativas del 0,72 % y del 0,93 % pasaron el censo por debajo del 1 % y, como tocan dos columnas, marcan dos celdas por fila sobre el corpus corrompido. El presupuesto de falsos positivos del experimento es por celda y el umbral del censo era por fila; con reglas de una columna coinciden, con reglas de dos no. Y la iteración 2 confirmó que cinco de las doce instancias entre campos tienen pista en el DDI y que el manual del RUAF-ND, ya versionado y cotejado, declara literalmente al menos una (var. 30) que el DDI solo insinúa.
 
-Qué cambia. El umbral del censo pasa a ser por celda: el 1 % se divide por el número de columnas que la regla declara, y el contrato lleva el umbral efectivo. El manual del RUAF-ND entra como segundo documento, con localizadores R1 a R41, para L4 y para L5 por igual, porque es documento y no proceso. Se retira la pasada de reescritura, que en la sesión 9 no aportó ninguna regla. No cambian el modelo, la temperatura, la pasada de pares, el dialecto, la aceptación mecánica, el ledger, las instancias, el bloque de control ni la función de evaluación.
+Qué cambia, y qué no.
 
-Predicciones. P14: con el umbral por celda, el censo devuelve las dos familias que costaron la precisión, y P5 y P6 vuelven a cumplirse. P15: el umbral por celda no pierde B29, B30 ni B31. P16: al menos una regla aceptada de L4 cita un localizador del manual, y B30 queda sostenida por una cita del productor. P17: L5 con el manual sigue sin cubrir ninguna instancia entre campos con precisión mayor que 0,5; una L5 que marque más del 10 % de las filas limpias es degenerada y su cobertura no cuenta. P18: las seis instancias que ningún documento declara (B2, B6, B9, B26, B27, B28) siguen sin cubrirse. Tres iteraciones en la misma tabla, con sus huellas; la medición preinscrita sigue siendo la sesión 8. Esta es la última iteración del experimento sobre esta fuente.
+1. Umbral del censo por celda. El 1 % preinscrito se conserva como presupuesto por celda; el umbral efectivo de una regla pasa a ser 1 % dividido por el número de columnas que la regla declara. Una regla de una columna sigue con el 1 %; una de dos, con el 0,5 %. El contrato lleva el umbral efectivo en dcgovCenso.umbral y el validador lo recalcula igual que antes. La cobertura evaluable mínima (50 %) no cambia. 2. El manual del RUAF-ND como segundo documento. El modelo recibe, tras el DDI, la tabla de variables del certificado de nacido vivo del manual (variables 1 a 41, texto extraído del PDF versionado, en orden de lectura), con localizadores R1 a R41. Cada cita se coteja contra el documento de su localizador. Lo reciben L4 y L5 por igual: es documento, no proceso. El contrato declara los dos documentos con su huella. 3. Se retira la pasada de reescritura de la Enmienda 4: en la iteración 2 no aportó ninguna regla y el contrato con y sin ella midió idéntico. 4. Lo que no cambia: modelo, temperatura, pasada de pares, encabezado de dialecto, aceptación mecánica, ledger, instancias, bloque de control y función de evaluación.
+
+Predicciones, con su condición de refutación.
+
+P14 · Enunciado: Con el umbral por celda, el censo devuelve las dos familias que costaron la precisión, y la precisión de L4 vuelve a no ser menor que la de L1 (P5) y los falsos positivos sobre el control bajan del 1 % (P6) · Qué la refutaría: Que P5 o P6 sigan refutadas: la pérdida de precisión tendría otra causa
+
+P15 · Enunciado: El umbral por celda no reduce la cobertura entre campos de L4: B29, B30 y B31 siguen cubiertas con regla entre campos · Qué la refutaría: Que alguna de las tres se pierda: el umbral estaría devolviendo reglas ciertas
+
+P16 · Enunciado: Con el manual, al menos una regla aceptada de L4 cita un localizador R del manual, y B30 queda sostenida por una cita del productor (estrato de procedencia del productor) · Qué la refutaría: Que ninguna regla aceptada cite el manual: el documento no añadiría nada que el proceso use
+
+P17 · Enunciado: L5 con el manual sigue sin cubrir ninguna instancia entre campos con precisión no degenerada (mayor que 0,5); una L5 que marque más del 10 % de las filas limpias se reporta como degenerada y su cobertura no cuenta · Qué la refutaría: Que L5 cubra una instancia entre campos con precisión mayor que 0,5
+
+P18 · Enunciado: Las seis instancias que ningún documento declara (B2, B6, B9, B26, B27, B28) siguen sin cubrirse con regla entre campos · Qué la refutaría: Que alguna se cubra con regla entre campos citada: el manual la declararía donde el cotejo no la encontró
+
+Cómo se reporta. Tres iteraciones en la misma tabla (iteraciones 1, 2 y 3), con sus huellas; la medición preinscrita sigue siendo la iteración 1 y las otras dos son iteraciones declaradas. Esta es la última iteración del experimento sobre esta fuente: lo que quede abierto después pasa a trabajo futuro.
 
 Veredicto definitivo · 2026-10-08 · P1 a P18 con las tres iteraciones
 
-Las tres iteraciones sobre el mismo ledger (4ee089ab…565a). L1: recall 0,355, precisión 0,564, 11/31, 0/12. L2: 0,129, 0,990, 4/31, 0/12. L3: 0,516, 1,0, 16/31, 0/12. L4 sesión 8: 0,484, 1,0, 0 % del control, 15/31, 1/12. L4 sesión 9: 0,660, 0,559, 6,9 % del control, 20/31, 4/12 (3 con regla entre campos). L4 sesión 10: 0,763, 0,776, 0,04 % de falsos positivos sobre filas limpias, 0,0 % del control, 24/31, 6/12 (5 con regla entre campos). L5 sesión 8: 0,452, 1,0, 14/31, 0/12. L5 sesión 9: degenerada, 100 % de las filas limpias marcadas. L5 sesión 10: 0,549, 0,501, 7,7 % del control, 17/31, 1/12.
+Se escribe después de cerrar la iteración 3, que la Enmienda 5 declara última sobre esta fuente. Las predicciones no se reescriben; lo que sigue es su contraste. La medición preinscrita es la iteración 1 (huella de entrada 1cc9e724…8304); las sesiones 9 (huella del conjunto d7eb1fc4…d22f) y 10 (huella del conjunto 96b04e4d…0489) son iteraciones declaradas en las Enmiendas 4 y 5, corridas sobre el mismo ledger (4ee089ab…565a, 50.001 registros, 31 instancias, 900 casos de control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
 
-Corroboradas en su iteración definitiva: P1, P2, P3, P4, P4 bis, P5, P6, P7, P8, P10, P11, P13, P14 y P16. Refutadas: P9 (cero casos de n_hijosv ≥ 20 en 515.549 registros), P12 y P17 (L5 cubre una relación entre campos, en la sesión 9 por una línea que marcaba todas las filas y en la sesión 10 con precisión 0,5006 a costa del 7,7 % del control), P15 (B29 no fue propuesta al cambiar la entrada) y P18 (B26 cubierta citando la variable 32 del manual; B9 por atribución). P5 y P6 se refutaron solo en la iteración 2 por el umbral por fila; P7 solo en la iteración 1. Ninguna refutada toca la hipótesis central: P4 se corroboró en las tres iteraciones y el margen creció de una instancia a siete.
+Las tres iteraciones en una tabla
+
+L1 perfilador · Iteración: única (iteración 1) · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0 % · FP control: 0 % · Tipos: 11/31 · Entre campos (con regla entre campos): 0/12
+
+L2 DQX asistido · Iteración: única (iteración 1, tope 16.000) · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0 % · FP control: 0 % · Tipos: 4/31 · Entre campos (con regla entre campos): 0/12
+
+L3 DDI estructural · Iteración: única (iteración 1, enmendada) · Recall: 0,516 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 16/31 · Entre campos (con regla entre campos): 0/12
+
+L4 dcgov · Iteración: 1 · iteración 1 (preinscrita) · Recall: 0,484 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 15/31 · Entre campos (con regla entre campos): 1/12 (1)
+
+L4 dcgov · Iteración: 2 · iteración 2 (Enmienda 4) · Recall: 0,660 · Precisión: 0,559 · FP limpias: 1,67 % · FP control: 6,9 % · Tipos: 20/31 · Entre campos (con regla entre campos): 4/12 (3)
+
+L4 dcgov · Iteración: 3 · iteración 3 (Enmienda 5) · Recall: 0,763 · Precisión: 0,776 · FP limpias: 0,04 % · FP control: 0,0 % · Tipos: 24/31 · Entre campos (con regla entre campos): 6/12 (5)
+
+L5 modelo sin proceso · Iteración: 1 · iteración 1 · Recall: 0,452 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 14/31 · Entre campos (con regla entre campos): 0/12
+
+L5 modelo sin proceso · Iteración: 2 · iteración 2 · Recall: 0,573 · Precisión: 0,0065 · FP limpias: 100 % · FP control: 100 % · Tipos: 18/31 (degenerada) · Entre campos (con regla entre campos): 3/12 (degenerada)
+
+L5 modelo sin proceso · Iteración: 3 · iteración 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Tipos: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
+
+Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de falsos positivos cotas superiores hasta que se adjudiquen las fichas.
+
+Lo que cambió entre iteraciones y por qué: de la 1 a la 2, el dialecto declarado y la pasada de pares (Enmienda 4) devolvieron a L4 las propuestas que la compuerta de forma había descartado y le abrieron tres relaciones entre campos, a costa de dos familias de reglas que el censo por fila dejó pasar bajo el 1 %; de la 2 a la 3, el umbral por celda devolvió esas dos familias y la precisión, y el manual del RUAF-ND sostuvo con cita del productor dos relaciones más (B26 por R32, B30 por R30). Lo que no cambió en ninguna: modelo, temperatura, aceptación mecánica, ledger, instancias, bloque de control y función de evaluación.
+
+P1 a P18, una por una
+
+El veredicto definitivo de cada predicción es el de la iteración que le corresponde: P1, P2, P8 y P9 se deciden con L1–L3 o con el corpus; P3 a P7 se preinscribieron para la iteración 1 y se vuelven a contrastar en cada iteración, y la columna «definitivo» lleva lo que queda en pie tras la tercera; P10 a P13 se deciden en la iteración 2 y P14 a P18 en la 10.
+
+P1 · Predicción (resumen): L1, L2, L3 no cubren ninguna instancia multicampo · Iteración 1: 0/12, 0/12, 0/12 · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
+
+P2 · Predicción (resumen): L1 cubre dominios solo donde el observado coincide, no alta cardinalidad · Iteración 1: por instancia, idéntica a la sesión 4 · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
+
+P3 · Predicción (resumen): L4 cubre al menos una instancia entre campos · Iteración 1: 1/12 (B29) · Iteración 2: 4/12 · Iteración 3: 6/12 · Definitivo: corroborada
+
+P4 · Predicción (resumen): L4 cubre más instancias que L5 (central) · Iteración 1: 15 > 14, por una · Iteración 2: 20 > 18 (L5 degenerada; 20 > 14 frente a la L5 sana) · Iteración 3: 24 > 17 · Definitivo: corroborada, y el margen creció de una a siete instancias
+
+P5 · Predicción (resumen): precisión de L4 no menor que la de L1 · Iteración 1: 1,0 ≥ 0,564 · Iteración 2: refutada 0,559 < 0,564 · Iteración 3: 0,776 ≥ 0,564 · Definitivo: corroborada; refutada solo en la iteración 2, por el umbral por fila
+
+P6 · Predicción (resumen): L4 no señala más del 1 % del control · Iteración 1: 0,0 % · Iteración 2: refutada 6,9 % · Iteración 3: 0,0 % · Definitivo: corroborada; refutada solo en la iteración 2, misma causa que P5
+
+P7 · Predicción (resumen): el censo devuelve al menos una propuesta · Iteración 1: refutada 0 de 35 · Iteración 2: 4 devueltas · Iteración 3: 7 devueltas · Definitivo: corroborada desde la iteración 2; en la 1 la compuerta que ejerció función fue la de forma
+
+P8 · Predicción (resumen): L3 enmendada cubre un campo y ninguna multicampo · Iteración 1: 16/31, 0/12 · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
+
+P9 · Predicción (resumen): el fichero contiene n_hijosv ≥ 20 · Iteración 1: 0 de 515.549 · Iteración 2: no aplica · Iteración 3: no aplica · Definitivo: refutada: el conflicto entre los dos documentos no alcanza al dato
+
+P10 · Predicción (resumen): con dialecto, menos de cinco descartes y L4 cubre B23 y B24 · Iteración 1: no aplica · Iteración 2: 4 descartes; B23 y B24 cubiertas · Iteración 3: sin cambio · Definitivo: corroborada
+
+P11 · Predicción (resumen): la pasada de pares añade al menos una entre campos además de B29 · Iteración 1: no aplica · Iteración 2: 4/12 (3 con regla entre campos) · Iteración 3: 6/12 · Definitivo: corroborada
+
+P12 · Predicción (resumen): L5 con dialecto sigue sin cubrir entre campos · Iteración 1: no aplica · Iteración 2: 3/12 por reglas que marcan el 100 % de las filas · Iteración 3: no aplica · Definitivo: refutada en la letra, no en la sustancia: la cobertura es un artefacto de marcarlo todo, y P17 recoge la lección
+
+P4 bis · Predicción (resumen): L4 cubre más que L5 por más de una · Iteración 1: no aplica · Iteración 2: 20 frente a 18 (y frente a 14) · Iteración 3: 24 frente a 17 · Definitivo: corroborada
+
+P13 · Predicción (resumen): B8 sigue sin cubrirse; el censo devuelve n_emb >= n_hijosv · Iteración 1: no aplica · Iteración 2: devuelta al 1,23 %; B8 acreditada por atribución · Iteración 3: devuelta al 1,23 %; B8 fuera · Definitivo: corroborada en sustancia
+
+P14 · Predicción (resumen): con umbral por celda, P5 y P6 vuelven a cumplirse · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: 0,776 y 0,0 % · Definitivo: corroborada
+
+P15 · Predicción (resumen): el umbral por celda no pierde B29, B30 ni B31 · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B30 y B31 siguen; B29 no fue propuesta · Definitivo: refutada en B29, y no por el umbral: el modelo a temperatura 0 no repitió la propuesta al cambiar la entrada
+
+P16 · Predicción (resumen): al menos una regla aceptada cita el manual, y B30 con cita del productor · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: 20 reglas citan R; B30 con R30 · Definitivo: corroborada
+
+P17 · Predicción (resumen): L5 con el manual no cubre entre campos con precisión mayor que 0,5 · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B8 con precisión 0,5006, a costa del 7,7 % del control · Definitivo: refutada en la letra por seis diezmilésimas; en la sustancia, la regla que L5 conserva es la que el censo devuelve
+
+P18 · Predicción (resumen): las seis instancias sin documento siguen sin cubrirse · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B26 cubierta citando R32; B9 por atribución · Definitivo: refutada en B26 y B9: el manual declara B26 donde el cotejo previo no lo encontró; B9 es cota superior
+
+Recuento. De las dieciocho predicciones y la P4 bis, catorce quedan corroboradas en su iteración definitiva (P1, P2, P3, P4, P4 bis, P5, P6, P7, P8, P10, P11, P13, P14, P16) y cinco refutadas (P9, P12, P15, P17, P18). P5 y P6 se refutaron en la iteración 2 y se recuperaron en la 3 por la causa prevista en la Enmienda 5; P7 se refutó en la iteración 1 y se corroboró en las dos siguientes. Las cinco refutadas se reportan en el informe con su explicación, y ninguna de ellas toca la hipótesis central: P4 se corroboró en las tres iteraciones y el margen creció en cada una.
+
+Lo que las refutadas enseñan, en una línea cada una. P9: el conflicto DDI frente a manual se queda en los documentos. P12 y P17: la cobertura sin precisión al lado no es una medida, y la tabla las lleva juntas desde entonces. P15: la variabilidad del modelo con entrada distinta alcanza a una instancia por iteración, y por eso la cifra de L4 es la de un contrato y no la de un proceso convergente. P18: el cotejo humano del manual se quedó corto en una variable (var. 32), y el modelo la encontró; la predicción estaba mal escrita, no la fuente.
+
+Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción), y la adjudicación de las fichas que convierte las cotas en estimaciones.
 
 
 

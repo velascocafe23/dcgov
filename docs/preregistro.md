@@ -243,9 +243,9 @@ productor, y ninguno de los tres documentos publica una: la metodología del DAN
 declara en §2.4.5 que diseña instrumentos de edición y validación, y los describe
 en §2.3.8.1, sin publicarlos. Conseguir ese documento queda como la vía abierta.
 
-### Enmienda 4 · 2026-10-08 · Segunda iteración de L4 y L5, escrita después de la sesión 8 y antes de correrla
+### Enmienda 4 · 2026-10-08 · Segunda iteración de L4 y L5, escrita después de la iteración 1 y antes de correrla
 
-**Qué la motiva.** La sesión 8 dejó la medición preinscrita, y ésta se publica tal
+**Qué la motiva.** La iteración 1 dejó la medición preinscrita, y ésta se publica tal
 cual: L4 15/31, 1/12 entre campos (B29); L5 14/31, 0/12; P3, P4, P5, P6 corroboradas,
 P4 por una instancia; P7 refutada. Tres revisiones independientes del acta de la
 autoría coinciden en que lo que limitó a L4 ocurre **antes** del censo: (a) nueve de
@@ -295,7 +295,7 @@ no explotó.
 | P10 | Con el dialecto declarado, la compuerta de forma descarta menos de cinco propuestas de L4 por conversión o sintaxis, y L4 cubre B23 y B24 | Cinco o más descartes de ese tipo, o que B23 o B24 sigan sin cubrirse: el dialecto no era la causa |
 | P11 | La pasada de pares añade al menos una instancia entre campos a L4, además de B29 | Que L4 siga en 1/12: pedir relaciones no basta sobre este documento |
 | P12 | L5 con el mismo dialecto sigue sin cubrir ninguna instancia entre campos | Que L5 cubra alguna: el dialecto, y no el proceso, sería lo que abre las relaciones |
-| P4 bis | L4 cubre más instancias que L5 por más de una | Diferencia de una o ninguna: la ventaja de la sesión 8 era el margen de una regla |
+| P4 bis | L4 cubre más instancias que L5 por más de una | Diferencia de una o ninguna: la ventaja de la iteración 1 era el margen de una regla |
 | P13 | B8 sigue sin cubrirse: la versión `n_emb >= n_hijosv` pasa la compuerta y el censo la devuelve por los partos múltiples de primer embarazo | Que el censo la acepte (los datos no la refutan) o que el modelo proponga la versión con `mul_parto` |
 
 Lo que esta enmienda no espera recuperar, y lo dice para que no parezca sorpresa:
@@ -303,20 +303,20 @@ A1 (las reglas de dominio son ciegas al nulo por construcción, y el texto del D
 declara obligatoriedad), A4 (un duplicado no es un predicado de fila), B25 (sin
 catálogo ISO 3166 en el documento) y B6 (tres campos sin sustento en el DDI).
 
-**Cómo se reporta.** La sesión 8 queda como medición 1 (preinscrita, huella
+**Cómo se reporta.** La primera corrida queda como iteración 1 (preinscrita, huella
 `1cc9e724…8304`). La corrida de esta enmienda es la medición 2, con huella propia por
 llamada y del conjunto, L5 primero y L4 después, y la tabla final del informe lleva
 las dos columnas. Las predicciones P1 a P9 no se reescriben.
 
 ### Enmienda 5 · 2026-10-08 · Tercera iteración: umbral del censo por celda y el manual como segundo documento
 
-**Qué la motiva.** La sesión 9 dejó a L4 en 20/31 y 4/12 con precisión 0,559 y 6,9 %
+**Qué la motiva.** La iteración 2 dejó a L4 en 20/31 y 4/12 con precisión 0,559 y 6,9 %
 sobre el bloque de control, y la causa está en el acta: dos familias de reglas con
 violaciones nativas del 0,72 % y del 0,93 % pasaron el censo por debajo del 1 % y,
 como tocan dos columnas, marcan dos celdas por fila sobre el corpus corrompido. El
 presupuesto de falsos positivos del experimento es por celda y el umbral del censo
 era por fila; con reglas de una columna coinciden, con reglas de dos no. Y la
-sesión 9 confirmó que cinco de las doce instancias entre campos tienen pista en el
+iteración 2 confirmó que cinco de las doce instancias entre campos tienen pista en el
 DDI y que el manual del RUAF-ND, ya versionado y cotejado, declara literalmente al
 menos una (var. 30) que el DDI solo insinúa.
 
@@ -334,7 +334,7 @@ menos una (var. 30) que el DDI solo insinúa.
    `R41`. Cada cita se coteja contra el documento de su localizador. Lo reciben L4
    **y L5** por igual: es documento, no proceso. El contrato declara los dos
    documentos con su huella.
-3. *Se retira la pasada de reescritura* de la Enmienda 4: en la sesión 9 no aportó
+3. *Se retira la pasada de reescritura* de la Enmienda 4: en la iteración 2 no aportó
    ninguna regla y el contrato con y sin ella midió idéntico.
 4. Lo que **no** cambia: modelo, temperatura, pasada de pares, encabezado de
    dialecto, aceptación mecánica, ledger, instancias, bloque de control y función de
@@ -350,8 +350,8 @@ menos una (var. 30) que el DDI solo insinúa.
 | P17 | L5 con el manual sigue sin cubrir ninguna instancia entre campos **con precisión no degenerada** (mayor que 0,5); una L5 que marque más del 10 % de las filas limpias se reporta como degenerada y su cobertura no cuenta | Que L5 cubra una instancia entre campos con precisión mayor que 0,5 |
 | P18 | Las seis instancias que ningún documento declara (B2, B6, B9, B26, B27, B28) siguen sin cubrirse con regla entre campos | Que alguna se cubra con regla entre campos citada: el manual la declararía donde el cotejo no la encontró |
 
-**Cómo se reporta.** Tres iteraciones en la misma tabla (sesiones 8, 9 y 10), con
-sus huellas; la medición preinscrita sigue siendo la sesión 8 y las otras dos son
+**Cómo se reporta.** Tres iteraciones en la misma tabla (iteraciones 1, 2 y 3), con
+sus huellas; la medición preinscrita sigue siendo la iteración 1 y las otras dos son
 iteraciones declaradas. Esta es la última iteración del experimento sobre esta
 fuente: lo que quede abierto después pasa a trabajo futuro.
 
@@ -359,10 +359,12 @@ fuente: lo que quede abierto después pasa a trabajo futuro.
 
 ## Veredicto definitivo · 2026-10-08 · P1 a P18 con las tres iteraciones
 
-Se escribe después de cerrar la sesión 10, que la Enmienda 5 declara última sobre
-esta fuente. Las predicciones no se reescriben; lo que sigue es su contraste. La
-medición preinscrita es la sesión 8 (huella de entrada `1cc9e724…8304`); las
-sesiones 9 (huella del conjunto `d7eb1fc4…d22f`) y 10 (huella del conjunto
+Se escribe después de cerrar la iteración 3, que la Enmienda 5 declara última sobre
+esta fuente. Las tres iteraciones son las corridas archivadas en `docs/resultados/`
+como `sesion8`, `sesion9` y `sesion10`, y así se las nombra en la campaña de medición;
+aquí se numeran 1, 2 y 3. Las predicciones no se reescriben; lo que sigue es su contraste. La
+medición preinscrita es la iteración 1 (huella de entrada `1cc9e724…8304`); las
+iteraciones 2 (huella del conjunto `d7eb1fc4…d22f`) y 3 (huella del conjunto
 `96b04e4d…0489`) son iteraciones declaradas en las Enmiendas 4 y 5, corridas sobre
 el mismo ledger (`4ee089ab…565a`, 50.001 registros, 31 instancias, 900 casos de
 control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
@@ -371,20 +373,20 @@ control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
 
 | Línea | Iteración | Recall | Precisión | FP limpias | FP control | Tipos | Entre campos (con regla entre campos) |
 |---|---|---|---|---|---|---|---|
-| L1 perfilador | única (sesión 8) | 0,355 | 0,564 | 0 % | 0 % | 11/31 | 0/12 |
-| L2 DQX asistido | única (sesión 8, tope 16.000) | 0,129 | 0,990 | 0 % | 0 % | 4/31 | 0/12 |
-| L3 DDI estructural | única (sesión 8, enmendada) | 0,516 | 1,0 | 0 % | 0 % | 16/31 | 0/12 |
-| L4 dcgov | 1 · sesión 8 (preinscrita) | 0,484 | 1,0 | 0 % | 0 % | 15/31 | 1/12 (1) |
-| L4 dcgov | 2 · sesión 9 (Enmienda 4) | 0,660 | 0,559 | 1,67 % | 6,9 % | 20/31 | 4/12 (3) |
-| **L4 dcgov** | **3 · sesión 10 (Enmienda 5)** | **0,763** | **0,776** | **0,04 %** | **0,0 %** | **24/31** | **6/12 (5)** |
-| L5 modelo sin proceso | 1 · sesión 8 | 0,452 | 1,0 | 0 % | 0 % | 14/31 | 0/12 |
-| L5 modelo sin proceso | 2 · sesión 9 | 0,573 | 0,0065 | 100 % | 100 % | 18/31 (degenerada) | 3/12 (degenerada) |
-| L5 modelo sin proceso | 3 · sesión 10 (mismos documentos) | 0,549 | 0,501 | 1,38 % | 7,7 % | 17/31 | 1/12 (1) |
+| L1 perfilador | única | 0,355 | 0,564 | 0 % | 0 % | 11/31 | 0/12 |
+| L2 DQX asistido | única, tope 16.000 | 0,129 | 0,990 | 0 % | 0 % | 4/31 | 0/12 |
+| L3 DDI estructural | única, enmendada | 0,516 | 1,0 | 0 % | 0 % | 16/31 | 0/12 |
+| L4 dcgov | 1 (preinscrita) | 0,484 | 1,0 | 0 % | 0 % | 15/31 | 1/12 (1) |
+| L4 dcgov | 2 (Enmienda 4) | 0,660 | 0,559 | 1,67 % | 6,9 % | 20/31 | 4/12 (3) |
+| **L4 dcgov** | **3 (Enmienda 5)** | **0,763** | **0,776** | **0,04 %** | **0,0 %** | **24/31** | **6/12 (5)** |
+| L5 modelo sin proceso | 1 | 0,452 | 1,0 | 0 % | 0 % | 14/31 | 0/12 |
+| L5 modelo sin proceso | 2 | 0,573 | 0,0065 | 100 % | 100 % | 18/31 (degenerada) | 3/12 (degenerada) |
+| L5 modelo sin proceso | 3 (mismos documentos) | 0,549 | 0,501 | 1,38 % | 7,7 % | 17/31 | 1/12 (1) |
 
 Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona
 sus propias columnas; la diferencia con la cifra entera son instancias acreditadas
-por atribución, que la aridad marca como cota superior (B8 en la sesión 9, B9 en la
-sesión 10). La L5 de la sesión 9 marcó el 100 % de las filas limpias y su cobertura
+por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la
+iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura
 no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de
 falsos positivos cotas superiores hasta que se adjudiquen las fichas.
 
@@ -401,11 +403,11 @@ instancias, bloque de control y función de evaluación.
 
 El veredicto definitivo de cada predicción es el de la iteración que le
 corresponde: P1, P2, P8 y P9 se deciden con L1–L3 o con el corpus; P3 a P7 se
-preinscribieron para la sesión 8 y se vuelven a contrastar en cada iteración, y la
+preinscribieron para la iteración 1 y se vuelven a contrastar en cada iteración, y la
 columna «definitivo» lleva lo que queda en pie tras la tercera; P10 a P13 se
-deciden en la sesión 9 y P14 a P18 en la 10.
+deciden en la iteración 2 y P14 a P18 en la 10.
 
-| # | Predicción (resumen) | Sesión 8 | Sesión 9 | Sesión 10 | Definitivo |
+| # | Predicción (resumen) | Iteración 1 | Iteración 2 | Iteración 3 | Definitivo |
 |---|---|---|---|---|---|
 | P1 | L1, L2, L3 no cubren ninguna instancia multicampo | 0/12, 0/12, 0/12 | sin cambio | sin cambio | **corroborada** |
 | P2 | L1 cubre dominios solo donde el observado coincide, no alta cardinalidad | por instancia, idéntica a la sesión 4 | sin cambio | sin cambio | **corroborada** |

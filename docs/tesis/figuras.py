@@ -92,27 +92,25 @@ BLOQUES = [
     (
         "7",  # va en el capitulo 7, tras los resultados medidos
         "Figuras de los resultados y de la evaluación",
-        "Las figuras que siguen presentan la medición de las tres primeras líneas base sobre el corpus "
-        "congelado. La figura de la matriz de cobertura es la central del capítulo: lo que muestra no es "
-        "cuánto detecta cada línea, sino dónde deja de detectar, y ese patrón solo aparece con las instancias "
-        "ordenadas por las dos facetas de la taxonomía. Las cinco últimas documentan el rigor del "
-        "procedimiento: el estado de las predicciones registradas antes de medir, el de los cuatro objetivos, "
-        "las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras y la "
-        "trazabilidad de los artefactos congelados.",
+        "Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las "
+        "cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las cinco últimas "
+        "documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes "
+        "de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la "
+        "verificación de la paleta de las figuras y la trazabilidad de los artefactos congelados.",
         [
             ("b01_cifras_del_experimento", "El experimento en cuatro cifras.", FUENTE_CORRIDA),
             ("b02_cobertura_por_instancia", "Cobertura por instancia y línea base, agrupada por las dos facetas.", FUENTE_CORRIDA),
             ("b03_cobertura_por_procedencia", "Cobertura según el artefacto del que debe salir la regla.", FUENTE_CORRIDA),
             ("b04_cobertura_por_alcance", "Cobertura según cuántos campos mira la regla.", FUENTE_CORRIDA),
             ("b05_perfil_de_lineas", "Cobertura de detección y precisión de cada línea base.", FUENTE_CORRIDA),
-            ("b06_tabla_comparativa", "Resultados de las líneas base sobre el mismo corpus.", FUENTE_CORRIDA),
+            ("b06_tabla_comparativa", "Resultados de las líneas base sobre el mismo corpus, con las tres iteraciones de L4 y L5.", FUENTE_CORRIDA),
             ("b07_recall_por_instancia", "Detección de la primera línea base en cada instancia.", FUENTE_CORRIDA),
             ("b08_detecciones_por_linea", "Número de detecciones emitidas por cada línea base.", FUENTE_CORRIDA),
             ("b09_relaciones_entre_campos", "Instancias que relacionan dos o más campos, una por una.", FUENTE_CORRIDA),
             ("b10_brecha_multicampo", "La brecha entre instancias de un solo campo y de varios.", FUENTE_CORRIDA),
             ("b11_reparto_de_instancias", "Proporción de cada procedencia que queda cubierta.", FUENTE_CORRIDA),
             ("b12_precision_y_falsos_positivos", "Precisión y falsos positivos de cada línea base.", FUENTE_CORRIDA),
-            ("e01_predicciones_del_preregistro", "Predicciones del preregistro y su estado.", FUENTE_PROPIA),
+            ("e01_predicciones_del_preregistro", "Predicciones del preregistro y su veredicto.", FUENTE_PROPIA),
             ("e02_estado_de_los_objetivos", "Estado de los cuatro objetivos específicos.", FUENTE_PROPIA),
             ("e03_pruebas_automaticas", "Pruebas automáticas que sostienen el artefacto, por módulo.", FUENTE_PROPIA),
             ("e04_verificacion_de_la_paleta", "Verificación de accesibilidad de la paleta de las figuras.", FUENTE_PROPIA),
