@@ -307,3 +307,50 @@ catálogo ISO 3166 en el documento) y B6 (tres campos sin sustento en el DDI).
 `1cc9e724…8304`). La corrida de esta enmienda es la medición 2, con huella propia por
 llamada y del conjunto, L5 primero y L4 después, y la tabla final del informe lleva
 las dos columnas. Las predicciones P1 a P9 no se reescriben.
+
+### Enmienda 5 · 2026-10-08 · Tercera iteración: umbral del censo por celda y el manual como segundo documento
+
+**Qué la motiva.** La sesión 9 dejó a L4 en 20/31 y 4/12 con precisión 0,559 y 6,9 %
+sobre el bloque de control, y la causa está en el acta: dos familias de reglas con
+violaciones nativas del 0,72 % y del 0,93 % pasaron el censo por debajo del 1 % y,
+como tocan dos columnas, marcan dos celdas por fila sobre el corpus corrompido. El
+presupuesto de falsos positivos del experimento es por celda y el umbral del censo
+era por fila; con reglas de una columna coinciden, con reglas de dos no. Y la
+sesión 9 confirmó que cinco de las doce instancias entre campos tienen pista en el
+DDI y que el manual del RUAF-ND, ya versionado y cotejado, declara literalmente al
+menos una (var. 30) que el DDI solo insinúa.
+
+**Qué cambia, y qué no.**
+
+1. *Umbral del censo por celda.* El 1 % preinscrito se conserva como presupuesto
+   por celda; el umbral efectivo de una regla pasa a ser 1 % dividido por el número
+   de columnas que la regla declara. Una regla de una columna sigue con el 1 %; una
+   de dos, con el 0,5 %. El contrato lleva el umbral efectivo en `dcgovCenso.umbral`
+   y el validador lo recalcula igual que antes. La cobertura evaluable mínima (50 %)
+   no cambia.
+2. *El manual del RUAF-ND como segundo documento.* El modelo recibe, tras el DDI, la
+   tabla de variables del certificado de nacido vivo del manual (variables 1 a 41,
+   texto extraído del PDF versionado, en orden de lectura), con localizadores `R1` a
+   `R41`. Cada cita se coteja contra el documento de su localizador. Lo reciben L4
+   **y L5** por igual: es documento, no proceso. El contrato declara los dos
+   documentos con su huella.
+3. *Se retira la pasada de reescritura* de la Enmienda 4: en la sesión 9 no aportó
+   ninguna regla y el contrato con y sin ella midió idéntico.
+4. Lo que **no** cambia: modelo, temperatura, pasada de pares, encabezado de
+   dialecto, aceptación mecánica, ledger, instancias, bloque de control y función de
+   evaluación.
+
+**Predicciones, con su condición de refutación.**
+
+| | Enunciado | Qué la refutaría |
+|---|---|---|
+| P14 | Con el umbral por celda, el censo devuelve las dos familias que costaron la precisión, y la precisión de L4 vuelve a no ser menor que la de L1 (P5) y los falsos positivos sobre el control bajan del 1 % (P6) | Que P5 o P6 sigan refutadas: la pérdida de precisión tendría otra causa |
+| P15 | El umbral por celda no reduce la cobertura entre campos de L4: B29, B30 y B31 siguen cubiertas con regla entre campos | Que alguna de las tres se pierda: el umbral estaría devolviendo reglas ciertas |
+| P16 | Con el manual, al menos una regla aceptada de L4 cita un localizador `R` del manual, y B30 queda sostenida por una cita del productor (estrato de procedencia del productor) | Que ninguna regla aceptada cite el manual: el documento no añadiría nada que el proceso use |
+| P17 | L5 con el manual sigue sin cubrir ninguna instancia entre campos **con precisión no degenerada** (mayor que 0,5); una L5 que marque más del 10 % de las filas limpias se reporta como degenerada y su cobertura no cuenta | Que L5 cubra una instancia entre campos con precisión mayor que 0,5 |
+| P18 | Las seis instancias que ningún documento declara (B2, B6, B9, B26, B27, B28) siguen sin cubrirse con regla entre campos | Que alguna se cubra con regla entre campos citada: el manual la declararía donde el cotejo no la encontró |
+
+**Cómo se reporta.** Tres iteraciones en la misma tabla (sesiones 8, 9 y 10), con
+sus huellas; la medición preinscrita sigue siendo la sesión 8 y las otras dos son
+iteraciones declaradas. Esta es la última iteración del experimento sobre esta
+fuente: lo que quede abierto después pasa a trabajo futuro.
