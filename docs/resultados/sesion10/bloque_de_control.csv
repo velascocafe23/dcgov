@@ -1,0 +1,13 @@
+caso,poblacion,seleccionadas,cupo,suficiente,cota_95
+C1_madre_mayor_primeriza,259,259,300,False,0.011499898681967657
+C2_macrosomia_termino_o_postermino,880,300,300,True,0.00993608194445772
+C3_partera_rural_domicilio,265,265,300,False,0.011240992632960078
+C4_prematuro_extremo,207,207,300,False,0.014367918576685068
+C5_alta_paridad_edad_alta,720,300,300,True,0.00993608194445772
+C6_posgrado_edad_alta,209,209,300,False,0.01423140958268787
+C7_semana_37_frontera_cie,7570,300,300,True,0.00993608194445772
+C8_primer_embarazo_multiple,276,276,300,False,0.01079540921654465
+C9_apgar_recuperado,19,19,300,False,0.14586850331224344
+C10_no_asegurada_sin_entidad,2230,300,300,True,0.00993608194445772
+C11_sin_control_prenatal_a_termino,823,300,300,True,0.00993608194445772
+C12_sexo_indeterminado,4,4,300,False,0.527129195498412

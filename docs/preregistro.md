@@ -467,7 +467,8 @@ L4 corrió antes que L5. La aceptación mecánica hace que el orden no pueda aju
 nada, y se declara igual. (6) *Bloque de control.* El §3 y el §5 dicen 900 casos
 en seis familias, que era el bloque de la primera corrida; las tres iteraciones
 corrieron con el bloque de doce familias y cupo de 300 de ADR-008, fechado antes
-de la iteración 1. Las seis quedan como trabajo futuro con su propia enmienda si se
+de la iteración 1: 2.739 casos, siete familias por debajo del cupo
+(`docs/resultados/sesion8/bloque_de_control.csv`). Las seis quedan como trabajo futuro con su propia enmienda si se
 retoman; la corrida corregida de la iteración 3, con la misma entrada y la misma
 huella, es la primera. Las enmiendas 4 y 5 se escribieron la misma noche que sus
 corridas, minutos después de leer la iteración anterior: lo que el historial del
