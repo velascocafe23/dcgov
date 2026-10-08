@@ -11,8 +11,8 @@ director:
   nombre: "John Fernando Vargas"
   correo: "johnfdo.vargas@upb.edu.co"
   formacion: ""      # formación máxima: Doctor en…, Magíster en…
-  cedula: ""
-  id_upb: ""
+  cedula: "77458520"
+  id_upb: "13286"
 
 # La fecha de la portada, en el formato que pide el formato de la UPB.
 # Se actualiza al entregar, no antes.
