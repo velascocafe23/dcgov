@@ -230,11 +230,22 @@ defecto: entre las dos corridas cambiaron `src/dcgov/injection/preparacion.py` y
 la taxonomía (971 líneas, commits del 2 y 3 de octubre), y el ledger sale de
 ellas. La consecuencia es la que `REPRODUCIR.md` §3 deja escrita: dos corridas
 con sumas de ledger distintas no son la misma medición repetida. Por tanto la
-sesión 8 **no reproduce** la sesión 4: la sustituye. L1 ya no tiene cifras
-anteriores que igualar; lo que se comprueba en su lugar es que L1 y L3 sean
-deterministas sobre el ledger nuevo (dos corridas, mismas cifras), y la sesión 4
-pasa al informe como la medición anterior, sobre otra verdad-terreno, y no como
-término de comparación fila a fila.
+sesión 8 no repite la sesión 4 por construcción. Lo que salió después matiza
+eso, y conviene decirlo con la misma precisión: L1 y L2 reprodujeron **exactamente**
+sus cifras de la sesión 4, instancia por instancia (mismo `n_injected` y mismo
+`n_detected` en las 31), de modo que la diferencia de suma del ledger no cambió lo
+que se inyectó en las instancias medidas; cambió el fichero, no la verdad-terreno
+que esas líneas ven. La sesión 8 sustituye a la sesión 4 como medición publicada,
+y la coincidencia de L1 y L2 es la evidencia de que ambas miden lo mismo.
+
+**Resultado de L1–L3 (corrida `20261008T001048Z`).** L1: recall 0,3552,
+precisión 0,564, 11/31, 1.954 detecciones (idéntica a la sesión 4). L2: 0,0968,
+1,0, 3/31, 300 (idéntica, con el tope de 1.000 tokens; se repite con el tope
+nuevo junto a L5). L3 enmendada: recall 0,5161, precisión 1,0, 16/31, 1.600
+detecciones, frente a 0/31 de la L3 vieja que no compilaba reglas. Cubre las
+instancias de dominio y obligatoriedad de un solo campo (y no A4 duplicado, B21
+profesión ni B25 ISO 3166) y **ninguna de las doce que relacionan dos o más
+campos**: P8 corroborada, y P1 sigue en pie tras reabrirla la Enmienda 1.
 
 **Qué tiene que salir.** L1 y L3 son deterministas: si L1 no reproduce sus cifras
 anteriores, hay un defecto y hay que buscarlo antes de seguir. L2 tolera ±0,05.
