@@ -1,0 +1,20 @@
+{
+  "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
+  "n_filas": 50101,
+  "documentos_L5": [
+    "COL-DANE-EEVV-2023.xml",
+    "MINSALUD-RUAF-ND.nacimientos.txt"
+  ],
+  "L5": {
+    "modelo": "databricks/databricks-claude-sonnet-4-5",
+    "huella_entrada": "e1b32c4edd9ce95f7047bfafe207228b17b2dd6e241477155df045a6d7e09a74",
+    "caracteres_entrada": 65602,
+    "segundos_generacion": 76.5,
+    "max_tokens_salida": 16000
+  },
+  "L5_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  }
+}

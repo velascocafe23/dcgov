@@ -1,0 +1,349 @@
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: cod_dpto IS NULL OR cod_dpto = '' OR cod_dpto IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+      msg: cod_dpto debe ser un código de departamento válido según DIVIPOLA
+      columns:
+      - cod_dpto
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: areanac IS NULL OR areanac = '' OR areanac = '9' OR areanac IN ('1','2','3')
+      msg: areanac debe ser 1=Cabecera, 2=Centro poblado, 3=Rural disperso o 9=Sin
+        información
+      columns:
+      - areanac
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto = '9' OR sit_parto
+        IN ('1','2','3')
+      msg: sit_parto debe ser 1=Institución, 2=Domicilio, 3=Otro o 9=Sin información
+      columns:
+      - sit_parto
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: sexo IS NULL OR sexo = '' OR sexo IN ('1','2','3')
+      msg: sexo debe ser 1=Masculino, 2=Femenino o 3=Indeterminado
+      columns:
+      - sexo
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: peso_nac IS NULL OR peso_nac = '' OR peso_nac = '9' OR peso_nac
+        IN ('1','2','3','4','5','6','7','8')
+      msg: peso_nac debe estar entre 1 y 8 o 9=Sin información
+      columns:
+      - peso_nac
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: talla_nac IS NULL OR talla_nac = '' OR talla_nac = '9' OR talla_nac
+        IN ('1','2','3','4','5','6')
+      msg: talla_nac debe estar entre 1 y 6 o 9=Sin información
+      columns:
+      - talla_nac
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: ano IS NULL OR ano = '' OR ano = '2023'
+      msg: ano debe ser 2023
+      columns:
+      - ano
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: mes IS NULL OR mes = '' OR mes RLIKE '^(1|2|3|4|5|6|7|8|9|10|11|12)$'
+      msg: mes debe estar entre 1 y 12
+      columns:
+      - mes
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: aten_par IS NULL OR aten_par = '' OR aten_par = '9' OR aten_par
+        IN ('1','2','3','4','5','6')
+      msg: aten_par debe estar entre 1 y 6 o 9=Sin información
+      columns:
+      - aten_par
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: t_ges IS NULL OR t_ges = '' OR t_ges = '9' OR t_ges IN ('1','2','3','4','5','6')
+      msg: t_ges debe estar entre 1 y 6 o 9=Sin información
+      columns:
+      - t_ges
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR t_ges_agru_cie
+        = '9' OR t_ges_agru_cie IN ('1','2','3','4','5','6')
+      msg: t_ges_agru_cie debe estar entre 1 y 6 o 9=Sin información
+      columns:
+      - t_ges_agru_cie
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: numconsul IS NULL OR numconsul = '' OR numconsul = '99' OR (TRY_CAST(numconsul
+        AS INT) IS NOT NULL AND TRY_CAST(numconsul AS INT) >= 0 AND TRY_CAST(numconsul
+        AS INT) <= 25)
+      msg: numconsul debe ser numérico entre 0 y 25 o 99=Sin información
+      columns:
+      - numconsul
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: tipo_parto IS NULL OR tipo_parto = '' OR tipo_parto = '9' OR tipo_parto
+        IN ('1','2','3','4')
+      msg: tipo_parto debe estar entre 1 y 4 o 9=Sin información
+      columns:
+      - tipo_parto
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: mul_parto IS NULL OR mul_parto = '' OR mul_parto = '9' OR mul_parto
+        IN ('1','2','3','4')
+      msg: mul_parto debe estar entre 1 y 4 o 9=Sin información
+      columns:
+      - mul_parto
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: apgar1 IS NULL OR apgar1 = '' OR apgar1 = '99' OR (TRY_CAST(apgar1
+        AS INT) IS NOT NULL AND TRY_CAST(apgar1 AS INT) >= 1 AND TRY_CAST(apgar1 AS
+        INT) <= 10)
+      msg: apgar1 debe estar entre 1 y 10 o 99=Sin información
+      columns:
+      - apgar1
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: apgar2 IS NULL OR apgar2 = '' OR apgar2 = '99' OR (TRY_CAST(apgar2
+        AS INT) IS NOT NULL AND TRY_CAST(apgar2 AS INT) >= 1 AND TRY_CAST(apgar2 AS
+        INT) <= 10)
+      msg: apgar2 debe estar entre 1 y 10 o 99=Sin información
+      columns:
+      - apgar2
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: idhemoclas IS NULL OR idhemoclas = '' OR idhemoclas = '9' OR idhemoclas
+        IN ('1','2','3','4')
+      msg: idhemoclas debe ser 1=A, 2=B, 3=O, 4=AB o 9=Sin información
+      columns:
+      - idhemoclas
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: idfactorrh IS NULL OR idfactorrh = '' OR idfactorrh = '9' OR idfactorrh
+        IN ('1','2')
+      msg: idfactorrh debe ser 1=Positivo, 2=Negativo o 9=Sin información
+      columns:
+      - idfactorrh
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: idpertet IS NULL OR idpertet = '' OR idpertet = '9' OR idpertet
+        IN ('1','2','3','4','5','6')
+      msg: idpertet debe estar entre 1 y 6 o 9=Sin información
+      columns:
+      - idpertet
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: edad_madre IS NULL OR edad_madre = '' OR edad_madre = '99' OR edad_madre
+        IN ('1','2','3','4','5','6','7','8','9')
+      msg: edad_madre debe estar entre 1 y 9 o 99=Sin información
+      columns:
+      - edad_madre
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: est_civm IS NULL OR est_civm = '' OR est_civm = '9' OR est_civm
+        IN ('1','2','3','4','5','6')
+      msg: est_civm debe estar entre 1 y 6 o 9=Sin información
+      columns:
+      - est_civm
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: niv_edum IS NULL OR niv_edum = '' OR niv_edum = '99' OR niv_edum
+        IN ('1','2','3','4','5','6','7','8','9','10','11','12','13')
+      msg: niv_edum debe estar entre 1 y 13 o 99=Sin información
+      columns:
+      - niv_edum
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: ultcurmad IS NULL OR ultcurmad = '' OR ultcurmad = '99' OR (TRY_CAST(ultcurmad
+        AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 0 AND TRY_CAST(ultcurmad
+        AS INT) <= 99)
+      msg: ultcurmad debe ser numérico entre 0 y 99
+      columns:
+      - ultcurmad
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: codptore IS NULL OR codptore = '' OR codptore IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+      msg: codptore debe ser un código de departamento válido según DIVIPOLA
+      columns:
+      - codptore
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: area_res IS NULL OR area_res = '' OR area_res = '9' OR area_res
+        IN ('1','2','3')
+      msg: area_res debe ser 1=Cabecera, 2=Centro poblado, 3=Rural disperso o 9=Sin
+        información
+      columns:
+      - area_res
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR (TRY_CAST(n_hijosv
+        AS INT) IS NOT NULL AND TRY_CAST(n_hijosv AS INT) >= 1 AND TRY_CAST(n_hijosv
+        AS INT) <= 22)
+      msg: n_hijosv debe estar entre 1 y 22 o 99=Sin información
+      columns:
+      - n_hijosv
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: fecha_nacm IS NULL OR fecha_nacm = '' OR TRY_TO_DATE(fecha_nacm,
+        'dd/MM/yyyy') IS NOT NULL
+      msg: fecha_nacm debe tener formato dd/MM/yyyy cuando está presente
+      columns:
+      - fecha_nacm
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: n_emb IS NULL OR n_emb = '' OR n_emb = '99' OR (TRY_CAST(n_emb AS
+        INT) IS NOT NULL AND TRY_CAST(n_emb AS INT) >= 1 AND TRY_CAST(n_emb AS INT)
+        <= 24)
+      msg: n_emb debe estar entre 1 y 24 o 99=Sin información
+      columns:
+      - n_emb
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: seg_social IS NULL OR seg_social = '' OR seg_social = '9' OR seg_social
+        IN ('1','2','3','4','5')
+      msg: seg_social debe estar entre 1 y 5 o 9=Sin información
+      columns:
+      - seg_social
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: idclasadmi IS NULL OR idclasadmi = '' OR idclasadmi = '9' OR idclasadmi
+        IN ('1','2','3','4','5')
+      msg: idclasadmi debe estar entre 1 y 5 o 9=Sin información
+      columns:
+      - idclasadmi
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: edad_padre IS NULL OR edad_padre = '' OR edad_padre = '999' OR (TRY_CAST(edad_padre
+        AS INT) IS NOT NULL AND TRY_CAST(edad_padre AS INT) >= 12 AND TRY_CAST(edad_padre
+        AS INT) <= 999)
+      msg: edad_padre debe ser mayor o igual a 12 o 999=Sin información
+      columns:
+      - edad_padre
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: niv_edup IS NULL OR niv_edup = '' OR niv_edup = '99' OR niv_edup
+        IN ('1','2','3','4','5','6','7','8','9','10','11','12','13')
+      msg: niv_edup debe estar entre 1 y 13 o 99=Sin información
+      columns:
+      - niv_edup
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: ultcurpad IS NULL OR ultcurpad = '' OR ultcurpad = '99' OR (TRY_CAST(ultcurpad
+        AS INT) IS NOT NULL AND TRY_CAST(ultcurpad AS INT) >= 0 AND TRY_CAST(ultcurpad
+        AS INT) <= 99)
+      msg: ultcurpad debe ser numérico entre 0 y 99
+      columns:
+      - ultcurpad
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: profesion IS NULL OR profesion = '' OR profesion IN ('1','2','3','4','5')
+      msg: profesion debe estar entre 1 y 5
+      columns:
+      - profesion
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: tipoformulario IS NULL OR tipoformulario = '' OR tipoformulario
+        IN ('1','2','3')
+      msg: tipoformulario debe ser 1=RUAF-ND, 2=Étnica o 3=Recuperación RNEC
+      columns:
+      - tipoformulario
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '3' OR (otro_sit
+        IS NOT NULL AND otro_sit != '')
+      msg: otro_sit debe estar presente cuando sit_parto=3 (Otro)
+      columns:
+      - sit_parto
+      - otro_sit
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR TRY_CAST(n_hijosv
+        AS INT) IS NULL OR TRY_CAST(n_hijosv AS INT) <= 1 OR (fecha_nacm IS NOT NULL
+        AND fecha_nacm != '')
+      msg: fecha_nacm debe estar presente cuando n_hijosv > 1
+      columns:
+      - n_hijosv
+      - fecha_nacm
+- criticality: warn
+  check:
+    function: sql_expression
+    arguments:
+      expression: n_emb IS NULL OR n_emb = '' OR n_emb = '99' OR n_hijosv IS NULL
+        OR n_hijosv = '' OR n_hijosv = '99' OR TRY_CAST(n_emb AS INT) IS NULL OR TRY_CAST(n_hijosv
+        AS INT) IS NULL OR TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)
+      msg: n_emb debe ser mayor o igual a n_hijosv
+      columns:
+      - n_emb
+      - n_hijosv
