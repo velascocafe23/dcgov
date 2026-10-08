@@ -38,6 +38,7 @@ dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
 dbutils.widgets.text("modelo_llm", "databricks/databricks-claude-sonnet-4-5")
 dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
 dbutils.widgets.text("contrato_l4", "contrato_l4.yaml")  # o contrato_l4_sin_reescritura.yaml (Enmienda 4)
+dbutils.widgets.text("manual", "../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt")  # Enmienda 5; vacio: solo el DDI
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo_llm")
 # Se admite coma, punto y coma o signo mas como separador. La coma es la natural
@@ -124,7 +125,16 @@ if "L5" in LINEAS:
 
     from dcgov.fuentes import ddi_como_texto, huella_texto
 
-    texto_ddi = ddi_como_texto(os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35")
+    # Enmienda 5: L5 recibe los mismos documentos que L4 (DDI y manual), por el
+    # mismo constructor de contexto, de modo que el texto es identico salvo el proceso.
+    from dcgov.autoria.contexto import contexto_desde_ddi, manual_ruaf
+
+    MANUAL = dbutils.widgets.get("manual").strip()
+    _adicionales = [manual_ruaf(os.path.abspath(MANUAL))] if MANUAL else []
+    texto_ddi = contexto_desde_ddi(
+        os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35", limpio.columns, adicionales=_adicionales
+    ).texto_documentos()
+    notas["documentos_L5"] = ["COL-DANE-EEVV-2023.xml"] + [d.nombre for d in _adicionales]
     with open(f"{SALIDA}/entrada_L5.txt", "w") as f:
         f.write(lb.INSTRUCCION_L5 + texto_ddi)
     inicio = time.perf_counter()

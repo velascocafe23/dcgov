@@ -166,7 +166,9 @@
     const locs = E.doc ? E.doc.localizadores : [];
     const motivo = n.validar(p, cols, locs, E.doc ? E.doc.texto : "");
     if (motivo) { E.rechazos.push({ p, motivo, donde: "compuerta" }); return false; }
-    p.censo = n.censar(p, E.datos.registros);
+    // El umbral es un presupuesto por celda (Enmienda 5): una regla de dos
+    // columnas marca dos celdas por fila, y su umbral es la mitad.
+    p.censo = n.censar(p, E.datos.registros, n.UMBRAL_CENSO / Math.max(1, (p.columnas || []).length));
     p.censo.muestra = `${E.datos.registros.length} filas de ${E.datos.nombre}`;
     if (p.censo.veredicto !== "aceptada") {
       E.rechazos.push({ p, motivo: p.censo.motivo || p.censo.veredicto, donde: "censo" });

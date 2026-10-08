@@ -76,11 +76,14 @@ class Superficie:
             if not ddi.exists():
                 ddi = Path("docs/fuentes") / self.contexto.documento
             localizadores = {v.id for v in variables_ddi(ddi, self.contexto.fichero)}
+        # Los localizadores de los documentos adicionales (Enmienda 5) se suman
+        # siempre: vienen del documento, no de quien llama.
+        localizadores = set(localizadores) | {loc for d in self.contexto.adicionales for loc in d.localizadores}
         self._localizadores = set(localizadores)
         self.respuesta, segundos, modelo = ejecutar(self.proponente, self.contexto, self.corrida.modelo)
         self.corrida.modelo, self.corrida.segundos = modelo, segundos
         self.propuestas = parsear(
-            self.respuesta, self.contexto.columnas, localizadores, self.contexto.texto_ddi
+            self.respuesta, self.contexto.columnas, localizadores, self.contexto.documentos()
         )
         for p in self.propuestas:
             p.paso = "individual"
@@ -89,7 +92,7 @@ class Superficie:
         return self
 
     def _incorporar(self, respuesta: str, paso: str) -> list:
-        nuevas = parsear(respuesta, self.contexto.columnas, self._localizadores, self.contexto.texto_ddi)
+        nuevas = parsear(respuesta, self.contexto.columnas, self._localizadores, self.contexto.documentos())
         for p in nuevas:
             p.paso = paso
         self.propuestas.extend(nuevas)

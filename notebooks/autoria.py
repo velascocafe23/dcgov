@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.abspath("../src"))
 dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
 dbutils.widgets.text("modelo", "databricks-claude-sonnet-4-5")
 dbutils.widgets.text("ddi", "../docs/fuentes/COL-DANE-EEVV-2023.xml")
+dbutils.widgets.text("manual", "../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt")  # vacio: sin segundo documento
+dbutils.widgets.text("reescritura", "no")  # Enmienda 5: retirada; "si" la vuelve a activar
 dbutils.widgets.text("fichero", "F35")
 dbutils.widgets.text("revisor", "Sebastián Velasco Ardila")
 dbutils.widgets.text("modo", "evaluacion")
@@ -59,7 +61,14 @@ from databricks.sdk import WorkspaceClient
 from dcgov.autoria import ProponenteLLM, Superficie, aplicador_spark, contexto_desde_ddi, escribir
 
 limpio = spark.read.parquet(f"{VOL}/limpio.parquet")
-contexto = contexto_desde_ddi(DDI, FICHERO, limpio.columns)
+# Enmienda 5: el manual del RUAF-ND como segundo documento, con localizadores R.
+# Lo reciben L4 y L5 por igual; es documento, no proceso.
+from dcgov.autoria.contexto import manual_ruaf
+
+MANUAL = dbutils.widgets.get("manual").strip()
+adicionales = [manual_ruaf(os.path.abspath(MANUAL))] if MANUAL else []
+contexto = contexto_desde_ddi(DDI, FICHERO, limpio.columns, adicionales=adicionales)
+print(f"documentos: DDI ({contexto.huella_documento[:12]})" + "".join(f" + {d.nombre} ({d.huella[:12]}, {len(d.localizadores)} localizadores)" for d in adicionales))
 
 print(f"documento   {contexto.documento} · fichero {contexto.fichero}")
 print(f"columnas    {len(contexto.columnas)}")
@@ -115,7 +124,8 @@ try:
     guardar_respuestas()
     superficie.proponer_pares()
     guardar_respuestas()
-    superficie.reescribir_descartadas()
+    if dbutils.widgets.get("reescritura").strip().lower() == "si":
+        superficie.reescribir_descartadas()
 finally:
     guardar_respuestas()
 superficie.censar()

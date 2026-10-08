@@ -230,3 +230,18 @@ def _p9():
     import p9
 
     return p9
+
+
+def test_el_texto_del_manual_versionado_sale_del_pdf_versionado():
+    """`docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt` es lo que el modelo recibe
+    (Enmienda 5); tiene que ser exactamente lo que `extraer_manual.py` saca del
+    PDF con la huella del inventario, o la procedencia del contrato seria de un
+    texto que nadie puede reproducir."""
+    pytest.importorskip("pdfplumber")
+    import subprocess
+    import sys
+
+    r = subprocess.run(
+        [sys.executable, str(DDI.parent / "extraer_manual.py"), "--comprobar"], capture_output=True, text=True
+    )
+    assert r.returncode == 0, r.stderr

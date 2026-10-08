@@ -519,3 +519,106 @@ def test_sin_descartes_de_forma_la_autocritica_no_llama_al_modelo(contexto, corp
         "paso": "reescritura", "huella_entrada": s.corrida.resumen()["llamadas"][-1]["huella_entrada"],
         "caracteres_entrada": 0, "segundos": 0.0, "propuestas": 0,
     }
+
+
+# -- Enmienda 5: el umbral es por celda ------------------------------------------
+
+def test_el_umbral_del_censo_se_reparte_entre_las_columnas_de_la_regla():
+    from types import SimpleNamespace
+
+    from dcgov.autoria.censo import UMBRAL, umbral_efectivo
+
+    assert umbral_efectivo(SimpleNamespace(columnas=["a"])) == UMBRAL
+    assert umbral_efectivo(SimpleNamespace(columnas=["a", "b"])) == UMBRAL / 2
+    assert umbral_efectivo(SimpleNamespace(columnas=[])) == UMBRAL
+
+
+def test_una_regla_de_dos_columnas_con_0_7_por_ciento_vuelve_a_revision(contexto):
+    """La familia n_hijosv × fecha_nacm de la sesión 9: 0,72 % de violaciones
+    nativas, por debajo del 1 % y por encima del 0,5 % que le corresponde."""
+    import pandas as pd
+
+    from dcgov.autoria import aplicador_duckdb
+
+    n = 1000
+    datos = pd.DataFrame({
+        "tipo_parto": ["1"] * n, "aten_par": ["1"] * n, "sit_parto": ["1"] * n,
+        "n_hijosv": ["2"] * n, "n_emb": ["2"] * 993 + ["1"] * 7,   # 7 de 1000 = 0,7 %
+        "mul_parto": ["1"] * n, "mes": ["1"] * n, "sexo": ["1"] * n,
+    })
+    dos = BUENA.replace(
+        "columnas: [tipo_parto, aten_par, sit_parto]", "columnas: [n_hijosv, n_emb]"
+    ).replace(
+        '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
+        '"TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)"',
+    )
+    s = Superficie(contexto, ProponenteFijo(dos), aplicador_duckdb(datos), muestra="prueba")
+    s.proponer(localizadores=LOCALIZADORES).censar()
+    p = s.propuestas[0]
+    assert p.viable and p.censo["umbral"] == 0.005
+    assert p.censo["veredicto"] == "revisar", p.censo
+
+
+# -- Enmienda 5: el manual del RUAF-ND como segundo documento --------------------
+
+MANUAL_TXT = RAIZ / "docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt"
+
+CON_MANUAL = """
+- descripcion: Si la madre ha tenido un solo hijo nacido vivo, no hay fecha de un hijo anterior.
+  dimension: consistency
+  columnas: [n_hijosv, mes]
+  citas:
+    - localizador: R30
+      texto: "Este dato solo se registra si en la variable número de hijos nacidos vivos es mayor a 1"
+    - localizador: V1789
+      texto: "Mes de la ocurrencia"
+  expresion: "n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv != '1' OR mes IS NOT NULL"
+"""
+
+
+@pytest.fixture
+def contexto_con_manual():
+    from dcgov.autoria.contexto import manual_ruaf
+
+    return contexto_desde_ddi(DDI, "F35", COLUMNAS, adicionales=[manual_ruaf(MANUAL_TXT)])
+
+
+def test_el_manual_viaja_tras_el_ddi_con_sus_localizadores(contexto_con_manual, contexto):
+    texto = contexto_con_manual.prompt()
+    assert texto.startswith(contexto.prompt()[: len(INSTRUCCION_BASE) + 100])
+    assert "DOCUMENTO ADICIONAL" in texto and "## R30 ·" in texto
+    assert contexto_con_manual.adicionales[0].localizadores[:3] == ("R1", "R2", "R3")
+    assert len(contexto_con_manual.adicionales[0].localizadores) == 41
+    assert contexto_con_manual.huella_entrada != contexto.huella_entrada
+
+
+def test_una_cita_del_manual_se_coteja_contra_el_manual_y_no_contra_el_ddi(contexto_con_manual, corpus):
+    s = Superficie(contexto_con_manual, ProponenteFijo(CON_MANUAL), aplicador_duckdb(corpus), muestra="prueba")
+    s.proponer(localizadores=LOCALIZADORES).censar()
+    p = s.propuestas[0]
+    assert p.viable, p.descarte
+    # La misma cita con localizador del DDI es una procedencia falsa: la frase no esta en el DDI.
+    s2 = Superficie(contexto_con_manual, ProponenteFijo(CON_MANUAL.replace("localizador: R30", "localizador: V1809")),
+                    aplicador_duckdb(corpus), muestra="prueba")
+    s2.proponer(localizadores=LOCALIZADORES)
+    assert not s2.propuestas[0].viable and "no aparece en el documento" in s2.propuestas[0].descarte
+
+
+def test_el_contrato_con_manual_declara_la_fuente_y_valida(contexto_con_manual, corpus):
+    from dcgov.contrato import validar
+
+    s = Superficie(contexto_con_manual, ProponenteFijo(CON_MANUAL), aplicador_duckdb(corpus), muestra="prueba")
+    s.proponer(localizadores=LOCALIZADORES).censar().revisar_automatico(
+        revisor="prueba", justificacion="protocolo de evaluacion, acepta lo que el censo avala", modo="evaluacion"
+    )
+    contrato = s.publicar(tabla="t", identificador="urn-t", nombre="t")
+    fuentes = next(cp["value"] for cp in contrato["customProperties"] if cp["property"] == "dcgovFuentesAdicionales")
+    assert fuentes[0]["documento"] == "MINSALUD-RUAF-ND.nacimientos.txt" and fuentes[0]["prefijo"] == "R"
+    regla = contrato["schema"][0]["quality"][0]
+    urls = [d["url"] for d in regla["authoritativeDefinitions"]]
+    assert "docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R30" in urls
+    assert "docs/fuentes/COL-DANE-EEVV-2023.xml#V1789" in urls
+    assert validar(contrato, DDI) == []
+    # Un localizador R que el manual no tiene lo rechaza el validador.
+    regla["customProperties"][0]["value"] = ["R99", "V1789"]
+    assert any("R99" in d for d in validar(contrato, DDI))

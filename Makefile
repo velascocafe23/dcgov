@@ -163,17 +163,20 @@ subir-eevv: ## Subir corpus limpio y corrompido, ledger y nativas
 desplegar: ## Desplegar el bundle (job de lineas base)
 	databricks bundle deploy -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
-autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce el contrato L4
-	databricks bundle run autoria -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce el contrato L4 (MANUAL= sin manual)
+	databricks bundle run autoria -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
+		--notebook-params manual="$(MANUAL)"
 
 pipeline: desplegar ## Ejecutar el pipeline Bronze-Silver con validacion por contrato
 	databricks bundle run pipeline -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
 CONTRATO_L4 ?= contrato_l4.yaml
+MANUAL   ?= ../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
+# MANUAL= (vacio) mide sin el segundo documento, como en las sesiones 8 y 9.
 
-lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas; CONTRATO_L4=... para L4)
+lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas; CONTRATO_L4=... para L4; MANUAL= sin manual)
 	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
-		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)"
+		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)",manual="$(MANUAL)"
 
 bloque-control: install ## El bloque de control y su auditoria, sobre corpus sintetico del DDI
 	$(BIN)/python experiments/control/run_bloque_control.py

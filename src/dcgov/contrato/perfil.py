@@ -148,6 +148,12 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
     for campo in ("documento", "fichero", "huella"):
         if not fuente.get(campo):
             errores.append(f"dcgovFuente sin {campo!r}")
+    # Enmienda 5: documentos adicionales, cada uno con documento, huella y prefijo.
+    adicionales = _prop(contrato, "dcgovFuentesAdicionales") or []
+    for i, ad in enumerate(adicionales):
+        for campo in ("documento", "huella", "prefijo"):
+            if not (ad or {}).get(campo):
+                errores.append(f"dcgovFuentesAdicionales[{i}] sin {campo!r}")
 
     variables_ddi = None
     if ddi is not None:
@@ -206,7 +212,10 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
         localizadores = _prop(regla, "dcgovLocalizadores") or []
         if variables_ddi is not None:
             for loc in localizadores:
-                if loc not in variables_ddi:
+                if _es_de_fuente_adicional(loc, adicionales):
+                    if not _localizador_en_adicional(loc, adicionales, ddi):
+                        errores.append(f"[{rid}] el localizador {loc!r} no existe en el documento adicional citado")
+                elif loc not in variables_ddi:
                     errores.append(f"[{rid}] el localizador {loc!r} no existe en el fichero citado")
 
     if n_reglas == 0:
@@ -266,6 +275,28 @@ def enriquecer(reglas: list[dict], contrato: dict) -> list[dict]:
         }
         salida.append(nueva)
     return salida
+
+
+def _es_de_fuente_adicional(localizador: str, adicionales: list) -> bool:
+    return any(str(localizador).upper().startswith(str(ad.get("prefijo", "")).upper()) for ad in adicionales if ad.get("prefijo"))
+
+
+def _localizador_en_adicional(localizador: str, adicionales: list, ddi) -> bool:
+    """El localizador existe en el texto versionado del documento adicional.
+
+    El texto se busca junto al DDI (`docs/fuentes/<documento>`), que es donde
+    el inventario lo versiona; si no esta a mano, no se puede juzgar y se
+    admite: el contrato declara la huella, y quien tenga el fichero lo coteja."""
+    import re
+
+    for ad in adicionales:
+        if not str(localizador).upper().startswith(str(ad.get("prefijo", "")).upper()):
+            continue
+        ruta = Path(ddi).parent / str(ad.get("documento", ""))
+        if not ruta.exists():
+            return True
+        return bool(re.search(rf"^## {re.escape(str(localizador))}\b", ruta.read_text(encoding="utf8"), flags=re.M))
+    return False
 
 
 def construir_regla(

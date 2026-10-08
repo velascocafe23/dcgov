@@ -36,6 +36,8 @@ resources:
               volumen: /Volumes/${var.catalog}/${var.schema}/eevv
               modelo_llm: databricks/databricks-claude-sonnet-4-5
               lineas: "L1,L2,L3,L4,L5"
+              contrato_l4: contrato_l4.yaml
+              manual: ../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
 
     autoria:
       name: "[dcgov] Superficie de autoria: produce el contrato L4 (sesion 7)"
@@ -48,6 +50,8 @@ resources:
               modelo: databricks-claude-sonnet-4-5
               ddi: ../docs/fuentes/COL-DANE-EEVV-2023.xml
               fichero: F35
+              manual: ../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
+              reescritura: "no"
               revisor: Sebastián Velasco Ardila
               modo: evaluacion
               umbral: "0.01"

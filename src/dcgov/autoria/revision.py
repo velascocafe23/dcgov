@@ -77,8 +77,15 @@ def aceptar_automaticamente(propuestas, revisor: str, justificacion: str, modo: 
     return propuestas
 
 
+def _url_de(localizador: str, contexto) -> str:
+    """La URL de una cita: el fichero del documento al que su localizador pertenece."""
+    for d in getattr(contexto, "adicionales", ()):
+        if str(localizador).upper().startswith(d.prefijo.upper()):
+            return f"docs/fuentes/{d.nombre}#{localizador}"
+    return f"docs/fuentes/{contexto.documento}#{localizador}"
+
+
 def _regla(numero: int, p, contexto, modelo: str) -> dict:
-    url = f"docs/fuentes/{contexto.documento}#"
     return construir_regla(
         numero=numero,
         descripcion=p.descripcion,
@@ -87,7 +94,7 @@ def _regla(numero: int, p, contexto, modelo: str) -> dict:
             "function": "sql_expression",
             "arguments": {"expression": p.expresion, "columns": list(p.columnas)},
         },
-        citas=[(url + c["localizador"], c["texto"]) for c in p.citas],
+        citas=[(_url_de(c["localizador"], contexto), c["texto"]) for c in p.citas],
         localizadores=p.localizadores,
         censo=p.censo,
         revision=p.decision,
@@ -145,6 +152,19 @@ def publicar(
                     "huella": contexto.huella_documento,
                 },
             },
+            *(
+                [
+                    {
+                        "property": "dcgovFuentesAdicionales",
+                        "value": [
+                            {"documento": d.nombre, "huella": d.huella, "prefijo": d.prefijo, "titulo": d.titulo}
+                            for d in contexto.adicionales
+                        ],
+                    }
+                ]
+                if getattr(contexto, "adicionales", ())
+                else []
+            ),
         ],
         "schema": [
             {

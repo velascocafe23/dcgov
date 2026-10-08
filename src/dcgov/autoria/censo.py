@@ -22,9 +22,24 @@ from typing import Any, Protocol
 from ..contrato.perfil import veredicto_de_censo
 
 UMBRAL = 0.01
-"""Proporcion de violaciones nativas por encima de la cual una propuesta vuelve
-a revision. Con 1 %, la version original de B8 (1,24 %) dispara y la
-reformulada (0,18 %) no. Provisional hasta el preregistro."""
+"""Presupuesto de violaciones nativas POR CELDA por encima del cual una propuesta
+vuelve a revision. Con 1 %, la version original de B8 (1,24 %) dispara y la
+reformulada (0,18 %) no.
+
+Desde la Enmienda 5 (2026-10-08) el umbral efectivo de una regla es este
+presupuesto dividido por el numero de columnas que la regla declara: una regla
+de una columna sigue con el 1 %, una de dos con el 0,5 %. La sesion 9 enseno por
+que: dos familias de reglas de dos columnas con 0,72 % y 0,93 % de violaciones
+nativas pasaron el censo y, sobre el corpus corrompido, marcaron dos celdas por
+fila; el presupuesto de falsos positivos del experimento es por celda y el
+umbral era por fila, y con reglas de dos columnas las dos cosas dejan de
+coincidir. Ver `umbral_efectivo`."""
+
+
+def umbral_efectivo(propuesta, umbral: float = UMBRAL) -> float:
+    """El umbral de una regla: el presupuesto por celda entre sus columnas."""
+    columnas = max(1, len(getattr(propuesta, "columnas", None) or []))
+    return round(umbral / columnas, 6)
 
 COBERTURA_MINIMA = 0.5
 """Proporcion minima del corpus sobre la que la regla tiene que decidir algo.
@@ -168,6 +183,7 @@ def censar(
     El veredicto `revisar` no rechaza la regla: la devuelve a la persona que
     gobierna, con la evidencia a la vista.
     """
+    umbral = umbral_efectivo(propuesta, umbral)
     try:
         filas, evaluables, violaciones = aplicar(propuesta.expresion)
     except Exception as exc:  # noqa: BLE001 - el motor SQL rechaza la expresion

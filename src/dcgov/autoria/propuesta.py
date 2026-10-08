@@ -170,7 +170,21 @@ def es_vacua(expresion: str) -> bool:
     return False
 
 
-def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], documento: str = "") -> str | None:
+def _documento_de(localizador: str, documento) -> str:
+    """El texto contra el que se coteja una cita: el del documento de su localizador.
+
+    `documento` es un texto (un solo documento) o un diccionario prefijo -> texto
+    (Enmienda 5: el DDI bajo V y el manual bajo R). Una cita del manual no se
+    coteja contra el DDI ni al reves: la frase tiene que estar en el documento
+    que el localizador nombra, o no es procedencia de ese documento."""
+    if isinstance(documento, str):
+        return documento
+    prefijo = re.match(r"^[A-Za-z]+", str(localizador or ""))
+    clave = prefijo.group(0).upper() if prefijo else ""
+    return documento.get(clave) or documento.get("V") or ""
+
+
+def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], documento="") -> str | None:
     """Por que se descarta una propuesta, o None si pasa el filtro de forma.
 
     Es el primer filtro del proceso y no juzga si la regla es cierta -eso lo hace
@@ -207,7 +221,9 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
             "variables: cada una necesita su sustento"
         )
     if documento:
-        inventadas = [c["texto"] for c in p.citas if not _cita_en_documento(c["texto"], documento)]
+        inventadas = [
+            c["texto"] for c in p.citas if not _cita_en_documento(c["texto"], _documento_de(c["localizador"], documento))
+        ]
         if inventadas:
             return f"cita que no aparece en el documento: {inventadas[0][:80]!r}"
     sin_declarar = _columnas_usadas(p.expresion, columnas) - set(p.columnas)
@@ -289,7 +305,7 @@ def _leer_yaml(respuesta: str):
     raise ValueError(f"la respuesta no es YAML valido: {str(ultimo)[:200]}") from ultimo
 
 
-def parsear(respuesta: str, columnas, localizadores, documento: str = "") -> list[Propuesta]:
+def parsear(respuesta: str, columnas, localizadores, documento="") -> list[Propuesta]:
     """Propuestas que vienen en la respuesta del proponente.
 
     Lo mal formado se descarta con su motivo, no se corrige: enmendar aqui la

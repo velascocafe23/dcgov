@@ -53,8 +53,10 @@ Cada regla debe cumplir tres condiciones, y una regla que no las cumpla sera des
    las reglas que relacionan dos o mas variables entre si, porque el documento define
    que combinaciones admite el instrumento.
 2. Citar el documento. Por cada variable que la regla invoca, el identificador de esa
-   variable y la frase textual del documento que la sustenta. No inventes identificadores
-   ni parafrasees las citas: copialas del documento.
+   variable en el documento que la sustenta (el identificador V del DDI, o el
+   localizador propio de un documento adicional si lo hay) y la frase textual de ese
+   documento. No inventes identificadores ni parafrasees las citas: copialas del
+   documento.
 3. Ser ejecutable como una expresion SQL sobre la tabla, escrita como la condicion que
    un registro valido CUMPLE. Un registro que la incumple es el que se detecta.
 
@@ -98,6 +100,42 @@ las demas. La compuerta vuelve a decidir sobre lo reescrito."""
 
 
 @dataclass(frozen=True)
+class DocumentoAdicional:
+    """Un documento mas del productor, con localizadores de prefijo propio."""
+
+    nombre: str
+    """Nombre del fichero versionado en docs/fuentes (el texto extraido)."""
+    titulo: str
+    texto: str
+    huella: str
+    """SHA-256 del fichero original (el PDF), que es lo que el inventario registra."""
+    prefijo: str = "R"
+    localizadores: tuple[str, ...] = ()
+    """Los localizadores que el documento declara (R1 a R41 en el manual)."""
+
+
+def manual_ruaf(ruta_txt: str | Path, ruta_pdf: str | Path | None = None) -> DocumentoAdicional:
+    """El manual del RUAF-ND como documento adicional, desde el texto versionado.
+
+    El texto sale de `docs/fuentes/extraer_manual.py` y se versiona; la huella
+    es la del PDF, que es lo que el inventario de fuentes registra."""
+    import re
+
+    ruta_txt = Path(ruta_txt)
+    texto = ruta_txt.read_text(encoding="utf8")
+    pdf = Path(ruta_pdf) if ruta_pdf else ruta_txt.with_name("MINSALUD-RUAF-ND.pdf")
+    huella = hashlib.sha256(pdf.read_bytes()).hexdigest() if pdf.exists() else huella_texto(texto)
+    return DocumentoAdicional(
+        nombre=ruta_txt.name,
+        titulo="Manual de usuarios del modulo de nacimientos y defunciones RUAF-ND, V3.0 (Ministerio de Salud y Proteccion Social)",
+        texto=texto,
+        huella=huella,
+        prefijo="R",
+        localizadores=tuple(re.findall(r"^## (R\d+) ", texto, flags=re.M)),
+    )
+
+
+@dataclass(frozen=True)
 class ContextoBase:
     """Lo que el proponente recibe, y nada mas."""
 
@@ -107,6 +145,12 @@ class ContextoBase:
     columnas: tuple[str, ...]
     huella_documento: str
     instruccion: str = INSTRUCCION_BASE
+    adicionales: tuple = ()
+    """Documentos ademas del DDI (Enmienda 5): una tupla de `DocumentoAdicional`.
+
+    Cada uno viaja completo tras el DDI, con sus localizadores de prefijo propio,
+    y el contrato lo declara con su huella. L4 y L5 reciben los mismos: es
+    documento, no proceso."""
     """El encabezado que describe la tarea.
 
     Es un campo y no una constante del modulo porque `INSTRUCCION_BASE` nombra
@@ -122,10 +166,28 @@ class ContextoBase:
         """SHA-256 del texto exacto que recibe el modelo."""
         return huella_texto(self.prompt())
 
+    def texto_documentos(self) -> str:
+        """El DDI y, tras el, cada documento adicional con su encabezado."""
+        partes = [self.texto_ddi]
+        for d in self.adicionales:
+            partes.append(
+                f"\n\n==== DOCUMENTO ADICIONAL: {d.titulo} ====\n"
+                f"Sus localizadores empiezan por {d.prefijo}. Cita este documento con ellos.\n\n"
+                + d.texto
+            )
+        return "".join(partes)
+
+    def documentos(self) -> dict[str, str]:
+        """Texto de cada documento por prefijo de localizador: V para el DDI."""
+        salida = {"V": self.texto_ddi}
+        for d in self.adicionales:
+            salida[d.prefijo] = d.texto
+        return salida
+
     def prompt(self, con_procedencia: bool = True) -> str:
         esquema = "\n\nColumnas de la tabla: " + ", ".join(self.columnas) + ".\n"
         exigencia = EXIGENCIA_PROCEDENCIA if con_procedencia else ""
-        return self.instruccion + self.texto_ddi + esquema + exigencia
+        return self.instruccion + self.texto_documentos() + esquema + exigencia
 
     def prompt_de_pares(self) -> str:
         """La segunda llamada: el mismo documento, y la peticion de relaciones."""
@@ -143,7 +205,7 @@ def _sangrar(texto: str, n: int = 4) -> str:
     return "\n".join(" " * n + linea for linea in texto.strip().splitlines())
 
 
-def contexto_desde_ddi(ddi: str | Path, fichero: str, columnas) -> ContextoBase:
+def contexto_desde_ddi(ddi: str | Path, fichero: str, columnas, adicionales=()) -> ContextoBase:
     ruta = Path(ddi)
     return ContextoBase(
         documento=ruta.name,
@@ -151,6 +213,7 @@ def contexto_desde_ddi(ddi: str | Path, fichero: str, columnas) -> ContextoBase:
         texto_ddi=ddi_como_texto(ruta, fichero),
         columnas=tuple(c for c in columnas if c != "row_id"),
         huella_documento=hashlib.sha256(ruta.read_bytes()).hexdigest(),
+        adicionales=tuple(adicionales),
     )
 
 
@@ -225,6 +288,10 @@ class Corrida:
             "documento": self.contexto.documento,
             "fichero": self.contexto.fichero,
             "huella_documento": self.contexto.huella_documento,
+            "documentos_adicionales": [
+                {"documento": d.nombre, "huella": d.huella, "prefijo": d.prefijo, "localizadores": len(d.localizadores)}
+                for d in self.contexto.adicionales
+            ],
             "huella_entrada": self.contexto.huella_entrada,
             "caracteres_entrada": len(self.contexto.prompt()),
             "modelo": self.modelo,
