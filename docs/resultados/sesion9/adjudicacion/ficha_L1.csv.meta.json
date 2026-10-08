@@ -1,0 +1,60 @@
+{
+  "esquema_ficha": 1,
+  "checksum_sha256": "3a5457321022087f7f7ef37843ca47ba6d97243054f322284d000b0b47a2b9fe",
+  "muestra_sha256": "5c538474c7763c53d7edba90b121135041f45850f022e55e0fb2ec775c617034",
+  "vocabulario": [
+    "atribucion",
+    "falso_positivo",
+    "indecidible",
+    "nativa"
+  ],
+  "linea": "L1",
+  "etiqueta_semilla": "adjudicacion:L1",
+  "global_seed": 20260902,
+  "semilla_derivada": 1810868154,
+  "confianza": 0.95,
+  "margen_objetivo": 0.04,
+  "n_detecciones": 1954,
+  "n_validas": 1102,
+  "n_invalidas": 852,
+  "n_muestra": 115,
+  "precision_cruda": 0.563971340839304,
+  "poblacion_por_estrato": {
+    "resto_colapsado": 25,
+    "sin_anotacion": 827
+  },
+  "poblacion_por_estrato_declarado": {
+    "A2_valor_fuera_de_dominio": 2,
+    "B11_areanac_dominio_declarado": 2,
+    "B12_sit_parto_dominio_declarado": 2,
+    "B13_aten_par_dominio_declarado": 2,
+    "B16_apgar2_dominio_declarado": 1,
+    "B17_numconsul_dominio_declarado": 4,
+    "B18_mes_dominio_declarado": 4,
+    "B20_tipoformulario_dominio_declarado": 4,
+    "B22_idhemoclas_dominio_declarado": 2,
+    "B25_codpres_iso3166": 1,
+    "B31_residencia_extranjera_con_departamento": 1,
+    "sin_anotacion": 827
+  },
+  "colapso_de_estratos": {
+    "A2_valor_fuera_de_dominio": "resto_colapsado",
+    "B11_areanac_dominio_declarado": "resto_colapsado",
+    "B12_sit_parto_dominio_declarado": "resto_colapsado",
+    "B13_aten_par_dominio_declarado": "resto_colapsado",
+    "B16_apgar2_dominio_declarado": "resto_colapsado",
+    "B17_numconsul_dominio_declarado": "resto_colapsado",
+    "B18_mes_dominio_declarado": "resto_colapsado",
+    "B20_tipoformulario_dominio_declarado": "resto_colapsado",
+    "B22_idhemoclas_dominio_declarado": "resto_colapsado",
+    "B25_codpres_iso3166": "resto_colapsado",
+    "B31_residencia_extranjera_con_departamento": "resto_colapsado"
+  },
+  "minimo_por_estrato": 2,
+  "muestra_por_estrato": {
+    "resto_colapsado": 3,
+    "sin_anotacion": 112
+  },
+  "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
+  "n_excluidas": 63
+}
