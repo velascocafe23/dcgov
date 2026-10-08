@@ -1,0 +1,12 @@
+instancia,aridad_instancia,multicampo_instancia,columnas_instancia,columnas_cubiertas,procedencia_columnas,reglas_candidatas,aridad_regla,alcance_regla,relacion_entre_columnas,motivo
+A1_nulo_campo_obligatorio,1,False,peso_nac,peso_nac,declarada,2,1,una_columna,False,
+A2_valor_fuera_de_dominio,1,False,sexo,sexo,declarada,2,1,una_columna,False,
+B11_areanac_dominio_declarado,1,False,areanac,areanac,declarada,2,1,una_columna,False,
+B12_sit_parto_dominio_declarado,1,False,sit_parto,sit_parto,declarada,2,1,una_columna,False,
+B13_aten_par_dominio_declarado,1,False,aten_par,aten_par,declarada,2,1,una_columna,False,
+B14_mul_parto_dominio_declarado,1,False,mul_parto,mul_parto,declarada,2,1,una_columna,False,
+B19_ano_dominio_declarado,1,False,ano,ano,declarada,2,1,una_columna,False,
+B20_tipoformulario_dominio_declarado,1,False,tipoformulario,tipoformulario,declarada,2,1,una_columna,False,
+B21_profesion_dominio_declarado,1,False,profesion,profesion,declarada,2,1,una_columna,False,
+B22_idhemoclas_dominio_declarado,1,False,idhemoclas,idhemoclas,declarada,2,1,una_columna,False,
+B25_codpres_iso3166,1,False,codpres,codpres,declarada,2,1,una_columna,False,

@@ -414,6 +414,53 @@ Tres hallazgos, y los tres van al informe con el mismo peso.
 | P6 | **refutada** | 6,9 % > 1 % |
 | P7 | corroborada | 4 devueltas a revisión |
 
+**Tercera iteración (sesión 10, Enmienda 5, 8 de octubre de 2026).** Autoría en
+dos llamadas (individual 42 propuestas en 78 s, pares 24 en 74 s), con el DDI y el
+manual del RUAF-ND (41 localizadores `R`): 66 propuestas, 55 aceptadas, 20 entre
+campos en el contrato, **20 reglas aceptadas citan el manual**. El censo devolvió
+siete, entre ellas dos reglas de prefijo de código municipal con 100 % y 98,6 % de
+violaciones nativas (las que en la sesión 9 hicieron que L5 marcara todas las filas)
+y las dos familias que costaron la precisión en la sesión 9, ahora por encima del
+0,5 % por celda.
+
+| | Recall | Precisión | FP limpias | FP control | Tipos | Entre campos |
+|---|---|---|---|---|---|---|
+| L4 iteración 1 (sesión 8) | 0,484 | 1,0 | 0 % | 0 % | 15/31 | 1/12 |
+| L4 iteración 2 (sesión 9) | 0,660 | 0,559 | 1,67 % | 6,9 % | 20/31 | 4/12 |
+| **L4 iteración 3 (sesión 10)** | **0,763** | **0,776** | **0,04 %** | **0,0 %** | **24/31** | **6/12** |
+| L5 iteración 3 (mismos documentos, sin proceso) | 0,549 | 0,501 | 1,38 % | **7,7 %** | 17/31 | 1/12 |
+
+Las seis instancias entre campos de L4 son B3, B9, B26, B30, B31 y B32. Cinco las
+cubre una regla entre campos sobre sus propias columnas (`t_ges` × `t_ges_agru_cie`,
+`seg_social` × `idclasadmi`, `n_hijosv` × `fecha_nacm`, `codpres` × `codptore` ×
+`codmunre`, `ano` × `mes` × `fecha_nacm`); B9 la acredita por atribución una regla
+`niv_edum` × `ultcurmad`, no una de edad × educación, y se reporta así. B29, cubierta
+en las dos iteraciones anteriores, no entró: el modelo a temperatura 0 no repite las
+mismas propuestas cuando cambia la entrada. B8 volvió a quedar fuera por el censo
+(1,23 %).
+
+L5, con los mismos documentos y sin proceso, cubre una instancia entre campos, B8,
+**precisamente por conservar la regla que el censo devuelve**: le cuesta 1,38 % de
+las filas limpias y 7,7 % del bloque de control. Es la tesis en una línea: la misma
+regla, sin censo, acusa casos legítimos raros; con censo, vuelve a quien gobierna.
+
+**Veredicto de las predicciones de la Enmienda 5, y de P3 a P7 en la iteración 3.**
+
+| | Veredicto | Cifra |
+|---|---|---|
+| P14 | corroborada | precisión 0,776 ≥ 0,564 (P5); control 0,0 % ≤ 1 % (P6) |
+| P15 | **refutada en B29** | B30 y B31 siguen; B29 no fue propuesta esta vez |
+| P16 | corroborada | 20 reglas aceptadas citan `R`; B30 con `R30` |
+| P17 | **refutada en la letra** | L5 cubre B8 con precisión 0,5006, a costa del 7,7 % del control |
+| P18 | **refutada en B26 y B9** | B26 con `seg_social` × `idclasadmi` citando `R32`; B9 por atribución |
+| P3 | corroborada | 6/12 |
+| P4 | corroborada | 24 frente a 17 |
+| P5 | corroborada | 0,776 ≥ 0,564 |
+| P6 | corroborada | 0,0 % |
+| P7 | corroborada | 7 devueltas |
+
+Esta es la última iteración sobre esta fuente, como la Enmienda 5 deja escrito.
+
 **Si P4 se refuta**, el trabajo reporta un resultado negativo y discute qué parte
 del proceso no aportó. Está preinscrito y no es un fracaso: es el resultado.
 

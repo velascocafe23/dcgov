@@ -1,0 +1,11 @@
+regla,funcion,aridad,alcance,columnas,origen,motivo
+is_not_null,is_not_null,1,una_columna,ano,argumento,
+is_equal_to,is_equal_to,1,una_columna,ano,argumento,
+is_not_null,is_not_null,1,una_columna,mes,argumento,
+is_in_range,is_in_range,1,una_columna,mes,argumento,
+is_not_null,is_not_null,1,una_columna,sexo,argumento,
+is_in_list,is_in_list,1,una_columna,sexo,argumento,
+is_not_null,is_not_null,1,una_columna,peso_nac,argumento,
+is_not_null,is_not_null,1,una_columna,talla_nac,argumento,
+is_not_null,is_not_null,1,una_columna,cod_dpto,argumento,
+is_not_null,is_not_null,1,una_columna,cod_munic,argumento,

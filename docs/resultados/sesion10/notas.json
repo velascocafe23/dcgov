@@ -1,0 +1,58 @@
+{
+  "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
+  "n_filas": 50101,
+  "enmienda": "5 (2026-10-08): tercera iteracion de L4 y L5 con umbral por celda y el manual del RUAF-ND; L1, L2 y L3 de la sesion 8",
+  "corridas": {
+    "L1+L3": "20261008T001048Z (sesion 8)",
+    "L2": "20261008T011329Z (sesion 8)",
+    "autoria": "job autoria 22:42",
+    "L4": "20261008T035014Z",
+    "L5": "20261008T0355 (job 747861422928815)"
+  },
+  "perfilador": {
+    "sample_fraction": 1.0,
+    "limit": 50001,
+    "llm_primary_key_detection": false
+  },
+  "modelo_l2": "databricks/databricks-claude-sonnet-4-5",
+  "contrato_l3": {
+    "origen": "metadatos estructurales del DDI (ADR-003, enmienda 2026-10-02)"
+  },
+  "L5": {
+    "modelo": "databricks/databricks-claude-sonnet-4-5",
+    "huella_entrada": "e1b32c4edd9ce95f7047bfafe207228b17b2dd6e241477155df045a6d7e09a74",
+    "caracteres_entrada": 65602,
+    "segundos_generacion": 76.5,
+    "max_tokens_salida": 16000
+  },
+  "documentos_L5": [
+    "COL-DANE-EEVV-2023.xml",
+    "MINSALUD-RUAF-ND.nacimientos.txt"
+  ],
+  "L4": {
+    "contrato": "contrato_l4.yaml"
+  },
+  "L1_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0
+  },
+  "L2_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  },
+  "L3_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0
+  },
+  "L4_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  },
+  "L5_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  }
+}
