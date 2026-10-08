@@ -152,7 +152,7 @@ def main() -> int:
     sub = p.add_subparsers(dest="comando", required=True)
 
     m = sub.add_parser("muestrear", help="una ficha de adjudicacion por linea base")
-    m.add_argument("--corrida", default="docs/resultados/sesion4")
+    m.add_argument("--corrida", default="docs/resultados/sesion10")
     m.add_argument("--salida", default="docs/resultados/adjudicacion")
     m.add_argument("--ledger", default="data/processed/eevv_2023_ledger.csv")
     m.add_argument("--nativas", default="data/processed/eevv_2023_nativas.csv")

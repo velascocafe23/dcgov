@@ -23,7 +23,7 @@ from dcgov.taxonomies.eevv_nacimientos_2023 import REGISTRO
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("corrida", nargs="?", default="docs/resultados/sesion4")
+    p.add_argument("corrida", nargs="?", default="docs/resultados/sesion10")
     p.add_argument("--salida", default="docs/resultados/figuras")
     args = p.parse_args()
 

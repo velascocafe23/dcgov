@@ -231,7 +231,7 @@ def _entradas(base: Path, entradas: dict | None = None) -> dict:
 
 def construir(
     raiz: str | Path = ".",
-    corrida: str = "docs/resultados/sesion4",
+    corrida: str = "docs/resultados/sesion10",
     entradas: dict | None = None,
 ) -> dict:
     """El manifiesto completo: entradas, cifras y entorno."""
@@ -423,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--fichero", default=str(MANIFIESTO))
             p.add_argument("--raiz", default=".")
         if nombre == "manifiesto":
-            p.add_argument("--corrida", default="docs/resultados/sesion4")
+            p.add_argument("--corrida", default="docs/resultados/sesion10")
             p.add_argument("--permitir-sucio", action="store_true")
         if nombre == "verificar":
             p.add_argument(

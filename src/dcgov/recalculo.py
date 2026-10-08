@@ -47,7 +47,7 @@ bloque de evidencia por glob sobre la corrida, y meter ahi un fichero derivado
 de ella lo convertiria en evidencia de si mismo.
 """
 
-CORRIDA = "docs/resultados/sesion4"
+CORRIDA = "docs/resultados/sesion10"
 LEDGER = "ledger_publicable.csv"
 EXCLUIDAS = "nativas.csv"
 REGISTRO = "dcgov.taxonomies.eevv_nacimientos_2023"

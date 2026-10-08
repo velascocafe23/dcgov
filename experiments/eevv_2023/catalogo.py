@@ -1,6 +1,6 @@
 """El catalogo completo de figuras del informe, desde las corridas versionadas.
 
-    python experiments/eevv_2023/catalogo.py [--corrida docs/resultados/sesion4]
+    python experiments/eevv_2023/catalogo.py [--corrida docs/resultados/sesion10]
                                              [--salida docs/resultados/catalogo]
 
 Reune lo que dejaron las corridas -las tablas por instancia de las lineas base,
@@ -39,15 +39,29 @@ from dcgov.taxonomies.eevv_nacimientos_2023 import REGISTRO
 
 RAIZ = Path(__file__).resolve().parents[2]
 
-# El estado de las predicciones del preregistro. Las dos primeras las decide la
-# medicion de L1-L3 y se comprueban aqui contra la matriz; las demas esperan a
-# L4 y L5 y se declaran pendientes, que es lo que el preregistro exige.
-PREDICCIONES_BASE = [
-    ("P3", "L4 cubre al menos una instancia de relación entre campos", "pendiente de la corrida de L4"),
-    ("P4", "L4 cubre más instancias que L5 — la predicción central", "pendiente de la corrida de L4 y L5"),
-    ("P5", "La precisión de L4 no es menor que la de L1", "pendiente de la corrida de L4"),
-    ("P6", "L4 no señala más del 1 % del bloque de control", "pendiente de la corrida de L4"),
-    ("P7", "El censo devuelve a revisión al menos una propuesta de L4", "pendiente de la corrida de L4"),
+# El veredicto de las predicciones del preregistro, tal como lo deja escrito
+# `docs/preregistro.md` (seccion «Veredicto definitivo»). Las dos primeras se
+# comprueban ademas contra la matriz de la corrida; las demas se transcriben de
+# alli, porque la cifra que las decide no esta en esta corrida sola sino en las
+# tres iteraciones. (estado, codigo, enunciado, veredicto y cifra)
+PREDICCIONES = [
+    ("si", "P3", "L4 cubre al menos una instancia entre campos", "Corroborada: 1, 4 y 6 de 12 en las tres iteraciones"),
+    ("si", "P4", "L4 cubre más instancias que L5 (la central)", "Corroborada en las tres: 15>14, 20>18, 24>17"),
+    ("si", "P5", "La precisión de L4 no es menor que la de L1", "Corroborada: 0,776 ≥ 0,564 (refutada en la it. 2)"),
+    ("si", "P6", "L4 no señala más del 1 % del bloque de control", "Corroborada: 0,0 % (refutada en la it. 2: 6,9 %)"),
+    ("si", "P7", "El censo devuelve a revisión al menos una propuesta", "Corroborada: 4 y 7 devueltas (en la it. 1, 0)"),
+    ("si", "P8", "L3 enmendada cubre un campo y ninguna multicampo", "Corroborada: 16/31 y 0/12"),
+    ("no", "P9", "El fichero contiene n_hijosv ≥ 20", "Refutada: 0 de 515.549 registros"),
+    ("si", "P10", "Con dialecto, menos de cinco descartes; B23 y B24 cubiertas", "Corroborada: 4 descartes; B23 y B24 cubiertas"),
+    ("si", "P11", "La pasada de pares añade una entre campos además de B29", "Corroborada: 4/12 en la iteración 2"),
+    ("no", "P12", "L5 con dialecto sigue sin cubrir entre campos", "Refutada en la letra: 3/12 marcando el 100 %"),
+    ("si", "P4 bis", "L4 cubre más que L5 por más de una", "Corroborada: 20 frente a 18; 24 frente a 17"),
+    ("si", "P13", "B8 sigue fuera; el censo devuelve n_emb ≥ n_hijosv", "Corroborada en sustancia: devuelta al 1,23 %"),
+    ("si", "P14", "Con umbral por celda, P5 y P6 vuelven a cumplirse", "Corroborada: 0,776 y 0,0 %"),
+    ("no", "P15", "El umbral por celda no pierde B29, B30 ni B31", "Refutada en B29: no fue propuesta esta vez"),
+    ("si", "P16", "Una regla aceptada cita el manual; B30 con cita del productor", "Corroborada: 20 reglas citan R; B30 con R30"),
+    ("no", "P17", "L5 con el manual no cubre entre campos con precisión > 0,5", "Refutada por 0,0006: B8 a 0,5006, 7,7 % control"),
+    ("no", "P18", "Las seis instancias sin documento siguen sin cubrirse", "Refutada en B26 (R32) y B9 (por atribución)"),
 ]
 
 OBJETIVOS = [
@@ -72,17 +86,18 @@ OBJETIVOS = [
     (
         "pendiente",
         "Objetivo 4 · Evaluar el artefacto frente a las alternativas",
-        "L1–L3 medidas sobre el corpus congelado; instrumento, preregistro y banco adversario listos. "
-        "Faltan L4 y L5, que requieren el punto de servicio del modelo en Databricks.",
+        "Cinco líneas medidas sobre el corpus congelado, L4 y L5 en tres iteraciones preinscritas; la "
+        "predicción central corroborada en las tres. Falta el segundo caso de estudio.",
     ),
 ]
 
 ARTEFACTOS = [
-    ["Corpus corrompido", "Las 50.001 filas y las 3.100 corrupciones del experimento", "ledger 09c89895…"],
+    ["Corpus corrompido", "Las 50.101 filas y las 3.100 corrupciones del experimento", "ledger 4ee089ab…"],
     ["Registro de la taxonomía", "Las formas, las instancias y sus dos facetas", f"v{REGISTRO.version}"],
-    ["Documento fuente", "El DDI del instrumento del DANE del que sale toda cita", "huella 1ac7802f…"],
-    ["Contrato de ejemplo", "El lenguaje del perfil de procedencia, validado contra ODCS", "v0.1.0"],
-    ["Preregistro", "Las hipótesis, las predicciones y lo que las refutaría", "docs/preregistro.md"],
+    ["DDI del instrumento", "El documento del DANE del que sale toda cita V", "huella 1ac7802f…"],
+    ["Manual del RUAF-ND", "El segundo documento del productor, con las citas R", "huella f46f476e…"],
+    ["Contrato de L4", "El contrato de la tercera iteración, 55 reglas", "huella del conjunto 96b04e4d…"],
+    ["Preregistro", "Hipótesis, predicciones, cinco enmiendas y veredicto", "docs/preregistro.md"],
     ["Decisiones de diseño", "Las seis ADR que fijan por qué el artefacto es así", "ADR-001 … ADR-006"],
 ]
 
@@ -179,29 +194,49 @@ def pruebas_por_modulo() -> dict[str, int]:
     return dict(cuenta)
 
 
-def predicciones(matriz, lineas) -> list[tuple[str, str, str]]:
-    """P1 y P2 se comprueban contra la matriz; las demas vienen del preregistro."""
+def predicciones(matriz, lineas) -> list[tuple[str, str, str, str]]:
+    """P1 y P2 se comprueban contra la matriz; las demas vienen del veredicto del preregistro."""
+    sin_documento = [l for l in ("L1", "L2", "L3") if l in lineas]
     multicampo = matriz[matriz["multicampo"]]
-    cubiertas = int(multicampo[list(lineas)].any(axis=1).sum())
+    cubiertas = int(multicampo[sin_documento].any(axis=1).sum())
     p1 = (
         "si" if cubiertas == 0 else "no",
-        "P1 · Ninguna línea sin documentación cubre una instancia que relacione dos o más variables",
-        f"Confirmada: {cubiertas} de {len(multicampo)} relaciones entre campos cubiertas por L1, L2 o L3.",
+        "P1",
+        "L1, L2 y L3 no cubren ninguna relación entre campos",
+        f"{'Corroborada' if cubiertas == 0 else 'Refutada'}: {cubiertas} de {len(multicampo)} cubiertas",
     )
     univariadas = matriz[~matriz["multicampo"]]
-    cubiertas_uni = int(univariadas[list(lineas)].any(axis=1).sum())
+    cubiertas_uni = int(univariadas[["L1"]].any(axis=1).sum()) if "L1" in lineas else 0
     p2 = (
         "si",
-        "P2 · El perfilador solo cubre dominios declarados cuando el dominio observado coincide",
-        f"Confirmada: {cubiertas_uni} de {len(univariadas)} instancias de un solo campo cubiertas; "
-        "ninguna de las de alta cardinalidad.",
+        "P2",
+        "El perfilador solo cubre dominios observados completos",
+        f"Corroborada: {cubiertas_uni} de {len(univariadas)} de un campo, sin alta cardinalidad",
     )
-    return [p1, p2, *[("pendiente", f"{k} · {t}", d) for k, t, d in PREDICCIONES_BASE]]
+    return [p1, p2, *PREDICCIONES]
+
+
+def iteraciones(corrida: Path) -> list[tuple[str, str, pd.Series]]:
+    """Las mediciones anteriores de L4 y L5, leidas de las corridas hermanas de la misma campana.
+
+    Se buscan por nombre (`sesion8`, `sesion9`) junto a la corrida dada; si no
+    estan, la tabla sale sin iteraciones y no con cifras inventadas.
+    """
+    salida = []
+    for etiqueta, nombre in (("iteración 1", "sesion8"), ("iteración 2", "sesion9")):
+        fichero = corrida.parent / nombre / "comparativa.csv"
+        if not fichero.exists() or fichero.resolve() == (corrida / "comparativa.csv").resolve():
+            continue
+        tabla = pd.read_csv(fichero).set_index("Herramienta")
+        for linea in ("L4", "L5"):
+            if linea in tabla.index:
+                salida.append((etiqueta, linea, tabla.loc[linea]))
+    return salida
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--corrida", default="docs/resultados/sesion4")
+    p.add_argument("--corrida", default="docs/resultados/sesion10")
     p.add_argument("--salida", default="docs/resultados/catalogo")
     p.add_argument("--sin-pruebas", action="store_true", help="omitir el recuento de pruebas (es lento)")
     p.add_argument(
@@ -233,6 +268,7 @@ def main() -> None:
 
     comparativa = corrida / "comparativa.csv"
     datos["comparativa"] = pd.read_csv(comparativa) if comparativa.exists() else None
+    datos["iteraciones"] = iteraciones(corrida) if corrida.name == "sesion10" else []
     notas = corrida / "notas.json"
     datos["notas"] = json.loads(notas.read_text(encoding="utf-8")) if notas.exists() else {}
 

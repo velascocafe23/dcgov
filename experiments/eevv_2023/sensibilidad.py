@@ -51,7 +51,7 @@ from dcgov.injection.ledger import Ledger
 
 AQUI = Path(__file__).resolve().parent
 CONFIG = AQUI / "config.yaml"
-CORRIDA = Path("docs/resultados/sesion4")
+CORRIDA = Path("docs/resultados/sesion10")
 ORDEN_REGENERAR = "make reproduce-eevv"
 
 

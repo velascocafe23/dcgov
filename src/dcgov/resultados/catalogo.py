@@ -267,27 +267,44 @@ def b01_cifras_del_experimento(matriz, lineas, notas) -> str:
     )
 
 
-def b06_tabla_comparativa(comparativa) -> str:
+def b06_tabla_comparativa(comparativa, iteraciones=None) -> str:
+    """La comparativa de la corrida y, si las hay, las iteraciones anteriores de L4 y L5.
+
+    `iteraciones`: lista de (etiqueta, fila de comparativa) con las mediciones
+    anteriores de una linea, en orden. La tabla las pone debajo de la linea a
+    la que pertenecen, para que las tres iteraciones se lean juntas y la
+    primera, la preinscrita, no quede fuera de la figura.
+    """
+    def fila(etiqueta, f):
+        precision = _pct(f["Precision"]) if f["Precision"] == f["Precision"] else "—"
+        return [
+            etiqueta,
+            _pct(f["Recall"]),
+            precision,
+            _pct(f["FP (filas limpias)"]),
+            _pct(f["FP sobre trampas"]),
+            str(f["Tipos cubiertos"]),
+            f"{int(f['Detecciones']):,}".replace(",", "."),
+        ]
+
+    previas = {}
+    for etiqueta, linea, f in iteraciones or []:
+        previas.setdefault(linea, []).append((etiqueta, f))
     filas = []
     for _, f in comparativa.iterrows():
-        filas.append(
-            [
-                str(f["Herramienta"]),
-                _pct(f["Recall"]),
-                _pct(f["Precision"]) if f["Precision"] == f["Precision"] else "—",
-                _pct(f["FP (filas limpias)"]),
-                _pct(f["FP sobre trampas"]),
-                str(f["Tipos cubiertos"]),
-                f"{int(f['Detecciones']):,}".replace(",", "."),
-            ]
-        )
+        linea = str(f["Herramienta"])
+        for etiqueta, previa in previas.get(linea, []):
+            filas.append(fila(f"{linea} {etiqueta}", previa))
+        etiqueta = "iteración 3" if linea in previas else ""
+        filas.append(fila(f"{linea} {etiqueta}".strip(), f))
     return g.tabla(
         ["Línea", "Cobertura", "Precisión", "FP filas limpias", "FP control", "Instancias", "Detecciones"],
         filas,
         "Las líneas base, medidas sobre el mismo corpus y con la misma función",
         "Cobertura: de los registros corrompidos, cuántos vio. Precisión: de lo que marcó, cuánto estaba "
-        "corrompido de verdad. FP control: cuántos de los casos legítimos acusó.",
-        anchos=[0.10, 0.14, 0.13, 0.19, 0.14, 0.15, 0.15],
+        "corrompido de verdad. FP control: cuántos de los casos legítimos acusó. L4 y L5 llevan sus tres "
+        "iteraciones; la primera es la preinscrita y la tercera la que se publica.",
+        anchos=[0.17, 0.13, 0.12, 0.17, 0.13, 0.14, 0.14],
     )
 
 
@@ -727,11 +744,17 @@ def d06_columnas_gobernadas(contrato, registro) -> str:
 
 
 def e01_predicciones_del_preregistro(predicciones) -> str:
-    return g.lista_de_estado(
-        predicciones,
-        "Las predicciones del preregistro y su estado",
-        "Registradas antes de medir L4 y L5. Lo que las refutaría está escrito en el preregistro y no se "
-        "reescribe después: si P4 se refuta, el trabajo reporta un resultado negativo.",
+    """Las predicciones, una fila cada una: (estado, codigo, enunciado, veredicto y cifra)."""
+    estados = {"si": "cubierta", "no": "descubierta", "pendiente": "neutra"}
+    return g.tabla(
+        ["Predicción", "Enunciado", "Veredicto y cifra"],
+        [[codigo, enunciado, detalle] for _, codigo, enunciado, detalle in predicciones],
+        "Las predicciones del preregistro y su veredicto",
+        "Registradas antes de medir, cada una con lo que la refutaría. Las de las enmiendas 4 y 5 se "
+        "escribieron después de leer la iteración anterior y antes de correr la siguiente. Catorce "
+        "corroboradas y cinco refutadas, y las cinco se reportan con su explicación.",
+        anchos=[0.11, 0.49, 0.40],
+        estados=[estados.get(e, "neutra") for e, *_ in predicciones],
         pie=PIE_PROPIA,
     )
 
@@ -842,7 +865,7 @@ def construir(destino, registro, datos: dict) -> list[Path]:
     )
     if datos.get("comparativa") is not None:
         salidas.append(perfil_de_lineas(datos["comparativa"], destino, "b05_perfil_de_lineas"))
-        escribir("b06_tabla_comparativa", b06_tabla_comparativa(datos["comparativa"]))
+        escribir("b06_tabla_comparativa", b06_tabla_comparativa(datos["comparativa"], datos.get("iteraciones")))
         escribir("b08_detecciones_por_linea", b08_detecciones_por_linea(datos["comparativa"]))
         escribir("b12_precision_y_falsos_positivos", b12_precision_y_falsos_positivos(datos["comparativa"]))
     escribir("b07_recall_por_instancia", b07_recall_por_instancia(datos["por_linea"], lineas[0]))
