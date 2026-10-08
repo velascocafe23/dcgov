@@ -56,7 +56,9 @@ class Superficie:
         self.muestra = muestra
         self.umbral = umbral
         self.corrida = Corrida(
-            contexto=contexto, modelo=modelo or getattr(proponente, "nombre", "desconocido")
+            contexto=contexto,
+            modelo=modelo or getattr(proponente, "nombre", "desconocido"),
+            tope_tokens=getattr(proponente, "max_tokens", None),
         )
         self.respuesta: str | None = None
         self.propuestas: list = []

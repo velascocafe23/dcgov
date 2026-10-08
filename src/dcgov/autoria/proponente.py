@@ -84,11 +84,21 @@ class ProponenteLLM:
     generacion: el modelo recibe lo mismo y responde lo mismo; es cuanto se le
     espera."""
 
-    def __init__(self, cliente, modelo: str, temperatura: float = 0.0, max_tokens: int = 8000):
+    MAX_TOKENS = 16000
+    """Tope de salida por llamada, el mismo que `lineas_base.spark.MAX_TOKENS_SALIDA`.
+
+    Era 8.000, y con el DDI mas el manual el modelo lo agoto: las respuestas de la
+    llamada individual de las iteraciones 2 y 3 (8 de octubre de 2026) terminan a
+    media propuesta, y nadie lo comprobaba. Una respuesta cortada no es una
+    propuesta menos: es una medicion de L4 por debajo de lo que el modelo propuso.
+    Por eso el tope sube al de L5 y, sobre todo, `preguntar` se niega a devolver
+    una respuesta que el modelo no termino (`finish_reason` distinto de `stop`)."""
+
+    def __init__(self, cliente, modelo: str, temperatura: float = 0.0, max_tokens: int | None = None):
         self.cliente = cliente
         self.modelo = modelo
         self.temperatura = temperatura
-        self.max_tokens = max_tokens
+        self.max_tokens = max_tokens or self.MAX_TOKENS
         # El tiempo de espera NO se puede subir sobre un cliente ya construido: el
         # SDK lo copia de la configuracion al crear el cliente HTTP, y tocar la
         # configuracion despues no llega a ninguna parte. La segunda corrida de
@@ -131,7 +141,19 @@ class ProponenteLLM:
             temperature=self.temperatura,
             max_tokens=self.max_tokens,
         )
-        return respuesta.choices[0].message.content
+        eleccion = respuesta.choices[0]
+        motivo = getattr(eleccion, "finish_reason", None)
+        motivo = getattr(motivo, "value", motivo)
+        if motivo not in (None, "stop"):
+            raise RespuestaIncompleta(
+                f"el modelo no termino la respuesta (finish_reason={motivo!r}, tope {self.max_tokens} "
+                "tokens): la corrida no se da por buena con una respuesta cortada"
+            )
+        return eleccion.message.content
+
+
+class RespuestaIncompleta(RuntimeError):
+    """El modelo se quedo sin tokens antes de terminar: la respuesta no vale."""
 
 
 def ejecutar(proponente: Proponente, contexto: ContextoBase, modelo: str | None = None):

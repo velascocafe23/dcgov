@@ -268,6 +268,10 @@ class Corrida:
     propuestas: list = field(default_factory=list)
     segundos: float = 0.0
     llamadas: list = field(default_factory=list)
+    tope_tokens: int | None = None
+    """Tope de salida por llamada, si el proponente lo tiene. Va al acta porque
+    una respuesta cortada por el tope es un defecto del instrumento y no del
+    modelo, y las iteraciones 2 y 3 lo sufrieron sin que el acta lo dijera."""
     """Una entrada por llamada al modelo: paso, huella de la entrada, caracteres,
     segundos y cuantas propuestas trajo. La Enmienda 4 hace de la autoria varias
     llamadas, y la huella de cada una es lo que permite reproducirla."""
@@ -295,6 +299,7 @@ class Corrida:
             "huella_entrada": self.contexto.huella_entrada,
             "caracteres_entrada": len(self.contexto.prompt()),
             "modelo": self.modelo,
+            "tope_tokens": self.tope_tokens,
             "propuestas": len(self.propuestas),
             "segundos": round(self.segundos, 1),
         }
