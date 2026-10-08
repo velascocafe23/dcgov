@@ -14,14 +14,22 @@
     },
     "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": {
       "sha256": "d8960392cf5a4d264f9eafcb45a086e4d3a3194475a7553232a0da45abe9121c",
-      "que_es": "el contrato con procedencia documental"
+      "que_es": "el contrato de demostracion del lenguaje (tres reglas)"
+    },
+    "docs/resultados/sesion10/autoria/contrato_l4.yaml": {
+      "sha256": "a5d5b36ebc35c70747d765a2af76f078c70809449af83c0bd1eb9eef6b6f7fed",
+      "que_es": "el contrato de L4 que se midio en la iteracion 3 (55 reglas), producido por la superficie de autoria"
+    },
+    "docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt": {
+      "sha256": "b6176a731efb22b3b9d6feff4b641ed115f9cc7cd4696749fac88e391bcffe6d",
+      "que_es": "el texto del manual del RUAF-ND tal como lo recibio el modelo en la iteracion 3, extraido del PDF versionado con docs/fuentes/extraer_manual.py"
     },
     "experiments/eevv_2023/config.yaml": {
       "sha256": "9e092d86d47e484c7235485161e59a3ac8fd4aa298b969a643748e96421e42ae",
       "que_es": "el plan de inyeccion que construye la verdad-terreno"
     },
     "docs/preregistro.md": {
-      "sha256": "53d49ce98ba7c94963976cf8c34814a0495bf33a966cdba745ba96e5261ba43a",
+      "sha256": "c065ceee1c90b22cc7867a2bdeb5c0c311d7388d7e214e6c1a9243cfa4de7244",
       "que_es": "lo que se fijo antes de medir"
     },
     "src/dcgov/taxonomies/eevv_nacimientos_2023.py": {
@@ -125,7 +133,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v80-x86_64-with-glibc2.39",
-    "commit": "d0fd00151f66c6bd4da443f58251192d4709bc9f",
+    "commit": "a5ae3c49e53184067dc72bea1cd9315245166eed",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
