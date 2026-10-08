@@ -1,8 +1,9 @@
 # La entrega, pieza por pieza
 
 Lo que se entrega con la tesis, dónde está cada cosa y cómo se comprueba. Todo
-está en el repositorio en la versión `v1.8.0`; nada de lo que sigue requiere los
-microdatos del DANE salvo donde se dice.
+está en el repositorio en la versión `v1.8.0`, publicada como [release en GitHub](https://github.com/velascocafe23/dcgov/releases/tag/v1.8.0)
+con el informe en Word y PDF y el acta de la ronda 10 adjuntos; nada de lo que
+sigue requiere los microdatos del DANE salvo donde se dice.
 
 | # | Pieza | Dónde | Cómo se comprueba |
 |---|---|---|---|
