@@ -67,20 +67,63 @@ def aplicables(ws: Any, df: Any, checks: list[dict]) -> tuple[list[dict], list[s
     return aceptadas, malas
 
 
+def _extraer(salida: Any) -> Extraccion:
+    columnas = [c for c in COLUMNAS_RESULTADO_DQX if c in salida.columns]
+    if not columnas:
+        return Extraccion()
+    condicion = " OR ".join(f"size({c}) > 0" for c in columnas)
+    filas = salida.select(ID, *columnas).where(condicion).toLocalIterator()
+    return detecciones_dqx(r.asDict(recursive=True) for r in filas)
+
+
+def _juntar(partes: list[Extraccion]) -> Extraccion:
+    """Una extraccion con la union de las detecciones de varias, sin repetir pares."""
+    total = Extraccion()
+    vistos: set = set()
+    for parte in partes:
+        for par in parte.detecciones:
+            if par not in vistos:
+                vistos.add(par)
+                total.detecciones.append(par)
+        total.sin_columnas += parte.sin_columnas
+        total.omitidas += parte.omitidas
+        for regla, n in parte.por_regla.items():
+            total.por_regla[regla] = total.por_regla.get(regla, 0) + n
+    return total
+
+
 def aplicar_dqx(ws: Any, df: Any, checks: list[dict]) -> Extraccion:
-    """Aplica reglas en formato metadata y extrae los pares (fila, columna)."""
+    """Aplica reglas en formato metadata y extrae los pares (fila, columna).
+
+    Primero el lote entero, que es lo barato. Si el lote falla EN EJECUCION
+    -no al compilar, que eso lo filtra `aplicables`- se aplica regla a regla
+    sobre el corpus completo y la que falle se retira con su motivo. El caso
+    que obligo a esto: una regla de L2 o L5 compara una columna de texto con un
+    numero, Spark con el modo ANSI intenta convertir y el valor 'N/D' no se
+    convierte, de modo que `CAST_INVALID_INPUT` tumbaba la linea entera con
+    las demas reglas sanas. Es exactamente el fallo que la compuerta de dcgov
+    rechaza antes de ejecutar (`_CAST_DESNUDO`); una linea base no tiene esa
+    compuerta, y lo justo es que su regla rota cuente como rota y no como
+    tumba de todas las demas.
+    """
     from databricks.labs.dqx.engine import DQEngine
 
     checks, inaplicables = aplicables(ws, df, checks)
     if not checks:
         return Extraccion(inaplicables=inaplicables)
-    salida = DQEngine(ws).apply_checks_by_metadata(df, checks)
-    columnas = [c for c in COLUMNAS_RESULTADO_DQX if c in salida.columns]
-    if not columnas:
-        return Extraccion(inaplicables=inaplicables)
-    condicion = " OR ".join(f"size({c}) > 0" for c in columnas)
-    filas = salida.select(ID, *columnas).where(condicion).toLocalIterator()
-    extraccion = detecciones_dqx(r.asDict(recursive=True) for r in filas)
+    motor = DQEngine(ws)
+    try:
+        extraccion = _extraer(motor.apply_checks_by_metadata(df, checks))
+    except Exception:  # noqa: BLE001 - el lote falla en ejecucion: se busca cual
+        partes = []
+        for c in checks:
+            try:
+                partes.append(_extraer(motor.apply_checks_by_metadata(df, [c])))
+            except Exception as exc:  # noqa: BLE001
+                inaplicables.append(
+                    f"{c.get('name') or '(sin nombre)'}: en ejecucion, {type(exc).__name__}: {str(exc)[:160]}"
+                )
+        extraccion = _juntar(partes)
     extraccion.inaplicables = inaplicables
     return extraccion
 

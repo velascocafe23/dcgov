@@ -20,3 +20,15 @@ def test_las_inaplicables_viajan_en_la_extraccion():
 
     e = Extraccion(inaplicables=["r1: sql_expression vacia"])
     assert e.inaplicables == ["r1: sql_expression vacia"] and e.detecciones == []
+
+
+def test_juntar_une_las_detecciones_sin_repetir_pares():
+    from dcgov.lineas_base.extraccion import Extraccion
+    from dcgov.lineas_base.spark import _juntar
+
+    a = Extraccion(detecciones=[(1, "x"), (2, "y")], sin_columnas=1, por_regla={"r1": 2})
+    b = Extraccion(detecciones=[(2, "y"), (3, "z")], omitidas=1, por_regla={"r1": 1, "r2": 1})
+    t = _juntar([a, b])
+    assert t.detecciones == [(1, "x"), (2, "y"), (3, "z")]
+    assert (t.sin_columnas, t.omitidas) == (1, 1)
+    assert t.por_regla == {"r1": 3, "r2": 1}
