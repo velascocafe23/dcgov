@@ -219,6 +219,16 @@ preinscritas: no se elige el estrato después de ver cuál favorece el resultado
  sobre `n_hijosv` ≥ 20.
 4. Reportar la cobertura de L4 y de L5 sobre los dos estratos por separado.
 
+**Resultado de P9 (7 de octubre de 2026, `make p9` sobre el fichero con suma
+`e6db2a92…da39`).** Refutada. De 515.549 filas del archivo completo, ninguna tiene
+`n_hijosv` ≥ 20 (0,0000 %); 4.485 llevan el código 99 de sin información y quedan
+fuera del conteo. Sobre la muestra del experimento, 50.001 filas, tampoco hay
+ninguna (466 con el 99). La lista de categorías 1 a 22 del DDI es por tanto
+declarada y no observada: más ancha que el dato. El conflicto entre el DDI y el
+manual del RUAF-ND se queda entre los documentos y no alcanza al fichero, y la
+instancia sobre `n_hijosv` ≥ 20 no se registra, como esta enmienda dejó escrito
+antes de mirar.
+
 **Qué no toca.** El corpus, el ledger, la función de evaluación, los umbrales, el
 bloque de control, las líneas base y el enunciado de las ocho predicciones
 anteriores. Ninguna instancia ya registrada cambia de predicado: lo que cambia es
