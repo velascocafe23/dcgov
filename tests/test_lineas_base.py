@@ -224,7 +224,6 @@ def test_ninguna_regla_de_l3_puede_mirar_dos_columnas():
 
     ddi = pathlib.Path("docs/fuentes/COL-DANE-EEVV-2023.xml")
     if not ddi.exists():  # pragma: no cover - el DDI va versionado, pero por si acaso
-
         pytest.skip("falta el DDI versionado")
 
     variables = variables_ddi(ddi, "F35")
