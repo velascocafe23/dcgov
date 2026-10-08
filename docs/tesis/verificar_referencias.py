@@ -48,6 +48,8 @@ CORPORATIVOS = (
     "DAMA International",
     "Departamento Administrativo Nacional de Estadística",
     "Soda",
+    "SDMX Technical Working Group",
+    "DDI Alliance",
 )
 
 PENDIENTES = ("por confirmar", "[PENDIENTE", "TBD", "pendiente]")

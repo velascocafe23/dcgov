@@ -110,7 +110,11 @@ def pagina_del_rotulo(rotulo: str, paginas: list[str], salto: int, desde: int) -
     aguja = " ".join(rotulo.split())[:60]
     for n in range(desde, len(paginas)):
         if aguja in " ".join(paginas[n].split()):
-            return n + 1 - salto
+            # `n` es indice de hoja desde cero y `salto` se midio sobre ese mismo
+            # indice (tabla_de_contenido.desfase): la pagina impresa es n - salto.
+            # Con el + 1 que hubo aqui las dos listas anunciaban una pagina de mas,
+            # y la comprobacion, que usa esta misma funcion, no lo veia.
+            return n - salto
     return None
 
 

@@ -70,7 +70,7 @@ Escuela de Ingenierías
 
 Facultad de Ingeniería en TIC
 
-Medellín, 2026.09.18
+Medellín, 2026.10.08
 
 
 
@@ -142,7 +142,7 @@ TABLA DE CONTENIDO
 
 3OBJETIVOS8
 
-3.1OBJETIVO GENERAL.8
+3.1OBJETIVO GENERAL8
 
 3.2OBJETIVOS ESPECÍFICOS8
 
@@ -182,7 +182,11 @@ TABLA DE CONTENIDO
 
 4.2.6Detección de errores y generación automática de reglas41
 
-4.2.7Discusión42
+4.2.7Descubrimiento de dependencias y restricciones a partir de los datos42
+
+4.2.8Validación dirigida por metadatos estadísticos42
+
+4.2.9Discusión42
 
 5METODOLOGÍA44
 
@@ -270,27 +274,27 @@ LISTA DE FIGURAS
 
 
 
-Figura 1. Contexto del sistema (nivel 1 del modelo C4).
+Figura 1. Formas de fallo del dominio y número de instancias de cada una.
 
-Figura 2. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4). Los números indican el orden de los pasos.
+Figura 2. Instancias según el artefacto del que debe salir su regla.
 
-Figura 3. Ciclo de vida del contrato de datos.
+Figura 3. Instancias según cuántos campos relaciona la regla.
 
-Figura 4. Formas de fallo del dominio y número de instancias de cada una.
+Figura 4. Plano de las dos facetas, con el estado declarado de cada celda.
 
-Figura 5. Instancias según el artefacto del que debe salir su regla.
+Figura 5. Distribución de las instancias por número de campos.
 
-Figura 6. Instancias según cuántos campos relaciona la regla.
+Figura 6. Campos que intervienen en mayor número de instancias.
 
-Figura 7. Plano de las dos facetas, con el estado declarado de cada celda.
+Figura 7. Bloque de control: configuraciones poco frecuentes y legítimas.
 
-Figura 8. Distribución de las instancias por número de campos.
+Figura 8. Instancias alcanzables por inducción frente a las que exigen documentación.
 
-Figura 9. Campos que intervienen en mayor número de instancias.
+Figura 9. Contexto del sistema (nivel 1 del modelo C4).
 
-Figura 10. Bloque de control: configuraciones poco frecuentes y legítimas.
+Figura 10. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4). Los números indican el orden de los pasos.
 
-Figura 11. Instancias alcanzables por inducción frente a las que exigen documentación.
+Figura 11. Ciclo de vida del contrato de datos.
 
 Figura 12. Embudo del proceso de autoría, etapa por etapa.
 
@@ -432,35 +436,36 @@ PROBLEMA
 
 Planteamiento
 
-En las organizaciones que han adoptado arquitecturas Lakehouse sobre Databricks, los equipos de Ingeniería de Datos descubren los incidentes de calidad de manera tardía y reactiva: cuando un tablero muestra cifras anómalas, cuando un modelo degrada su desempeño o cuando un usuario de negocio reporta inconsistencias. Como consecuencia, la organización incurre en sobrecostos de remediación, reprocesa pipelines completos, toma decisiones sobre información errónea y erosiona la confianza en sus datos. Buena parte del tiempo del equipo se consume investigando y corrigiendo fallos originados aguas arriba, en el punto de ingesta, en lugar de generar valor analítico.
+El problema que este trabajo ataca es de especificación y no de ejecución. Una plataforma Lakehouse sobre Databricks ejecuta hoy a escala cualquier regla de calidad que alguien escriba, en la ingesta y antes de que el dato pase de Bronze a Silver; lo que la plataforma no resuelve, ni ninguna de las bibliotecas que corren sobre ella, es de dónde salen esas reglas y cómo se establece que son correctas antes de aplicarlas. En la práctica las reglas se infieren de los datos observados, columna por columna: un perfilador mira una tabla y propone que un valor esté entre el mínimo y el máximo que vio, o que una categoría pertenezca a las que hubo. Esa inferencia describe el lote del que salió y no el proceso que produjo el dato, y alcanza solo los fallos que se manifiestan en un campo: un valor ausente, un código que no existe, una cifra fuera de rango.
 
-El hecho problemático observable es, entonces, el alto costo y la lentitud con que estas organizaciones detectan y remedian fallos de calidad de datos en pipelines Bronze→Silver, junto con su limitada capacidad para impedir que cambios disruptivos de esquema o de distribución se propaguen hasta los consumidores río abajo. La evidencia de la industria respalda la magnitud del fenómeno: los ingenieros de datos dedican alrededor del 40 % de su tiempo a evaluar o verificar la calidad de los datos, y la detección de un incidente toma cuatro horas o más en el 75 % de los casos, con una resolución promedio de nueve horas (Monte Carlo Data, 2022). Un estudio posterior muestra que el problema se agrava con el tiempo: el porcentaje de equipos que tarda cuatro horas o más en detectar un incidente subió del 62 % al 68 %, y el tiempo promedio de resolución pasó de nueve a quince horas de un año a otro (Monte Carlo Data, 2023).
+Lo que no alcanza es la clase de fallo que un instrumento de recolección define en su documentación y que ningún campo delata por sí solo: un parto por cesárea atendido por una partera en un domicilio se compone de tres valores válidos uno a uno cuya conjunción el instrumento excluye en tres definiciones distintas; una madre de primer embarazo con parto simple que declara dos hijos nacidos vivos contradice las definiciones de las dos variables y pasa cualquier verificación de rango. El contexto que hace imposible esa combinación no está en el dato registrado sino en el documento del productor, y ese documento no participa hoy en la validación: se consulta a mano, cuando alguien aguas abajo nota la contradicción. Y cuando una regla sí existe, nada en la plataforma registra de dónde salió, de modo que la fila que esa regla desvía a cuarentena llega sin la definición que la condena y quien remedia tiene que reconstruirla.
+
+El hecho problemático observable es, entonces, que en los pipelines Bronze→Silver las reglas de validación se inducen de los datos o se escriben sin registro de su fundamento, con dos consecuencias: los fallos que relacionan campos pasan a Silver sin detectarse, y los que se detectan no se pueden atribuir a una definición del productor. El síntoma que la industria documenta es la detección tardía y reactiva: el incidente se descubre cuando un tablero muestra cifras anómalas, cuando un modelo degrada su desempeño o cuando un usuario de negocio reporta inconsistencias. Los ingenieros de datos dedican alrededor del 40 % de su tiempo a evaluar o verificar la calidad de los datos, y la detección de un incidente toma cuatro horas o más en el 75 % de los casos, con una resolución promedio de nueve horas (Monte Carlo Data, 2022); un estudio posterior muestra que el problema se agrava con el tiempo: el porcentaje de equipos que tarda cuatro horas o más en detectar un incidente subió del 62 % al 68 %, y el tiempo promedio de resolución pasó de nueve a quince horas de un año a otro (Monte Carlo Data, 2023). Este trabajo no mide esos tiempos; mide la causa que está antes de ellos, que es qué fallos puede detectar una validación en la ingesta según de dónde salgan sus reglas.
 
 Causas
 
-El problema central no obedece a una sola causa, sino a un conjunto de factores estructurales en la operación de los pipelines Lakehouse:
+El problema central no obedece a una sola causa, sino a un conjunto de factores que se refuerzan en la operación de los pipelines Lakehouse:
 
-Schema drift no controlado: las fuentes modifican estructuras (renombran columnas, cambian tipos, eliminan campos) sin notificación formal, y los pipelines aguas abajo fallan o producen resultados incorrectos sin alerta temprana.
+Inducción de las reglas a partir de lo observado: las herramientas disponibles infieren sus expectativas de las estadísticas de los datos, columna por columna, de modo que una regla dice lo que hubo en el lote perfilado y no lo que el proceso admite. Una categoría legítima pero infrecuente que el lote no trajo se marca como error, y un valor erróneo presente en el lote se incorpora como admisible.
 
-Data drift estadístico no monitoreado: las distribuciones de los datos cambian gradualmente y afectan a modelos analíticos y predictivos sin que existan mecanismos sistemáticos de vigilancia continua.
+Documentación del productor fuera del pipeline: la definición de cada variable, su universo y las combinaciones que el instrumento excluye están escritas en un diccionario de datos, un manual o una norma, en un formato que la plataforma no consume. Las relaciones entre campos viven en esa prosa y no en el esquema, y por eso ningún mecanismo que lea solo la tabla puede alcanzarlas.
 
-Origen aguas arriba de los fallos: dos tercios de los ingenieros consideran que los datos de mala calidad en la fuente son la causa raíz de los incidentes, lo que subraya la importancia de validar al inicio del pipeline (Soda, 2023).
-
-Propiedad y responsabilidad difusas: no se documenta formalmente quién responde por un conjunto de datos, cuáles son sus garantías de servicio ni los procedimientos ante incumplimientos.
-
-Despliegue de cambios sin coordinación: no se clasifica entre cambios compatibles y rupturas, ni se notifica a los consumidores afectados.
+Reglas sin procedencia: una expectativa se expresa como una condición booleana sin metadatos, y nada obliga a declarar de qué definición salió ni permite comprobar que esa definición exista y diga lo que la regla le atribuye. La fila desviada a cuarentena no lleva consigo el motivo documental, y la revisión de una regla equivocada no tiene contra qué contrastarla.
 
 Especificación y vigilancia en planos separados: la plataforma integró en el catálogo la vigilancia no supervisada de frescura, volumen y deriva, pero no el acuerdo que declara qué debe cumplirse ni de dónde sale esa exigencia, de modo que las métricas operativas siguen viviendo aparte, sin integración con el catálogo de datos ni con el gobierno.
 
+Origen aguas arriba de los fallos y respuesta reactiva: dos tercios de los ingenieros consideran que los datos de mala calidad en la fuente son la causa raíz de los incidentes (Soda, 2023), y sin validación en el punto de ingesta el fallo recorre el pipeline entero antes de que alguien lo vea. A eso se suman el cambio de esquema y de distribución sin notificación formal, que la plataforma ya vigila en parte, y la propiedad difusa de los conjuntos de datos, que deja sin responsable la decisión de qué regla entra y qué fila se desvía.
+
 Evidencias
 
-El impacto económico del problema está documentado de forma consistente. Gartner, en su Magic Quadrant for Data Quality Solutions, estima un costo promedio de USD 12,9 millones anuales por mala calidad de datos a partir de una encuesta a 154 clientes de referencia de 16 proveedores (Chien & Jain, 2020). En el mismo sentido, una investigación de MIT Sloan estima que las compañías pierden entre el 15 % y el 25 % de sus ingresos anuales por mala calidad de datos (Redman, 2017). A escala de empresa, las encuestas de la industria reportan que más de la mitad de los encuestados indica que el 25 % o más de los ingresos está expuesto a problemas de calidad de datos (con un promedio de ingresos afectados del 31 %) y que el 74 % afirma que son los usuarios de negocio quienes detectan primero los problemas la mayor parte del tiempo (Monte Carlo Data, 2025).
+La evidencia directa es una exploración empírica efectuada por el autor sobre los microdatos de Estadísticas Vitales del Departamento Administrativo Nacional de Estadística correspondientes al año 2023 (Departamento Administrativo Nacional de Estadística, 2025). Sobre una muestra estratificada por departamento de 50.001 registros de nacidos vivos se contrastaron relaciones entre campos derivadas de las definiciones del propio instrumento. Entre los registros que corresponden a un primer embarazo con parto simple, 37 declaran dos hijos nacidos vivos, situación que las definiciones de ambas variables excluyen y que ninguna verificación aplicada sobre una columna individual permite advertir. La misma exploración mostró que la formulación inmediata de la regla, según la cual el número de hijos nacidos vivos no puede exceder el de embarazos, resulta falsa en 615 registros, explicados en su mayoría por partos múltiples, lo que anticipa que la dificultad no reside únicamente en ejecutar verificaciones sino en especificarlas correctamente. El ejercicio evidencia que la detección tardía de fallos de calidad no constituye una problemática circunscrita a los entornos empresariales privados, sino que alcanza igualmente a los registros administrativos oficiales que sustentan la estadística pública nacional.
+
+El impacto económico del síntoma está documentado de forma consistente. Gartner, en su Magic Quadrant for Data Quality Solutions, estima un costo promedio de USD 12,9 millones anuales por mala calidad de datos a partir de una encuesta a 154 clientes de referencia de 16 proveedores (Chien & Jain, 2020). En el mismo sentido, una investigación de MIT Sloan estima que las compañías pierden entre el 15 % y el 25 % de sus ingresos anuales por mala calidad de datos (Redman, 2017). A escala de empresa, las encuestas de la industria reportan que más de la mitad de los encuestados indica que el 25 % o más de los ingresos está expuesto a problemas de calidad de datos (con un promedio de ingresos afectados del 31 %) y que el 74 % afirma que son los usuarios de negocio quienes detectan primero los problemas la mayor parte del tiempo (Monte Carlo Data, 2025).
 
 La carga operativa es igualmente severa: una encuesta a cerca de 100 ingenieros de datos encontró que el 61 % dedica la mitad o más de su tiempo a atender problemas de datos, y los propios ingenieros describen los procesos actuales de detección y corrección como lentos e ineficientes, basados en cadenas de correos y recreación manual de datos desde la fuente (Soda, 2023). En conjunto, la evidencia sostiene que el problema no es la talla del equipo, sino la naturaleza reactiva de la tarea y la ausencia de validación en el punto de ingesta.
 
 En el plano colombiano, la adopción acelerada de plataformas Lakehouse en banca, salud, retail y gobierno supera la madurez de las prácticas de gobierno de datos, mientras que la Ley 1581 de 2012 sobre protección de datos personales exige niveles de trazabilidad y gobierno que los pipelines actuales raramente garantizan de forma auditable (Congreso de la República de Colombia, 2012).
 
-A la evidencia documental se suma una exploración empírica efectuada por el autor sobre los microdatos de Estadísticas Vitales del Departamento Administrativo Nacional de Estadística correspondientes al año 2023 (Departamento Administrativo Nacional de Estadística, 2025). Sobre una muestra estratificada por departamento de 50.001 registros de nacidos vivos se contrastaron relaciones entre campos derivadas de las definiciones del propio instrumento. Entre los registros que corresponden a un primer embarazo con parto simple, 37 declaran dos hijos nacidos vivos, situación que las definiciones de ambas variables excluyen y que ninguna verificación aplicada sobre una columna individual permite advertir. La misma exploración mostró que la formulación inmediata de la regla, según la cual el número de hijos nacidos vivos no puede exceder el de embarazos, resulta falsa en 615 registros, explicados en su mayoría por partos múltiples, lo que anticipa que la dificultad no reside únicamente en ejecutar verificaciones sino en especificarlas correctamente. El ejercicio evidencia que la detección tardía de fallos de calidad no constituye una problemática circunscrita a los entornos empresariales privados, sino que alcanza igualmente a los registros administrativos oficiales que sustentan la estadística pública nacional.
 
 
 
@@ -474,7 +479,7 @@ Por qué este autor, con lo que se puede comprobar y no con lo que se puede afir
 
 OBJETIVOS
 
-OBJETIVO GENERAL.
+OBJETIVO GENERAL
 
 
 
@@ -672,7 +677,7 @@ ESTADO DEL ARTE
 
 La revisión de los trabajos previos que aquí se presenta se orientó por un objeto de estudio doblemente delimitado: de una parte, los contratos de datos como artefacto formal de ingeniería; de otra, su articulación con la observabilidad activa y la gobernanza shift-left sobre arquitecturas Lakehouse. Dado el carácter emergente de esta materia y la consiguiente dispersión de la literatura arbitrada, se adoptó como estrategia de búsqueda el método de bola de nieve (snowballing) propuesto por Wohlin (2014), por resultar más eficiente que una revisión sistemática exhaustiva ante un cronograma acotado y un corpus académico todavía en formación. Partiendo de un núcleo de obras seminales en validación de datos a gran escala, arquitecturas Lakehouse y contratos de datos, se rastrearon de manera iterativa sus referencias hacia atrás y las citas que las recogen hacia adelante, hasta alcanzar la saturación temática. La consulta se apoyó en las bases Scopus, IEEE Xplore, ACM Digital Library y Web of Science, complementadas con repositorios de actas de conferencias de bases de datos y sistemas.
 
-A esta estrategia se sumó un recorrido en espiral por ámbitos geográficos, de lo local a lo global, con el propósito de fundamentar la afirmación de originalidad en el contexto nacional. La indagación en los repositorios institucionales de las principales universidades colombianas no evidenció trabajos de grado de maestría o doctorado que aborden los contratos de datos como artefacto de ingeniería evaluado empíricamente sobre arquitecturas Lakehouse, lo que sitúa la presente propuesta en un vacío verificable de la producción local. Los hallazgos se organizan a continuación en seis agrupaciones temáticas que avanzan de los fundamentos de la validación de datos hacia el frente emergente de los contratos, y se cierran con una discusión que recoge lo que cada línea deja resuelto y lo que deja abierto frente a la contribución propuesta. La relación de este trabajo con cada una de las seis es distinta, y conviene anticiparla: hay una que lo funda, otra que lo sostiene sin discutirlo, otra que mira en otra dirección, otra que le hace la objeción más seria, otra que es su propio objeto y otra que le quitó una parte del alcance.
+A esta estrategia se sumó un recorrido en espiral por ámbitos geográficos, de lo local a lo global, con el propósito de fundamentar la afirmación de originalidad en el contexto nacional. La indagación en los repositorios institucionales de las principales universidades colombianas no evidenció trabajos de grado de maestría o doctorado que aborden los contratos de datos como artefacto de ingeniería evaluado empíricamente sobre arquitecturas Lakehouse, lo que sitúa la presente propuesta en un vacío verificable de la producción local. Los hallazgos se organizan a continuación en ocho agrupaciones temáticas que avanzan de los fundamentos de la validación de datos hacia el frente emergente de los contratos, y se cierran con una discusión que recoge lo que cada línea deja resuelto y lo que deja abierto frente a la contribución propuesta. La relación de este trabajo con cada una de las ocho es distinta, y conviene anticiparla: hay una que lo funda, otra que lo sostiene sin discutirlo, otra que mira en otra dirección, otra que le hace la objeción más seria desde el gobierno, otra que es su propio objeto, otra que le quitó una parte del alcance, otra que puede expresar lo que este trabajo persigue sin decir de dónde sale, y otra que lleva medio siglo derivando reglas de los metadatos del instrumento y con la que este trabajo converge más de lo que la literatura de contratos reconoce.
 
 Validación de datos a gran escala y deuda técnica
 
@@ -690,7 +695,7 @@ Sobre la propia biblioteca de calidad existen ya dos superficies de autoría. Un
 
 La generación de reglas de calidad con modelos de lenguaje sobre datos tabulares es un frente activo, y el trabajo más próximo mide exactamente la frontera en que este se sitúa. Glock et al. (2026) derivan reglas de perfiles de columna y de una descripción del dominio, y las filtran contra los datos antes de aceptarlas; su desempeño es bueno en restricciones de una sola columna y, en su propia evaluación desagregada por clase de regla, las contradicciones entre columnas son su debilidad declarada, con una medida F1 cercana a 0,4. Akella et al. (2025), arbitrado, recorre un camino emparentado desde requisitos en lenguaje natural y recuperación sobre fuentes externas. Ninguno de los dos deriva la regla del documento del instrumento que produjo el dato, ni verifica que la cita que la sustenta exista en ese documento. Ese número merece leerse con cuidado, porque dice algo más fino que una coincidencia. Un F1 cercano a 0,4 no es cobertura cero: significa que un modelo al que se le entrega una descripción del dominio sí alcanza parcialmente las reglas entre columnas, mientras que las tres líneas base sin documentación de este trabajo no alcanzan ninguna. La diferencia entre ambos resultados no está en el mecanismo sino en lo que cada uno recibe como entrada, que es exactamente lo que la faceta de procedencia aísla; y el frente más próximo reporta su peor desempeño justo en la clase de regla que esa faceta señala como la más dependiente del documento.
 
-Fuera de la plataforma, la edición estadística de datos lleva medio siglo resolviendo un problema emparentado. El método de Fellegi y Holt (1976) y los manuales de validación de la estadística pública europea (Van der Loo y De Jonge, 2021; Di Zio et al., 2015) organizan las reglas de edición por su alcance de una manera notablemente cercana a la faceta de alcance de esta taxonomía, y disponen de herramientas que detectan reglas infactibles, redundantes o contradictorias. Ese cuerpo de trabajo antecede a este en la idea de derivar reglas multicampo de la documentación de un instrumento, y lo reconozco sin matices: la faceta de alcance de esta taxonomía es convergente con esa tradición y no original frente a ella.
+Fuera de la plataforma, la edición estadística de datos lleva medio siglo resolviendo un problema emparentado. El método de Fellegi y Holt (1976) y los manuales de validación de la estadística pública europea (Van der Loo y De Jonge, 2021; Di Zio et al., 2015) organizan las reglas de edición por su alcance de una manera notablemente cercana a la faceta de alcance de esta taxonomía, y disponen de herramientas que detectan reglas infactibles, redundantes o contradictorias. Ese cuerpo de trabajo, que el apartado 4.2.8 recorre, antecede a este en la idea de derivar reglas multicampo de la documentación de un instrumento, y lo reconozco sin matices: la faceta de alcance de esta taxonomía es convergente con esa tradición y no original frente a ella.
 
 Enunciada en los términos que sobreviven a lo anterior, la contribución de este trabajo es un perfil de un estándar abierto de contratos de datos que obliga a cada regla a declarar el localizador del documento del productor que la sustenta, junto con un proceso que verifica ese localizador contra el documento, somete la regla al contraste con el corpus limpio antes de admitirla y propaga la cita, sin pérdida, hasta la fila desviada a cuarentena. Lo nuevo no es la faceta de alcance, que la edición estadística ya organizaba, ni el recorrido de propuesta y contraste, que las superficies de autoría ya implementan: es la faceta de procedencia cruzada con la de alcance, que convierte a la taxonomía en un instrumento falsable sobre de dónde tiene que salir cada regla, y es la procedencia verificable y trazable de extremo a extremo como requisito del contrato.
 
@@ -726,9 +731,21 @@ En el plano industrial, las bibliotecas de calidad sobre Spark han incorporado e
 
 Esta es la línea que le quitó trabajo a esta tesis, y así conviene reportarla. El plan original reservaba una fase entera a un compilador propio de contratos a verificaciones ejecutables y lo presentaba como componente central del artefacto; el generador nativo de DQX hace eso desde diciembre de 2025, conservando los metadatos que trazan cada verificación hasta el contrato del que salió, de modo que el componente salió del alcance. De la vertiente académica viene además el instrumento de medida: la práctica de inyectar errores que violan una restricción declarada y de verificar que cada uno la viola, y la noción de cota superior de recall con que se estima lo que alcanzaría una herramienta bien configurada. Ninguna de las dos las inventa este trabajo; las aplica. Lo que queda después de esa resta es una sola pregunta, y es la que ninguno de los tres mecanismos industriales responde: de dónde sale una regla que relaciona dos columnas. El perfilado no puede llegar a ella, porque mira una columna a la vez y toma por norma lo que los datos ya contienen. La generación asistida la alcanza a veces, pero solo si alguien le entregó antes una descripción del dominio, y entonces la pregunta se desplaza a quién la escribió y de dónde la sacó. Y la compilación la traduce con fidelidad, sin pronunciarse sobre si es cierta.
 
+Descubrimiento de dependencias y restricciones a partir de los datos
+
+Una séptima línea, la más antigua de todas en la comunidad de bases de datos, se ocupa de descubrir en los propios datos las restricciones que los gobiernan, en vez de pedírselas a alguien. Las dependencias funcionales, que afirman que el valor de un conjunto de columnas determina el de otra, se descubren con algoritmos como TANE (Huhtala et al., 1999), y la evaluación experimental de Papenbrock et al. (2015) sobre siete de ellos fijó lo que esa familia alcanza y lo que le cuesta en memoria y tiempo. Las *denial constraints* (restricciones de negación) son un lenguaje más expresivo: declaran qué combinaciones de valores no pueden coexistir en una o dos tuplas, con predicados de comparación entre columnas, de modo que pueden escribir exactamente la clase de regla que este trabajo persigue, que tres valores válidos uno a uno sean imposibles juntos. Chu et al. (2013) formularon el problema de descubrirlas y el algoritmo FASTDC; Bleifuß et al. (2017) lo hicieron escalable con Hydra, y Pena et al. (2019) extendieron el descubrimiento a restricciones aproximadas, que admiten una fracción de violaciones, con lo que el enfoque deja de exigir datos perfectos. Abedjan et al. (2015) sitúan esta familia dentro del perfilado de datos, del que el perfilador de la línea base L1 es la forma más elemental: estadísticas de una columna.
+
+Esta línea hace la objeción más incómoda al diseño del experimento, y hay que decirla con precisión. Las tres líneas que no leen la documentación y no alcanzan ninguna relación entre campos son inductores de una sola columna; un descubridor de *denial constraints* ejecutado sobre el corpus limpio podría recuperar algunas de las doce relaciones que la taxonomía declara, y el experimento no lo midió. Lo que esa familia resuelve es el lenguaje y la búsqueda; lo que no resuelve es lo mismo que el perfilador, a mayor escala: descubre lo que se cumple en los datos observados, que no es lo que el proceso admite. Una restricción que la cosecha satisface por azar entra, y una que el instrumento declara pero los datos oficiales violan (la regla sobre hijos y embarazos, falsa en 615 registros) no se descubre nunca, porque el descubrimiento parte de que los datos tienen razón. A eso se suma lo que sus propios autores reportan: el número de restricciones descubiertas crece hasta los miles, la mayoría espurias, y separar las que significan algo de las que no exige una persona que conozca el dominio (Chu et al., 2013; Pena et al., 2019). Y ninguna de ellas trae procedencia: una *denial constraint* descubierta no cita nada, porque no salió de un documento. De modo que el aporte de este trabajo frente a esta familia no es la aridad de la regla, que esa familia expresa desde 2013, sino de dónde sale y qué la respalda; y la línea base que la representaría, un descubridor de restricciones sobre el corpus congelado, es la que el capítulo 8 declara como el trabajo futuro más inmediato, porque es la única comparación que diría si la ventaja de leer el documento sobrevive a un inductor que sí alcanza las relaciones entre campos.
+
+Validación dirigida por metadatos estadísticos
+
+Una octava línea viene de la estadística pública, y es la que más se parece a lo que este trabajo hace, aunque la literatura de contratos de datos no la cite. La validación de datos en las oficinas de estadística no induce sus reglas: las deriva de los metadatos que describen el instrumento y el conjunto de datos. El método de Fellegi y Holt (1976) organizó la edición automática alrededor de un conjunto de reglas explícitas y de la localización del mínimo número de campos que hay que cambiar para satisfacerlas, y la metodología de validación del Sistema Estadístico Europeo (Di Zio et al., 2015) clasifica las reglas por niveles según su alcance, desde las que miran una celda hasta las que cruzan ficheros, fuentes y periodos. Van der Loo y De Jonge (2021) llevaron esa tradición a una infraestructura de software en la que las reglas son datos: se escriben aparte del código que las ejecuta, llevan nombre, etiqueta, descripción y origen, se ejecutan sobre cualquier conjunto con esas columnas y se someten a comprobaciones propias, de modo que una regla infactible, redundante o contradictoria con las demás se detecta antes de validar nada. En el plano de los estándares, el lenguaje de validación y transformación de SDMX, en su versión 2.1 (SDMX Technical Working Group, 2024), permite escribir las reglas contra la definición estructural del conjunto, con sus listas de códigos y sus dimensiones, y no contra una tabla concreta; y la especificación DDI Codebook (DDI Alliance, 2014), con la que el DANE documenta la fuente de este trabajo, describe cada variable con su pregunta, su universo, su rango y sus categorías, que es exactamente el material del que aquí se derivan las reglas.
+
+Esta línea converge con este trabajo en lo esencial, y conviene reconocerlo antes de decir en qué no. La faceta de alcance de la taxonomía del capítulo 4 es la misma idea que los niveles de validación de Di Zio et al. (2015); la decisión de que las reglas sean datos con metadatos, y no código, es la de Van der Loo y De Jonge (2021); y derivar la regla de la descripción del instrumento es lo que un estadístico oficial hace con un DDI delante. Lo que esta familia no hace, y es donde este trabajo se sitúa, son dos cosas. La primera es la procedencia verificable por regla: el origen de una regla en esa infraestructura es un campo de texto libre que nadie coteja, y las reglas de VTL se escriben contra los metadatos estructurales (el dominio de una variable, su lista de códigos) y no contra la prosa que define qué significa la variable y qué combinaciones admite, que es donde viven las relaciones entre campos; aquí cada regla cita el párrafo que la sustenta y una compuerta comprueba que el párrafo exista y diga lo citado. La segunda es el contraste con los datos como compuerta de admisión: la tradición de edición comprueba las reglas entre sí (que no se contradigan, que no sean redundantes) y después aplica las reglas a los datos para corregirlos; no contempla que los datos refuten la regla, porque la regla viene de quien diseñó el instrumento. El caso de los 615 registros muestra que esa confianza no siempre está justificada, y el censo de este trabajo existe para ese caso. Queda dicho, por último, lo que este trabajo no hizo y esa familia haría mejor: las reglas del contrato no se expresan en VTL, y para un productor de estadística oficial esa traducción, que es mecánica, sería el camino natural de adopción.
+
 Discusión
 
-El examen conjunto de las seis líneas revela un patrón consistente: cada una resuelve una pieza del problema, pero ninguna resuelve la especificación. La tradición de validación a gran escala aporta el carácter declarativo de la verificación; las arquitecturas Lakehouse, el sustrato tecnológico y el cumplimiento de esquema; la observabilidad, la vigilancia continua; los paradigmas de gobierno, la necesidad del contrato como interfaz de confianza; la literatura sobre contratos, el objeto y su estándar; y las bibliotecas de calidad, la ejecución y la compilación de las reglas. Lo que ninguna aborda es de dónde deben salir las reglas y cómo se establece que son correctas antes de ejecutarlas.
+El examen conjunto de las ocho líneas revela un patrón consistente: cada una resuelve una pieza del problema, pero ninguna resuelve la especificación con procedencia. La tradición de validación a gran escala aporta el carácter declarativo de la verificación; las arquitecturas Lakehouse, el sustrato tecnológico y el cumplimiento de esquema; la observabilidad, la vigilancia continua; los paradigmas de gobierno, la necesidad del contrato como interfaz de confianza; la literatura sobre contratos, el objeto y su estándar; las bibliotecas de calidad, la ejecución y la compilación de las reglas; el descubrimiento de dependencias y restricciones, un lenguaje capaz de expresar las relaciones entre campos y una búsqueda que las encuentra en los datos, sin decir si el proceso las admite ni de dónde salen; y la validación de la estadística pública, las reglas como datos derivados de los metadatos del instrumento, sin un vínculo verificable con la prosa que las sustenta ni una compuerta en la que los datos puedan refutarlas. Lo que ninguna aborda es de dónde deben salir las reglas, con qué respaldo, y cómo se establece que son correctas antes de ejecutarlas.
 
 Las herramientas disponibles infieren sus expectativas de los datos observados y las formulan columna por columna. Esa estrategia alcanza los fallos que se manifiestan en un solo campo, como un valor ausente o una categoría nunca vista, pero no los que surgen de la combinación de variables: un parto por cesárea atendido por una partera en un domicilio se compone de tres valores individualmente válidos cuya conjunción el instrumento de recolección excluye. En esos casos el contexto que da sentido al dato no se encuentra en el dato registrado, sino en la documentación de la fuente, que define qué significa cada variable y qué combinaciones admite. Inducir las reglas de los datos introduce, además, un sesgo estructural: la regla aprendida convierte en norma lo que los datos ya contienen, incluidos sus errores.
 
@@ -740,9 +757,9 @@ La contribución de este trabajo no es ese proceso, que converge con lo que ya s
 
 Figuras de la caracterización del problema
 
-Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La Figura 4 inventaria las formas y la Figura 7 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 11 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
+Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La Figura 1 inventaria las formas y la Figura 4 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 8 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
 
-Figura 4. Formas de fallo del dominio y número de instancias de cada una.
+Figura 1. Formas de fallo del dominio y número de instancias de cada una.
 
 
 
@@ -750,7 +767,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Las quince formas van ordenadas por número de instancias. Una sola, el valor fuera del dominio declarado por el instrumento, reúne catorce de las treinta y seis; once formas tienen una instancia cada una, y entre ellas están casi todas las que relacionan campos.
 
-Figura 5. Instancias según el artefacto del que debe salir su regla.
+Figura 2. Instancias según el artefacto del que debe salir su regla.
 
 
 
@@ -758,7 +775,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Veintinueve de las treinta y seis instancias necesitan la definición de la variable en prosa, y solo cuatro salen de la distribución observada. Esa proporción es la que fija qué puede alcanzar un perfilador y qué no, antes de medir nada.
 
-Figura 6. Instancias según cuántos campos relaciona la regla.
+Figura 3. Instancias según cuántos campos relaciona la regla.
 
 
 
@@ -766,7 +783,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Dieciséis instancias relacionan campos de la misma fila, una relaciona filas y una se contrasta con un catálogo, frente a dieciocho de un solo campo. La mitad de lo que la taxonomía declara no se puede expresar columna por columna.
 
-Figura 7. Plano de las dos facetas, con el estado declarado de cada celda.
+Figura 4. Plano de las dos facetas, con el estado declarado de cada celda.
 
 
 
@@ -774,7 +791,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Cada celda del plano cruza una procedencia con un alcance, y cada una lleva su estado: poblada, declarada vacía con justificación o imposible por construcción. No hay celdas sin declarar, que es lo que hace a la taxonomía cerrada y no una lista.
 
-Figura 8. Distribución de las instancias por número de campos.
+Figura 5. Distribución de las instancias por número de campos.
 
 
 
@@ -782,7 +799,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Catorce instancias relacionan exactamente dos campos y tres relacionan tres. Las reglas que las cubren tienen que tener esa aridad, y la aridad es la cota que el capítulo 7 usa para no acreditar de más.
 
-Figura 9. Campos que intervienen en mayor número de instancias.
+Figura 6. Campos que intervienen en mayor número de instancias.
 
 
 
@@ -790,7 +807,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 El régimen de seguridad social, el tipo de administradora y el número de hijos nacidos vivos aparecen en cuatro instancias cada uno; treinta de las treinta y nueve variables aparecen en al menos una. Un campo que aparece en varias es un campo que una regla aislada no basta para gobernar.
 
-Figura 10. Bloque de control: configuraciones poco frecuentes y legítimas.
+Figura 7. Bloque de control: configuraciones poco frecuentes y legítimas.
 
 
 
@@ -798,7 +815,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Las doce configuraciones legítimas pero poco frecuentes que forman el bloque de control, con la razón por la que cada una es válida. Una regla que las acuse falla en lo que más cuesta: no destruir información válida.
 
-Figura 11. Instancias alcanzables por inducción frente a las que exigen documentación.
+Figura 8. Instancias alcanzables por inducción frente a las que exigen documentación.
 
 
 
@@ -974,11 +991,13 @@ Cinco actores rodean al sistema. El productor de la fuente entrega los datos y s
 
 
 
-Figura 1. Contexto del sistema (nivel 1 del modelo C4).
+Figura 9. Contexto del sistema (nivel 1 del modelo C4).
 
 
 
 Fuente: elaboración propia.
+
+Cinco actores alrededor de un solo sistema, y una sola interfaz que cruza la frontera: el contrato. El productor entrega datos y documentación; el modelo de lenguaje propone reglas con cita; el gobierno de datos acepta o rechaza y revisa la cuarentena; Airflow dispara la validación de cada carga; y los consumidores reciben únicamente lo conforme. Lo que el diagrama deja fuera a propósito es quién decide, que el capítulo 7 declara como límite.
 
 
 
@@ -990,11 +1009,13 @@ Una regla de diseño atraviesa todos los contenedores: las tablas se leen y se e
 
 
 
-Figura 2. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4).
+Figura 10. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4).
 
 
 
 Fuente: elaboración propia.
+
+Los siete contenedores en el orden en que una carga los recorre: orquestación, autoría del contrato (contexto, propuesta, censo y revisión), el contrato versionado, la validación en la frontera que DQX ejecuta, los dos destinos de cada fila (Silver o cuarentena con su regla y su localizador), la observabilidad y el catálogo. La regla de diseño que atraviesa el recorrido es que la procedencia no se pierde en ningún paso.
 
 
 
@@ -1050,11 +1071,13 @@ Las versiones siguen el versionado semántico: la versión menor aumenta al agre
 
 
 
-Figura 3. Ciclo de vida del contrato de datos.
+Figura 11. Ciclo de vida del contrato de datos.
 
 
 
 Fuente: elaboración propia.
+
+El contrato como objeto con ciclo de vida y no como fichero: propuesta, censo, decisión, publicación con versión y huella, operación en cada carga y retroalimentación. Las dos flechas de vuelta son las que importan: una regla refutada por el censo se reformula, y lo que la cuarentena y las métricas enseñan vuelve como propuesta nueva o como regla a retirar.
 
 
 
@@ -1180,7 +1203,7 @@ Los resultados se organizan siguiendo las fases de la metodología expuestas en 
 
 Fases 1–2. Identificación del problema y definición de objetivos
 
-Las fases de identificación del problema y definición de objetivos se cumplieron con tres productos. El primero es la caracterización del problema, sustentada en evidencia de la industria sobre el costo y la lentitud de la detección de fallos de calidad y en la exploración empírica de los microdatos de EEVV 2023. El segundo es la caracterización del estado del arte del apartado 4.2, que examina seis líneas de trabajo y concluye que la especificación de reglas que relacionen variables, con procedencia documental y contraste empírico, no está resuelta por la literatura ni por las herramientas disponibles. El tercero es la taxonomía de fallos del apartado 4.1.9, que organiza las reglas por la procedencia de su expectativa y por el número de campos que involucran, y de la que se deriva una predicción falsable sobre el alcance de cada mecanismo de detección. A partir de ellos se fijaron los objetivos y las variables dependientes de la evaluación: la cobertura de detección, la tasa de falsos positivos y el esfuerzo de especificación.
+Las fases de identificación del problema y definición de objetivos se cumplieron con tres productos. El primero es la caracterización del problema, sustentada en evidencia de la industria sobre el costo y la lentitud de la detección de fallos de calidad y en la exploración empírica de los microdatos de EEVV 2023. El segundo es la caracterización del estado del arte del apartado 4.2, que examina ocho líneas de trabajo y concluye que la especificación de reglas que relacionen variables, con procedencia documental y contraste empírico, no está resuelta por la literatura ni por las herramientas disponibles. El tercero es la taxonomía de fallos del apartado 4.1.9, que organiza las reglas por la procedencia de su expectativa y por el número de campos que involucran, y de la que se deriva una predicción falsable sobre el alcance de cada mecanismo de detección. A partir de ellos se fijaron los objetivos y las variables dependientes de la evaluación: la cobertura de detección, la tasa de falsos positivos y el esfuerzo de especificación.
 
 Fase 3. Diseño y desarrollo
 
@@ -1192,7 +1215,7 @@ La medición sobre el caso de EEVV Nacimientos 2023 se realizó sobre 50.001 reg
 
 El perfilador de DQX (L1) cubrió 11 de las 31 instancias, con un recall de 0,355, una precisión de 0,564 y falsos positivos en el 0,92 % de los registros limpios, sin señalar ningún caso de control. La generación asistida por un modelo de lenguaje a partir de estadísticas (L2) cubrió 4 instancias con recall de 0,129, precisión de 0,990 y 404 detecciones, medida con el mismo tope de salida del modelo que L5. El contrato de metadatos estructurales del DDI (L3), rehecho por la Enmienda 1 del preregistro porque su versión anterior compilaba cero reglas y su cero sobre treinta y una instancias no era un resultado sino la ausencia de reglas que evaluar, compila noventa y cuatro reglas y cubrió 16 instancias con recall de 0,516 y precisión de 1,0: todas las de dominio y de obligatoriedad de un solo campo que el DDI declara, y ninguna de las doce que relacionan dos o más campos, que es lo que la predicción P8 exigía. Ninguna de las tres líneas cubrió una instancia que relacione dos o más campos, resultado coherente con la predicción P1 de la taxonomía. Las instancias que alcanzó L1 corresponden a valores ausentes o fuera del dominio observado, y sus falsos positivos provienen íntegramente de dos reglas de obligatoriedad que el perfilador generó sobre variables con vacíos legítimos.
 
-Las cifras de precisión y de falsos positivos de la tabla comparativa son cotas y no estimaciones: la precisión es una cota inferior y la tasa de falsos positivos una cota superior, porque las dos se calculan del mismo conjunto de detecciones contando como inválida toda detección que la verdad-terreno no anota, y entre ellas van tanto los falsos positivos auténticos como las detecciones que aciertan un fallo real no inyectado y las que señalan el registro correcto por la columna equivocada. Separar los tres casos exige adjudicar cada detección contra la documentación de la fuente, y eso se hizo sobre las fichas muestreadas de la última corrida (115 detecciones de L1, 1 de L2, 31 de L4 y 150 de L5) con el protocolo del anexo de adjudicación: dos adjudicadores automáticos independientes, con el DDI, el manual, las reglas de cada corrida y un evaluador que ejecuta las reglas candidatas sobre cada fila, juzgaron las fichas en blanco sin ver el uno los veredictos del otro, coincidieron en 283 de 297 casos (en L1, L2 y L4 en todos; en L5 kappa de 0,671), y el autor resolvió los 14 desacuerdos, todos del mismo tipo, a favor de la lectura más estricta del manual. La Figura 36 trae el resultado. La precisión de L4 pasa de 0,776 a 1,000 (IC 95 % de 0,975 a 1,000): las 31 detecciones inválidas muestreadas son, sin excepción, la columna gemela de una regla de dos columnas que acertó el fallo inyectado, y el criterio por celda las contó como error porque el ledger anota la otra columna; no hay en la muestra ningún falso positivo auténtico de L4. La de L5 pasa de 0,501 a 0,556 (0,536 a 0,586): rescata la misma atribución en diecisiete casos y conserva como error lo que es error, las filas del bloque de control y los partos múltiples que sus reglas sobre hijos y embarazos no contemplan. L1 y L2 no se mueven: los nulos que el perfilador señala son el blanco que el DDI declara como categoría, y el sexo indeterminado es una categoría del DDI que el modelo no vio en las estadísticas. La corrección confirma la lectura de la Figura 35 en vez de invertirla, y deja dicho su precio: una precisión ajustada de 1,0 sobre una muestra de 31 no es evidencia de que L4 no se equivoque nunca, sino de que su modo de error, en esta corrida, es atribuir y no inventar.
+Las cifras de precisión y de falsos positivos de la tabla comparativa son cotas y no estimaciones: la precisión es una cota inferior y la tasa de falsos positivos una cota superior, porque las dos se calculan del mismo conjunto de detecciones contando como inválida toda detección que la verdad-terreno no anota, y entre ellas van tanto los falsos positivos auténticos como las detecciones que aciertan un fallo real no inyectado y las que señalan el registro correcto por la columna equivocada. Separar los tres casos exige adjudicar cada detección contra la documentación de la fuente, y eso se hizo sobre las fichas muestreadas de la última corrida (115 detecciones de L1, 1 de L2, 31 de L4 y 150 de L5) con el protocolo del anexo de adjudicación: dos adjudicadores independientes (la declaración de uso de herramientas de inteligencia artificial dice cuáles), con el DDI, el manual, las reglas de cada corrida y un evaluador que ejecuta las reglas candidatas sobre cada fila, juzgaron las fichas en blanco sin ver el uno los veredictos del otro, coincidieron en 283 de 297 casos (en L1, L2 y L4 en todos; en L5 kappa de 0,671), y el autor resolvió los 14 desacuerdos, todos del mismo tipo, a favor de la lectura más estricta del manual. La Figura 36 trae el resultado. La precisión de L4 pasa de 0,776 a 1,000 (IC 95 % de 0,975 a 1,000): las 31 detecciones inválidas muestreadas son, sin excepción, la columna gemela de una regla de dos columnas que acertó el fallo inyectado, y el criterio por celda las contó como error porque el ledger anota la otra columna; no hay en la muestra ningún falso positivo auténtico de L4. La de L5 pasa de 0,501 a 0,556 (0,536 a 0,586): rescata la misma atribución en diecisiete casos y conserva como error lo que es error, las filas del bloque de control y los partos múltiples que sus reglas sobre hijos y embarazos no contemplan. L1 y L2 no se mueven: los nulos que el perfilador señala son el blanco que el DDI declara como categoría, y el sexo indeterminado es una categoría del DDI que el modelo no vio en las estadísticas. La corrección confirma la lectura de la Figura 35 en vez de invertirla, y deja dicho su precio: una precisión ajustada de 1,0 sobre una muestra de 31 no es evidencia de que L4 no se equivoque nunca, sino de que su modo de error, en esta corrida, es atribuir y no inventar.
 
 Las dos líneas que ponen a prueba la contribución propia se midieron en tres iteraciones sobre el mismo ledger, y las tres se reportan. La primera es la medición preinscrita (huella de la entrada del modelo 1cc9e724…8304); la segunda y la tercera son iteraciones declaradas en las Enmiendas 4 y 5 del preregistro, escritas cada una después de leer la anterior y antes de correrla, con sus propias predicciones y su propia huella. En las dos primeras L5 se corrió antes que L4 y en la tercera después, lo que la aceptación mecánica hace irrelevante; en las tres la revisión humana se limitó a aceptar lo que el censo avaló, y el modelo, la temperatura, el ledger, las treinta y una instancias, el bloque de control y la función de evaluación no cambiaron. La Enmienda 5 declara la tercera como última iteración sobre esta fuente.
 
@@ -1376,11 +1399,11 @@ Tres fuentes de dos países y dos sectores, documentadas de tres maneras distint
 
 Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El perfilador de DQX y la generación asistida por estadísticas cubrieron A1 y A2 y no A3 ni A4; el contrato estructural y el contrato de dcgov cubrieron A1, A2 y A3; el modelo sin el proceso cubrió A2 y A3 y no A1, el nulo en campo obligatorio, lo que condiciona su lectura; y ninguna línea cubrió A4. Por la regla que este mismo trabajo escribió, el control no pasó completo en ninguna línea, y las cifras deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar, y las tres líneas que la cubren lo hacen con una regla de dominio y no de tipo.
 
-Queda una pregunta distinta de la de si las cifras son correctas: la de si salen de donde dicen salir. Un tercero no puede responderla hoy, porque recomponerlas exige la verdad-terreno de la corrida y esa no se publica: dos de sus columnas transcriben celdas del archivo del DANE, que se obtiene bajo registro y no se redistribuye. El resto de sus columnas no vienen de la fuente (el identificador de registro es el índice posicional que asigna este trabajo, y el tipo de fallo, la estrategia y la marca de caso de control pertenecen al plan de inyección), de modo que publicando la verdad-terreno sin esas dos columnas cualquiera recompondría la tabla comparativa a partir de las detecciones archivadas, sin descargar nada y sin pedir permiso a nadie. El mecanismo existe y está probado, compara cifra por cifra con lo publicado y falla si alguna se movió; el paquete se produjo una sola vez en la máquina que tiene los microdatos, el 8 de octubre de 2026, está versionado con su suma (`docs/resultados/recalculo`) y recompone las 806 cifras de la tabla publicada y las 162 de la corrida corregida, todas coincidentes. Las cifras de este capítulo son verificables por quien no tenga la fuente con una orden, `make recalcular`.
+Queda una pregunta distinta de la de si las cifras son correctas: la de si salen de donde dicen salir. Un tercero no puede responderla hoy, porque recomponerlas exige la verdad-terreno de la corrida y esa no se publica: dos de sus columnas transcriben celdas del archivo del DANE, que se obtiene bajo registro y no se redistribuye. El resto de sus columnas no vienen de la fuente (el identificador de registro es el índice posicional que asigna este trabajo, y el tipo de fallo, la estrategia y la marca de caso de control pertenecen al plan de inyección), de modo que publicando la verdad-terreno sin esas dos columnas cualquiera recompondría la tabla comparativa a partir de las detecciones archivadas, sin descargar nada y sin pedir permiso a nadie. El mecanismo existe y está probado, compara cifra por cifra con lo publicado y falla si alguna se movió; el paquete se produjo una sola vez en la máquina que tiene los microdatos, el 8 de octubre de 2026, está versionado con su suma (la carpeta de recálculo del repositorio) y recompone las 806 cifras de la tabla publicada y las 162 de la corrida corregida, todas coincidentes. Las cifras de este capítulo son verificables por quien no tenga la fuente con una orden, la orden de recálculo.
 
 El experimento mide el proceso sobre una fuente, y el objetivo general lo quiere usable sobre cualquiera que tenga documentación. Para separar las dos cosas se corrió la superficie de autoría completa, sin tocar código y sin intervención, sobre tres fuentes públicas que no son EEVV y que cualquiera puede descargar: los contratos electrónicos de SECOP II, publicados por Colombia Compra Eficiente (50.000 filas y 95 columnas, con la descripción de cada campo tomada del portal de datos abiertos), los listados de Bogotá de Inside Airbnb (datos de una empresa privada publicados bajo CC BY 4.0, 19.505 filas y 90 columnas, con su diccionario en una hoja de cálculo) y los viajes en taxi amarillo de enero de 2026 de la comisión de taxis de Nueva York (50.000 filas y 20 columnas, con su diccionario en PDF). Son dos países, dos sectores y tres formas de documentación. Lo que se mide aquí no es cuántos fallos detecta el contrato, porque eso exige una taxonomía y un corpus corrompido por fuente que este trabajo no construyó, sino si el proceso corre de principio a fin y qué produce: propuestas, lo que la compuerta de forma descarta y por qué, lo que el censo devuelve, lo que entra al contrato, cuántas reglas relacionan dos o más columnas y si el contrato valida contra el estándar.
 
-En las tres fuentes el proceso terminó y el contrato validó contra ODCS v3.1.0 y el perfil de procedencia. Sobre SECOP II el modelo propuso 90 reglas, la compuerta descartó 26, el censo devolvió 12 y entraron 52, 22 de ellas entre campos, que gobiernan 46 de las 95 columnas; sobre Inside Airbnb, 98 propuestas, 12 descartadas, 13 devueltas y 73 aceptadas, 20 entre campos, sobre 39 de 90 columnas; sobre los taxis de Nueva York, 36 propuestas, 10 descartadas, 12 devueltas y 14 aceptadas, 4 entre campos, sobre 15 de 20 columnas. Lo que la compuerta descartó cambia con la fuente y es un resultado en sí mismo: en SECOP II las 26 propuestas descartadas convertían tipos sin TRY_CAST, que el dialecto prohíbe porque en modo ANSI una conversión fallida detiene la carga entera; en Inside Airbnb las 12 eran repeticiones de una expresión ya propuesta; y en los taxis siete de las diez citaban texto que el diccionario no dice, que es la familia de fallo para la que la compuerta de citas se escribió. Lo que el censo devolvió es igual de instructivo, porque en las tres fuentes devolvió reglas bien citadas que los datos refutan: en los taxis, un dominio de dos códigos de proveedor copiado literalmente del diccionario, que el 98 % de los viajes no cumple porque el texto extraído del PDF perdió los otros dos códigos que el fichero usa; en SECOP II, campos de la sección ambiental que el diccionario declara como Si o No y que vienen vacíos o con otro valor en casi todas las filas; en Inside Airbnb, un identificador que la regla quiso entero de 32 bits y que en el 77 % de las filas no cabe. Son los casos en que la documentación y el dato discrepan, y el proceso los deja en la cola de revisión con su cifra en vez de meterlos al contrato o de perderlos. Cada corrida deja la entrada exacta del modelo con su huella, las respuestas crudas, el acta, la cola de revisión y el contrato en `docs/resultados/adopcion`, y los mismos dos ficheros que la preparación produce, la muestra y el documento con un localizador por campo, se pueden cargar en el taller del portal, cuyo contrato pasa la misma compuerta de validación. Lo que este estudio no dice es si esas reglas detectan fallos reales en esas fuentes: eso es el segundo caso de estudio, y sigue pendiente.
+En las tres fuentes el proceso terminó y el contrato validó contra ODCS v3.1.0 y el perfil de procedencia. Sobre SECOP II el modelo propuso 90 reglas, la compuerta descartó 26, el censo devolvió 12 y entraron 52, 22 de ellas entre campos, que gobiernan 46 de las 95 columnas; sobre Inside Airbnb, 98 propuestas, 12 descartadas, 13 devueltas y 73 aceptadas, 20 entre campos, sobre 39 de 90 columnas; sobre los taxis de Nueva York, 36 propuestas, 10 descartadas, 12 devueltas y 14 aceptadas, 4 entre campos, sobre 15 de 20 columnas. Lo que la compuerta descartó cambia con la fuente y es un resultado en sí mismo: en SECOP II las 26 propuestas descartadas convertían tipos sin TRY_CAST, que el dialecto prohíbe porque en modo ANSI una conversión fallida detiene la carga entera; en Inside Airbnb las 12 eran repeticiones de una expresión ya propuesta; y en los taxis siete de las diez citaban texto que el diccionario no dice, que es la familia de fallo para la que la compuerta de citas se escribió. Lo que el censo devolvió es igual de instructivo, porque en las tres fuentes devolvió reglas bien citadas que los datos refutan: en los taxis, un dominio de dos códigos de proveedor copiado literalmente del diccionario, que el 98 % de los viajes no cumple porque el texto extraído del PDF perdió los otros dos códigos que el fichero usa; en SECOP II, campos de la sección ambiental que el diccionario declara como Si o No y que vienen vacíos o con otro valor en casi todas las filas; en Inside Airbnb, un identificador que la regla quiso entero de 32 bits y que en el 77 % de las filas no cabe. Son los casos en que la documentación y el dato discrepan, y el proceso los deja en la cola de revisión con su cifra en vez de meterlos al contrato o de perderlos. Cada corrida deja la entrada exacta del modelo con su huella, las respuestas crudas, el acta, la cola de revisión y el contrato en la carpeta del estudio de adopción del repositorio, y los mismos dos ficheros que la preparación produce, la muestra y el documento con un localizador por campo, se pueden cargar en el taller del portal, cuyo contrato pasa la misma compuerta de validación. Lo que este estudio no dice es si esas reglas detectan fallos reales en esas fuentes: eso es el segundo caso de estudio, y sigue pendiente.
 
 
 
@@ -1388,7 +1411,7 @@ LOGRO DE OBJETIVOS
 
 Los objetivos que se juzgan aquí son los registrados en el anteproyecto, con su redacción literal y sin enmienda. Para cada uno se declara el estado, la evidencia que lo sostiene y, cuando no está cumplido, qué parte falta exactamente.
 
-Objetivo específico 1 · Caracterizar el estado del arte en contratos de datos, observabilidad de datos y gobernanza shift-left sobre arquitecturas Lakehouse. Cumplido. El apartado 4.2 recorre seis agrupaciones temáticas con cincuenta referencias, construidas por bola de nieve a partir de un conjunto semilla, y el 4.2.7 sitúa este trabajo frente a cada una declarando qué hace distinto y qué no. La caracterización no se quedó en inventario: de ella sale la insuficiencia de la clasificación por dimensiones de calidad que el 4.1.9 argumenta, y esa insuficiencia es la que motiva la taxonomía facetada del artefacto.
+Objetivo específico 1 · Caracterizar el estado del arte en contratos de datos, observabilidad de datos y gobernanza shift-left sobre arquitecturas Lakehouse. Cumplido. El apartado 4.2 recorre ocho agrupaciones temáticas con cincuenta y ocho referencias, construidas por bola de nieve a partir de un conjunto semilla, y el 4.2.9 sitúa este trabajo frente a cada una declarando qué hace distinto y qué no. La caracterización no se quedó en inventario: de ella sale la insuficiencia de la clasificación por dimensiones de calidad que el 4.1.9 argumenta, y esa insuficiencia es la que motiva la taxonomía facetada del artefacto.
 
 Objetivo específico 2 · Diseñar la arquitectura del framework y el lenguaje de especificación de contratos en YAML, integrados a Databricks Unity Catalog para la transición Bronze→Silver. Cumplido. La arquitectura está en 6.3 con sus vistas de contexto y de contenedores, y el lenguaje en 6.4.1: un perfil del estándar abierto ODCS v3.1.0 en YAML, que no agrega campos al estándar y exige que cada regla ejecutable declare de dónde sale y cómo se verificó. Un contrato de dcgov es un contrato ODCS válido y lo comprueba el esquema oficial. La integración con Unity Catalog está en 6.4.6: el contrato se refleja en las propiedades y las etiquetas del catálogo, y el linaje queda asociado a la versión del contrato con que se validó cada carga. Con la salvedad que 6.4.6 declara: esa integración está diseñada y codificada, y no se ha ejecutado contra un espacio de trabajo con su resultado publicado, de modo que el objetivo se cumple en el diseño y la reserva alcanza a su verificación.
 
@@ -1468,6 +1491,8 @@ REFERENCIAS
 
 
 
+Abedjan, Z., Golab, L. y Naumann, F. (2015). Profiling relational data: A survey. The VLDB Journal, 24(4), 557–581. https://doi.org/10.1007/s00778-015-0389-y
+
 Abedjan, Z., Chu, X., Deng, D., Fernandez, R. C., Ilyas, I. F., Ouzzani, M., Papotti, P., Stonebraker, M., & Tang, N. (2016). Detecting data errors: Where are we and what needs to be done? Proceedings of the VLDB Endowment, 9(12), 993–1004. https://doi.org/10.14778/2994509.2994518
 
 Akella, A., Kaul, A., Narayanam, K. y Mehta, S. (2025). Quality Assessment of Tabular Data using Large Language Models and Code Generation. En Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: Industry Track. Association for Computational Linguistics.
@@ -1482,9 +1507,13 @@ Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., & Yoo, S. (2015). The oracle p
 
 Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (Eds.). (2016). Site reliability engineering: How Google runs production systems. O’Reilly Media.
 
+Bleifuß, T., Kruse, S. y Naumann, F. (2017). Efficient denial constraint discovery with Hydra. Proceedings of the VLDB Endowment, 11(3), 311–323. https://doi.org/10.14778/3157794.3157800
+
 Breck, E., Polyzotis, N., Roy, S., Whang, S., & Zinkevich, M. (2019). Data validation for machine learning. Proceedings of Machine Learning and Systems, 1, 334–347. https://mlsys.org/Conferences/2019/doc/2019/167.pdf
 
 Chien, M., & Jain, A. (2020). Magic Quadrant for Data Quality Solutions. Gartner.
+
+Chu, X., Ilyas, I. F. y Papotti, P. (2013). Discovering denial constraints. Proceedings of the VLDB Endowment, 6(13), 1498–1509. https://doi.org/10.14778/2536258.2536262
 
 Congreso de la República de Colombia. (2012). Ley 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales. Diario Oficial No. 48.587.
 
@@ -1503,6 +1532,8 @@ Databricks Labs. (2026a). DQX Studio. Documentación de DQX. https://databricksl
 Databricks Labs. (2026b). DQX: Data quality framework for PySpark [Software]. https://databrickslabs.github.io/dqx/
 
 Data Contract CLI. (2026). Export: DQX [Documentación de software]. https://docs.datacontract.com/exports/dqx
+
+DDI Alliance. (2014). DDI-Codebook 2.5 [Especificación]. https://ddialliance.org/Specification/DDI-Codebook/2.5/
 
 Dehghani, Z. (2022). Data mesh: Delivering data-driven value at scale. O’Reilly Media.
 
@@ -1526,6 +1557,8 @@ Goedegebuure, A., Kumara, I., Driessen, S., Van Den Heuvel, W.-J., Monsieur, G.,
 
 Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1), 75–105. https://doi.org/10.2307/25148625
 
+Huhtala, Y., Kärkkäinen, J., Porkka, P. y Toivonen, H. (1999). TANE: An efficient algorithm for discovering functional and approximate dependencies. The Computer Journal, 42(2), 100–111. https://doi.org/10.1093/comjnl/42.2.100
+
 Jones, A. (2023). Driving data quality with data contracts: A comprehensive guide to building reliable, trusted, and effective data platforms. Packt Publishing.
 
 Just, R., Jalali, D., Inozemtseva, L., Ernst, M. D., Holmes, R., & Fraser, G. (2014). Are mutants a valid substitute for real faults in software testing? En Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering (pp. 654–665). ACM. https://doi.org/10.1145/2635868.2635929
@@ -1542,7 +1575,11 @@ Monte Carlo Data. (2025). The state of data quality in 2025. Monte Carlo.
 
 Open Data Contract Standard. (2025). Open Data Contract Standard (ODCS) v3.1.0. Bitol Project, Linux Foundation. https://bitol-io.github.io/open-data-contract-standard/
 
+Papenbrock, T., Ehrlich, J., Marten, J., Neubert, T., Rudolph, J.-P., Schönberg, M., Zwiener, J. y Naumann, F. (2015). Functional dependency discovery: An experimental evaluation of seven algorithms. Proceedings of the VLDB Endowment, 8(10), 1082–1093. https://doi.org/10.14778/2794367.2794377
+
 Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. Journal of Management Information Systems, 24(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302
+
+Pena, E. H. M., de Almeida, E. C. y Naumann, F. (2019). Discovery of approximate (and exact) denial constraints. Proceedings of the VLDB Endowment, 13(3), 266–278. https://doi.org/10.14778/3368289.3368293
 
 Polyzotis, N., Roy, S., Whang, S. E., & Zinkevich, M. (2017). Data management challenges in production machine learning. Proceedings of the 2017 ACM International Conference on Management of Data (SIGMOD), 1723–1726. https://doi.org/10.1145/3035918.3054782
 
@@ -1555,6 +1592,8 @@ Reis, J., & Housley, M. (2022). Fundamentals of data engineering: Plan and build
 Schelter, S., Lange, D., Schmidt, P., Celikel, M., Biessmann, F., & Grafberger, A. (2018). Automating large-scale data quality verification. Proceedings of the VLDB Endowment, 11(12), 1781–1794. https://doi.org/10.14778/3236187.3236200
 
 Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo, J.-F., & Dennison, D. (2015). Hidden technical debt in machine learning systems. Advances in Neural Information Processing Systems, 28, 2503–2511. https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+
+SDMX Technical Working Group. (2024). Validation and Transformation Language (VTL) 2.1: User manual. SDMX. https://sdmx.org/wp-content/uploads/VTL-2.1-User-Manual.pdf
 
 Soda. (2023). The state of data quality. Soda Data.
 
@@ -1708,7 +1747,7 @@ Qué no toca. El enunciado de las ocho predicciones, el corpus, el ledger, la fu
 
 Enmienda 3 · 2026-10-03 · Oráculo independiente, antes de medir L4 y L5
 
-Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia, junto al DDI que ya se usaba: el manual de usuarios del módulo de nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social, V3.0, junio de 2026) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los tres, variable por variable, está en [docs/fuentes/oraculo_independiente.md](fuentes/oraculo_independiente.md).
+Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia, junto al DDI que ya se usaba: el manual de usuarios del módulo de nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social, V3.0, junio de 2026) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los tres, variable por variable, está en docs/fuentes/oraculo_independiente.md.
 
 Y se añade una estratificación que antes no existía. Cada instancia queda marcada según de quién es el documento que la funda:
 

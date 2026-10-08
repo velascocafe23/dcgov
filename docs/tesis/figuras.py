@@ -27,7 +27,7 @@ RELS = pathlib.Path("un/word/_rels/document.xml.rels")
 CAT = pathlib.Path("/home/claude/dcgov/docs/resultados/catalogo/informe")
 MEDIA = pathlib.Path("un/word/media")
 
-ANCHO_CM, ALTO_MAX_CM = 14.5, 17.0
+ANCHO_CM, ALTO_MAX_CM = 13.5, 14.5
 """La caja de una figura en la pagina vertical, en centimetros.
 
 Sale de la pagina y no de un gusto: 21,59 cm de ancho menos los margenes de 4 y 3
@@ -253,8 +253,14 @@ def salto():
    )
 
 
-# --- numeracion continua: las tres de arquitectura ya ocupan 1, 2 y 3 ---------------
-siguiente = 4
+# --- numeracion continua, en orden de aparicion ---------------------------------
+# Las tres figuras de arquitectura del capitulo 6 ocupaban la 1, la 2 y la 3 y
+# aparecian despues de las ocho del capitulo 4: numeradas antes de donde salen.
+# Ahora el bloque del capitulo 4 va del 1 al 8, las de arquitectura pasan a ser
+# 9, 10 y 11 (se renumeran abajo), y el capitulo 6 sigue en la 12.
+FIGURAS_DE_ARQUITECTURA = 3
+siguiente = 1
+lista_por_bloque = {}
 nuevos_rels = []
 rid_actual = max(int(m) for m in re.findall(r'Id="rId(\d+)"', rels))
 lista_figuras = []
@@ -313,6 +319,7 @@ for clave, titulo, lead, figuras in BLOQUES:
 
         texto_pie = f"Figura {siguiente}. {pie}"
         lista_figuras.append(texto_pie)
+        lista_por_bloque.setdefault(clave, []).append(texto_pie)
         # El salto va antes del pie y no despues de la nota de fuente: asi la
         # figura, su pie y su fuente viajan juntos y nunca se parten.
         # Sin salto de pagina: el pie y la imagen llevan keepNext, de modo que la
@@ -328,6 +335,8 @@ for clave, titulo, lead, figuras in BLOQUES:
         ]
         siguiente += 1
     inserciones[clave] = "".join(piezas)
+    if clave == "4":
+        siguiente += FIGURAS_DE_ARQUITECTURA
 
 # --- insertar cada bloque tras su ancla ---------------------------------------------
 for clave, inicio in ANCLAS.items():
@@ -422,6 +431,44 @@ if not corte_tablas:
 # nada (ronda 7, al medir las paginas).
 # Sin el «Nota:» del principio: va en un run aparte, de modo que la cadena
 # completa no existe en ninguna parte del XML aunque se lea seguida.
+PIE_ARQ_PPR = (
+    '<w:pPr><w:pStyle w:val="Normal"/><w:keepNext/>'
+    '<w:spacing w:lineRule="auto" w:line="360" w:before="0" w:after="60"/>'
+    '<w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="center"/><w:rPr/></w:pPr>'
+)
+PIE_ARQ_RPR = (
+    '<w:rPr><w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/>'
+    '<w:b w:val="false"/><w:i w:val="false"/><w:sz w:val="20"/></w:rPr>'
+)
+LECTURAS_ARQ = {
+    "9": "Cinco actores alrededor de un solo sistema, y una sola interfaz que cruza la frontera: el contrato. El productor entrega datos y documentación; el modelo de lenguaje propone reglas con cita; el gobierno de datos acepta o rechaza y revisa la cuarentena; Airflow dispara la validación de cada carga; y los consumidores reciben únicamente lo conforme. Lo que el diagrama deja fuera a propósito es quién decide, que el capítulo 7 declara como límite.",
+    "10": "Los siete contenedores en el orden en que una carga los recorre: orquestación, autoría del contrato (contexto, propuesta, censo y revisión), el contrato versionado, la validación en la frontera que DQX ejecuta, los dos destinos de cada fila (Silver o cuarentena con su regla y su localizador), la observabilidad y el catálogo. La regla de diseño que atraviesa el recorrido es que la procedencia no se pierde en ningún paso.",
+    "11": "El contrato como objeto con ciclo de vida y no como fichero: propuesta, censo, decisión, publicación con versión y huella, operación en cada carga y retroalimentación. Las dos flechas de vuelta son las que importan: una regla refutada por el censo se reformula, y lo que la cuarentena y las métricas enseñan vuelve como propuesta nueva o como regla a retirar.",
+}
+
+
+def renumerar_pie_de_arquitectura(x, viejo, nuevo, rotulo):
+    """Renumera el pie de una figura de arquitectura en el cuerpo, lo pone con el
+    estilo de los demas pies (centrado, redonda, diez puntos) y le anade su
+    lectura detras de la nota de fuente."""
+    for m in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S):
+        p = m.group(0)
+        # Por el texto entero del rotulo y no solo por el numero: el bloque del
+        # capitulo 4 ya ocupa «Figura 1.» a «Figura 8.» cuando esto corre.
+        if txt(p).strip()[:60] == rotulo[:60] and "keepNext" in p and "<w:hyperlink" not in p:
+            texto = txt(p).strip().replace(f"Figura {viejo}. ", f"Figura {nuevo}. ", 1)
+            nuevo_p = f'<w:p>{PIE_ARQ_PPR}<w:r>{PIE_ARQ_RPR}<w:t xml:space="preserve">{esc(texto)}</w:t></w:r></w:p>'
+            x = x[: m.start()] + nuevo_p + x[m.end():]
+            break
+    else:
+        raise SystemExit(f"no se encontro el pie de la Figura {viejo} en el cuerpo")
+    # la lectura va tras la nota de fuente que sigue al pie
+    despues = x.index(nuevo_p) + len(nuevo_p)
+    fuente = re.compile(r"<w:p[ >](?:(?!</w:p>).)*?Fuente: elaboraci(?:(?!</w:p>).)*?</w:p>", re.S).search(x, despues)
+    x = x[: fuente.end()] + parrafo(LECTURAS_ARQ[nuevo], sangria=True, after=240) + x[fuente.end():]
+    return x
+
+
 NOTA_DE_PLANTILLA = "Usted puede crear tablas de contenido autom"
 _aguja = x.find(NOTA_DE_PLANTILLA)
 if _aguja > 0:
@@ -447,10 +494,29 @@ entradas_previas = [
 ]
 if not entradas_previas:
     raise SystemExit("la lista de figuras no tiene entradas previas donde continuar")
-final = inicio_lista + bloque.rindex(entradas_previas[-1]) + len(entradas_previas[-1])
-x = x[:final] + "".join(entrada_lista(f) for f in lista_figuras) + x[final:]
+# Las entradas previas son las tres de arquitectura: se renumeran (y sus pies en
+# el cuerpo con ellas), el bloque del capitulo 4 entra delante y el resto detras.
+primera_arq = len(lista_por_bloque.get("4", [])) + 1
+for k, entrada in enumerate(entradas_previas):
+    viejo = re.match(r"Figura (\d+)\. ", txt(entrada).strip()).group(1)
+    nuevo = str(primera_arq + k)
+    x = x.replace(entrada, entrada.replace(f"Figura {viejo}. ", f"Figura {nuevo}. ", 1), 1)
+    x = renumerar_pie_de_arquitectura(x, viejo, nuevo, txt(entrada).strip())
+bloque = x[inicio_lista:fin_lista]
+entradas_previas = [
+    m.group(0)
+    for m in re.finditer(r"<w:p[ >].*?</w:p>", bloque, flags=re.S)
+    if re.match(r"Figura \d+\. ", txt(m.group(0)).strip())
+]
+delante = inicio_lista + bloque.index(entradas_previas[0])
+x = x[:delante] + "".join(entrada_lista(f) for f in lista_por_bloque.get("4", [])) + x[delante:]
+bloque = x[inicio_lista:]
+ultima = entradas_previas[-1]
+final = inicio_lista + bloque.index(ultima) + len(ultima)
+resto = [f for c, fs in lista_por_bloque.items() if c != "4" for f in fs]
+x = x[:final] + "".join(entrada_lista(f) for f in resto) + x[final:]
 
 RELS.write_text(rels.replace("</Relationships>", "".join(nuevos_rels) + "</Relationships>"), encoding="utf8")
 DOC.write_text(x, encoding="utf8")
-print(f"figuras insertadas: {len(lista_figuras)} (numeradas de la 4 a la {siguiente - 1})")
+print(f"figuras insertadas: {len(lista_figuras)} (hasta la {siguiente - 1}; las de arquitectura son {primera_arq} a {primera_arq + FIGURAS_DE_ARQUITECTURA - 1})")
 print(f"bloques: {', '.join(f'cap. {k}' for k in inserciones)}")

@@ -574,6 +574,9 @@ def anexos():
         if not linea or linea.startswith("---"):
             continue
         linea = re.sub(r"\*\*(.+?)\*\*", r"\1", linea)
+        # un enlace de markdown se queda con su texto: el destino es una ruta del
+        # repositorio que en el documento impreso no lleva a ninguna parte
+        linea = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", linea)
         linea = re.sub(r"[`*]", "", linea)
         if linea.startswith("#"):
             piezas.append(cuerpo(linea.lstrip("# ").strip(), negrita=True, sangria=False))

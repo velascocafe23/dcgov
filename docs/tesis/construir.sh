@@ -59,6 +59,7 @@ python "$GUIONES/figuras.py"
 # Los datos del director, desde portada.yaml y no desde el binario. Un campo vacio
 # se queda como [Completar] y la higiene lo rechaza: el guion no inventa nada.
 "$PY" "$GUIONES/portada.py" un/word/document.xml
+"$PY" "$GUIONES/forma.py" un/word/document.xml
 
 # Las correcciones hechas sobre el markdown. Va DESPUES de figuras.py y ANTES de
 # la tabla de contenido, y las dos cosas por la misma razon: el markdown se
@@ -66,6 +67,7 @@ python "$GUIONES/figuras.py"
 # parrafo solo vale cuando las figuras ya estan puestas; y los numeros de pagina
 # hay que medirlos sobre el documento ya recortado, no sobre el anterior.
 "$PY" "$GUIONES/ronda6.py" un/word/document.xml "$GUIONES/informe.md"
+"$PY" "$GUIONES/forma.py" un/word/document.xml --solo-referencias
 
 python "$GUIONES/tabla_de_contenido.py" ajustes un/word/settings.xml
 

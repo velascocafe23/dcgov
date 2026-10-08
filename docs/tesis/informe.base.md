@@ -70,7 +70,7 @@ Escuela de Ingenierías
 
 Facultad de Ingeniería en TIC
 
-Medellín, 2026.09.18
+Medellín, 2026.10.08
 
 
 
@@ -142,7 +142,7 @@ TABLA DE CONTENIDO
 
 3OBJETIVOS8
 
-3.1OBJETIVO GENERAL.8
+3.1OBJETIVO GENERAL8
 
 3.2OBJETIVOS ESPECÍFICOS8
 
@@ -182,7 +182,11 @@ TABLA DE CONTENIDO
 
 4.2.6Detección de errores y generación automática de reglas41
 
-4.2.7Discusión42
+4.2.7Descubrimiento de dependencias y restricciones a partir de los datos42
+
+4.2.8Validación dirigida por metadatos estadísticos42
+
+4.2.9Discusión42
 
 5METODOLOGÍA44
 
@@ -270,27 +274,27 @@ LISTA DE FIGURAS
 
 
 
-Figura 1. Contexto del sistema (nivel 1 del modelo C4).
+Figura 1. Formas de fallo del dominio y número de instancias de cada una.
 
-Figura 2. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4). Los números indican el orden de los pasos.
+Figura 2. Instancias según el artefacto del que debe salir su regla.
 
-Figura 3. Ciclo de vida del contrato de datos.
+Figura 3. Instancias según cuántos campos relaciona la regla.
 
-Figura 4. Formas de fallo del dominio y número de instancias de cada una.
+Figura 4. Plano de las dos facetas, con el estado declarado de cada celda.
 
-Figura 5. Instancias según el artefacto del que debe salir su regla.
+Figura 5. Distribución de las instancias por número de campos.
 
-Figura 6. Instancias según cuántos campos relaciona la regla.
+Figura 6. Campos que intervienen en mayor número de instancias.
 
-Figura 7. Plano de las dos facetas, con el estado declarado de cada celda.
+Figura 7. Bloque de control: configuraciones poco frecuentes y legítimas.
 
-Figura 8. Distribución de las instancias por número de campos.
+Figura 8. Instancias alcanzables por inducción frente a las que exigen documentación.
 
-Figura 9. Campos que intervienen en mayor número de instancias.
+Figura 9. Contexto del sistema (nivel 1 del modelo C4).
 
-Figura 10. Bloque de control: configuraciones poco frecuentes y legítimas.
+Figura 10. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4). Los números indican el orden de los pasos.
 
-Figura 11. Instancias alcanzables por inducción frente a las que exigen documentación.
+Figura 11. Ciclo de vida del contrato de datos.
 
 Figura 12. Embudo del proceso de autoría, etapa por etapa.
 
@@ -478,7 +482,7 @@ Desde la perspectiva profesional, el proyecto consolida la trayectoria de su aut
 
 OBJETIVOS
 
-OBJETIVO GENERAL.
+OBJETIVO GENERAL
 
 
 
@@ -806,6 +810,10 @@ En el plano industrial, las bibliotecas de calidad sobre Spark han incorporado e
 
 El aporte de esta línea es doble: la literatura provee el marco para evaluar detectores contra una verdad-terreno, y la industria resuelve la ejecución y la compilación de las reglas, de modo que el presente trabajo no necesita construir un compilador propio y delega esa función en el generador nativo de DQX. Su límite es que ninguno de los tres mecanismos resuelve el origen de las reglas que relacionan variables. El perfilado examina cada columna de forma independiente y toma como norma lo que los datos ya contienen; la generación asistida produce reglas a partir de estadísticas o de requisitos que alguien debe haber redactado previamente; y la compilación de contratos traduce con fidelidad las reglas que el contrato declara, sin pronunciarse sobre si esas reglas son correctas.
 
+Descubrimiento de dependencias y restricciones a partir de los datos
+
+Validación dirigida por metadatos estadísticos
+
 Discusión
 
 El examen conjunto de las seis líneas revela un patrón consistente: cada una resuelve una pieza del problema, pero ninguna resuelve la especificación. La tradición de validación a gran escala aporta el carácter declarativo de la verificación; las arquitecturas Lakehouse, el sustrato tecnológico y el cumplimiento de esquema; la observabilidad, la vigilancia continua; los paradigmas de gobierno, la necesidad del contrato como interfaz de confianza; la literatura sobre contratos, el objeto y su estándar; y las bibliotecas de calidad, la ejecución y la compilación de las reglas. Lo que ninguna aborda es de dónde deben salir las reglas y cómo se establece que son correctas antes de ejecutarlas.
@@ -820,9 +828,9 @@ La contribución de este trabajo no es ese proceso, que converge con lo que ya s
 
 Figuras de la caracterización del problema
 
-Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La Figura 4 inventaria las formas y la Figura 7 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 11 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
+Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La Figura 1 inventaria las formas y la Figura 4 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 8 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
 
-Figura 4. Formas de fallo del dominio y número de instancias de cada una.
+Figura 1. Formas de fallo del dominio y número de instancias de cada una.
 
 
 
@@ -830,7 +838,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Las quince formas van ordenadas por número de instancias. Una sola, el valor fuera del dominio declarado por el instrumento, reúne catorce de las treinta y seis; once formas tienen una instancia cada una, y entre ellas están casi todas las que relacionan campos.
 
-Figura 5. Instancias según el artefacto del que debe salir su regla.
+Figura 2. Instancias según el artefacto del que debe salir su regla.
 
 
 
@@ -838,7 +846,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Veintinueve de las treinta y seis instancias necesitan la definición de la variable en prosa, y solo cuatro salen de la distribución observada. Esa proporción es la que fija qué puede alcanzar un perfilador y qué no, antes de medir nada.
 
-Figura 6. Instancias según cuántos campos relaciona la regla.
+Figura 3. Instancias según cuántos campos relaciona la regla.
 
 
 
@@ -846,7 +854,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Dieciséis instancias relacionan campos de la misma fila, una relaciona filas y una se contrasta con un catálogo, frente a dieciocho de un solo campo. La mitad de lo que la taxonomía declara no se puede expresar columna por columna.
 
-Figura 7. Plano de las dos facetas, con el estado declarado de cada celda.
+Figura 4. Plano de las dos facetas, con el estado declarado de cada celda.
 
 
 
@@ -854,7 +862,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Cada celda del plano cruza una procedencia con un alcance, y cada una lleva su estado: poblada, declarada vacía con justificación o imposible por construcción. No hay celdas sin declarar, que es lo que hace a la taxonomía cerrada y no una lista.
 
-Figura 8. Distribución de las instancias por número de campos.
+Figura 5. Distribución de las instancias por número de campos.
 
 
 
@@ -862,7 +870,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Catorce instancias relacionan exactamente dos campos y tres relacionan tres. Las reglas que las cubren tienen que tener esa aridad, y la aridad es la cota que el capítulo 7 usa para no acreditar de más.
 
-Figura 9. Campos que intervienen en mayor número de instancias.
+Figura 6. Campos que intervienen en mayor número de instancias.
 
 
 
@@ -870,7 +878,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 El régimen de seguridad social, el tipo de administradora y el número de hijos nacidos vivos aparecen en cuatro instancias cada uno; treinta de las treinta y nueve variables aparecen en al menos una. Un campo que aparece en varias es un campo que una regla aislada no basta para gobernar.
 
-Figura 10. Bloque de control: configuraciones poco frecuentes y legítimas.
+Figura 7. Bloque de control: configuraciones poco frecuentes y legítimas.
 
 
 
@@ -878,7 +886,7 @@ Fuente: elaboración propia a partir del registro de la taxonomía.
 
 Las doce configuraciones legítimas pero poco frecuentes que forman el bloque de control, con la razón por la que cada una es válida. Una regla que las acuse falla en lo que más cuesta: no destruir información válida.
 
-Figura 11. Instancias alcanzables por inducción frente a las que exigen documentación.
+Figura 8. Instancias alcanzables por inducción frente a las que exigen documentación.
 
 
 
@@ -1044,11 +1052,13 @@ Cinco actores rodean al sistema. El productor de la fuente entrega los datos y s
 
 
 
-Figura 1. Contexto del sistema (nivel 1 del modelo C4).
+Figura 9. Contexto del sistema (nivel 1 del modelo C4).
 
 
 
 Fuente: elaboración propia.
+
+Cinco actores alrededor de un solo sistema, y una sola interfaz que cruza la frontera: el contrato. El productor entrega datos y documentación; el modelo de lenguaje propone reglas con cita; el gobierno de datos acepta o rechaza y revisa la cuarentena; Airflow dispara la validación de cada carga; y los consumidores reciben únicamente lo conforme. Lo que el diagrama deja fuera a propósito es quién decide, que el capítulo 7 declara como límite.
 
 
 
@@ -1060,11 +1070,13 @@ Una regla de diseño atraviesa todos los contenedores: las tablas se leen y se e
 
 
 
-Figura 2. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4).
+Figura 10. Contenedores del sistema y recorrido de una carga (nivel 2 del modelo C4).
 
 
 
 Fuente: elaboración propia.
+
+Los siete contenedores en el orden en que una carga los recorre: orquestación, autoría del contrato (contexto, propuesta, censo y revisión), el contrato versionado, la validación en la frontera que DQX ejecuta, los dos destinos de cada fila (Silver o cuarentena con su regla y su localizador), la observabilidad y el catálogo. La regla de diseño que atraviesa el recorrido es que la procedencia no se pierde en ningún paso.
 
 
 
@@ -1120,11 +1132,13 @@ Las versiones siguen el versionado semántico: la versión menor aumenta al agre
 
 
 
-Figura 3. Ciclo de vida del contrato de datos.
+Figura 11. Ciclo de vida del contrato de datos.
 
 
 
 Fuente: elaboración propia.
+
+El contrato como objeto con ciclo de vida y no como fichero: propuesta, censo, decisión, publicación con versión y huella, operación en cada carga y retroalimentación. Las dos flechas de vuelta son las que importan: una regla refutada por el censo se reformula, y lo que la cuarentena y las métricas enseñan vuelve como propuesta nueva o como regla a retirar.
 
 
 
@@ -1736,7 +1750,7 @@ Qué no toca. El enunciado de las ocho predicciones, el corpus, el ledger, la fu
 
 Enmienda 3 · 2026-10-03 · Oráculo independiente, antes de medir L4 y L5
 
-Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia, junto al DDI que ya se usaba: el manual de usuarios del módulo de nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social, V3.0, junio de 2026) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los tres, variable por variable, está en [docs/fuentes/oraculo_independiente.md](fuentes/oraculo_independiente.md).
+Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia, junto al DDI que ya se usaba: el manual de usuarios del módulo de nacimientos y defunciones del RUAF-ND (Ministerio de Salud y Protección Social, V3.0, junio de 2026) y la metodología de Estadísticas Vitales (DANE, DCD). El contraste de los tres, variable por variable, está en docs/fuentes/oraculo_independiente.md.
 
 Y se añade una estratificación que antes no existía. Cada instancia queda marcada según de quién es el documento que la funda:
 

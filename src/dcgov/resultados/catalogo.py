@@ -48,6 +48,12 @@ PIE_TAXONOMIA = "Fuente: elaboración propia a partir del registro de la taxonom
 PIE_PROPIA = "Fuente: elaboración propia."
 
 
+def _sin_nan(texto) -> str:
+    """El texto tal cual, o vacio si es el NaN de una celda vacia del CSV. Las
+    tablas envuelven sus celdas, de modo que no hace falta acortar antes."""
+    return "" if texto is None or texto != texto else str(texto)
+
+
 def _nombre_corto(texto, limite: int = 46) -> str:
     """Acorta con puntos suspensivos. Tolera el NaN que deja una celda vacia del CSV."""
     plano = "" if texto is None or texto != texto else str(texto)
@@ -185,7 +191,7 @@ def a06_campos_mas_implicados(registro) -> str:
 
 def a07_bloque_de_control(registro) -> str:
     filas = [
-        [c.id.split("_")[0], _nombre_corto(c.nombre, 48), _nombre_corto(c.descripcion, 86)]
+        [c.id.split("_")[0], _sin_nan(c.nombre), _sin_nan(c.descripcion)]
         for c in registro.casos_legitimos
     ]
     return g.tabla(
@@ -558,7 +564,7 @@ def c05_banco_adversario(banco) -> str:
                 f["caso"].replace("_", " "),
                 f["familia"],
                 "debe aceptarse" if f["esperado"] == "acepta" else "debe rechazarse",
-                _nombre_corto(f["motivo"], 58) or "admitida",
+                _sin_nan(f["motivo"]) or "admitida",
             ]
         )
         estados.append("cubierta" if f["correcto"] else "descubierta")
@@ -568,7 +574,7 @@ def c05_banco_adversario(banco) -> str:
         "El banco adversario de la compuerta, caso por caso",
         "Dos propuestas legítimas que deben pasar y catorce inadmisibles que no. Las dos primeras familias "
         "-cita inventada y sustento incompleto- atravesaban la compuerta antes de la revisión de código "
-        "de la sesión 7, y este banco existe para que no vuelvan a hacerlo sin que la suite lo note.",
+        "de la séptima ronda de revisión, y este banco existe para que no vuelvan a hacerlo sin que la suite lo note.",
         anchos=[0.22, 0.17, 0.17, 0.44],
         estados=estados,
     )
@@ -578,7 +584,7 @@ def c06_cola_de_revision(cola) -> str:
     filas = [
         [
             str(f["n"]),
-            _nombre_corto(f["columnas"].replace(",", ", "), 40),
+            _sin_nan(f["columnas"].replace(",", ", ")),
             f["localizadores"].replace(",", ", "),
             f"{int(f['evaluables']):,}".replace(",", "."),
             str(int(f["violaciones"])),
@@ -709,9 +715,9 @@ def d05_procedencia_en_la_cuarentena(muestra) -> str:
         [
             str(f["row_id"]),
             f["dcgov_regla"],
-            _nombre_corto(f["dcgov_columnas"].replace(",", ", "), 34),
+            _sin_nan(f["dcgov_columnas"].replace(",", ", ")),
             f["dcgov_localizadores"].replace(",", ", "),
-            _nombre_corto(str(f["dcgov_mensaje"]), 52),
+            _sin_nan(str(f["dcgov_mensaje"])),
         ]
         for _, f in muestra.head(9).iterrows()
     ]

@@ -159,9 +159,22 @@ def degrada_a_cuerpo(parrafo: str, nuevo: str) -> bool:
     return bool(estilo_de_titulo(parrafo)) and len(nuevo.split()) > PALABRAS_DE_TITULO
 
 
+_PPR_CUERPO = (
+    '<w:pPr><w:pStyle w:val="Normal"/>'
+    '<w:spacing w:lineRule="auto" w:line="360" w:before="0" w:after="120"/>'
+    '<w:ind w:firstLine="720"/><w:jc w:val="both"/><w:rPr/></w:pPr>'
+)
+"""El formato del cuerpo del documento (el `pPr` mas frecuente entre los parrafos
+largos): interlineado 1,5, sangria de primera linea y justificado. Un parrafo
+que baja de titulo a cuerpo recibe este y no el vacio, que es el formato por
+omision de la plantilla (sencillo y sin sangria) y se notaba a simple vista."""
+
+
 def a_cuerpo(parrafo: str) -> str:
-    """El parrafo con su estilo de titulo retirado, para que herede el de cuerpo."""
-    return _ESTILO_DE_TITULO.sub("", parrafo, count=1)
+    """El parrafo con su estilo de titulo retirado y el formato del cuerpo puesto."""
+    if _ESTILO_DE_TITULO.search(parrafo):
+        return _PPR.sub(_PPR_CUERPO, parrafo, count=1) if _PPR.search(parrafo) else parrafo
+    return parrafo
 
 
 def inborrable(parrafo: str, en_tabla: bool) -> str:
@@ -297,6 +310,17 @@ def formatos_distintos(parrafo: str) -> int:
     return len(set(_rprs_con_texto(parrafo)))
 
 
+_CURSIVA_PREDOMINANTE = re.compile(r'<w:i(?: w:val="(?:true|1|on)")?/>')
+_RPR_CUERPO = (
+    '<w:rPr><w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/>'
+    '<w:b w:val="false"/><w:i w:val="false"/><w:sz w:val="22"/></w:rPr>'
+)
+"""El formato de caracter del cuerpo (el mas frecuente en los parrafos largos):
+Arial 11, redonda. Un parrafo nuevo largo lo recibe en vez de heredar el de su
+vecino, que puede ser la nota de fuente de una figura (cursiva, 10 puntos) o un
+titulo (negrita)."""
+
+
 def formato_predominante(parrafo: str) -> str:
     """El `rPr` que gobierna el parrafo: el que mas runs de texto comparten.
 
@@ -408,7 +432,14 @@ def reemplazar_texto(parrafo: str, nuevo: str) -> str:
     runs = _RUN.findall(parrafo)
     if not any(_TEXTO.search(r) for r in runs):
         return parrafo
-    nuevos = _runs_del_markdown(nuevo, formato_predominante(parrafo))
+    base = formato_predominante(parrafo)
+    if len(nuevo.split()) > PALABRAS_DE_TITULO and _CURSIVA_PREDOMINANTE.search(base):
+        # El alineador puede emparejar un parrafo largo del markdown con una nota
+        # de fuente en cursiva: el texto nuevo saldria entero en cursiva y a diez
+        # puntos. Un parrafo largo es cuerpo, salvo que el markdown lo declare.
+        base = _RPR_CUERPO
+        parrafo = _PPR.sub(_PPR_CUERPO, parrafo, count=1) if _PPR.search(parrafo) else parrafo
+    nuevos = _runs_del_markdown(nuevo, base)
 
     salida, hecho = [], False
     resto = parrafo
@@ -436,12 +467,18 @@ def parrafo_nuevo(vecino: str, texto: str) -> str:
     ppr = _SECTPR.sub("", m.group(0)) if m else ""
     if ppr and not _PPR.search(ppr):  # el sectPr era todo el pPr
         ppr = ""
+    base = formato_predominante(vecino)
     if len(texto.split()) > PALABRAS_DE_TITULO:
         # El vecino puede ser un titulo, y entonces heredar su `pPr` convertiria el
         # parrafo nuevo en un titulo de cien palabras: el mismo defecto que
         # `degrada_a_cuerpo` cierra, por la puerta del alta en vez de la reescritura.
-        ppr = a_cuerpo(ppr)
-    return "<w:p>" + ppr + _runs_del_markdown(texto, formato_predominante(vecino)) + "</w:p>"
+        ppr = a_cuerpo(ppr) or _PPR_CUERPO
+        # Y el formato de caracter del vecino tampoco se hereda si lleva enfasis:
+        # un parrafo nuevo detras de la nota de fuente de una figura (en cursiva)
+        # salia entero en cursiva, y detras de un titulo, en negrita. El cuerpo va
+        # en redonda; el enfasis dentro de el lo declara el markdown.
+        base = _RPR_CUERPO
+    return "<w:p>" + ppr + _runs_del_markdown(texto, base) + "</w:p>"
 
 
 def _plan(

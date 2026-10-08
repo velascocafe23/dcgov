@@ -25,6 +25,7 @@ lo que mide, de modo que lo que aqui pasa, cabe.
 
 from __future__ import annotations
 
+import html
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -96,7 +97,8 @@ def _caja(elemento: str, ancho_lienzo: int) -> tuple[float, float] | None:
     contenido = re.search(r">([^<]*)<", elemento)
     if contenido is None:
         return None
-    w = _ancho_texto(contenido.group(1), tam, peso)
+    # Lo que se mide es lo que se ve: una entidad (&gt;) ocupa un caracter, no cuatro.
+    w = _ancho_texto(html.unescape(contenido.group(1)), tam, peso)
     if ancla == "middle":
         return x - w / 2, x + w / 2
     if ancla == "end":

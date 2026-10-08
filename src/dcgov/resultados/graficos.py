@@ -524,44 +524,86 @@ def cuadricula(celdas, filas, columnas, titulo, subtitulo="", ancho=ANCHO, pie=P
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
+def envolver_celda(contenido: str, limite: float, tam: float = 12, peso: int = 400, max_lineas: int = 3) -> list[str]:
+    """El texto partido en lineas que caben en `limite`; la ultima se recorta si
+    hacen falta mas de `max_lineas`. Antes la celda se cortaba a una linea con
+    puntos suspensivos y en las tablas de texto (el bloque de control, el banco
+    adversario, el veredicto de las predicciones) se perdia la mitad de cada
+    celda (ronda 10, revision de forma)."""
+    # Un margen de seguridad: el ancho se estima y las entidades (&gt;) se miden
+    # distinto de como se escriben.
+    limite = limite - 14
+    palabras = contenido.split()
+    lineas, actual = [], ""
+    for palabra in palabras:
+        candidata = (actual + " " + palabra).strip()
+        if actual and ancho_de_texto(candidata, tam, peso) > limite:
+            lineas.append(actual)
+            actual = palabra
+        else:
+            actual = candidata
+    if actual:
+        lineas.append(actual)
+    if len(lineas) > max_lineas:
+        sobra = " ".join(lineas[max_lineas - 1 :])
+        lineas = lineas[: max_lineas - 1] + [recortar(sobra, limite, tam, peso)]
+    return [recortar(ln, limite, tam, peso) for ln in lineas] or [""]
+
+
 def tabla(cabeceras, filas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, anchos=None, estados=None):
-    """Tabla con cabecera. `filas`: listas de celdas; `estados`: estado por fila, opcional."""
+    """Tabla con cabecera. `filas`: listas de celdas; `estados`: estado por fila, opcional.
+
+    Las celdas se envuelven hasta en tres lineas y la fila crece con ellas."""
     anchos = anchos or [1 / len(cabeceras)] * len(cabeceras)
     total = ancho - 68
-    alto_fila = 34
+    alto_linea, margen = 17, 17
     extra = _desplazamiento(subtitulo, ancho)
-    alto = 140 + extra + (len(filas) + 1) * alto_fila + 44
-    s = [encabezado(titulo, subtitulo, ancho=ancho)]
     xs, acumulado = [], 34.0
     for peso in anchos:
         xs.append(acumulado)
         acumulado += total * peso
-    y = 124 + extra
-    s.append(rect(34, y, total, alto_fila, BANDA, radio=3))
-    for x, cab in zip(xs, cabeceras):
-        s.append(texto(x + 10, y + alto_fila / 2, cab, 12, 700))
-    y += alto_fila
+
+    # Primero se envuelve todo, para saber cuanto mide cada fila.
+    celdas_por_fila = []
     for k, fila in enumerate(filas):
         estado = (estados or [None] * len(filas))[k]
+        envueltas = []
+        for i, celda in enumerate(fila):
+            caben = total * anchos[i] - 14
+            if i == 0 and estado in ESTADOS:
+                envueltas.append(envolver_celda(str(celda), caben - 10, 12, 500))
+            else:
+                envueltas.append(envolver_celda(str(celda), caben, 12, 500 if i == 0 else 400))
+        celdas_por_fila.append(envueltas)
+    altos = [max(len(c) for c in envueltas) * alto_linea + margen for envueltas in celdas_por_fila]
+    alto_cab = alto_linea + margen
+    alto = 140 + extra + alto_cab + sum(altos) + 44
+    s = [encabezado(titulo, subtitulo, ancho=ancho)]
+    y = 124 + extra
+    s.append(rect(34, y, total, alto_cab, BANDA, radio=3))
+    for x, cab in zip(xs, cabeceras):
+        s.append(texto(x + 10, y + alto_cab / 2, cab, 12, 700))
+    y += alto_cab
+    for k, envueltas in enumerate(celdas_por_fila):
+        estado = (estados or [None] * len(filas))[k]
+        alto_fila = altos[k]
         if k % 2:
             s.append(rect(34, y, total, alto_fila, PISTA))
         s.append(linea(34, y, 34 + total, y, BORDE, 1))
-        for i, (x, celda) in enumerate(zip(xs, fila)):
+        for i, (x, lineas) in enumerate(zip(xs, envueltas)):
             # Solo la primera celda lleva el color y la marca del estado: tenir
             # la fila entera convierte el color en ruido y pierde la marca.
-            # Lo que no cabe en la columna se corta a la vista. Dejarlo entero
-            # lo sacaba del lienzo y el documento lo recortaba en silencio, de
-            # modo que el lector no podia saber que faltaba algo (ronda 7).
-            caben = total * anchos[i] - 14
-            if i == 0 and estado in ESTADOS:
-                tinta, _, marca = ESTADOS[estado]
-                s.append(texto(x + 2, y + alto_fila / 2, marca, 12, 700, tinta))
-                recortada = recortar(celda, caben - 10, 12, 500)
-                s.append(texto(x + 20, y + alto_fila / 2, recortada, 12, 500, tinta, media=True))
-            else:
-                peso = 500 if i == 0 else 400
-                recortada = recortar(celda, caben, 12, peso)
-                s.append(texto(x + 10, y + alto_fila / 2, recortada, 12, peso, TINTA, media=i == 0))
+            y0 = y + margen / 2 + alto_linea / 2
+            for j, ln in enumerate(lineas):
+                cy = y0 + j * alto_linea
+                if i == 0 and estado in ESTADOS:
+                    tinta, _, marca = ESTADOS[estado]
+                    if j == 0:
+                        s.append(texto(x + 2, cy, marca, 12, 700, tinta))
+                    s.append(texto(x + 20, cy, ln, 12, 500, tinta, media=True))
+                else:
+                    peso = 500 if i == 0 else 400
+                    s.append(texto(x + 10, cy, ln, 12, peso, TINTA, media=i == 0))
         y += alto_fila
     s.append(linea(34, y, 34 + total, y, BORDE, 1))
     return lienzo(ancho, alto, "".join(s), titulo, pie)

@@ -527,6 +527,57 @@ def rondas():
 paso("A-10 · seis rondas y lo que las tres ultimas encontraron", rondas)
 
 
+# ========== R9-1 · dos familias que faltaban en el estado del arte ==========
+#
+# El panel de la ronda 9 pidio anadir al estado del arte el descubrimiento de
+# dependencias funcionales y denial constraints a partir de los datos, y la
+# validacion dirigida por metadatos estadisticos. Son dos apartados nuevos de
+# tercer nivel antes de la discusion; aqui se ponen los titulos (con su entrada
+# en la tabla de contenido, que es un campo y no se puede anadir desde el
+# markdown) y la prosa va en informe.md, que es la superficie editable.
+FAMILIAS = (
+    ("Descubrimiento de dependencias y restricciones a partir de los datos", "_Toc990000001", 9001),
+    ("Validación dirigida por metadatos estadísticos", "_Toc990000002", 9002),
+)
+
+
+def familias_del_estado_del_arte():
+    global x
+    titulo = buscar("Discusión").group(0)
+    entrada = [
+        m.group(0)
+        for m in re.finditer(r"<w:p[ >].*?</w:p>", x, flags=re.S)
+        if "TDC3" in m.group(0) and "Discusión" in txt(m.group(0))
+    ][0]
+    numero = re.search(r"<w:t>(4\.2\.\d+)</w:t>", entrada).group(1)
+    base = int(numero.rsplit(".", 1)[1])
+    nuevos_titulos, nuevas_entradas = [], []
+    for k, (nombre, ancla, bid) in enumerate(FAMILIAS):
+        t = re.sub(r'w:name="_Toc\d+"', f'w:name="{ancla}"', titulo)
+        t = re.sub(r'w:bookmarkStart w:id="\d+"', f'w:bookmarkStart w:id="{bid}"', t)
+        t = re.sub(r'w:bookmarkEnd w:id="\d+"', f'w:bookmarkEnd w:id="{bid}"', t)
+        t = t.replace("<w:t>Discusión</w:t>", f"<w:t>{esc(nombre)}</w:t>")
+        t = re.sub(r' w14:paraId="[0-9A-F]+"', "", t)
+        nuevos_titulos.append(t)
+        vieja = "_Toc" + numero_ancla(entrada)
+        e = entrada.replace(f'w:anchor="{vieja}"', f'w:anchor="{ancla}"').replace(f"PAGEREF {vieja}", f"PAGEREF {ancla}")
+        e = e.replace(f"<w:t>{numero}</w:t>", f"<w:t>4.2.{base + k}</w:t>", 1)
+        e = e.replace("<w:t>Discusión</w:t>", f"<w:t>{esc(nombre)}</w:t>")
+        e = re.sub(r' w14:paraId="[0-9A-F]+"', "", e)
+        nuevas_entradas.append(e)
+    x = x.replace(titulo, "".join(nuevos_titulos) + titulo, 1)
+    entrada_nueva = entrada.replace(f"<w:t>{numero}</w:t>", f"<w:t>4.2.{base + len(FAMILIAS)}</w:t>", 1)
+    x = x.replace(entrada, "".join(nuevas_entradas) + entrada_nueva, 1)
+    hechos.append(f"dos apartados nuevos en el estado del arte; la discusión pasa a 4.2.{base + len(FAMILIAS)}")
+
+
+def numero_ancla(entrada):
+    return re.search(r"_Toc(\d+)", entrada).group(1)
+
+
+paso("R9-1 · dos familias que faltaban en el estado del arte", familias_del_estado_del_arte)
+
+
 D.write_text(x, encoding="utf8")
 for h in hechos:
     print("  ·", h)
