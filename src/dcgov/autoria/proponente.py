@@ -47,11 +47,24 @@ class ProponenteLLM:
     modo que la independencia es verificable y no una declaracion de intenciones.
     """
 
+    TIEMPO_LIMITE = 900.0
+    """Segundos de espera por la respuesta del modelo.
+
+    El SDK de Databricks corta la lectura a los 60 s y reintenta durante cinco
+    minutos; una respuesta de ocho mil tokens con citas tarda mas que eso, de
+    modo que la primera corrida de autoria de la sesion 8 (8 de octubre de 2026)
+    murio por `TimeoutError` con el modelo todavia escribiendo. No es un tope de
+    generacion: el modelo recibe lo mismo y responde lo mismo; es cuanto se le
+    espera."""
+
     def __init__(self, cliente, modelo: str, temperatura: float = 0.0, max_tokens: int = 8000):
         self.cliente = cliente
         self.modelo = modelo
         self.temperatura = temperatura
         self.max_tokens = max_tokens
+        config = getattr(cliente, "config", None)
+        if config is not None and (getattr(config, "http_timeout_seconds", 0) or 0) < self.TIEMPO_LIMITE:
+            config.http_timeout_seconds = self.TIEMPO_LIMITE
 
     @property
     def nombre(self) -> str:

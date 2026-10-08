@@ -32,3 +32,18 @@ def test_juntar_une_las_detecciones_sin_repetir_pares():
     assert t.detecciones == [(1, "x"), (2, "y"), (3, "z")]
     assert (t.sin_columnas, t.omitidas) == (1, 1)
     assert t.por_regla == {"r1": 3, "r2": 1}
+
+
+def test_el_proponente_sube_el_tiempo_de_espera_del_cliente():
+    """La primera autoría de la sesión 8 murió por el read timeout de 60 s del SDK
+    con el modelo todavía escribiendo."""
+    from types import SimpleNamespace
+
+    from dcgov.autoria.proponente import ProponenteLLM
+
+    cliente = SimpleNamespace(config=SimpleNamespace(http_timeout_seconds=60))
+    ProponenteLLM(cliente, "m")
+    assert cliente.config.http_timeout_seconds == ProponenteLLM.TIEMPO_LIMITE
+    cliente = SimpleNamespace(config=SimpleNamespace(http_timeout_seconds=3600))
+    ProponenteLLM(cliente, "m")
+    assert cliente.config.http_timeout_seconds == 3600, "un tiempo mayor no se recorta"
