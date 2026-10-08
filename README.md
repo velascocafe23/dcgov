@@ -208,7 +208,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, y el tablero AI/BI que las junta |
 | Reproducibilidad por terceros | listo · manifiesto, contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas, verificadas con `make encaje` |
-| Comité de revisión | ocho rondas cerradas · la última, con seis profesores externos (`revision/actas/ronda-08.md`) |
+| Comité de revisión | nueve rondas cerradas · la última, el panel de validez sobre la V1.5 (`revision/actas/ronda-09.md`): sustentar con correcciones, aplicadas |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.5 · cinco líneas en tres iteraciones, tres pasadas de QA (jurado, plataforma, redacción) aplicadas, compuertas en verde |
