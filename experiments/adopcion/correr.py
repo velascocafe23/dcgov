@@ -65,7 +65,15 @@ def sesion_spark() -> tuple[object, str]:
             .config("spark.driver.memory", "4g")
             .getOrCreate()
         )
-        return s, "spark local"
+        # Databricks SQL trae TRY_TO_DATE y el dialecto de la instruccion la
+        # usa; Spark 4 de la fundacion no. Se define con la misma semantica
+        # (NULL si no parsea) para que el censo local no descarte por el motor
+        # lo que Databricks censaria.
+        s.sql(
+            "CREATE OR REPLACE TEMPORARY FUNCTION TRY_TO_DATE(s STRING, f STRING DEFAULT 'yyyy-MM-dd') "
+            "RETURNS DATE RETURN CAST(try_to_timestamp(s, f) AS DATE)"
+        )
+        return s, "spark local (TRY_TO_DATE definida)"
     except RuntimeError as e:
         if "Databricks Connect" not in str(e):
             raise
