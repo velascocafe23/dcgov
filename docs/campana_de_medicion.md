@@ -277,6 +277,20 @@ el mismo generador y se midió con el tope viejo, **L2 se vuelve a correr junto
 con L5**, para que las dos líneas que llaman al modelo lo hagan con el mismo
 tope; L1 y L3 no llaman al modelo y no se repiten.
 
+**Resultado de L2 y L5 (corrida `20261008T011329Z`, tope de 16.000 tokens).**
+L5: 30 reglas generadas (23 `is_in_list`, 5 `sql_expression`, 1 `is_not_null`,
+1 `is_equal_to`), recall 0,4516, precisión 1,0, 14/31, 1.400 detecciones, y
+**ninguna de las doce instancias que relacionan dos o más campos**. Una regla
+quedó inaplicable: un `CAST(... AS INT)` desnudo que bajo el modo ANSI lanza
+`CAST_INVALID_INPUT` con el valor `N/D`, es decir el mismo defecto que la
+compuerta de dcgov rechaza antes de ejecutar. L5 cubre menos que la L3
+estructural (14 frente a 16): el mismo modelo leyendo la prosa del DDI sin el
+proceso no alcanza lo que el DDI parseado da gratis, y tampoco cruza campos. L2
+con el tope nuevo: 10 reglas, recall 0,129, precisión 0,9901, 4/31, 404
+detecciones; se mueve 0,032 respecto de la corrida con el tope de 1.000, dentro
+del ±0,05 declarado, y la que se publica es ésta, por ser la medida en las mismas
+condiciones que L5.
+
 **L5 antes que L4, y no por comodidad.** L5 es el mismo modelo con el mismo
 documento sin el proceso, de modo que es la línea que decide si el aporte es el
 proceso o la mera disponibilidad del documento. Medirla después de L4 invita a
