@@ -1,0 +1,2517 @@
+{
+ "corrida": {
+  "documento": "COL-DANE-EEVV-2023.xml",
+  "fichero": "F35",
+  "huella_documento": "1ac7802f08a02308b947510f42341ef8787a02f2eda23e2bc43869b9909060d7",
+  "huella_entrada": "60197ff7af90135db22b482e00245b6b4bef0a6e236d2e8ac0e93356975ad411",
+  "caracteres_entrada": 33495,
+  "modelo": "databricks-claude-sonnet-4-5",
+  "propuestas": 71,
+  "segundos": 133.5,
+  "llamadas": [
+   {
+    "paso": "individual",
+    "huella_entrada": "60197ff7af90135db22b482e00245b6b4bef0a6e236d2e8ac0e93356975ad411",
+    "caracteres_entrada": 33495,
+    "segundos": 77.0,
+    "propuestas": 43
+   },
+   {
+    "paso": "pares",
+    "huella_entrada": "a3592911ed9d393b06f34cb404f90666b52c10a9c1b15ae9c3644668c025da96",
+    "caracteres_entrada": 34049,
+    "segundos": 49.4,
+    "propuestas": 26
+   },
+   {
+    "paso": "reescritura",
+    "huella_entrada": "682222dbf0e415751fb63c39649b7428c0ffd19238fd0129ebe638585a9dcf4d",
+    "caracteres_entrada": 35650,
+    "segundos": 7.1,
+    "propuestas": 2
+   }
+  ],
+  "huella_conjunto": "d7eb1fc4998ff253323623b0421bae6664f8cf54e7d2acf99be638fc77e3d22f"
+ },
+ "propuestas": [
+  {
+   "descripcion": "El código de departamento de nacimiento debe corresponder a uno de los 33 departamentos válidos según la División Político-Administrativa del DANE",
+   "dimension": "conformity",
+   "columnas": [
+    "cod_dpto"
+   ],
+   "expresion": "cod_dpto IS NULL OR cod_dpto = '' OR TRY_CAST(cod_dpto AS INT) IN (5, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76, 81, 85, 86, 88, 91, 94, 95, 97, 99)",
+   "citas": [
+    {
+     "localizador": "V1780",
+     "texto": "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE. 05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arau"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El área de nacimiento debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)",
+   "dimension": "conformity",
+   "columnas": [
+    "areanac"
+   ],
+   "expresion": "areanac IS NULL OR areanac = '' OR areanac IN ('1', '2', '3', '9')",
+   "citas": [
+    {
+     "localizador": "V1782",
+     "texto": "Área del Nacimiento 1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El sitio del parto debe ser uno de los cuatro valores válidos (institución de salud, domicilio, otro o sin información)",
+   "dimension": "conformity",
+   "columnas": [
+    "sit_parto"
+   ],
+   "expresion": "sit_parto IS NULL OR sit_parto = '' OR sit_parto IN ('1', '2', '3', '9')",
+   "citas": [
+    {
+     "localizador": "V1783",
+     "texto": "Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "Cuando el sitio del parto es 'Otro' (código 3), debe especificarse cuál en la columna otro_sit",
+   "dimension": "completeness",
+   "columnas": [
+    "sit_parto",
+    "otro_sit"
+   ],
+   "expresion": "sit_parto IS NULL OR sit_parto = '' OR sit_parto != '3' OR (otro_sit IS NOT NULL AND otro_sit != '')",
+   "citas": [
+    {
+     "localizador": "V1783",
+     "texto": "Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información"
+    },
+    {
+     "localizador": "V1784",
+     "texto": "Otro sitio, ¿cuál?"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El sexo del nacido vivo debe ser masculino, femenino o indeterminado",
+   "dimension": "conformity",
+   "columnas": [
+    "sexo"
+   ],
+   "expresion": "sexo IS NULL OR sexo = '' OR sexo IN ('1', '2', '3')",
+   "citas": [
+    {
+     "localizador": "V1785",
+     "texto": "Sexo del nacido vivo 1 = Masculino 2 = Femenino 3= Indeterminado"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El peso del nacido vivo al nacer debe estar en uno de los nueve rangos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "peso_nac"
+   ],
+   "expresion": "peso_nac IS NULL OR peso_nac = '' OR peso_nac IN ('1', '2', '3', '4', '5', '6', '7', '8', '9')",
+   "citas": [
+    {
+     "localizador": "V1786",
+     "texto": "Peso del nacido vivo, al nacer 1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000 - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La talla del nacido vivo al nacer debe estar en uno de los siete rangos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "talla_nac"
+   ],
+   "expresion": "talla_nac IS NULL OR talla_nac = '' OR talla_nac IN ('1', '2', '3', '4', '5', '6', '9')",
+   "citas": [
+    {
+     "localizador": "V1787",
+     "texto": "Talla del nacido vivo, al nacer 1 = Menos de 20 2 = 20-29 3 = 30-39 4 = 40-49 5 = 50-59 6 = 60 y Más. 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El año de ocurrencia debe ser 2023 según el universo del documento",
+   "dimension": "conformity",
+   "columnas": [
+    "ano"
+   ],
+   "expresion": "ano IS NULL OR ano = '' OR ano = '2023'",
+   "citas": [
+    {
+     "localizador": "V1788",
+     "texto": "Año de la ocurrencia 2023"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El mes de ocurrencia debe estar entre 01 y 12",
+   "dimension": "conformity",
+   "columnas": [
+    "mes"
+   ],
+   "expresion": "mes IS NULL OR mes = '' OR mes IN ('1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '01', '02', '03', '04', '05', '06', '07', '08', '09')",
+   "citas": [
+    {
+     "localizador": "V1789",
+     "texto": "Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07 = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El parto debe ser atendido por uno de los siete tipos de personal válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "aten_par"
+   ],
+   "expresion": "aten_par IS NULL OR aten_par = '' OR aten_par IN ('1', '2', '3', '4', '5', '6', '9')",
+   "citas": [
+    {
+     "localizador": "V1790",
+     "texto": "El parto fue atendido por 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Partera 6 = Otro persona 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El tiempo de gestación debe estar en uno de los siete rangos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "t_ges"
+   ],
+   "expresion": "t_ges IS NULL OR t_ges = '' OR t_ges IN ('1', '2', '3', '4', '5', '6', '9')",
+   "citas": [
+    {
+     "localizador": "V1791",
+     "texto": "Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El tiempo de gestación agrupado según CIE debe estar en uno de los siete rangos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "t_ges_agru_cie"
+   ],
+   "expresion": "t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR t_ges_agru_cie IN ('1', '2', '3', '4', '5', '6', '9')",
+   "citas": [
+    {
+     "localizador": "V1792",
+     "texto": "Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El número de consultas prenatales debe estar entre 0 y 25, o ser 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "numconsul"
+   ],
+   "expresion": "numconsul IS NULL OR numconsul = '' OR numconsul = '99' OR (TRY_CAST(numconsul AS INT) IS NOT NULL AND TRY_CAST(numconsul AS INT) >= 0 AND TRY_CAST(numconsul AS INT) <= 25)",
+   "citas": [
+    {
+     "localizador": "V1793",
+     "texto": "Número de consultas prenatales que tuvo la madre del nacido vivo 00= Ninguna 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "tipo_parto"
+   ],
+   "expresion": "tipo_parto IS NULL OR tipo_parto = '' OR tipo_parto IN ('1', '2', '3', '4', '9')",
+   "citas": [
+    {
+     "localizador": "V1794",
+     "texto": "Tipo de parto de este nacimiento 1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "mul_parto"
+   ],
+   "expresion": "mul_parto IS NULL OR mul_parto = '' OR mul_parto IN ('1', '2', '3', '4', '9')",
+   "citas": [
+    {
+     "localizador": "V1795",
+     "texto": "Multiplicidad del embarazo 1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El APGAR al minuto debe estar entre 1 y 10, o ser 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "apgar1"
+   ],
+   "expresion": "apgar1 IS NULL OR apgar1 = '' OR apgar1 = '99' OR (TRY_CAST(apgar1 AS INT) IS NOT NULL AND TRY_CAST(apgar1 AS INT) >= 1 AND TRY_CAST(apgar1 AS INT) <= 10)",
+   "citas": [
+    {
+     "localizador": "V1796",
+     "texto": "APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El APGAR a los cinco minutos debe estar entre 1 y 10, o ser 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "apgar2"
+   ],
+   "expresion": "apgar2 IS NULL OR apgar2 = '' OR apgar2 = '99' OR (TRY_CAST(apgar2 AS INT) IS NOT NULL AND TRY_CAST(apgar2 AS INT) >= 1 AND TRY_CAST(apgar2 AS INT) <= 10)",
+   "citas": [
+    {
+     "localizador": "V1797",
+     "texto": "APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El grupo sanguíneo debe ser A, B, O, AB o sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "idhemoclas"
+   ],
+   "expresion": "idhemoclas IS NULL OR idhemoclas = '' OR idhemoclas IN ('1', '2', '3', '4', '9')",
+   "citas": [
+    {
+     "localizador": "V1798",
+     "texto": "Hemoclasificación del nacido vivo: Grupo Sanguíneo 1 = A 2 = B 3 = O 4 = AB 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El factor RH debe ser positivo, negativo o sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "idfactorrh"
+   ],
+   "expresion": "idfactorrh IS NULL OR idfactorrh = '' OR idfactorrh IN ('1', '2', '9')",
+   "citas": [
+    {
+     "localizador": "V1799",
+     "texto": "Hemoclasificación del nacido vivo: Factor RH 1 = Positivo 2 = Negativo 9= Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La pertenencia étnica debe ser uno de los siete valores válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "idpertet"
+   ],
+   "expresion": "idpertet IS NULL OR idpertet = '' OR idpertet IN ('1', '2', '3', '4', '5', '6', '9')",
+   "citas": [
+    {
+     "localizador": "V1800",
+     "texto": "De acuerdo con la cultura, pueblo o rasgos físicos, el nacido vivo es reconocido por sus padres como 1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipiélago de San Andrés y Providencia 4 = Palenquero de San Basilio 5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente 6 = Ninguna de las anteriores"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La edad de la madre debe estar en uno de los diez rangos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "edad_madre"
+   ],
+   "expresion": "edad_madre IS NULL OR edad_madre = '' OR edad_madre IN ('1', '2', '3', '4', '5', '6', '7', '8', '9', '99')",
+   "citas": [
+    {
+     "localizador": "V1801",
+     "texto": "Edad de la madre a la fecha del parto 1 = De 10-14 Años 2 = De 15-19 Años 3 = De 20-24 Años 4 = De 25-29 Años 5 = De 30-34 Años 6 = De 35-39 Años 7 = De 40-44 Años 8 = De 45-49 Años 9 = De 50-54 Años 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El estado conyugal de la madre debe ser uno de los siete valores válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "est_civm"
+   ],
+   "expresion": "est_civm IS NULL OR est_civm = '' OR est_civm IN ('1', '2', '3', '4', '5', '6', '9')",
+   "citas": [
+    {
+     "localizador": "V1802",
+     "texto": "Estado conyugal de la madre 1 = No está casada y lleva dos o más años viviendo con su pareja 2 = No está casada y lleva menos de dos años viviendo con su pareja 3 = Está separada, divorciada 4 = Está viuda 5 = Está soltera 6 = Está casada 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El nivel educativo de la madre debe ser uno de los catorce valores válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "niv_edum"
+   ],
+   "expresion": "niv_edum IS NULL OR niv_edum = '' OR niv_edum IN ('1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '99', '01', '02', '03', '04', '05', '06', '07', '08', '09')",
+   "citas": [
+    {
+     "localizador": "V1803",
+     "texto": "Nivel educativo del la madre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El último año o grado aprobado de la madre debe estar entre 0 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "ultcurmad"
+   ],
+   "expresion": "ultcurmad IS NULL OR ultcurmad = '' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 0 AND TRY_CAST(ultcurmad AS INT) <= 99)",
+   "citas": [
+    {
+     "localizador": "V1804",
+     "texto": "Ultimo año o grado aprobado de la madre 99 = Sin información."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El código de departamento de residencia debe corresponder a uno de los 33 departamentos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "codptore"
+   ],
+   "expresion": "codptore IS NULL OR codptore = '' OR TRY_CAST(codptore AS INT) IN (5, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76, 81, 85, 86, 88, 91, 94, 95, 97, 99)",
+   "citas": [
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El área de residencia de la madre debe ser cabecera, centro poblado, rural disperso o sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "area_res"
+   ],
+   "expresion": "area_res IS NULL OR area_res = '' OR area_res IN ('1', '2', '3', '9')",
+   "citas": [
+    {
+     "localizador": "V1808",
+     "texto": "Área de residencia habitual de la madre 1 = Cabecera municipal 2 = Centro poblado (inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El número de hijos nacidos vivos debe estar entre 1 y 22, o ser 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "n_hijosv"
+   ],
+   "expresion": "n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR (TRY_CAST(n_hijosv AS INT) IS NOT NULL AND TRY_CAST(n_hijosv AS INT) >= 1 AND TRY_CAST(n_hijosv AS INT) <= 22)",
+   "citas": [
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo 2 = 2 hijos 3 = 3 hijos 4 = 4 hijos 5 = 5 hijos 6 = 6 hijos 7 = 7 hijos 8 = 8 hijos 9 = 9 hijos 10 = 10 hijos 11 = 11 hijos 12 = 12 hijos 13 = 13 hijos 14 = 14 hijos 15 = 15 hijos 16 = 16 hijos 17 = 17 hijos 18 = 18 hijos 19 = 19 hijos 20 = 20 hijos 21 = 21 hijos 22 = 22 hijos 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El número de embarazos debe estar entre 1 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "n_emb"
+   ],
+   "expresion": "n_emb IS NULL OR n_emb = '' OR (TRY_CAST(n_emb AS INT) IS NOT NULL AND TRY_CAST(n_emb AS INT) >= 1 AND TRY_CAST(n_emb AS INT) <= 99)",
+   "citas": [
+    {
+     "localizador": "V1811",
+     "texto": "Número de embarazos, incluido el presente 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El régimen de seguridad social debe ser uno de los seis valores válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "seg_social"
+   ],
+   "expresion": "seg_social IS NULL OR seg_social = '' OR seg_social IN ('1', '2', '3', '4', '5', '9')",
+   "citas": [
+    {
+     "localizador": "V1812",
+     "texto": "Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción 4 = Especial 5 = No asegurado 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La entidad administradora en salud debe ser uno de los seis tipos válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "idclasadmi"
+   ],
+   "expresion": "idclasadmi IS NULL OR idclasadmi = '' OR idclasadmi IN ('1', '2', '3', '4', '5', '9')",
+   "citas": [
+    {
+     "localizador": "V1813",
+     "texto": "Entidad Administradora en Salud a la que pertenece la madre 1 = Entidad promotora de salud 2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de salud 5 = Entidad exceptuada de salud 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La edad del padre debe estar entre 13 y 999 años",
+   "dimension": "conformity",
+   "columnas": [
+    "edad_padre"
+   ],
+   "expresion": "edad_padre IS NULL OR edad_padre = '' OR edad_padre = '999' OR (TRY_CAST(edad_padre AS INT) IS NOT NULL AND TRY_CAST(edad_padre AS INT) >= 13 AND TRY_CAST(edad_padre AS INT) <= 999)",
+   "citas": [
+    {
+     "localizador": "V1814",
+     "texto": "Edad del padre en años cumplidos a la fecha del nacimiento de este hijo 999 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El nivel educativo del padre debe ser uno de los catorce valores válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "niv_edup"
+   ],
+   "expresion": "niv_edup IS NULL OR niv_edup = '' OR niv_edup IN ('1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '99', '01', '02', '03', '04', '05', '06', '07', '08', '09')",
+   "citas": [
+    {
+     "localizador": "V1815",
+     "texto": "Nivel educativo del padre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El último año o grado aprobado del padre debe estar entre 0 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "ultcurpad"
+   ],
+   "expresion": "ultcurpad IS NULL OR ultcurpad = '' OR (TRY_CAST(ultcurpad AS INT) IS NOT NULL AND TRY_CAST(ultcurpad AS INT) >= 0 AND TRY_CAST(ultcurpad AS INT) <= 99)",
+   "citas": [
+    {
+     "localizador": "V1816",
+     "texto": "Último año o grado aprobado del nivel educativo del padre 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "La profesión de quien certifica debe ser uno de los cinco valores válidos",
+   "dimension": "conformity",
+   "columnas": [
+    "profesion"
+   ],
+   "expresion": "profesion IS NULL OR profesion = '' OR profesion IN ('1', '2', '3', '4', '5', '9')",
+   "citas": [
+    {
+     "localizador": "V1817",
+     "texto": "Profesión de quien certifica el nacimiento 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Funcionario de registro civil 9= Sin Información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El tipo de formulario debe ser certificado RUAF-ND, formato étnico o recuperación RNEC",
+   "dimension": "conformity",
+   "columnas": [
+    "tipoformulario"
+   ],
+   "expresion": "tipoformulario IS NULL OR tipoformulario = '' OR tipoformulario IN ('1', '2', '3')",
+   "citas": [
+    {
+     "localizador": "V1818",
+     "texto": "Tipo de formulario para la captura de información 1 = Certificado RUAF-ND 2 = Formato de Notificación Étnica 3 = Recuperación cruce RNEC"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos",
+   "dimension": "consistency",
+   "columnas": [
+    "n_emb",
+    "n_hijosv"
+   ],
+   "expresion": "n_emb IS NULL OR n_emb = '' OR n_emb = '99' OR n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)",
+   "citas": [
+    {
+     "localizador": "V1811",
+     "texto": "Número de embarazos, incluido el presente"
+    },
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 615,
+    "tasa": 0.0123,
+    "umbral": 0.01,
+    "veredicto": "revisar",
+    "motivo": "viola el 1.23% de los registros oficiales"
+   },
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: el censo la devuelve a revision."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "Cuando el número de hijos es 1, no debe haber fecha de nacimiento del anterior hijo",
+   "dimension": "consistency",
+   "columnas": [
+    "n_hijosv",
+    "fecha_nacm"
+   ],
+   "expresion": "n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv != '1' OR fecha_nacm IS NULL OR fecha_nacm = ''",
+   "citas": [
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo"
+    },
+    {
+     "localizador": "V1810",
+     "texto": "Fecha de nacimiento del anterior hijo nacido vivo"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "Cuando el número de hijos es mayor a 1, debe existir fecha de nacimiento del anterior hijo",
+   "dimension": "completeness",
+   "columnas": [
+    "n_hijosv",
+    "fecha_nacm"
+   ],
+   "expresion": "n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR n_hijosv = '1' OR (fecha_nacm IS NOT NULL AND fecha_nacm != '')",
+   "citas": [
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    },
+    {
+     "localizador": "V1810",
+     "texto": "Fecha de nacimiento del anterior hijo nacido vivo"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 359,
+    "tasa": 0.00718,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El código de municipio de nacimiento debe ser consistente con el código de departamento de nacimiento",
+   "dimension": "consistency",
+   "columnas": [
+    "cod_dpto",
+    "cod_munic"
+   ],
+   "expresion": "cod_dpto IS NULL OR cod_dpto = '' OR cod_munic IS NULL OR cod_munic = '' OR LENGTH(cod_munic) >= 3",
+   "citas": [
+    {
+     "localizador": "V1780",
+     "texto": "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1781",
+     "texto": "Municipio de Nacimiento Código, según la División Político- Administrativa del DANE."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 33713,
+    "tasa": 0.674247,
+    "umbral": 0.01,
+    "veredicto": "revisar",
+    "motivo": "viola el 67.42% de los registros oficiales"
+   },
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: el censo la devuelve a revision."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El código de municipio de residencia debe ser consistente con el código de departamento de residencia",
+   "dimension": "consistency",
+   "columnas": [
+    "codptore",
+    "codmunre"
+   ],
+   "expresion": "codptore IS NULL OR codptore = '' OR codmunre IS NULL OR codmunre = '' OR LENGTH(codmunre) >= 3",
+   "citas": [
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1807",
+     "texto": "Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 24485,
+    "tasa": 0.48969,
+    "umbral": 0.01,
+    "veredicto": "revisar",
+    "motivo": "viola el 48.97% de los registros oficiales"
+   },
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: el censo la devuelve a revision."
+   },
+   "descarte": null,
+   "paso": "individual"
+  },
+  {
+   "descripcion": "Cuando el nivel educativo de la madre es Ninguno, el último curso debe ser 0 o sin información",
+   "dimension": "consistency",
+   "columnas": [
+    "niv_edum",
+    "ultcurmad"
+   ],
+   "expresion": "niv_edum IS NULL OR niv_edum = '' OR niv_edum != '13' OR ultcurmad IS NULL OR ultcurmad = '' OR ultcurmad IN ('0', '99')",
+   "citas": [
+    {
+     "localizador": "V1803",
+     "texto": "Nivel educativo del la madre 13 = Ninguno"
+    },
+    {
+     "localizador": "V1804",
+     "texto": "Ultimo año o grado aprobado de la madre"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: cita que no aparece en el documento: 'Nivel educativo del la madre 13 = Ninguno'."
+   },
+   "descarte": "cita que no aparece en el documento: 'Nivel educativo del la madre 13 = Ninguno'",
+   "paso": "individual"
+  },
+  {
+   "descripcion": "Cuando el nivel educativo del padre es Ninguno, el último curso debe ser 0 o sin información",
+   "dimension": "consistency",
+   "columnas": [
+    "niv_edup",
+    "ultcurpad"
+   ],
+   "expresion": "niv_edup IS NULL OR niv_edup = '' OR niv_edup != '13' OR ultcurpad IS NULL OR ultcurpad = '' OR ultcurpad IN ('0', '99')",
+   "citas": [
+    {
+     "localizador": "V1815",
+     "texto": "Nivel educativo del padre 13 = Ninguno"
+    },
+    {
+     "localizador": "V1816",
+     "texto": "Último año o grado aprobado del nivel educativo del padre"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: cita que no aparece en el documento: 'Nivel educativo del padre 13 = Ninguno'."
+   },
+   "descarte": "cita que no aparece en el documento: 'Nivel educativo del padre 13 = Ninguno'",
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El APGAR a los cinco minutos debe ser mayor o igual al APGAR al minuto cuando ambos están informados",
+   "dimension": "consistency",
+   "columnas": [
+    "apgar1",
+    "apgar2"
+   ],
+   "expresion": "",
+   "citas": [
+    {
+     "localizador": "V1",
+     "texto": ""
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: sin expresión ejecutable."
+   },
+   "descarte": "sin expresión ejecutable",
+   "paso": "individual"
+  },
+  {
+   "descripcion": "El código de municipio debe corresponder al departamento indicado (los primeros dos dígitos del código municipal deben coincidir con el código departamental)",
+   "dimension": "consistency",
+   "columnas": [
+    "cod_dpto",
+    "cod_munic"
+   ],
+   "expresion": "cod_dpto IS NULL OR cod_dpto = '' OR cod_munic IS NULL OR cod_munic = '' OR LENGTH(TRIM(cod_munic)) < 3 OR LPAD(CAST(TRY_CAST(cod_dpto AS INT) AS STRING), 2, '0') = SUBSTRING(LPAD(cod_munic, 3, '0'), 1, 2)",
+   "citas": [
+    {
+     "localizador": "V1780",
+     "texto": "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1781",
+     "texto": "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE."
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+   },
+   "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el sitio de parto es diferente de 'Otro', el campo otro_sit debe estar vacío",
+   "dimension": "consistency",
+   "columnas": [
+    "sit_parto",
+    "otro_sit"
+   ],
+   "expresion": "sit_parto IS NULL OR sit_parto = '' OR sit_parto = '3' OR otro_sit IS NULL OR otro_sit = ''",
+   "citas": [
+    {
+     "localizador": "V1783",
+     "texto": "Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información"
+    },
+    {
+     "localizador": "V1784",
+     "texto": "Otro sitio, ¿cuál?"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el sitio de parto es 'Otro', el campo otro_sit debe tener información",
+   "dimension": "completeness",
+   "columnas": [
+    "sit_parto",
+    "otro_sit"
+   ],
+   "expresion": "sit_parto IS NULL OR sit_parto = '' OR sit_parto != '3' OR (otro_sit IS NOT NULL AND otro_sit != '')",
+   "citas": [
+    {
+     "localizador": "V1783",
+     "texto": "Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información"
+    },
+    {
+     "localizador": "V1784",
+     "texto": "Otro sitio, ¿cuál?"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: repite la expresión de la propuesta 4."
+   },
+   "descarte": "repite la expresión de la propuesta 4",
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El año de ocurrencia debe ser 2023 según el documento",
+   "dimension": "accuracy",
+   "columnas": [
+    "ano"
+   ],
+   "expresion": "ano IS NULL OR ano = '' OR ano = '2023'",
+   "citas": [
+    {
+     "localizador": "V1788",
+     "texto": "Año de la ocurrencia 2023"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: repite la expresión de la propuesta 8."
+   },
+   "descarte": "repite la expresión de la propuesta 8",
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El mes de ocurrencia debe estar entre 01 y 12",
+   "dimension": "conformity",
+   "columnas": [
+    "mes"
+   ],
+   "expresion": "mes IS NULL OR mes = '' OR mes RLIKE '^(1|2|3|4|5|6|7|8|9|10|11|12|01|02|03|04|05|06|07|08|09)$'",
+   "citas": [
+    {
+     "localizador": "V1789",
+     "texto": "Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07 = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El número de consultas prenatales debe ser coherente con el código 00 para ninguna y 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "numconsul"
+   ],
+   "expresion": "numconsul IS NULL OR numconsul = '' OR TRY_CAST(numconsul AS INT) IS NOT NULL",
+   "citas": [
+    {
+     "localizador": "V1793",
+     "texto": "Número de consultas prenatales que tuvo la madre del nacido vivo 00= Ninguna 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El APGAR al minuto debe estar entre 01 y 10, o ser 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "apgar1"
+   ],
+   "expresion": "apgar1 IS NULL OR apgar1 = '' OR TRY_CAST(apgar1 AS INT) BETWEEN 1 AND 10 OR apgar1 = '99'",
+   "citas": [
+    {
+     "localizador": "V1796",
+     "texto": "APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El APGAR a los cinco minutos debe estar entre 01 y 10, o ser 99 para sin información",
+   "dimension": "conformity",
+   "columnas": [
+    "apgar2"
+   ],
+   "expresion": "apgar2 IS NULL OR apgar2 = '' OR TRY_CAST(apgar2 AS INT) BETWEEN 1 AND 10 OR apgar2 = '99'",
+   "citas": [
+    {
+     "localizador": "V1797",
+     "texto": "APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "La edad de la madre debe ser coherente con las categorías definidas (10-54 años o 99 sin información)",
+   "dimension": "conformity",
+   "columnas": [
+    "edad_madre"
+   ],
+   "expresion": "edad_madre IS NULL OR edad_madre = '' OR edad_madre IN ('1', '2', '3', '4', '5', '6', '7', '8', '9', '99')",
+   "citas": [
+    {
+     "localizador": "V1801",
+     "texto": "Edad de la madre a la fecha del parto 1 = De 10-14 Años 2 = De 15-19 Años 3 = De 20-24 Años 4 = De 25-29 Años 5 = De 30-34 Años 6 = De 35-39 Años 7 = De 40-44 Años 8 = De 45-49 Años 9 = De 50-54 Años 99 = Sin información"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: repite la expresión de la propuesta 21."
+   },
+   "descarte": "repite la expresión de la propuesta 21",
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El último curso aprobado de la madre debe estar entre 0 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "ultcurmad"
+   ],
+   "expresion": "ultcurmad IS NULL OR ultcurmad = '' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) BETWEEN 0 AND 99)",
+   "citas": [
+    {
+     "localizador": "V1804",
+     "texto": "Ultimo año o grado aprobado de la madre 99 = Sin información."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El código de municipio de residencia debe corresponder al departamento de residencia",
+   "dimension": "consistency",
+   "columnas": [
+    "codptore",
+    "codmunre"
+   ],
+   "expresion": "codptore IS NULL OR codptore = '' OR codmunre IS NULL OR codmunre = '' OR LENGTH(TRIM(codmunre)) < 3 OR LPAD(CAST(TRY_CAST(codptore AS INT) AS STRING), 2, '0') = SUBSTRING(LPAD(codmunre, 3, '0'), 1, 2)",
+   "citas": [
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1807",
+     "texto": "Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+   },
+   "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El número de hijos nacidos vivos debe estar entre 1 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "n_hijosv"
+   ],
+   "expresion": "n_hijosv IS NULL OR n_hijosv = '' OR (TRY_CAST(n_hijosv AS INT) IS NOT NULL AND TRY_CAST(n_hijosv AS INT) BETWEEN 1 AND 99)",
+   "citas": [
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El número de embarazos debe estar entre 1 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "n_emb"
+   ],
+   "expresion": "n_emb IS NULL OR n_emb = '' OR (TRY_CAST(n_emb AS INT) IS NOT NULL AND TRY_CAST(n_emb AS INT) BETWEEN 1 AND 99)",
+   "citas": [
+    {
+     "localizador": "V1811",
+     "texto": "Número de embarazos, incluido el presente 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos",
+   "dimension": "consistency",
+   "columnas": [
+    "n_emb",
+    "n_hijosv"
+   ],
+   "expresion": "n_emb IS NULL OR n_emb = '' OR n_hijosv IS NULL OR n_hijosv = '' OR n_emb = '99' OR n_hijosv = '99' OR TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)",
+   "citas": [
+    {
+     "localizador": "V1811",
+     "texto": "Número de embarazos, incluido el presente"
+    },
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 615,
+    "tasa": 0.0123,
+    "umbral": 0.01,
+    "veredicto": "revisar",
+    "motivo": "viola el 1.23% de los registros oficiales"
+   },
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: el censo la devuelve a revision."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "La edad del padre debe estar entre 13 y 999 años",
+   "dimension": "conformity",
+   "columnas": [
+    "edad_padre"
+   ],
+   "expresion": "edad_padre IS NULL OR edad_padre = '' OR (TRY_CAST(edad_padre AS INT) IS NOT NULL AND TRY_CAST(edad_padre AS INT) BETWEEN 13 AND 999)",
+   "citas": [
+    {
+     "localizador": "V1814",
+     "texto": "Edad del padre en años cumplidos a la fecha del nacimiento de este hijo 999 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El último curso aprobado del padre debe estar entre 0 y 99",
+   "dimension": "conformity",
+   "columnas": [
+    "ultcurpad"
+   ],
+   "expresion": "ultcurpad IS NULL OR ultcurpad = '' OR (TRY_CAST(ultcurpad AS INT) IS NOT NULL AND TRY_CAST(ultcurpad AS INT) BETWEEN 0 AND 99)",
+   "citas": [
+    {
+     "localizador": "V1816",
+     "texto": "Último año o grado aprobado del nivel educativo del padre 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el número de hijos nacidos vivos es 1, no debe haber fecha de nacimiento del anterior hijo",
+   "dimension": "consistency",
+   "columnas": [
+    "n_hijosv",
+    "fecha_nacm"
+   ],
+   "expresion": "n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv != '1' OR fecha_nacm IS NULL OR fecha_nacm = ''",
+   "citas": [
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo"
+    },
+    {
+     "localizador": "V1810",
+     "texto": "Fecha de nacimiento del anterior hijo nacido vivo"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: repite la expresión de la propuesta 37."
+   },
+   "descarte": "repite la expresión de la propuesta 37",
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el número de hijos nacidos vivos es mayor a 1, debe haber fecha de nacimiento del anterior hijo",
+   "dimension": "completeness",
+   "columnas": [
+    "n_hijosv",
+    "fecha_nacm"
+   ],
+   "expresion": "n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR TRY_CAST(n_hijosv AS INT) IS NULL OR TRY_CAST(n_hijosv AS INT) <= 1 OR (fecha_nacm IS NOT NULL AND fecha_nacm != '')",
+   "citas": [
+    {
+     "localizador": "V1809",
+     "texto": "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    },
+    {
+     "localizador": "V1810",
+     "texto": "Fecha de nacimiento del anterior hijo nacido vivo"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 359,
+    "tasa": 0.00718,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si hay código de país de residencia en el extranjero, no debe haber departamento de residencia en Colombia",
+   "dimension": "consistency",
+   "columnas": [
+    "codpres",
+    "codptore"
+   ],
+   "expresion": "codpres IS NULL OR codpres = '' OR codpres = '170' OR codptore IS NULL OR codptore = ''",
+   "citas": [
+    {
+     "localizador": "V1805",
+     "texto": "País de residencia habitual de la madre en el extranjero Código, según listado de países ISO 3166/2"
+    },
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si la madre reside en Colombia (código 170), debe tener departamento de residencia",
+   "dimension": "completeness",
+   "columnas": [
+    "codpres",
+    "codptore"
+   ],
+   "expresion": "codpres IS NULL OR codpres = '' OR codpres != '170' OR (codptore IS NOT NULL AND codptore != '')",
+   "citas": [
+    {
+     "localizador": "V1805",
+     "texto": "País de residencia habitual de la madre en el extranjero Código, según listado de países ISO 3166/2"
+    },
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si hay departamento de residencia, debe haber municipio de residencia",
+   "dimension": "completeness",
+   "columnas": [
+    "codptore",
+    "codmunre"
+   ],
+   "expresion": "codptore IS NULL OR codptore = '' OR (codmunre IS NOT NULL AND codmunre != '')",
+   "citas": [
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1807",
+     "texto": "Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si hay municipio de residencia, debe haber área de residencia",
+   "dimension": "completeness",
+   "columnas": [
+    "codmunre",
+    "area_res"
+   ],
+   "expresion": "codmunre IS NULL OR codmunre = '' OR (area_res IS NOT NULL AND area_res != '')",
+   "citas": [
+    {
+     "localizador": "V1807",
+     "texto": "Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE"
+    },
+    {
+     "localizador": "V1808",
+     "texto": "Área de residencia habitual de la madre 1 = Cabecera municipal 2 = Centro poblado (inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el régimen de seguridad social no es 'No asegurado', debe haber entidad administradora",
+   "dimension": "completeness",
+   "columnas": [
+    "seg_social",
+    "idclasadmi"
+   ],
+   "expresion": "seg_social IS NULL OR seg_social = '' OR seg_social IN ('5', '9') OR (idclasadmi IS NOT NULL AND idclasadmi != '')",
+   "citas": [
+    {
+     "localizador": "V1812",
+     "texto": "Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción 4 = Especial 5 = No asegurado 9 = Sin información"
+    },
+    {
+     "localizador": "V1813",
+     "texto": "Entidad Administradora en Salud a la que pertenece la madre 1 = Entidad promotora de salud 2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de salud 5 = Entidad exceptuada de salud 9 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el nivel educativo de la madre es 'Ninguno', el último curso debe ser 0 o sin información",
+   "dimension": "consistency",
+   "columnas": [
+    "niv_edum",
+    "ultcurmad"
+   ],
+   "expresion": "niv_edum IS NULL OR niv_edum = '' OR niv_edum != '13' OR ultcurmad IS NULL OR ultcurmad = '' OR ultcurmad IN ('0', '99')",
+   "citas": [
+    {
+     "localizador": "V1803",
+     "texto": "Nivel educativo del la madre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+    },
+    {
+     "localizador": "V1804",
+     "texto": "Ultimo año o grado aprobado de la madre 99 = Sin información."
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si el nivel educativo del padre es 'Ninguno', el último curso debe ser 0 o sin información",
+   "dimension": "consistency",
+   "columnas": [
+    "niv_edup",
+    "ultcurpad"
+   ],
+   "expresion": "niv_edup IS NULL OR niv_edup = '' OR niv_edup != '13' OR ultcurpad IS NULL OR ultcurpad = '' OR ultcurpad IN ('0', '99')",
+   "citas": [
+    {
+     "localizador": "V1815",
+     "texto": "Nivel educativo del padre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+    },
+    {
+     "localizador": "V1816",
+     "texto": "Último año o grado aprobado del nivel educativo del padre 99 = Sin información"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 0,
+    "tasa": 0.0,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "Si la profesión del certificador está vacía, debe ser coherente con el tipo de formulario",
+   "dimension": "consistency",
+   "columnas": [
+    "profesion",
+    "tipoformulario"
+   ],
+   "expresion": "profesion IS NOT NULL AND profesion != '' OR tipoformulario IS NULL OR tipoformulario = ''",
+   "citas": [
+    {
+     "localizador": "V1817",
+     "texto": "Profesión de quien certifica el nacimiento 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Funcionario de registro civil 9= Sin Información"
+    },
+    {
+     "localizador": "V1818",
+     "texto": "Tipo de formulario para la captura de información 1 = Certificado RUAF-ND 2 = Formato de Notificación Étnica 3 = Recuperación cruce RNEC"
+    }
+   ],
+   "censo": {
+    "muestra": "corpus limpio de F35, 50,001 filas",
+    "filas": 50001,
+    "evaluables": 50001,
+    "noEvaluables": 0,
+    "coberturaEvaluable": 1.0,
+    "coberturaMinima": 0.5,
+    "violacionesNativas": 466,
+    "tasa": 0.00932,
+    "umbral": 0.01,
+    "veredicto": "aceptada",
+    "motivo": ""
+   },
+   "revision": {
+    "decision": "aceptada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar."
+   },
+   "descarte": null,
+   "paso": "pares"
+  },
+  {
+   "descripcion": "El código de municipio debe corresponder al departamento indicado (los primeros dos dígitos del código municipal deben coincidir con el código departamental)",
+   "dimension": "consistency",
+   "columnas": [
+    "cod_dpto",
+    "cod_munic"
+   ],
+   "expresion": "cod_dpto IS NULL OR cod_dpto = '' OR cod_munic IS NULL OR cod_munic = '' OR TRY_CAST(cod_dpto AS INT) IS NULL OR TRY_CAST(cod_munic AS INT) IS NULL OR LENGTH(TRIM(cod_munic)) < 3 OR LPAD(CAST(TRY_CAST(cod_dpto AS INT) AS STRING), 2, '0') = SUBSTRING(LPAD(CAST(TRY_CAST(cod_munic AS INT) AS STRING), 3, '0'), 1, 2)",
+   "citas": [
+    {
+     "localizador": "V1780",
+     "texto": "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1781",
+     "texto": "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE."
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+   },
+   "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+   "paso": "reescrita"
+  },
+  {
+   "descripcion": "El código de municipio de residencia debe corresponder al departamento de residencia",
+   "dimension": "consistency",
+   "columnas": [
+    "codptore",
+    "codmunre"
+   ],
+   "expresion": "codptore IS NULL OR codptore = '' OR codmunre IS NULL OR codmunre = '' OR TRY_CAST(codptore AS INT) IS NULL OR TRY_CAST(codmunre AS INT) IS NULL OR LENGTH(TRIM(codmunre)) < 3 OR LPAD(CAST(TRY_CAST(codptore AS INT) AS STRING), 2, '0') = SUBSTRING(LPAD(CAST(TRY_CAST(codmunre AS INT) AS STRING), 3, '0'), 1, 2)",
+   "citas": [
+    {
+     "localizador": "V1806",
+     "texto": "Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE."
+    },
+    {
+     "localizador": "V1807",
+     "texto": "Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE"
+    }
+   ],
+   "censo": null,
+   "revision": {
+    "decision": "rechazada",
+    "revisor": "Sebastián Velasco Ardila",
+    "fecha": "2026-10-08",
+    "justificacion": "Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+   },
+   "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+   "paso": "reescrita"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
+1,El código de departamento de nacimiento debe corresponder a uno de los 33 departamentos válidos según la División Político-Administrativa del DANE,cod_dpto,V1780,50001,0,1.0,0,0.0,aceptada,
+2,"El área de nacimiento debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)",areanac,V1782,50001,0,1.0,0,0.0,aceptada,
+3,"El sitio del parto debe ser uno de los cuatro valores válidos (institución de salud, domicilio, otro o sin información)",sit_parto,V1783,50001,0,1.0,0,0.0,aceptada,
+4,"Cuando el sitio del parto es 'Otro' (código 3), debe especificarse cuál en la columna otro_sit","sit_parto,otro_sit","V1783,V1784",50001,0,1.0,0,0.0,aceptada,
+5,"El sexo del nacido vivo debe ser masculino, femenino o indeterminado",sexo,V1785,50001,0,1.0,0,0.0,aceptada,
+6,El peso del nacido vivo al nacer debe estar en uno de los nueve rangos válidos,peso_nac,V1786,50001,0,1.0,0,0.0,aceptada,
+7,La talla del nacido vivo al nacer debe estar en uno de los siete rangos válidos,talla_nac,V1787,50001,0,1.0,0,0.0,aceptada,
+8,El año de ocurrencia debe ser 2023 según el universo del documento,ano,V1788,50001,0,1.0,0,0.0,aceptada,
+9,El mes de ocurrencia debe estar entre 01 y 12,mes,V1789,50001,0,1.0,0,0.0,aceptada,
+10,El parto debe ser atendido por uno de los siete tipos de personal válidos,aten_par,V1790,50001,0,1.0,0,0.0,aceptada,
+11,El tiempo de gestación debe estar en uno de los siete rangos válidos,t_ges,V1791,50001,0,1.0,0,0.0,aceptada,
+12,El tiempo de gestación agrupado según CIE debe estar en uno de los siete rangos válidos,t_ges_agru_cie,V1792,50001,0,1.0,0,0.0,aceptada,
+13,"El número de consultas prenatales debe estar entre 0 y 25, o ser 99 para sin información",numconsul,V1793,50001,0,1.0,0,0.0,aceptada,
+14,"El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información",tipo_parto,V1794,50001,0,1.0,0,0.0,aceptada,
+15,"La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información",mul_parto,V1795,50001,0,1.0,0,0.0,aceptada,
+16,"El APGAR al minuto debe estar entre 1 y 10, o ser 99 para sin información",apgar1,V1796,50001,0,1.0,0,0.0,aceptada,
+17,"El APGAR a los cinco minutos debe estar entre 1 y 10, o ser 99 para sin información",apgar2,V1797,50001,0,1.0,0,0.0,aceptada,
+18,"El grupo sanguíneo debe ser A, B, O, AB o sin información",idhemoclas,V1798,50001,0,1.0,0,0.0,aceptada,
+19,"El factor RH debe ser positivo, negativo o sin información",idfactorrh,V1799,50001,0,1.0,0,0.0,aceptada,
+20,La pertenencia étnica debe ser uno de los siete valores válidos,idpertet,V1800,50001,0,1.0,0,0.0,aceptada,
+21,La edad de la madre debe estar en uno de los diez rangos válidos,edad_madre,V1801,50001,0,1.0,0,0.0,aceptada,
+22,El estado conyugal de la madre debe ser uno de los siete valores válidos,est_civm,V1802,50001,0,1.0,0,0.0,aceptada,
+23,El nivel educativo de la madre debe ser uno de los catorce valores válidos,niv_edum,V1803,50001,0,1.0,0,0.0,aceptada,
+24,El último año o grado aprobado de la madre debe estar entre 0 y 99,ultcurmad,V1804,50001,0,1.0,0,0.0,aceptada,
+25,El código de departamento de residencia debe corresponder a uno de los 33 departamentos válidos,codptore,V1806,50001,0,1.0,0,0.0,aceptada,
+26,"El área de residencia de la madre debe ser cabecera, centro poblado, rural disperso o sin información",area_res,V1808,50001,0,1.0,0,0.0,aceptada,
+27,"El número de hijos nacidos vivos debe estar entre 1 y 22, o ser 99 para sin información",n_hijosv,V1809,50001,0,1.0,0,0.0,aceptada,
+28,El número de embarazos debe estar entre 1 y 99,n_emb,V1811,50001,0,1.0,0,0.0,aceptada,
+29,El régimen de seguridad social debe ser uno de los seis valores válidos,seg_social,V1812,50001,0,1.0,0,0.0,aceptada,
+30,La entidad administradora en salud debe ser uno de los seis tipos válidos,idclasadmi,V1813,50001,0,1.0,0,0.0,aceptada,
+31,La edad del padre debe estar entre 13 y 999 años,edad_padre,V1814,50001,0,1.0,0,0.0,aceptada,
+32,El nivel educativo del padre debe ser uno de los catorce valores válidos,niv_edup,V1815,50001,0,1.0,0,0.0,aceptada,
+33,El último año o grado aprobado del padre debe estar entre 0 y 99,ultcurpad,V1816,50001,0,1.0,0,0.0,aceptada,
+34,La profesión de quien certifica debe ser uno de los cinco valores válidos,profesion,V1817,50001,0,1.0,0,0.0,aceptada,
+35,"El tipo de formulario debe ser certificado RUAF-ND, formato étnico o recuperación RNEC",tipoformulario,V1818,50001,0,1.0,0,0.0,aceptada,
+36,El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos,"n_emb,n_hijosv","V1811,V1809",50001,0,1.0,615,0.0123,revisar,viola el 1.23% de los registros oficiales
+37,"Cuando el número de hijos es 1, no debe haber fecha de nacimiento del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810",50001,0,1.0,0,0.0,aceptada,
+38,"Cuando el número de hijos es mayor a 1, debe existir fecha de nacimiento del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810",50001,0,1.0,359,0.00718,aceptada,
+39,El código de municipio de nacimiento debe ser consistente con el código de departamento de nacimiento,"cod_dpto,cod_munic","V1780,V1781",50001,0,1.0,33713,0.674247,revisar,viola el 67.42% de los registros oficiales
+40,El código de municipio de residencia debe ser consistente con el código de departamento de residencia,"codptore,codmunre","V1806,V1807",50001,0,1.0,24485,0.48969,revisar,viola el 48.97% de los registros oficiales
+41,"Cuando el nivel educativo de la madre es Ninguno, el último curso debe ser 0 o sin información","niv_edum,ultcurmad","V1803,V1804",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 13 = Ninguno',cita que no aparece en el documento: 'Nivel educativo del la madre 13 = Ninguno'
+42,"Cuando el nivel educativo del padre es Ninguno, el último curso debe ser 0 o sin información","niv_edup,ultcurpad","V1815,V1816",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 13 = Ninguno',cita que no aparece en el documento: 'Nivel educativo del padre 13 = Ninguno'
+43,El APGAR a los cinco minutos debe ser mayor o igual al APGAR al minuto cuando ambos están informados,"apgar1,apgar2",V1,0,0,0.0,0,0.0,sin expresión ejecutable,sin expresión ejecutable
+44,El código de municipio debe corresponder al departamento indicado (los primeros dos dígitos del código municipal deben coincidir con el código departamental),"cod_dpto,cod_munic","V1780,V1781",0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+45,"Si el sitio de parto es diferente de 'Otro', el campo otro_sit debe estar vacío","sit_parto,otro_sit","V1783,V1784",50001,0,1.0,0,0.0,aceptada,
+46,"Si el sitio de parto es 'Otro', el campo otro_sit debe tener información","sit_parto,otro_sit","V1783,V1784",0,0,0.0,0,0.0,repite la expresión de la propuesta 4,repite la expresión de la propuesta 4
+47,El año de ocurrencia debe ser 2023 según el documento,ano,V1788,0,0,0.0,0,0.0,repite la expresión de la propuesta 8,repite la expresión de la propuesta 8
+48,El mes de ocurrencia debe estar entre 01 y 12,mes,V1789,50001,0,1.0,0,0.0,aceptada,
+49,El número de consultas prenatales debe ser coherente con el código 00 para ninguna y 99 para sin información,numconsul,V1793,50001,0,1.0,0,0.0,aceptada,
+50,"El APGAR al minuto debe estar entre 01 y 10, o ser 99 para sin información",apgar1,V1796,50001,0,1.0,0,0.0,aceptada,
+51,"El APGAR a los cinco minutos debe estar entre 01 y 10, o ser 99 para sin información",apgar2,V1797,50001,0,1.0,0,0.0,aceptada,
+52,La edad de la madre debe ser coherente con las categorías definidas (10-54 años o 99 sin información),edad_madre,V1801,0,0,0.0,0,0.0,repite la expresión de la propuesta 21,repite la expresión de la propuesta 21
+53,El último curso aprobado de la madre debe estar entre 0 y 99,ultcurmad,V1804,50001,0,1.0,0,0.0,aceptada,
+54,El código de municipio de residencia debe corresponder al departamento de residencia,"codptore,codmunre","V1806,V1807",0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+55,El número de hijos nacidos vivos debe estar entre 1 y 99,n_hijosv,V1809,50001,0,1.0,0,0.0,aceptada,
+56,El número de embarazos debe estar entre 1 y 99,n_emb,V1811,50001,0,1.0,0,0.0,aceptada,
+57,El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos,"n_emb,n_hijosv","V1811,V1809",50001,0,1.0,615,0.0123,revisar,viola el 1.23% de los registros oficiales
+58,La edad del padre debe estar entre 13 y 999 años,edad_padre,V1814,50001,0,1.0,0,0.0,aceptada,
+59,El último curso aprobado del padre debe estar entre 0 y 99,ultcurpad,V1816,50001,0,1.0,0,0.0,aceptada,
+60,"Si el número de hijos nacidos vivos es 1, no debe haber fecha de nacimiento del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810",0,0,0.0,0,0.0,repite la expresión de la propuesta 37,repite la expresión de la propuesta 37
+61,"Si el número de hijos nacidos vivos es mayor a 1, debe haber fecha de nacimiento del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810",50001,0,1.0,359,0.00718,aceptada,
+62,"Si hay código de país de residencia en el extranjero, no debe haber departamento de residencia en Colombia","codpres,codptore","V1805,V1806",50001,0,1.0,0,0.0,aceptada,
+63,"Si la madre reside en Colombia (código 170), debe tener departamento de residencia","codpres,codptore","V1805,V1806",50001,0,1.0,0,0.0,aceptada,
+64,"Si hay departamento de residencia, debe haber municipio de residencia","codptore,codmunre","V1806,V1807",50001,0,1.0,0,0.0,aceptada,
+65,"Si hay municipio de residencia, debe haber área de residencia","codmunre,area_res","V1807,V1808",50001,0,1.0,0,0.0,aceptada,
+66,"Si el régimen de seguridad social no es 'No asegurado', debe haber entidad administradora","seg_social,idclasadmi","V1812,V1813",50001,0,1.0,0,0.0,aceptada,
+67,"Si el nivel educativo de la madre es 'Ninguno', el último curso debe ser 0 o sin información","niv_edum,ultcurmad","V1803,V1804",50001,0,1.0,0,0.0,aceptada,
+68,"Si el nivel educativo del padre es 'Ninguno', el último curso debe ser 0 o sin información","niv_edup,ultcurpad","V1815,V1816",50001,0,1.0,0,0.0,aceptada,
+69,"Si la profesión del certificador está vacía, debe ser coherente con el tipo de formulario","profesion,tipoformulario","V1817,V1818",50001,0,1.0,466,0.00932,aceptada,
+70,El código de municipio debe corresponder al departamento indicado (los primeros dos dígitos del código municipal deben coincidir con el código departamental),"cod_dpto,cod_munic","V1780,V1781",0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+71,El código de municipio de residencia debe corresponder al departamento de residencia,"codptore,codmunre","V1806,V1807",0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
