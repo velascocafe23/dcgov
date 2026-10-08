@@ -1,0 +1,73 @@
+n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
+1,El código de departamento debe estar en el catálogo oficial de 33 departamentos,cod_dpto,V1780,50001,0,1.0,0,0.0,aceptada,
+2,"El área de nacimiento debe ser cabecera municipal, centro poblado, rural disperso o sin información",areanac,V1782,50001,0,1.0,0,0.0,aceptada,
+3,"El sitio del parto debe ser institución de salud, domicilio, otro o sin información",sit_parto,V1783,50001,0,1.0,0,0.0,aceptada,
+4,El campo otro sitio debe estar lleno cuando el sitio del parto es otro,"sit_parto,otro_sit","V1783,V1784",50001,0,1.0,0,0.0,aceptada,
+5,"El sexo del nacido vivo debe ser masculino, femenino o indeterminado",sexo,V1785,50001,0,1.0,0,0.0,aceptada,
+6,El peso al nacer debe estar en las categorías definidas del 1 al 9,peso_nac,V1786,50001,0,1.0,0,0.0,aceptada,
+7,La talla al nacer debe estar en las categorías definidas del 1 al 6 o 9,talla_nac,V1787,50001,0,1.0,0,0.0,aceptada,
+8,El año de ocurrencia debe ser 2023 según el documento,ano,V1788,50001,0,1.0,0,0.0,aceptada,
+9,El mes de ocurrencia debe estar entre 01 y 12,mes,V1789,50001,0,1.0,0,0.0,aceptada,
+10,"El parto debe ser atendido por médico, enfermero, auxiliar, promotor, partera, otra persona o sin información",aten_par,V1790,50001,0,1.0,0,0.0,aceptada,
+11,El tiempo de gestación debe estar en las categorías del 1 al 6 o 9,t_ges,V1791,50001,0,1.0,0,0.0,aceptada,
+12,El tiempo de gestación agrupado CIE debe estar en las categorías del 1 al 6 o 9,t_ges_agru_cie,V1792,50001,0,1.0,0,0.0,aceptada,
+13,El número de consultas prenatales debe estar entre 00 y 25 o ser 99 para sin información,numconsul,V1793,50001,0,1.0,0,0.0,aceptada,
+14,"El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información",tipo_parto,V1794,50001,0,1.0,0,0.0,aceptada,
+15,"La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información",mul_parto,V1795,50001,0,1.0,0,0.0,aceptada,
+16,El APGAR al minuto debe estar entre 01 y 10 o ser 99 para sin información,apgar1,V1796,50001,0,1.0,0,0.0,aceptada,
+17,El APGAR a los cinco minutos debe estar entre 01 y 10 o ser 99 para sin información,apgar2,V1797,50001,0,1.0,0,0.0,aceptada,
+18,"El grupo sanguíneo debe ser A, B, O, AB o sin información",idhemoclas,V1798,50001,0,1.0,0,0.0,aceptada,
+19,"El factor RH debe ser positivo, negativo o sin información",idfactorrh,V1799,50001,0,1.0,0,0.0,aceptada,
+20,La pertenencia étnica debe estar en las categorías del 1 al 6 o 9,idpertet,V1800,50001,0,1.0,0,0.0,aceptada,
+21,La edad de la madre debe estar en las categorías del 1 al 9 o 99,edad_madre,V1801,50001,0,1.0,0,0.0,aceptada,
+22,El estado conyugal de la madre debe estar en las categorías del 1 al 6 o 9,est_civm,V1802,50001,0,1.0,0,0.0,aceptada,
+23,El nivel educativo de la madre debe estar entre 01 y 13 o ser 99,niv_edum,V1803,50001,0,1.0,0,0.0,aceptada,
+24,El último curso de la madre debe ser numérico entre 0 y 99,ultcurmad,V1804,0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+25,El departamento de residencia debe estar en el catálogo oficial o vacío,codptore,V1806,49279,722,0.98556,0,0.0,aceptada,
+26,"El área de residencia debe ser cabecera, centro poblado, rural disperso, sin información o vacío",area_res,V1808,49279,722,0.98556,0,0.0,aceptada,
+27,El número de hijos vivos debe estar entre 1 y 22 o ser 99,n_hijosv,V1809,0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+28,El número de embarazos debe ser numérico entre 1 y 99,n_emb,V1811,0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+29,El régimen de seguridad social debe estar entre 1 y 5 o ser 9,seg_social,V1812,50001,0,1.0,0,0.0,aceptada,
+30,"La clase de administradora debe estar entre 1 y 5, ser 9 o vacío",idclasadmi,V1813,47700,2301,0.953981,0,0.0,aceptada,
+31,La edad del padre debe ser numérica entre 13 y 999,edad_padre,V1814,0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+32,El nivel educativo del padre debe estar entre 01 y 13 o ser 99,niv_edup,V1815,50001,0,1.0,0,0.0,aceptada,
+33,El último curso del padre debe ser numérico entre 0 y 99,ultcurpad,V1816,0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+34,La profesión del certificador debe estar entre 1 y 5 o vacío,profesion,V1817,49535,466,0.99068,0,0.0,aceptada,
+35,"El tipo de formulario debe ser certificado RUAF-ND, formato étnico o recuperación RNEC",tipoformulario,V1818,50001,0,1.0,0,0.0,aceptada,
+36,El número de embarazos debe ser mayor o igual al número de hijos vivos,"n_emb,n_hijosv","V1811,V1809",0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+37,Si el parto es múltiple la multiplicidad no puede ser simple,mul_parto,V1795,50001,0,1.0,0,0.0,aceptada,
+38,El código de municipio debe tener exactamente 3 dígitos cuando está presente,cod_munic,V1781,0,0,0.0,0,0.0,"la expresion no se puede ejecutar: ParseException: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '~'. SQLSTATE: 42601 (line 1, pos 10)
+
+== SQL ==
+cod_munic ~ '^[0-9]{1,3}$'
+----------^^^
+
+
+JVM stacktrace:
+org.ap","la expresion no se puede ejecutar: ParseException: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '~'. SQLSTATE: 42601 (line 1, pos 10)
+
+== SQL ==
+cod_munic ~ '^[0-9]{1,3}$'
+----------^^^
+
+
+JVM stacktrace:
+org.ap"
+39,El código de municipio de residencia debe tener exactamente 3 dígitos cuando está presente y no vacío,codmunre,V1807,0,0,0.0,0,0.0,"la expresion no se puede ejecutar: ParseException: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '~'. SQLSTATE: 42601 (line 1, pos 26)
+
+== SQL ==
+codmunre = '' OR codmunre ~ '^[0-9]{1,3}$'
+----------------------","la expresion no se puede ejecutar: ParseException: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '~'. SQLSTATE: 42601 (line 1, pos 26)
+
+== SQL ==
+codmunre = '' OR codmunre ~ '^[0-9]{1,3}$'
+----------------------"
+40,"Si el sitio del parto no es otro, el campo otro sitio debe estar vacío","sit_parto,otro_sit","V1783,V1784",50001,0,1.0,0,0.0,aceptada,
+41,El APGAR a los 5 minutos debe ser mayor o igual al APGAR al minuto cuando ambos están informados,"apgar1,apgar2","V1796,V1797",0,0,0.0,0,0.0,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga,la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga
+42,Si la madre no tiene ninguna consulta prenatal el número debe ser 00,numconsul,V1793,50001,0,1.0,0,0.0,aceptada,
+43,Si es el primer hijo el número de hijos vivos debe ser 1,n_hijosv,V1809,50001,0,1.0,0,0.0,aceptada,
+44,El departamento de nacimiento y residencia deben ser consistentes cuando ambos están informados,"cod_dpto,codptore","V1780,V1806",50001,0,1.0,0,0.0,aceptada,
