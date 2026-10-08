@@ -29,7 +29,7 @@
       "que_es": "el plan de inyeccion que construye la verdad-terreno"
     },
     "docs/preregistro.md": {
-      "sha256": "c065ceee1c90b22cc7867a2bdeb5c0c311d7388d7e214e6c1a9243cfa4de7244",
+      "sha256": "f4abd32497d90624181331df772ef919462f8a27ba1add01cc5b5c94bf5360dc",
       "que_es": "lo que se fijo antes de medir"
     },
     "src/dcgov/taxonomies/eevv_nacimientos_2023.py": {
@@ -43,6 +43,7 @@
   ],
   "evidencia": {
     "docs/resultados/sesion10/README.md": "ad7011a4f1a00eea181991953c7a67591dc36038510811697fb05114a98237bc",
+    "docs/resultados/sesion10/bloque_de_control.csv": "937ca6e5ada7845b0b5617a2fd5f25262719146991e005e9d9b43ebe4eb25c68",
     "docs/resultados/sesion10/comparativa.csv": "ec2c99e6653c642fd6cf731c31bf00ca51150cac94beb1c18b542c73c68d145d",
     "docs/resultados/sesion10/detecciones_L1.csv": "4b25c1ff898cc97f3f5740e373950aa528e672fd3b52110204bd22a1d33f39b6",
     "docs/resultados/sesion10/detecciones_L2.csv": "3cbe0e6de7caea73ec2e3c15bbdcdd33a5e01e6ef8654759a3db64879718a427",
@@ -133,7 +134,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v80-x86_64-with-glibc2.39",
-    "commit": "a5ae3c49e53184067dc72bea1cd9315245166eed",
+    "commit": "ee107737f6fa1c274688db7d8495ac7c7714e385",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
