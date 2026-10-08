@@ -1,0 +1,126 @@
+{
+ "c058e8b5f3": {
+  "v": "atribucion",
+  "n": "dcgov-R047 falla porque peso_nac quedo nulo (ledger: A1_nulo_campo_obligatorio [peso_nac: '5' -> None]) con sit_parto=1; la regla es multicolumna y marco sit_parto, que no cambio. Mismo hecho corrompido visto por la otra columna."
+ },
+ "342f3cb8df": {
+  "v": "atribucion",
+  "n": "dcgov-R047 falla porque peso_nac quedo nulo (ledger: A1_nulo_campo_obligatorio [peso_nac: '7' -> None]) con sit_parto=1; la regla es multicolumna y marco sit_parto, que no cambio. Mismo hecho corrompido visto por la otra columna."
+ },
+ "f25c3233ae": {
+  "v": "atribucion",
+  "n": "dcgov-R047 falla porque peso_nac quedo nulo (ledger: A1_nulo_campo_obligatorio [peso_nac: '6' -> None]) con sit_parto=1; la regla es multicolumna y marco sit_parto, que no cambio. Mismo hecho corrompido visto por la otra columna."
+ },
+ "1d7667e3ed": {
+  "v": "atribucion",
+  "n": "dcgov-R047 falla porque peso_nac quedo nulo (ledger: A1_nulo_campo_obligatorio [peso_nac: '3' -> None]) con sit_parto=1; la regla es multicolumna y marco sit_parto, que no cambio. Mismo hecho corrompido visto por la otra columna."
+ },
+ "5ad80615a5": {
+  "v": "atribucion",
+  "n": "dcgov-R055 falla porque aten_par='7' (inyectado, fuera de dominio) no cae en ninguna rama; la regla marco profesion=1, que es legitimo. Mismo hecho (aten_par corrompido) atribuido a otra columna."
+ },
+ "e6182fb91c": {
+  "v": "atribucion",
+  "n": "dcgov-R055 falla porque aten_par='7' (inyectado, fuera de dominio) no cae en ninguna rama; la regla marco profesion=1, que es legitimo. Mismo hecho (aten_par corrompido) atribuido a otra columna."
+ },
+ "7706859272": {
+  "v": "atribucion",
+  "n": "dcgov-R055 falla porque aten_par='7' (inyectado, fuera de dominio) no cae en ninguna rama; la regla marco profesion=1, que es legitimo. Mismo hecho (aten_par corrompido) atribuido a otra columna."
+ },
+ "26f7fe9999": {
+  "v": "atribucion",
+  "n": "dcgov-R055 falla porque aten_par='7' (inyectado, fuera de dominio) no cae en ninguna rama; la regla marco profesion=1, que es legitimo. Mismo hecho (aten_par corrompido) atribuido a otra columna."
+ },
+ "aa393c5307": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres paso de 170 a 998 (inyectado) y la fila conserva geografia colombiana (area_res=1); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "fb7fe588c9": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres paso de 170 a 998 (inyectado) y la fila conserva geografia colombiana (area_res=1); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "31e9578018": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 1 (inyectado) y la fila conserva geografia colombiana (codptore=76); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "cb73400f7a": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 1 (inyectado) y la fila conserva geografia colombiana (codptore=47); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "3fd6b174ba": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 1 (inyectado) y la fila conserva geografia colombiana (codptore=73); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "fdbb18b706": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres paso de 170 a 998 (inyectado) y la fila conserva geografia colombiana (area_res=1); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "b6fcac67e4": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 3 (inyectado) y la fila conserva geografia colombiana (codptore=5); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "46133a2a84": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 3 (inyectado) y la fila conserva geografia colombiana (codptore=52); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "a81de9b1b6": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 3 (inyectado) y la fila conserva geografia colombiana (codmunre=1); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "8c5b36a022": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 999 (inyectado) y la fila conserva geografia colombiana (codptore=5); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "f5e20525bf": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres paso de 170 a 999 (inyectado) y la fila conserva geografia colombiana (codptore=23); la columna marcada no cambio. Mismo hecho (codpres corrompido) visto por otra columna."
+ },
+ "59e0ba6436": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco area_res=1, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "5da0ee4d4c": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco codmunre=1, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "806f1bbee9": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco area_res=1, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "c1ed0fab9d": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco area_res=1, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "46451b7fa4": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco codmunre=330, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "11b9e3cec2": {
+  "v": "atribucion",
+  "n": "dcgov-R054 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco area_res=3, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "cfec59a924": {
+  "v": "atribucion",
+  "n": "dcgov-R040 falla porque codpres=862 (inyectado) coexiste con residencia colombiana; marco codmunre=1, que es consecuencia del mismo hecho que B31 declara (R28: con pais distinto de Colombia se deshabilita el area)."
+ },
+ "92ee86e9ff": {
+  "v": "atribucion",
+  "n": "dcgov-R043 falla porque niv_edum paso a 11 (inyectado) y ultcurmad=5 corresponde al nivel original ('2'); la columna marcada no cambio. Mismo hecho por otra columna."
+ },
+ "99689f0156": {
+  "v": "atribucion",
+  "n": "dcgov-R043 falla porque niv_edum paso a 11 (inyectado) y ultcurmad=9 corresponde al nivel original ('3'); la columna marcada no cambio. Mismo hecho por otra columna."
+ },
+ "580ccf5efa": {
+  "v": "atribucion",
+  "n": "dcgov-R055 falla porque profesion='6' (inyectado, fuera de dominio) no cae en ninguna rama; marco aten_par=1, legitimo. Mismo hecho (profesion corrompida) atribuido a otra columna."
+ },
+ "b5a14c8654": {
+  "v": "nativa",
+  "n": "dcgov-R049 (R12: el tiempo de gestacion es obligatorio en partos en institucion de salud; 'ignorado' solo aplica a domicilio u otro lugar). La fila trae sit_parto=1 con t_ges=9 'sin informacion' en el dato oficial; el ledger no la toca. Incumplimiento real: es una de las 17 violaciones nativas que el censo de la regla ya contaba."
+ },
+ "3caeee8570": {
+  "v": "atribucion",
+  "n": "dcgov-R055 falla porque profesion='6' (inyectado, fuera de dominio) no cae en ninguna rama; marco aten_par=1, legitimo. Mismo hecho (profesion corrompida) atribuido a otra columna."
+ }
+}

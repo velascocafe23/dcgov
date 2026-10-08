@@ -60,6 +60,18 @@ obra citada. Las verifiqué una por una contra la fuente, las corregí, y el
 repositorio ejecuta hoy sobre el informe construido una verificación automática de
 la bibliografía que esos dos defectos habrían hecho fallar.
 
+**Adjudicación asistida de las detecciones inválidas.** La precisión ajustada que
+el capítulo 7 reporta sale de adjudicar, caso por caso, 297 detecciones muestreadas
+de la última corrida contra la documentación de la fuente, con el protocolo del
+anexo correspondiente. Esa adjudicación la hicieron dos agentes de modelo de
+lenguaje independientes, con el DDI, el manual del instrumento, las reglas de cada
+corrida y un evaluador que ejecuta las reglas sobre cada fila; el segundo no vio los
+veredictos del primero. Coincidieron en 283 de 297 casos; los 14 desacuerdos, todos del
+mismo tipo, los resolví yo a favor de la lectura más estricta del manual, y cada
+veredicto lleva en la ficha la nota que lo sostiene. Las fichas, los veredictos del
+segundo adjudicador y la medida de acuerdo están versionados en el repositorio para
+que cualquiera pueda rehacer el juicio.
+
 **Lo que la asistencia no hizo.** No produjo datos, no ejecutó mediciones y no
 decidió qué se mide ni cómo. La única salida de un modelo que entra como objeto de
 medición son las reglas de las líneas base segunda, cuarta y quinta, bajo el

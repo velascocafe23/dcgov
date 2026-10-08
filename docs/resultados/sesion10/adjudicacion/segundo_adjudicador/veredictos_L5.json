@@ -1,0 +1,602 @@
+{
+ "cd016f2859": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=1 y marco n_hijosv, que no cambio (hijos=1, embarazos=0, multiplicidad=1, fecha_anterior=ausente). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "7a9d11f262": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=1 y marco n_hijosv, que no cambio (hijos=1, embarazos=0, multiplicidad=1, fecha_anterior=ausente). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "5f15bcaa46": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=2 y marco n_hijosv, que no cambio (hijos=2, embarazos=0, multiplicidad=1, fecha_anterior=15/06/2006). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "8384770d8c": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=1 y marco n_hijosv, que no cambio (hijos=1, embarazos=0, multiplicidad=1, fecha_anterior=ausente). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "780fd7a15e": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=2 y marco n_hijosv, que no cambio (hijos=2, embarazos=0, multiplicidad=1, fecha_anterior=23/08/2017). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "613e2a865d": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=2 y marco n_hijosv, que no cambio (hijos=2, embarazos=0, multiplicidad=1, fecha_anterior=09/08/2011). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "5e2dbb330f": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=2 y marco n_hijosv, que no cambio (hijos=2, embarazos=0, multiplicidad=1, fecha_anterior=07/07/2020). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "a20d44f490": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=2 y marco n_hijosv, que no cambio (hijos=2, embarazos=0, multiplicidad=1, fecha_anterior=26/09/2012). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "38321a7abb": {
+  "v": "atribucion",
+  "n": "El ledger puso n_emb=0 (B24); r37 falla porque 0 < n_hijosv=4 y marco n_hijosv, que no cambio (hijos=4, embarazos=0, multiplicidad=1, fecha_anterior=18/04/2018). Mismo hecho (n_emb corrompido) visto por la otra columna de la regla."
+ },
+ "8497ff9221": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 2 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "1421d2c539": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 2 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "094b258c6d": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 4 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "b5574aa4d8": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 4 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "399bf2046e": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 2 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "a95064cb19": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 2 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "ebfc891382": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 2 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "c210a8cea1": {
+  "v": "atribucion",
+  "n": "El ledger subio n_hijosv de 1 a 2 con n_emb=1 y mul_parto=1 (B8); r36 y r37 fallan por ese valor inyectado y la herramienta marco fecha_nacm (ausente, como en el original). La incoherencia la creo la inyeccion: mismo hecho por otra columna."
+ },
+ "aee518e099": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "f134a8d37d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "5560a62add": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "3c5f16ee16": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "72508a6f32": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "c7c1fbab40": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "b5201dc8b0": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=19/03/2010). Fallan r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. "
+ },
+ "a034d4ed3d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "37a8db2f4f": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "25a50555c1": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "a0b36c4c0d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "ffc63e2488": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "8722e3244d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "8d00e3dafd": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "4dc10e45ea": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "c0c2a61bd9": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "6831e0764f": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "d1bc8493b1": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "0cfa236c0e": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "a477041994": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "cd6efbb4c5": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "8c34871240": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "e653b50ab6": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "6c36ea6cb6": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=12, embarazos=11, multiplicidad=2, fecha_anterior=16/09/2021). Fallan r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. "
+ },
+ "1e69005a18": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "4cc3df77a1": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "ab64cc3c37": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=6, embarazos=4, multiplicidad=1, fecha_anterior=11/11/2021). Fallan r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. "
+ },
+ "3f1eab893d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=6, embarazos=4, multiplicidad=1, fecha_anterior=11/11/2021). Fallan r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. "
+ },
+ "040911884d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "017eaa9bad": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "a0ce6a40ea": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "01f07e188e": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "12a348ffd5": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "a940d5ba56": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "b3ae700adb": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "0428fa31aa": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "7e54dc5e55": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "914b8e9684": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). Fallan r36. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "5dd05a407d": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "c444ee150e": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "d837162d23": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "f8af1c1fde": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "b76c04618f": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "bcc35ad956": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "c72c98f28b": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "69e6a8b74b": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "2427473718": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=5, embarazos=3, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "1e3ca01932": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=5, embarazos=4, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "79c67d131e": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "0d07142256": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (fila legitima por construccion; hijos=2, embarazos=1, multiplicidad=2, fecha_anterior=ausente). Fallan r36, r37. r37 castiga que los nacidos vivos superen los embarazos, lo que el parto multiple explica. r36 exige fecha del hijo anterior cuando los hijos nacidos vivos provienen de este mismo parto (no hay hijo anterior) o cuando R30 no la hace obligatoria."
+ },
+ "78058ea258": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=16/02/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). El ledger toca otra columna (apgar2) sin relacion con la marcada."
+ },
+ "18f7af5405": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=04/05/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). El ledger toca otra columna (aten_par) sin relacion con la marcada."
+ },
+ "66fdc306b5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=27/04/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). El ledger toca otra columna (seg_social) sin relacion con la marcada."
+ },
+ "ddac77865d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=08/12/2015). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "1692be09d2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=04/11/2015). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "f92e2c616f": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=1, fecha_anterior=09/09/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "1bdd8674f2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=05/12/2015). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "4d884ed494": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "83ba3b6664": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=2, fecha_anterior=10/09/2010). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "153d57ec05": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=20/11/2015). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "5228d281c5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=11/02/2016). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "52bd1f9fb1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=4, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "349e5e00da": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=12/06/2010). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "f54bc89e8f": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=1, fecha_anterior=08/05/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "ca0dd11d42": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=1, fecha_anterior=08/05/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "bb2ef7b7e2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "d6e21a9836": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=08/07/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "6f5a4ac1d7": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "2a8d1fcabc": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=07/10/2005). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "e4bb2a0efc": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "b10ebf61af": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=12/05/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "9cbd44720b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=18/04/2013). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "361cf5cc18": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=27/08/2012). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "9f3694b5d1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=02/07/2021). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "ac81e45278": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "b031eff54e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=6, embarazos=5, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "6d78d96088": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=20/04/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "9950fe8ef3": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=05/08/2009). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "5b3e9c133e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=3, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "ffae1548e5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=1, fecha_anterior=29/11/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "1cf817dd10": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "c8bdb0f669": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=13/09/2010). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "9663458f8d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "5a0979c748": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "919e637250": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=12/09/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "039f1ac12a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=1, fecha_anterior=10/05/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "e26291ef2d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=1, fecha_anterior=10/05/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "6a32cac665": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "96aa357080": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "a2f12b9cae": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=17/09/2016). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "d70056a5d0": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "bb3dc40140": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=04/02/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "61403f6941": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=02/05/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "bd479a550c": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=01/06/2010). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "57b5a244f7": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=11/03/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "9dc9278550": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=6, embarazos=5, multiplicidad=1, fecha_anterior=03/03/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "cc8834bd1d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "d39a215a80": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=15/10/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "0f2ca9ec62": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=13/04/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "926c26e9f1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=1, fecha_anterior=09/07/2014). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "960add38d2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=01/08/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "4cfa526a18": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "5ef885e483": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=12/05/2020). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "4abd6d9206": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=16/04/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "bc1b48cc7a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "e31cc66d94": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=05/06/2021). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "852458a1cc": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "bf5159dea9": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "aec7113a97": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=07/09/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "c42d9cd54b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=06/09/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "21141b8f5c": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=06/09/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "54337133ee": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=27/10/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "5430daf8e4": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "87e62db569": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=2, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): los 2 nacidos vivos provienen de este parto (multiplicidad 2), no existe hijo anterior que fechar."
+ },
+ "934f1f3859": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=1, fecha_anterior=02/05/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "278da933fa": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "05169d84ae": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=19/09/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "f5ee0abe41": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "0e8b80af86": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "5b695ba656": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "6007778650": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=4, multiplicidad=2, fecha_anterior=ausente). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "f3a63bd947": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=07/07/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "838bd536f0": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=2, multiplicidad=1, fecha_anterior=03/03/2011). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "cb24c48cc5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=5, embarazos=4, multiplicidad=2, fecha_anterior=01/11/2014). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "75a31bfa4e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=2, multiplicidad=1, fecha_anterior=17/11/2003). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "853343eaa2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=14/02/2017). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "ff4d9a38a2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=03/04/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "8b9a5b5dad": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=2, fecha_anterior=03/04/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "4eb8afc9f7": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=28/02/2019). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "e93ca5d69e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=ausente). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas). r36 (fecha_nacm debe estar presente cuando n_hijosv > 1): R30 dice que la fecha del hijo anterior 'solo se registra si' n_hijosv > 1: es una condicion de habilitacion, no una obligatoriedad, y el DDI V1810 no la declara obligatoria."
+ },
+ "4d2d18e0e9": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=4, embarazos=3, multiplicidad=3, fecha_anterior=09/03/2013). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "fcddfbcf14": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=19/04/2003). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ },
+ "e9d32f5b54": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento (hijos=3, embarazos=2, multiplicidad=2, fecha_anterior=08/08/2018). r37 (n_emb >= n_hijosv): R29 y R31 definen los dos conteos por separado y ningun localizador declara hijos <= embarazos; un parto multiple (o uno anterior) produce mas nacidos vivos que embarazos. La regla la desmintio el propio censo de B8 (615 filas legitimas)."
+ }
+}

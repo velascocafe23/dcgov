@@ -213,7 +213,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.5 · cinco líneas en tres iteraciones, tres pasadas de QA (jurado, plataforma, redacción) aplicadas, compuertas en verde |
 | Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · medida: 16/31 |
-| Precisión ajustada | **pendiente** · fichas muestreadas en `docs/resultados/sesion10/adjudicacion/` (115 de L1, 1 de L2, 31 de L4, 150 de L5), por llenar |
+| Precisión ajustada | listo · 297 fichas adjudicadas por dos adjudicadores independientes (acuerdo 283/297), desacuerdos resueltos por el autor: L4 0,776 → 1,000, L5 0,501 → 0,556 (`docs/resultados/sesion10/adjudicacion/precision_ajustada.csv`) |
 | Estudio de adopción | listo · el proceso completo sobre tres fuentes públicas ajenas (SECOP II, Inside Airbnb Bogotá, NYC TLC): 139 reglas aceptadas, 46 entre campos, tres contratos válidos (`docs/resultados/adopcion/README.md`); el taller del portal recibe los mismos ficheros |
 | Segundo caso de estudio | pendiente · EEVV Defunciones 2023 como candidato inmediato; las tres fuentes del estudio de adopción tienen contrato pero no taxonomía ni corpus corrompido |
 
@@ -221,7 +221,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 La medición está hecha y el informe V1.5 pasa sus compuertas y tres pasadas de QA. Lo que queda, en orden:
 
-1. **Adjudicar las fichas** de `docs/resultados/sesion10/adjudicacion/` y correr `make adjudicar-calcular CORRIDA=docs/resultados/sesion10`: convierte las cotas de precisión en estimaciones con intervalo.
+1. **Una adjudicación humana externa** de las mismas fichas (`docs/adjudicacion/adjudicar.html`), para medir el acuerdo con los dos adjudicadores automáticos.
 2. **Réplicas de la iteración 3** con la misma entrada, para dar a la cifra un rango con más de dos puntos.
 3. **El segundo caso de estudio**, con su propio preregistro: EEVV Defunciones 2023 primero (mismo manual, misma forma de documentación), y después una fuente de otro productor.
 4. **La lectura en voz alta** de principio a fin y el **ensayo de sustentación** con la [presentación](docs/presentacion/).

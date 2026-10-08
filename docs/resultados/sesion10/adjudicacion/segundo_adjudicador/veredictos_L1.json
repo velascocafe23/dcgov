@@ -1,0 +1,462 @@
+{
+ "fd5ce1efa7": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador). El ledger toca otra columna (sexo) sin relacion con la marcada."
+ },
+ "aeda60e4ef": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador). El ledger toca otra columna (numconsul) sin relacion con la marcada."
+ },
+ "16214c1bfb": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=2, notificacion etnica, parto por partera en domicilio). El ledger toca otra columna (codpres) sin relacion con la marcada."
+ },
+ "fe7fcc4cb1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "12cd6364ed": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "9874ec76bb": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f575792258": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "bd7a1dd3dd": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f168914ff5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "75b5d4f1e7": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d7b4592456": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "676280acc1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "b3de89a9e2": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "146412a777": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "a0027263c1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "79de0a7a19": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "14c52b9072": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d9faabf682": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "059580f7dd": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "2ccff884bf": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "052cc3c476": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d8711c23a1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "2f8791f058": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d5d4ff2f60": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "cd71ca97f9": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d1ab639ea3": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "56fb13cc62": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "bc8b2553f8": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "a8f5645adf": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f837f79669": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "b7ca25e2e5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "1a431a867b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f3d2ca29ba": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "10de922d8c": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "3e15f4af7a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "ed97a82b18": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "8d6df32340": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "4a731b2afc": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "cc4721497b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "15ab90c425": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "ff8b93ac1a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "2fc20044ca": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "c12d1b243a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "45d5bdefaf": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "3fadefe3e4": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=2, notificacion etnica, parto por partera en domicilio)."
+ },
+ "80ef841998": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "df8db033e4": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "daebbff626": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "a48662bd73": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "bb694d5170": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "b335b807b5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "e6d1ccd14a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "923a51562a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "7c46ee085d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "2358507b8d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "fe837dc40d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=2, notificacion etnica, parto por partera en domicilio)."
+ },
+ "ff9f80f9b8": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "7d76c7ed7e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "efb87185f5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "34868fc081": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "9f3157f490": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "29b0c6483f": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "dcffb41e86": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f9df38324b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "522ff42fc1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "cff2253c33": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "43ab1487c8": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "0d1942fa9d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "2857232384": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "26a8a8c8e9": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "2d67f77f49": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "ec70b92947": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "ba3d47daa1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "96dcce79e0": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "01f9252e87": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=2, notificacion etnica, parto por partera en domicilio)."
+ },
+ "36e2508937": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "1ae1457882": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "48b5b108b7": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=2, notificacion etnica, parto por partera en domicilio)."
+ },
+ "fd0e02b050": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f5474dc8da": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d52068a2f8": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "d1ac5a64d8": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "a778c2cf40": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "df8f0f5995": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "5fccbd64b9": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "68f802e81f": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "23b93e35d6": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "0bc2c7e0de": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "31b243811d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "75c8115585": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "4b9935946b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "b5a692918c": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "96030bf95f": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "357d05bc18": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "55233d28bf": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "0d087b591b": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "cf9d5e46ba": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "fcbbb541c1": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "dae45fe09a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "1ec5518114": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "ed13b3774c": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f1c5d29472": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=2, notificacion etnica, parto por partera en domicilio)."
+ },
+ "020a8a2eb5": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f8a49f945e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "cbcd9e5c30": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "930ad16451": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "3ae6e53548": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "313d09132a": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "582517925c": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "892f06c409": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "14e79376cd": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "4ea770740e": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "1a324a6792": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "f37dd3c312": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre profesion: el DDI V1817 declara el blanco ('\"') como categoria y R39 dice que el dato viene precargado para usuarios de IPS (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ },
+ "53461e7a6d": {
+  "v": "falso_positivo",
+  "n": "Regla no sostenida por el documento. is_not_null_and_not_empty sobre codpres: el DDI V1805 declara el blanco ('\"') como categoria; la fila no trae ni departamento ni municipio de residencia (tipoformulario=3, recuperacion por cruce RNEC, sin certificador)."
+ }
+}

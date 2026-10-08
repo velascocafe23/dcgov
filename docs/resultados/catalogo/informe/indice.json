@@ -64,6 +64,10 @@
     "archivo": "b12_precision_y_falsos_positivos.png"
   },
   {
+    "figura": "b13_precision_ajustada",
+    "archivo": "b13_precision_ajustada.png"
+  },
+  {
     "figura": "b07_recall_por_instancia",
     "archivo": "b07_recall_por_instancia.png"
   },

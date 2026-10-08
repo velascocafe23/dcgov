@@ -340,17 +340,19 @@ Figura 34. Proporción de cada procedencia que queda cubierta.
 
 Figura 35. Precisión y falsos positivos de cada línea base.
 
-Figura 36. Predicciones del preregistro y su veredicto.
+Figura 36. Precisión ajustada por adjudicación, con su intervalo y el acuerdo entre adjudicadores.
 
-Figura 37. Estado de los cuatro objetivos específicos.
+Figura 37. Predicciones del preregistro y su veredicto.
 
-Figura 38. Pruebas automáticas que sostienen el artefacto, por módulo.
+Figura 38. Estado de los cuatro objetivos específicos.
 
-Figura 39. Verificación de accesibilidad de la paleta de las figuras.
+Figura 39. Pruebas automáticas que sostienen el artefacto, por módulo.
 
-Figura 40. Artefactos congelados y su huella.
+Figura 40. Verificación de accesibilidad de la paleta de las figuras.
 
-Figura 41. Estudio de adopción: el proceso sobre tres fuentes ajenas.
+Figura 41. Artefactos congelados y su huella.
+
+Figura 42. Estudio de adopción: el proceso sobre tres fuentes ajenas.
 
 
 
@@ -654,7 +656,7 @@ La afirmación de exhaustividad
 
 No se afirma cobertura del espacio de fallos posibles, pretensión que sería indefendible. Se hacen dos afirmaciones que un tercero puede verificar. La primera es un cierre facetado: el plano que definen la procedencia y el alcance se declara celda por celda (poblada, vacía con justificación o imposible por definición), de modo que una celda vacía documentada es un hallazgo y no un olvido. La segunda es la saturación documental: cada instancia se rastrea a un localizador concreto de la documentación del productor, y el registro declara qué variables se recorrieron, con lo cual la exhaustividad queda afirmada relativa a una fuente declarada y por un procedimiento replicable.
 
-La versión vigente de la taxonomía tiene quince formas y treinta y seis instancias, y declara las veinte celdas del plano que forman las cuatro procedencias por los cinco alcances, sobre el recorrido completo de las treinta y nueve variables del fichero. Treinta y dos de las treinta y seis instancias tienen procedencia documental rastreable. Las cuatro restantes son la razón por la cual la taxonomía sigue abierta como clasificación del dominio; la versión con la que se midió el experimento sí está congelada, con su huella en la Figura 40, y es la que las cifras del capítulo 7 contrastan.
+La versión vigente de la taxonomía tiene quince formas y treinta y seis instancias, y declara las veinte celdas del plano que forman las cuatro procedencias por los cinco alcances, sobre el recorrido completo de las treinta y nueve variables del fichero. Treinta y dos de las treinta y seis instancias tienen procedencia documental rastreable. Las cuatro restantes son la razón por la cual la taxonomía sigue abierta como clasificación del dominio; la versión con la que se midió el experimento sí está congelada, con su huella en la Figura 41, y es la que las cifras del capítulo 7 contrastan.
 
 La verificación de ambas afirmaciones es una compuerta ejecutable que corre en integración continua. Una versión de la taxonomía solo puede declararse congelada si toda instancia tiene procedencia documental, si toda forma declara su criterio, si toda celda del plano está declarada y si cada instancia satisface su propio ejemplo sin marcar como defectuoso ninguno de los casos legítimos registrados. La exhaustividad deja así de ser una afirmación en prosa y pasa a ser un estado verificable del artefacto.
 
@@ -1190,7 +1192,7 @@ La medición sobre el caso de EEVV Nacimientos 2023 se realizó sobre 50.001 reg
 
 El perfilador de DQX (L1) cubrió 11 de las 31 instancias, con un recall de 0,355, una precisión de 0,564 y falsos positivos en el 0,92 % de los registros limpios, sin señalar ningún caso de control. La generación asistida por un modelo de lenguaje a partir de estadísticas (L2) cubrió 4 instancias con recall de 0,129, precisión de 0,990 y 404 detecciones, medida con el mismo tope de salida del modelo que L5. El contrato de metadatos estructurales del DDI (L3), rehecho por la Enmienda 1 del preregistro porque su versión anterior compilaba cero reglas y su cero sobre treinta y una instancias no era un resultado sino la ausencia de reglas que evaluar, compila noventa y cuatro reglas y cubrió 16 instancias con recall de 0,516 y precisión de 1,0: todas las de dominio y de obligatoriedad de un solo campo que el DDI declara, y ninguna de las doce que relacionan dos o más campos, que es lo que la predicción P8 exigía. Ninguna de las tres líneas cubrió una instancia que relacione dos o más campos, resultado coherente con la predicción P1 de la taxonomía. Las instancias que alcanzó L1 corresponden a valores ausentes o fuera del dominio observado, y sus falsos positivos provienen íntegramente de dos reglas de obligatoriedad que el perfilador generó sobre variables con vacíos legítimos.
 
-Las cifras de precisión y de falsos positivos de todas las líneas son cotas y no estimaciones: la precisión es una cota inferior y la tasa de falsos positivos una cota superior, porque las dos se calculan del mismo conjunto de detecciones contando como inválida toda detección que la verdad-terreno no anota, y entre ellas van tanto los falsos positivos auténticos como las detecciones que aciertan un fallo real no inyectado y las que señalan el registro correcto por la columna equivocada. Separar los tres casos exige adjudicar cada detección contra la documentación de la fuente, que es trabajo manual; el artefacto incluye el instrumento que lo registra y devuelve la precisión corregida con su intervalo de confianza, y las fichas de la última corrida están muestreadas (115 detecciones de L1, 1 de L2, 31 de L4 y 150 de L5) y pendientes de llenar. Hasta entonces, las cifras acotan el desempeño sin estimarlo.
+Las cifras de precisión y de falsos positivos de la tabla comparativa son cotas y no estimaciones: la precisión es una cota inferior y la tasa de falsos positivos una cota superior, porque las dos se calculan del mismo conjunto de detecciones contando como inválida toda detección que la verdad-terreno no anota, y entre ellas van tanto los falsos positivos auténticos como las detecciones que aciertan un fallo real no inyectado y las que señalan el registro correcto por la columna equivocada. Separar los tres casos exige adjudicar cada detección contra la documentación de la fuente, y eso se hizo sobre las fichas muestreadas de la última corrida (115 detecciones de L1, 1 de L2, 31 de L4 y 150 de L5) con el protocolo del anexo de adjudicación: dos adjudicadores automáticos independientes, con el DDI, el manual, las reglas de cada corrida y un evaluador que ejecuta las reglas candidatas sobre cada fila, juzgaron las fichas en blanco sin ver el uno los veredictos del otro, coincidieron en 283 de 297 casos (en L1, L2 y L4 en todos; en L5 kappa de 0,671), y el autor resolvió los 14 desacuerdos, todos del mismo tipo, a favor de la lectura más estricta del manual. La Figura 36 trae el resultado. La precisión de L4 pasa de 0,776 a 1,000 (IC 95 % de 0,975 a 1,000): las 31 detecciones inválidas muestreadas son, sin excepción, la columna gemela de una regla de dos columnas que acertó el fallo inyectado, y el criterio por celda las contó como error porque el ledger anota la otra columna; no hay en la muestra ningún falso positivo auténtico de L4. La de L5 pasa de 0,501 a 0,556 (0,536 a 0,586): rescata la misma atribución en diecisiete casos y conserva como error lo que es error, las filas del bloque de control y los partos múltiples que sus reglas sobre hijos y embarazos no contemplan. L1 y L2 no se mueven: los nulos que el perfilador señala son el blanco que el DDI declara como categoría, y el sexo indeterminado es una categoría del DDI que el modelo no vio en las estadísticas. La corrección confirma la lectura de la Figura 35 en vez de invertirla, y deja dicho su precio: una precisión ajustada de 1,0 sobre una muestra de 31 no es evidencia de que L4 no se equivoque nunca, sino de que su modo de error, en esta corrida, es atribuir y no inventar.
 
 Las dos líneas que ponen a prueba la contribución propia se midieron en tres iteraciones sobre el mismo ledger, y las tres se reportan. La primera es la medición preinscrita (huella de la entrada del modelo 1cc9e724…8304); la segunda y la tercera son iteraciones declaradas en las Enmiendas 4 y 5 del preregistro, escritas cada una después de leer la anterior y antes de correrla, con sus propias predicciones y su propia huella. En las dos primeras L5 se corrió antes que L4 y en la tercera después, lo que la aceptación mecánica hace irrelevante; en las tres la revisión humana se limitó a aceptar lo que el censo avaló, y el modelo, la temperatura, el ledger, las treinta y una instancias, el bloque de control y la función de evaluación no cambiaron. La Enmienda 5 declara la tercera como última iteración sobre esta fuente.
 
@@ -1218,7 +1220,7 @@ La cobertura entre campos de L4 se reporta también por estrato de procedencia, 
 
 Figuras de los resultados y de la evaluación
 
-Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las seis últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras, la trazabilidad de los artefactos congelados y el estudio de adopción sobre tres fuentes ajenas. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 41 documentan el rigor del procedimiento.
+Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las seis últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras, la trazabilidad de los artefactos congelados y el estudio de adopción sobre tres fuentes ajenas. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 36 presentan la medición, y las Figuras 37 a 42 documentan el rigor del procedimiento.
 
 Figura 24. El experimento en cuatro cifras.
 
@@ -1258,7 +1260,7 @@ Figura 28. Cobertura de detección y precisión de cada línea base.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-Cobertura y precisión de cada línea, una debajo de la otra. L3 tiene precisión perfecta y cobertura media; L4 tiene la cobertura más alta con una precisión que la adjudicación puede subir; L5 paga su cobertura con la mitad de la precisión.
+Cobertura y precisión de cada línea, una debajo de la otra. L3 tiene precisión perfecta y cobertura media; L4 tiene la cobertura más alta con una precisión que la adjudicación sube hasta el techo; L5 paga su cobertura con la mitad de la precisión.
 
 Figura 29. Resultados de las líneas base sobre el mismo corpus, con las tres iteraciones de L4 y L5 y la corrida corregida.
 
@@ -1316,7 +1318,15 @@ Fuente: elaboración propia a partir de la corrida del experimento.
 
 Precisión y falsos positivos de cada línea, sobre las filas limpias y sobre el bloque de control. Es la figura que impide leer la cobertura sola: L5 compra su única relación entre campos con el 7,7 % del control.
 
-Figura 36. Predicciones del preregistro y su veredicto.
+Figura 36. Precisión ajustada por adjudicación, con su intervalo y el acuerdo entre adjudicadores.
+
+
+
+Fuente: elaboración propia.
+
+La corrección sube a L4 hasta el techo y a L5 cinco puntos, y deja a L1 y L2 donde estaban. Las 31 detecciones inválidas muestreadas de L4 son la columna gemela de una regla de dos columnas que acertó el fallo inyectado: el criterio por celda las cobra y la adjudicación las devuelve. En L5 lo que se rescata es lo mismo, y lo que no se rescata son los partos múltiples que sus dos reglas sobre hijos y embarazos no contemplan.
+
+Figura 37. Predicciones del preregistro y su veredicto.
 
 
 
@@ -1324,7 +1334,7 @@ Fuente: elaboración propia.
 
 Las dieciocho predicciones y la P4 bis con su veredicto. Las cinco refutadas van con su cifra, y ninguna toca la central: P4 se corroboró en las tres iteraciones.
 
-Figura 37. Estado de los cuatro objetivos específicos.
+Figura 38. Estado de los cuatro objetivos específicos.
 
 
 
@@ -1332,7 +1342,7 @@ Fuente: elaboración propia.
 
 Los cuatro objetivos específicos y el artefacto versionado que cierra cada uno. El cuarto queda parcial por su alcance: un caso de estudio de los dos que compromete.
 
-Figura 38. Pruebas automáticas que sostienen el artefacto, por módulo.
+Figura 39. Pruebas automáticas que sostienen el artefacto, por módulo.
 
 
 
@@ -1340,7 +1350,7 @@ Fuente: elaboración propia.
 
 Las pruebas de la suite por módulo. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.
 
-Figura 39. Verificación de accesibilidad de la paleta de las figuras.
+Figura 40. Verificación de accesibilidad de la paleta de las figuras.
 
 
 
@@ -1348,7 +1358,7 @@ Fuente: elaboración propia.
 
 La paleta de las figuras medida en OKLab contra los umbrales de separación para visión normal y para las tres deficiencias de color comunes. La tercera columna es la paleta que esta verificación retiró.
 
-Figura 40. Artefactos congelados y su huella.
+Figura 41. Artefactos congelados y su huella.
 
 
 
@@ -1356,7 +1366,7 @@ Fuente: elaboración propia.
 
 Los artefactos congelados con su huella: corpus, taxonomía, los dos documentos del productor, el contrato, el preregistro y las decisiones de diseño. Un resultado que no se puede volver a producir no es un resultado.
 
-Figura 41. Estudio de adopción: el proceso sobre tres fuentes ajenas.
+Figura 42. Estudio de adopción: el proceso sobre tres fuentes ajenas.
 
 
 
@@ -1384,7 +1394,7 @@ Objetivo específico 2 · Diseñar la arquitectura del framework y el lenguaje d
 
 Objetivo específico 3 · Implementar el framework en PySpark sobre Databricks, con validación de esquema, validación semántica, cuarentena, observabilidad y orquestación en Apache Airflow. Cumplido en sus cinco componentes, con dos salvedades que conviene declarar. La validación de esquema y la semántica se compilan del contrato y las aplica DQX sobre Spark; el enrutamiento envía cada fila a Silver o a la cuarentena de su fuente según la criticidad de la regla que falló; las métricas de cada ejecución y su detalle por regla alimentan el tablero de observabilidad con sus siete vistas; y la orquestación es un grafo de Airflow con las cuatro tareas que describe el apartado 6.4.7. Los cuatro primeros componentes se ejecutan de extremo a extremo en la demostración y están cubiertos por pruebas. El grafo de orquestación no lo está: existe y encadena lo que el apartado dice, pero su ejecución no se verifica en integración continua, de modo que es, junto con el reflejo en Unity Catalog, el componente cuyo funcionamiento se afirma sin una prueba de integración que lo sostenga: la operación se probó sobre Spark y DQX reales y no contra el catálogo.
 
-Objetivo específico 4 · Evaluar el impacto del framework mediante un experimento controlado con inyección de fallas sobre dos casos de estudio, comparando el comportamiento con y sin el artefacto. Cumplido en su contenido y parcial en su alcance, y hay que decir con precisión qué parte es cada cosa. El instrumento de medida está completo: corpus congelado con huella, inyección determinista con semillas derivadas, oráculo versionado y en parte independiente del autor, bloque de control de casos legítimos y función de evaluación común a todas las líneas, con el diseño y las predicciones fijados antes de medir y cada cambio posterior escrito como enmienda antes de correrlo. La comparación con y sin el artefacto que el objetivo pide tiene sus dos mitades: el contrato producido por el proceso (L4) cubre de 21 a 24 de 31 instancias en las dos corridas de la tercera iteración, de cuatro a seis de ellas entre campos, con precisión de 0,76 a 0,78 y señalando como mucho el 0,18 % de los casos legítimos; el mismo modelo con los mismos documentos y sin el proceso (L5) cubre 17, una entre campos, y la consigue acusando el 7,7 % de los casos legítimos; y las tres líneas que no leen la documentación no alcanzan ninguna relación entre campos. La predicción central se sostuvo en las tres iteraciones y en la corrida corregida, con márgenes de una, dos, siete y cuatro instancias que no son comparables entre sí. Lo que falta es de alcance: el experimento corrió sobre un caso de estudio y el objetivo compromete dos, de modo que el segundo queda pendiente y con él la evidencia de que el resultado no es propio de una sola fuente; lo que sí está hecho en esa dirección es el estudio de adopción, que corrió el proceso completo sobre tres fuentes públicas de dos países y dos sectores y produjo en las tres un contrato válido con reglas entre campos, sin medir todavía qué detectan. Y hay dos salvedades de contenido que el capítulo de resultados detalla: las cifras de precisión son cotas hasta que se adjudiquen las fichas, y la cifra de L4 es la de un contrato concreto, porque entre iteraciones el modelo perdió una instancia que había cubierto.
+Objetivo específico 4 · Evaluar el impacto del framework mediante un experimento controlado con inyección de fallas sobre dos casos de estudio, comparando el comportamiento con y sin el artefacto. Cumplido en su contenido y parcial en su alcance, y hay que decir con precisión qué parte es cada cosa. El instrumento de medida está completo: corpus congelado con huella, inyección determinista con semillas derivadas, oráculo versionado y en parte independiente del autor, bloque de control de casos legítimos y función de evaluación común a todas las líneas, con el diseño y las predicciones fijados antes de medir y cada cambio posterior escrito como enmienda antes de correrlo. La comparación con y sin el artefacto que el objetivo pide tiene sus dos mitades: el contrato producido por el proceso (L4) cubre de 21 a 24 de 31 instancias en las dos corridas de la tercera iteración, de cuatro a seis de ellas entre campos, con precisión de 0,76 a 0,78 y señalando como mucho el 0,18 % de los casos legítimos; el mismo modelo con los mismos documentos y sin el proceso (L5) cubre 17, una entre campos, y la consigue acusando el 7,7 % de los casos legítimos; y las tres líneas que no leen la documentación no alcanzan ninguna relación entre campos. La predicción central se sostuvo en las tres iteraciones y en la corrida corregida, con márgenes de una, dos, siete y cuatro instancias que no son comparables entre sí. Lo que falta es de alcance: el experimento corrió sobre un caso de estudio y el objetivo compromete dos, de modo que el segundo queda pendiente y con él la evidencia de que el resultado no es propio de una sola fuente; lo que sí está hecho en esa dirección es el estudio de adopción, que corrió el proceso completo sobre tres fuentes públicas de dos países y dos sectores y produjo en las tres un contrato válido con reglas entre campos, sin medir todavía qué detectan. Y hay dos salvedades de contenido que el capítulo de resultados detalla: las cifras de precisión de la tabla comparativa son cotas, y la adjudicación de las fichas las corrige a 1,000 para L4 y 0,556 para L5 con intervalos que no se solapan; y la cifra de L4 es la de un contrato concreto, porque entre iteraciones el modelo perdió una instancia que había cubierto.
 
 Objetivo general · Desarrollar un framework de contratos de datos con observabilidad activa, integrado a la arquitectura Lakehouse de Databricks Unity Catalog, que materialice una gobernanza shift-left en pipelines Bronze–Silver, para la reducción del tiempo de detección y remediación de fallos de calidad de datos en entornos empresariales. El framework está desarrollado, integrado en el diseño y operando sobre Spark y DQX en la frontera Bronze–Silver, y la gobernanza shift-left está materializada en el sentido preciso que el trabajo le da: la expectativa de calidad se declara y se verifica en la ingesta, antes de que el dato llegue a quien lo consume, y el experimento muestra que con ese proceso se verifican en la ingesta fallos que ninguna de las alternativas alcanza, entre ellos seis de las doce relaciones entre campos. Sobre la cláusula de finalidad hay que ser explícito y no cómodo. La reducción del tiempo de detección y de remediación es el para qué del objetivo y no una variable que este trabajo mida: el apartado 5.1 descarta el tiempo medio de detección y el de remediación como variables dependientes, porque medirlos exige un entorno operativo con incidentes reales y un periodo de observación que este trabajo no tiene, y porque hacerlo sobre un corpus inyectado habría producido una cifra sin significado. Lo que sí se mide es el eslabón anterior y necesario: qué clase de fallo alcanza a detectarse en la ingesta y qué clase no. Un fallo que ninguna herramienta detecta en la frontera no tiene tiempo de detección que reducir, y el resultado muestra que existe una clase entera de fallos en esa situación para las alternativas y que el proceso la alcanza en parte. De modo que el objetivo general queda cumplido en su construcción, su integración y su evaluación sobre un caso, y su efecto sobre los tiempos queda como la medición que el trabajo habilita y no realiza.
 
@@ -1420,7 +1430,7 @@ El instrumento tiene un control que no discrimina. La instancia A3 se inyecta co
 
 Las líneas base no son todas las que un profesional usaría. No hay una línea base humana, ni herramientas de uso extendido como Great Expectations, Soda o las pruebas de dbt. La tercera línea, que en una versión anterior era un contrato de solo esquema con todas sus columnas como texto, se rehizo con los metadatos estructurales del DDI antes de medir, y con ellos cubre dieciséis instancias, una más que la primera iteración del proceso; esa comparación es la que descarta que el resultado sobre las relaciones entre campos sea cuestión de configuración de las alternativas. En rigor, lo medido es que ningún inductor automático de reglas alcanza las relaciones entre campos, y no que ninguna herramienta pueda expresarlas.
 
-La precisión y los falsos positivos se miden contra el catálogo del propio autor. Una detección que cae fuera de las columnas que las instancias declaran cuenta como error aunque sea correcta. Como el contrato propio se redacta de los mismos documentos de los que salió la taxonomía, sus reglas coinciden con el catálogo más que las alternativas y tiene menos superficie de falso positivo; y a la inversa, su precisión de 0,776 es una cota inferior que la adjudicación de las 31 detecciones muestreadas puede subir y no bajar.
+La precisión y los falsos positivos se miden contra el catálogo del propio autor. Una detección que cae fuera de las columnas que las instancias declaran cuenta como error aunque sea correcta. Como el contrato propio se redacta de los mismos documentos de los que salió la taxonomía, sus reglas coinciden con el catálogo más que las alternativas y tiene menos superficie de falso positivo; y a la inversa, su precisión cruda de 0,776 es una cota inferior, y la adjudicación de las 31 detecciones muestreadas la subió a 1,000; que la subiera hasta el techo dice que su modo de error es atribuir a la columna gemela, no inventar, y también que el catálogo y el contrato se parecen.
 
 Las doce instancias que relacionan campos no son doce evidencias independientes. Cuatro de ellas son el mismo par de columnas con la misma estrategia, y otras dos la misma columna: hay del orden de seis relaciones distintas. El resultado se sostiene, pero su peso es el de seis y no el de doce, y así debe leerse y reportarse.
 
@@ -1794,7 +1804,7 @@ L5 modelo sin proceso · Iteración: 2 · Recall: 0,573 · Precisión: 0,0065 ·
 
 L5 modelo sin proceso · Iteración: 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Instancias: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
 
-Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de falsos positivos cotas superiores hasta que se adjudiquen las fichas.
+Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión de la tabla son cotas inferiores y las de falsos positivos cotas superiores; la adjudicación de las fichas de la iteración 3 (dos adjudicadores independientes, acuerdo en 283 de 297, desacuerdos resueltos por el autor) las corrige a 1,000 para L4 (IC 95 % 0,975 a 1,000) y 0,556 para L5 (0,536 a 0,586); L1 y L2 no cambian (docs/resultados/sesion10/adjudicacion/).
 
 Lo que cambió entre iteraciones y por qué: de la 1 a la 2, el dialecto declarado y la pasada de pares (Enmienda 4) devolvieron a L4 las propuestas que la compuerta de forma había descartado y le abrieron tres relaciones entre campos, a costa de dos familias de reglas que el censo por fila dejó pasar bajo el 1 %; de la 2 a la 3, el umbral por celda devolvió esas dos familias y la precisión, y el manual del RUAF-ND sostuvo con cita del productor dos relaciones más (B26 por R32, B30 por R30). Lo que no cambió en ninguna: modelo, temperatura, aceptación mecánica, ledger, instancias, bloque de control y función de evaluación.
 
@@ -1846,7 +1856,7 @@ Lo que las refutadas enseñan, en una línea cada una. P9: el conflicto DDI fren
 
 Desviaciones del diseño, declaradas aquí. Tres cosas que este preregistro fijó no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto. (1) Réplicas. El §6 fijó tres réplicas por línea con mediana y rango, y el apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 no son réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin intervalo. (2) Ledger. El §5 fijó el ledger 09c89895; las tres iteraciones corrieron sobre 4ee089ab…565a, porque entre la primera corrida y la iteración 1 cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3) Criterio estricto. La medición completa bajo el criterio estricto de acierto (5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su lugar y B9 se reporta por atribución. (4) Tope de salida del proponente. L4 corrió con 8.000 tokens de salida frente a los 16.000 de L5, y en las iteraciones 2 y 3 la respuesta de la llamada individual terminó cortada a media propuesta sin que nada lo comprobara: L4 se midió con menos propuestas de las que el modelo escribió, y sus cifras en esas iteraciones son cota inferior. El tope se igualó al de L5, el proponente rechaza ahora una respuesta que el modelo no terminó, y la iteración 3 se volvió a correr con la misma entrada (docs/resultados/sesion10c, 8 de octubre de 2026, 07:57): 101 propuestas en vez de 66, de las que 31 se descartaron (24 por citas que no están en el documento, de una sola familia), y L4 midió 21/31, 4/12 entre campos (B3, B29, B30, B31), recall 0,694, precisión 0,759 y 0,18 % del control. Las dos respuestas coinciden solo en sus primeros 68 caracteres: la diferencia entre las dos corridas es varianza del modelo, no efecto del tope, y la iteración 3 se reporta como rango de las dos (21 a 24 instancias, 4 a 6 entre campos). (5) Orden de ejecución. El §5 fijó L5 antes que L4; en la iteración 3 la autoría de L4 corrió antes que L5. La aceptación mecánica hace que el orden no pueda ajustar nada, y se declara igual. (6) Bloque de control. El §3 y el §5 dicen 900 casos en seis familias, que era el bloque de la primera corrida; las tres iteraciones corrieron con el bloque de doce familias y cupo de 300 de ADR-008, fechado antes de la iteración 1: 2.739 casos, siete familias por debajo del cupo (docs/resultados/sesion8/bloque_de_control.csv). Las cinco que siguen abiertas quedan como trabajo futuro con su propia enmienda si se retoman. Las enmiendas 4 y 5 se escribieron la misma noche que sus corridas, minutos después de leer la iteración anterior: lo que el historial del repositorio prueba es que precedieron a la corrida, no que fueran deliberación larga, y la lectura de las iteraciones como evidencia acumulada no se sostiene, porque entre ellas cambió el instrumento.
 
-Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A4 (fuera por construcción), y la adjudicación de las fichas que convierte las cotas en estimaciones.
+Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción), y, hecha ya la adjudicación de las fichas, su repetición por un adjudicador humano externo.
 
 
 

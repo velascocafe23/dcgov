@@ -774,6 +774,37 @@ def e02_estado_de_los_objetivos(objetivos) -> str:
     )
 
 
+def b13_precision_ajustada(tabla, acuerdo=None) -> str:
+    """La precision corregida por adjudicacion, al lado de la cruda, con su intervalo."""
+    filas = []
+    por_ficha = (acuerdo or {}).get("por_ficha", {})
+    for _, f in tabla.iterrows():
+        linea = str(f["Herramienta"])
+        a = por_ficha.get(linea, {})
+        filas.append(
+            [
+                linea,
+                f"{float(f['Precision cruda']):.3f}".replace(".", ","),
+                f"{float(f['Precision ajustada']):.3f}".replace(".", ","),
+                str(f["IC 95%"]).replace(".", ",").replace("-", " a "),
+                f"{int(f['Adjudicadas'])} de {int(f['Invalidas']):,}".replace(",", "."),
+                (f"{a['acuerdo']} de {a['casos']}" if a else "—"),
+            ]
+        )
+    return g.tabla(
+        ["Línea", "Cruda", "Ajustada", "IC 95 %", "Adjudicadas", "Acuerdo"],
+        filas,
+        "Precisión ajustada por adjudicación de las detecciones inválidas",
+        "La cruda es la de la tabla comparativa y cuenta como error toda detección que la "
+        "verdad-terreno no anota. La ajustada rescata lo que la adjudicación encontró que no es "
+        "error (atribución a la otra columna de la misma regla, o fallo real no inyectado) y "
+        "lleva el intervalo de Wilson del diseño estratificado. Acuerdo: casos en que los dos "
+        "adjudicadores independientes coincidieron; los desacuerdos los resolvió el autor.",
+        anchos=[0.10, 0.13, 0.13, 0.20, 0.22, 0.22],
+        pie=PIE_PROPIA,
+    )
+
+
 def e06_estudio_de_adopcion(fuentes) -> str:
     """El proceso sobre fuentes ajenas, una fila por fuente (los resumen.json del estudio)."""
     filas = []
@@ -902,6 +933,8 @@ def construir(destino, registro, datos: dict) -> list[Path]:
         escribir("b06_tabla_comparativa", b06_tabla_comparativa(datos["comparativa"], datos.get("iteraciones"), datos.get("corregidas")))
         escribir("b08_detecciones_por_linea", b08_detecciones_por_linea(datos["comparativa"]))
         escribir("b12_precision_y_falsos_positivos", b12_precision_y_falsos_positivos(datos["comparativa"]))
+    if datos.get("adjudicacion") is not None:
+        escribir("b13_precision_ajustada", b13_precision_ajustada(datos["adjudicacion"], datos.get("acuerdo")))
     escribir("b07_recall_por_instancia", b07_recall_por_instancia(datos["por_linea"], lineas[0]))
     escribir("b09_relaciones_entre_campos", b09_relaciones_entre_campos(matriz, lineas))
     escribir("b10_brecha_multicampo", b10_brecha_multicampo(matriz, lineas))

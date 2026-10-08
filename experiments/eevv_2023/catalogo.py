@@ -293,6 +293,14 @@ def main() -> None:
             "(python experiments/demo/run_pipeline.py)"
         )
 
+    adjudicacion = corrida / "adjudicacion" / "precision_ajustada.csv"
+    if adjudicacion.exists():
+        datos["adjudicacion"] = pd.read_csv(adjudicacion, dtype=str)
+        acuerdo = adjudicacion.parent / "segundo_adjudicador" / "acuerdo.json"
+        datos["acuerdo"] = json.loads(acuerdo.read_text(encoding="utf-8")) if acuerdo.exists() else None
+    else:
+        print("aviso: sin fichas adjudicadas; se omite B13 (make adjudicar-calcular)")
+
     adopcion = sorted(Path("docs/resultados/adopcion").glob("*/resumen.json"))
     if adopcion:
         datos["adopcion"] = [json.loads(r.read_text(encoding="utf-8")) for r in adopcion]

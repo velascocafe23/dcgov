@@ -388,8 +388,11 @@ Entre paréntesis, las instancias entre campos cubiertas por una regla que relac
 sus propias columnas; la diferencia con la cifra entera son instancias acreditadas
 por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la
 iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura
-no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de
-falsos positivos cotas superiores hasta que se adjudiquen las fichas.
+no cuenta (criterio de P17). Las cifras de precisión de la tabla son cotas inferiores y
+las de falsos positivos cotas superiores; la adjudicación de las fichas de la iteración 3
+(dos adjudicadores independientes, acuerdo en 283 de 297, desacuerdos resueltos por
+el autor) las corrige a 1,000 para L4 (IC 95 % 0,975 a 1,000) y 0,556 para L5
+(0,536 a 0,586); L1 y L2 no cambian (`docs/resultados/sesion10/adjudicacion/`).
 
 Lo que cambió entre iteraciones y por qué: de la 1 a la 2, el dialecto declarado y
 la pasada de pares (Enmienda 4) devolvieron a L4 las propuestas que la compuerta de
@@ -486,4 +489,4 @@ porque entre ellas cambió el instrumento.
 **Lo que queda abierto** pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8
 (partos múltiples, sin `mul_parto` en ninguna propuesta), B2, B6, B27 y B28 (sin
 sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción),
-y la adjudicación de las fichas que convierte las cotas en estimaciones.
+y, hecha ya la adjudicación de las fichas, su repetición por un adjudicador humano externo.

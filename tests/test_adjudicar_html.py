@@ -30,7 +30,18 @@ def _chromium() -> str | None:
 @pytest.mark.skipif(not FICHA.exists(), reason="sin ficha de la iteración 3")
 def test_la_ficha_descargada_conserva_la_firma_y_calcular_la_acepta(tmp_path):
     sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
+    # La ficha versionada ya esta adjudicada: se parte de una copia en blanco, que es
+    # lo que la herramienta recibe cuando alguien adjudica por primera vez.
+    import pandas as pd
+
     from dcgov.evaluation.adjudicacion import Ficha
+
+    en_blanco = tmp_path / "entrada" / FICHA.name
+    en_blanco.parent.mkdir()
+    ficha_df = pd.read_csv(FICHA, dtype=str, keep_default_na=False)
+    ficha_df["veredicto"] = ""
+    ficha_df["nota"] = ""
+    ficha_df.to_csv(en_blanco, index=False)
 
     with sync_playwright() as p:
         try:
@@ -41,7 +52,7 @@ def test_la_ficha_descargada_conserva_la_firma_y_calcular_la_acepta(tmp_path):
         errores: list[str] = []
         pagina.on("pageerror", lambda e: errores.append(str(e)))
         pagina.goto(HERRAMIENTA.as_uri())
-        pagina.set_input_files("#fichero", str(FICHA))
+        pagina.set_input_files("#fichero", str(en_blanco))
         pagina.wait_for_timeout(300)
         n = int(pagina.inner_text("#posicion").split("/")[1])
         for k in range(n):

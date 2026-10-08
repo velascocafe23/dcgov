@@ -1,0 +1,6 @@
+{
+ "903f829e37": {
+  "v": "falso_positivo",
+  "n": "Bloque de control (C12 sexo indeterminado): is_in_list(1,2) excluye el codigo 3 que el DDI V1785 declara ('Indeterminado'). Dominio aprendido de la ventana, no del instrumento."
+ }
+}

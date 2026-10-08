@@ -340,17 +340,19 @@ Figura 34. Proporción de cada procedencia que queda cubierta.
 
 Figura 35. Precisión y falsos positivos de cada línea base.
 
-Figura 36. Predicciones del preregistro y su veredicto.
+Figura 36. Precisión ajustada por adjudicación, con su intervalo y el acuerdo entre adjudicadores.
 
-Figura 37. Estado de los cuatro objetivos específicos.
+Figura 37. Predicciones del preregistro y su veredicto.
 
-Figura 38. Pruebas automáticas que sostienen el artefacto, por módulo.
+Figura 38. Estado de los cuatro objetivos específicos.
 
-Figura 39. Verificación de accesibilidad de la paleta de las figuras.
+Figura 39. Pruebas automáticas que sostienen el artefacto, por módulo.
 
-Figura 40. Artefactos congelados y su huella.
+Figura 40. Verificación de accesibilidad de la paleta de las figuras.
 
-Figura 41. Estudio de adopción: el proceso sobre tres fuentes ajenas.
+Figura 41. Artefactos congelados y su huella.
+
+Figura 42. Estudio de adopción: el proceso sobre tres fuentes ajenas.
 
 
 
@@ -1260,7 +1262,7 @@ La primera medición sobre el caso de EEVV Nacimientos 2023 se realizó sobre 50
 
 Figuras de los resultados y de la evaluación
 
-Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las seis últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras, la trazabilidad de los artefactos congelados y el estudio de adopción sobre tres fuentes ajenas. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 41 documentan el rigor del procedimiento.
+Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las seis últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras, la trazabilidad de los artefactos congelados y el estudio de adopción sobre tres fuentes ajenas. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 36 presentan la medición, y las Figuras 37 a 42 documentan el rigor del procedimiento.
 
 Figura 24. El experimento en cuatro cifras.
 
@@ -1300,7 +1302,7 @@ Figura 28. Cobertura de detección y precisión de cada línea base.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-Cobertura y precisión de cada línea, una debajo de la otra. L3 tiene precisión perfecta y cobertura media; L4 tiene la cobertura más alta con una precisión que la adjudicación puede subir; L5 paga su cobertura con la mitad de la precisión.
+Cobertura y precisión de cada línea, una debajo de la otra. L3 tiene precisión perfecta y cobertura media; L4 tiene la cobertura más alta con una precisión que la adjudicación sube hasta el techo; L5 paga su cobertura con la mitad de la precisión.
 
 Figura 29. Resultados de las líneas base sobre el mismo corpus, con las tres iteraciones de L4 y L5 y la corrida corregida.
 
@@ -1358,7 +1360,15 @@ Fuente: elaboración propia a partir de la corrida del experimento.
 
 Precisión y falsos positivos de cada línea, sobre las filas limpias y sobre el bloque de control. Es la figura que impide leer la cobertura sola: L5 compra su única relación entre campos con el 7,7 % del control.
 
-Figura 36. Predicciones del preregistro y su veredicto.
+Figura 36. Precisión ajustada por adjudicación, con su intervalo y el acuerdo entre adjudicadores.
+
+
+
+Fuente: elaboración propia.
+
+La corrección sube a L4 hasta el techo y a L5 cinco puntos, y deja a L1 y L2 donde estaban. Las 31 detecciones inválidas muestreadas de L4 son la columna gemela de una regla de dos columnas que acertó el fallo inyectado: el criterio por celda las cobra y la adjudicación las devuelve. En L5 lo que se rescata es lo mismo, y lo que no se rescata son los partos múltiples que sus dos reglas sobre hijos y embarazos no contemplan.
+
+Figura 37. Predicciones del preregistro y su veredicto.
 
 
 
@@ -1366,7 +1376,7 @@ Fuente: elaboración propia.
 
 Las dieciocho predicciones con su veredicto. Las cinco refutadas van con su cifra, y ninguna toca la central: P4 se corroboró en las tres iteraciones.
 
-Figura 37. Estado de los cuatro objetivos específicos.
+Figura 38. Estado de los cuatro objetivos específicos.
 
 
 
@@ -1374,7 +1384,7 @@ Fuente: elaboración propia.
 
 Los cuatro objetivos específicos y el artefacto versionado que cierra cada uno. El cuarto queda parcial por su alcance: un caso de estudio de los dos que compromete.
 
-Figura 38. Pruebas automáticas que sostienen el artefacto, por módulo.
+Figura 39. Pruebas automáticas que sostienen el artefacto, por módulo.
 
 
 
@@ -1382,7 +1392,7 @@ Fuente: elaboración propia.
 
 Las pruebas de la suite por módulo. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.
 
-Figura 39. Verificación de accesibilidad de la paleta de las figuras.
+Figura 40. Verificación de accesibilidad de la paleta de las figuras.
 
 
 
@@ -1390,7 +1400,7 @@ Fuente: elaboración propia.
 
 La paleta de las figuras medida en OKLab contra los umbrales de separación para visión normal y para las tres deficiencias de color comunes. La tercera columna es la paleta que esta verificación retiró.
 
-Figura 40. Artefactos congelados y su huella.
+Figura 41. Artefactos congelados y su huella.
 
 
 
@@ -1398,7 +1408,7 @@ Fuente: elaboración propia.
 
 Los artefactos congelados con su huella: corpus, taxonomía, los dos documentos del productor, el contrato, el preregistro y las decisiones de diseño. Un resultado que no se puede volver a producir no es un resultado.
 
-Figura 41. Estudio de adopción: el proceso sobre tres fuentes ajenas.
+Figura 42. Estudio de adopción: el proceso sobre tres fuentes ajenas.
 
 
 
@@ -1822,7 +1832,7 @@ L5 modelo sin proceso · Iteración: 2 · Recall: 0,573 · Precisión: 0,0065 ·
 
 L5 modelo sin proceso · Iteración: 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Instancias: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
 
-Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de falsos positivos cotas superiores hasta que se adjudiquen las fichas.
+Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión de la tabla son cotas inferiores y las de falsos positivos cotas superiores; la adjudicación de las fichas de la iteración 3 (dos adjudicadores independientes, acuerdo en 283 de 297, desacuerdos resueltos por el autor) las corrige a 1,000 para L4 (IC 95 % 0,975 a 1,000) y 0,556 para L5 (0,536 a 0,586); L1 y L2 no cambian (docs/resultados/sesion10/adjudicacion/).
 
 Lo que cambió entre iteraciones y por qué: de la 1 a la 2, el dialecto declarado y la pasada de pares (Enmienda 4) devolvieron a L4 las propuestas que la compuerta de forma había descartado y le abrieron tres relaciones entre campos, a costa de dos familias de reglas que el censo por fila dejó pasar bajo el 1 %; de la 2 a la 3, el umbral por celda devolvió esas dos familias y la precisión, y el manual del RUAF-ND sostuvo con cita del productor dos relaciones más (B26 por R32, B30 por R30). Lo que no cambió en ninguna: modelo, temperatura, aceptación mecánica, ledger, instancias, bloque de control y función de evaluación.
 
@@ -1874,7 +1884,7 @@ Lo que las refutadas enseñan, en una línea cada una. P9: el conflicto DDI fren
 
 Desviaciones del diseño, declaradas aquí. Tres cosas que este preregistro fijó no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto. (1) Réplicas. El §6 fijó tres réplicas por línea con mediana y rango, y el apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 no son réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin intervalo. (2) Ledger. El §5 fijó el ledger 09c89895; las tres iteraciones corrieron sobre 4ee089ab…565a, porque entre la primera corrida y la iteración 1 cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3) Criterio estricto. La medición completa bajo el criterio estricto de acierto (5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su lugar y B9 se reporta por atribución. (4) Tope de salida del proponente. L4 corrió con 8.000 tokens de salida frente a los 16.000 de L5, y en las iteraciones 2 y 3 la respuesta de la llamada individual terminó cortada a media propuesta sin que nada lo comprobara: L4 se midió con menos propuestas de las que el modelo escribió, y sus cifras en esas iteraciones son cota inferior. El tope se igualó al de L5, el proponente rechaza ahora una respuesta que el modelo no terminó, y la iteración 3 se volvió a correr con la misma entrada (docs/resultados/sesion10c, 8 de octubre de 2026, 07:57): 101 propuestas en vez de 66, de las que 31 se descartaron (24 por citas que no están en el documento, de una sola familia), y L4 midió 21/31, 4/12 entre campos (B3, B29, B30, B31), recall 0,694, precisión 0,759 y 0,18 % del control. Las dos respuestas coinciden solo en sus primeros 68 caracteres: la diferencia entre las dos corridas es varianza del modelo, no efecto del tope, y la iteración 3 se reporta como rango de las dos (21 a 24 instancias, 4 a 6 entre campos). (5) Orden de ejecución. El §5 fijó L5 antes que L4; en la iteración 3 la autoría de L4 corrió antes que L5. La aceptación mecánica hace que el orden no pueda ajustar nada, y se declara igual. (6) Bloque de control. El §3 y el §5 dicen 900 casos en seis familias, que era el bloque de la primera corrida; las tres iteraciones corrieron con el bloque de doce familias y cupo de 300 de ADR-008, fechado antes de la iteración 1: 2.739 casos, siete familias por debajo del cupo (docs/resultados/sesion8/bloque_de_control.csv). Las cinco que siguen abiertas quedan como trabajo futuro con su propia enmienda si se retoman. Las enmiendas 4 y 5 se escribieron la misma noche que sus corridas, minutos después de leer la iteración anterior: lo que el historial del repositorio prueba es que precedieron a la corrida, no que fueran deliberación larga, y la lectura de las iteraciones como evidencia acumulada no se sostiene, porque entre ellas cambió el instrumento.
 
-Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción), y la adjudicación de las fichas que convierte las cotas en estimaciones.
+Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción), y, hecha ya la adjudicación de las fichas, su repetición por un adjudicador humano externo.
 
 
 

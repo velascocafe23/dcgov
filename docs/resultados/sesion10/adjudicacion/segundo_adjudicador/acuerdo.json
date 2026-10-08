@@ -1,0 +1,76 @@
+{
+  "metodo": "Dos adjudicadores automáticos independientes (asistentes de IA) juzgaron las fichas en blanco siguiendo docs/adjudicacion.md, con el DDI, el manual RUAF-ND, las reglas de cada corrida y un evaluador que ejecuta las reglas candidatas sobre cada fila. El primero escribió la ficha; el segundo no vio sus veredictos. El autor resolvió los desacuerdos.",
+  "por_ficha": {
+    "L1": {
+      "casos": 115,
+      "acuerdo": 115,
+      "kappa": 1.0,
+      "desacuerdos": [],
+      "resolucion": null,
+      "final": {
+        "falso_positivo": 115,
+        "atribucion": 0,
+        "nativa": 0,
+        "indecidible": 0
+      }
+    },
+    "L2": {
+      "casos": 1,
+      "acuerdo": 1,
+      "kappa": 1.0,
+      "desacuerdos": [],
+      "resolucion": null,
+      "final": {
+        "falso_positivo": 1,
+        "atribucion": 0,
+        "nativa": 0,
+        "indecidible": 0
+      }
+    },
+    "L4": {
+      "casos": 31,
+      "acuerdo": 31,
+      "kappa": 1.0,
+      "desacuerdos": [],
+      "resolucion": null,
+      "final": {
+        "falso_positivo": 0,
+        "atribucion": 30,
+        "nativa": 1,
+        "indecidible": 0
+      }
+    },
+    "L5": {
+      "casos": 150,
+      "acuerdo": 136,
+      "kappa": 0.671,
+      "desacuerdos": [
+        "52bd1f9fb1",
+        "6f5a4ac1d7",
+        "5b3e9c133e",
+        "1cf817dd10",
+        "5a0979c748",
+        "bc1b48cc7a",
+        "852458a1cc",
+        "bf5159dea9",
+        "5430daf8e4",
+        "278da933fa",
+        "f5ee0abe41",
+        "0e8b80af86",
+        "6007778650",
+        "e93ca5d69e"
+      ],
+      "resolucion": "a favor del segundo adjudicador (falso_positivo): R30 del manual es condición de habilitación, no obligación",
+      "final": {
+        "falso_positivo": 133,
+        "atribucion": 17,
+        "nativa": 0,
+        "indecidible": 0
+      }
+    }
+  },
+  "total": {
+    "casos": 297,
+    "acuerdo": 283
+  }
+}
