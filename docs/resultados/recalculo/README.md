@@ -13,10 +13,10 @@ Databricks y sin pedirle nada al autor:
 
 | Fichero | Qué es |
 |---|---|
-| `ledger_publicable.csv` | la verdad-terreno de la sesión 4 sin las dos columnas que transcriben celdas del archivo del DANE, con su propia suma en `ledger_publicable.csv.meta.json` |
+| `ledger_publicable.csv` | la verdad-terreno de las tres iteraciones (ledger `4ee089ab`, carpetas `sesion8`, `sesion9` y `sesion10`) sin las dos columnas que transcriben celdas del archivo del DANE, con su propia suma en `ledger_publicable.csv.meta.json` |
 | `nativas.csv` | los identificadores de las filas que **ya** violaban una instancia en los datos oficiales, que salen del conteo porque una detección sobre ellas no es ni acierto ni error |
 
-Con ellos y las detecciones archivadas en [`../sesion4/`](../sesion4):
+Con ellos y las detecciones archivadas en [`../sesion10/`](../sesion10) (y en `sesion8` y `sesion9` para las iteraciones anteriores):
 
 ```bash
 make recalcular

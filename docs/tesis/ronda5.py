@@ -436,6 +436,28 @@ ADR = [
         "framework. Y el censo es compuerta y no informe, que es la decisión que los dos episodios de "
         "refutación empírica obligaron a tomar."
    ),
+    (
+        "ADR-007 · Adjudicación manual de las detecciones inválidas y precisión ajustada (2 de octubre de 2026)",
+        "La función de evaluación es binaria: una detección es acierto si el registro estaba corrompido en "
+        "esa instancia e inválida en cualquier otro caso, y entre las inválidas van tanto los falsos "
+        "positivos como las detecciones de fallos reales no inyectados. Se decide adjudicar a mano una "
+        "muestra estratificada de las detecciones inválidas contra la documentación de la fuente, con un "
+        "vocabulario fijo de veredictos, y reportar la precisión ajustada con su intervalo; hasta que la "
+        "adjudicación exista, la precisión se publica como cota inferior y así lo dice el informe. "
+        "Alternativa descartada: ampliar la verdad-terreno con los fallos nativos, que convertiría el "
+        "catálogo del autor en el límite de lo que cuenta como acierto."
+   ),
+    (
+        "ADR-008 · Dimensionamiento y criterio de selección del bloque de control (2 de octubre de 2026)",
+        "El bloque pasa de seis familias con cupo de 150 a doce familias con cupo de 300: con cero "
+        "detecciones sobre una familia, 300 es el menor cupo que deja la cota superior de su tasa por "
+        "debajo del 1 % que fija el preregistro, de modo que una familia limpia puede sostener P6 y una "
+        "sucia refutarla. El criterio de selección es un patrón declarado y determinista, no un ejemplo; "
+        "las familias que la fuente no llena hasta el cupo se admiten y su tasa se reporta con su "
+        "intervalo más ancho. La integridad del bloque se verifica y se reporta en cada corrida, porque "
+        "un defecto del inyector dejó sin protección 40 de los 900 casos del bloque anterior sin que "
+        "nada lo dijera."
+   ),
 ]
 
 

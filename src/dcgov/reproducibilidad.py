@@ -53,7 +53,14 @@ DERIVADAS = ("docs/resultados/aridad", "docs/resultados/sensibilidad")
 
 ENTRADAS = {
     "docs/fuentes/COL-DANE-EEVV-2023.xml": "la documentacion instrumental de la fuente (DDI)",
-    "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": "el contrato con procedencia documental",
+    "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": "el contrato de demostracion del lenguaje (tres reglas)",
+    "docs/resultados/sesion10/autoria/contrato_l4.yaml": (
+        "el contrato de L4 que se midio en la iteracion 3 (55 reglas), producido por la superficie de autoria"
+    ),
+    "docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt": (
+        "el texto del manual del RUAF-ND tal como lo recibio el modelo en la iteracion 3, "
+        "extraido del PDF versionado con docs/fuentes/extraer_manual.py"
+    ),
     "experiments/eevv_2023/config.yaml": "el plan de inyeccion que construye la verdad-terreno",
     "docs/preregistro.md": "lo que se fijo antes de medir",
     # El criterio de acierto con el que se recompone la cifra publicada vive

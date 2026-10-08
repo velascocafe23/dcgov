@@ -1,6 +1,6 @@
 # Preregistro del experimento
 
-**Estado:** borrador para revisión del director · **Fecha:** 2026-10-02 · **Versión:** 0.1
+**Estado:** fijado, con cinco enmiendas fechadas y el veredicto definitivo del 2026-10-08 · **Fecha:** 2026-10-02 · **Versión:** 1.0
 
 Este documento fija, **antes de medir L4 y L5**, qué se compara, cómo se mide y qué resultado confirmaría o refutaría la hipótesis. Se escribe ahora porque las tres primeras líneas base ya están medidas y las dos restantes no: comprometerse después de ver los resultados invalidaría la comparación.
 
@@ -412,7 +412,7 @@ deciden en la iteración 2 y P14 a P18 en la 3.
 | P1 | L1, L2, L3 no cubren ninguna instancia multicampo | 0/12, 0/12, 0/12 | sin cambio | sin cambio | **corroborada** |
 | P2 | L1 cubre dominios solo donde el observado coincide, no alta cardinalidad | por instancia, idéntica a la primera corrida | sin cambio | sin cambio | **corroborada** |
 | P3 | L4 cubre al menos una instancia entre campos | 1/12 (B29) | 4/12 | 6/12 | **corroborada** |
-| P4 | L4 cubre más instancias que L5 (central) | 15 > 14, por una | 20 > 18 (L5 degenerada; 20 > 14 frente a la L5 sana) | 24 > 17 | **corroborada**, y el margen creció de una a siete instancias |
+| P4 | L4 cubre más instancias que L5 (central) | 15 > 14, por una | 20 > 18 (L5 degenerada; 20 > 14 frente a la L5 sana) | 24 > 17 | **corroborada** en las tres corridas, con márgenes de una, dos y siete instancias no comparables entre sí |
 | P5 | precisión de L4 no menor que la de L1 | 1,0 ≥ 0,564 | **refutada** 0,559 < 0,564 | 0,776 ≥ 0,564 | **corroborada**; refutada solo en la iteración 2, por el umbral por fila |
 | P6 | L4 no señala más del 1 % del control | 0,0 % | **refutada** 6,9 % | 0,0 % | **corroborada**; refutada solo en la iteración 2, misma causa que P5 |
 | P7 | el censo devuelve al menos una propuesta | **refutada** 0 de 35 | 4 devueltas | 7 devueltas | **corroborada** desde la iteración 2; en la 1 la compuerta que ejerció función fue la de forma |
@@ -435,7 +435,7 @@ P14, P16) y cinco refutadas (P9, P12, P15, P17, P18). P5 y P6 se refutaron en la
 iteración 2 y se recuperaron en la 3 por la causa prevista en la Enmienda 5; P7 se
 refutó en la iteración 1 y se corroboró en las dos siguientes. Las cinco refutadas
 se reportan en el informe con su explicación, y ninguna de ellas toca la hipótesis
-central: P4 se corroboró en las tres iteraciones y el margen creció en cada una.
+central: P4 se sostuvo en las tres corridas, con márgenes de una, dos y siete instancias que no son comparables entre sí.
 
 **Lo que las refutadas enseñan, en una línea cada una.** P9: el conflicto DDI
 frente a manual se queda en los documentos. P12 y P17: la cobertura sin precisión
@@ -462,9 +462,18 @@ los 16.000 de L5, y en las iteraciones 2 y 3 la respuesta de la llamada individu
 terminó cortada a media propuesta sin que nada lo comprobara: L4 se midió con
 menos propuestas de las que el modelo escribió, y sus cifras en esas iteraciones
 son cota inferior. El tope se igualó al de L5 y el proponente rechaza ahora una
-respuesta que el modelo no terminó. Las cuatro quedan como trabajo futuro con su
-propia enmienda si se retoman; la corrida corregida de la iteración 3, con la misma
-entrada y la misma huella, es la primera.
+respuesta que el modelo no terminó. (5) *Orden de ejecución.* El §5 fijó L5 antes que L4; en la iteración 3 la autoría de
+L4 corrió antes que L5. La aceptación mecánica hace que el orden no pueda ajustar
+nada, y se declara igual. (6) *Bloque de control.* El §3 y el §5 dicen 900 casos
+en seis familias, que era el bloque de la primera corrida; las tres iteraciones
+corrieron con el bloque de doce familias y cupo de 300 de ADR-008, fechado antes
+de la iteración 1. Las seis quedan como trabajo futuro con su propia enmienda si se
+retoman; la corrida corregida de la iteración 3, con la misma entrada y la misma
+huella, es la primera. Las enmiendas 4 y 5 se escribieron la misma noche que sus
+corridas, minutos después de leer la iteración anterior: lo que el historial del
+repositorio prueba es que precedieron a la corrida, no que fueran deliberación
+larga, y la lectura de las iteraciones como evidencia acumulada no se sostiene,
+porque entre ellas cambió el instrumento.
 
 **Lo que queda abierto** pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8
 (partos múltiples, sin `mul_parto` en ninguna propuesta), B2, B6, B27 y B28 (sin

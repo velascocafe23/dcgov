@@ -46,7 +46,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 # tres iteraciones. (estado, codigo, enunciado, veredicto y cifra)
 PREDICCIONES = [
     ("si", "P3", "L4 cubre al menos una instancia entre campos", "Corroborada: 1, 4 y 6 de 12 en las tres iteraciones"),
-    ("si", "P4", "L4 cubre más instancias que L5 (la central)", "Corroborada en las tres: 15>14, 20>18, 24>17"),
+    ("si", "P4", "L4 cubre más instancias que L5 (la central)", "Sostenida en las tres corridas: 15>14, 20>18, 24>17"),
     ("si", "P5", "La precisión de L4 no es menor que la de L1", "Corroborada: 0,776 ≥ 0,564 (refutada en la it. 2)"),
     ("si", "P6", "L4 no señala más del 1 % del bloque de control", "Corroborada: 0,0 % (refutada en la it. 2: 6,9 %)"),
     ("si", "P7", "El censo devuelve a revisión al menos una propuesta", "Corroborada: 4 y 7 devueltas (en la it. 1, 0)"),
@@ -98,7 +98,7 @@ ARTEFACTOS = [
     ["Manual del RUAF-ND", "El segundo documento del productor, con las citas R", "huella f46f476e…"],
     ["Contrato de L4", "El contrato de la tercera iteración, 55 reglas", "huella del conjunto 96b04e4d…"],
     ["Preregistro", "Hipótesis, predicciones, cinco enmiendas y veredicto", "docs/preregistro.md"],
-    ["Decisiones de diseño", "Las seis ADR que fijan por qué el artefacto es así", "ADR-001 … ADR-006"],
+    ["Decisiones de diseño", "Las ocho ADR que fijan por qué el artefacto es así", "ADR-000 … ADR-008"],
 ]
 
 # --- la corrida de autoria en miniatura, para las figuras del bloque C
