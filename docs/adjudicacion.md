@@ -42,6 +42,16 @@ Para una sola línea base, la CLI del paquete hace lo mismo:
 
 `--nativas` y `--registro` tienen que ser **los mismos que recibió `evaluate`** al producir la cifra publicada. Si no, la ficha corrige una precisión distinta de la del informe.
 
+## La herramienta del navegador
+
+`docs/adjudicacion/adjudicar.html` es la forma que menos cuesta y la que no rompe la firma. Se abre con doble clic (no necesita servidor ni red), se le da la ficha, y por cada caso muestra a la vez lo que hay que mirar: la columna marcada y su valor, lo que el ledger dice de esa fila (y qué columnas tocó, en azul), si está en el bloque de control, la regla, y la fila completa con la celda marcada en amarillo. Una pista encabeza cada caso con la lectura que el protocolo sugiere para ese tipo de fila; la decisión sigue siendo de quien adjudica.
+
+- Teclas `1` a `4` para los cuatro veredictos, `←` `→` para moverse, `Ctrl+Enter` para pasar al siguiente pendiente. La nota se escribe debajo y es obligatoria en `nativa` e `indecidible`.
+- El borrador se guarda en el navegador: se puede cerrar y seguir otro día con la misma ficha.
+- «Descargar la ficha con veredictos» produce el CSV con las mismas columnas y filas; las trece fijas salen idénticas, de modo que la firma coincide. Se copia sobre la ficha original y se corre `make adjudicar-calcular CORRIDA=docs/resultados/sesion10`. Una prueba del repositorio (`tests/test_adjudicar_html.py`) hace ese recorrido en un Chromium y comprueba que la firma sobrevive.
+
+Para la iteración 3 (`docs/resultados/sesion10/adjudicacion/`) hay 297 casos: 115 de L1, 1 de L2, 31 de L4 y 150 de L5. Lo que decide la tabla del informe son las fichas de L4 y L5; L1 va después.
+
 ## Los cuatro veredictos
 
 El vocabulario es cerrado. Un valor fuera de estos cuatro hace fallar el cálculo; no se admite una categoría nueva escrita en la ficha.

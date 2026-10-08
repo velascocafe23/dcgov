@@ -219,8 +219,8 @@ aridad: install ## Aridad de las reglas de cada linea, cruzada con la de la inst
 cobertura-adjudicacion: install ## Medir por simulacion si el intervalo cubre lo que dice cubrir
 	$(BIN)/python experiments/adjudicacion/cobertura_del_intervalo.py --reps 2000
 
-adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adjudicadas
-	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(ADJUDICACION)
+adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adjudicadas (CORRIDA=docs/resultados/sesion10 usa su carpeta adjudicacion/)
+	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(if $(CORRIDA),$(CORRIDA)/adjudicacion,$(ADJUDICACION))
 
 publicar-resultados: desplegar ## Escribir los resultados de las corridas en tablas y vistas
 	databricks bundle run publicar_resultados -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"

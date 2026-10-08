@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjudicar una ficha</title>
+<style>
+/* Una herramienta, no una página: todo lo que hace falta para juzgar un caso a
+   la vista, el veredicto a una tecla, y la ficha sale con las mismas columnas
+   que entró. Corre desde el fichero, sin servidor y sin red; lo único que
+   guarda en el navegador es el borrador de veredictos, por si se cierra. */
+:root {
+  --papel: #eceef2; --superficie: #f7f8fa; --tinta: #141a24; --tinta-media: #4a5566;
+  --tinta-tenue: #7b8699; --borde: #d3d8e1; --acento: #2b4b9b; --acento-suave: #dde4f5;
+  --refuta: #9a6212; --refuta-suave: #f6ead3; --conforme: #1f6b5c; --conforme-suave: #dcefe9;
+  --marca: #fff3b0;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --cuerpo: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #0e1218; --superficie: #161c25; --tinta: #e6eaf1; --tinta-media: #a3adbd;
+    --tinta-tenue: #76808f; --borde: #2a3340; --acento: #8fa9ea; --acento-suave: #1d2840;
+    --refuta: #d9a85a; --refuta-suave: #32280f; --conforme: #5cbda9; --conforme-suave: #0f2f28;
+    --marca: #4a3f0a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #0e1218; --superficie: #161c25; --tinta: #e6eaf1; --tinta-media: #a3adbd;
+  --tinta-tenue: #76808f; --borde: #2a3340; --acento: #8fa9ea; --acento-suave: #1d2840;
+  --refuta: #d9a85a; --refuta-suave: #32280f; --conforme: #5cbda9; --conforme-suave: #0f2f28;
+  --marca: #4a3f0a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 0.9375rem/1.5 var(--cuerpo); }
+.marco { max-width: 72rem; margin: 0 auto; padding: 16px; display: grid; gap: 1rem; }
+h1 { font-size: 1.25rem; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-tenue); margin: 0; font-family: var(--mono); font-weight: 500; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.8125rem; }
+.glosa { color: var(--tinta-media); font-size: 0.875rem; max-width: 70ch; }
+.caja { background: var(--superficie); border: 1px solid var(--borde); border-radius: 3px; padding: 0.9rem 1rem; display: grid; gap: 0.6rem; min-width: 0; }
+.barra { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+button, select, input[type="file"] { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--tinta-media); background: var(--papel); border: 1px solid var(--borde); padding: 0.55rem 0.75rem; border-radius: 2px; cursor: pointer; }
+button:hover:not(:disabled) { color: var(--acento); border-color: var(--acento); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.principal { color: var(--papel); background: var(--acento); border-color: var(--acento); }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+input[type="file"] { text-transform: none; letter-spacing: 0; }
+.progreso { height: 6px; background: var(--borde); border-radius: 3px; overflow: hidden; }
+.progreso > i { display: block; height: 100%; background: var(--acento); width: 0; transition: width 0.2s; }
+.cuenta { display: flex; gap: 1rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.75rem; color: var(--tinta-media); }
+.cuenta b { color: var(--tinta); font-weight: 600; }
+
+.caso { display: grid; gap: 0.9rem; }
+.cabeza { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem 1.2rem; }
+.cabeza div { display: grid; gap: 0.15rem; min-width: 0; }
+.cabeza .v { font-family: var(--mono); font-size: 0.875rem; word-break: break-word; }
+.cabeza .v.grande { font-size: 1.05rem; font-weight: 600; }
+.etiqueta { display: inline-block; font: 500 0.625rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.4rem; border: 1px solid var(--borde); border-radius: 2px; color: var(--tinta-media); }
+.etiqueta.control { border-color: var(--refuta); color: var(--refuta); background: var(--refuta-suave); }
+.etiqueta.ledger { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.etiqueta.nativa { border-color: var(--conforme); color: var(--conforme); background: var(--conforme-suave); }
+.pista { border-left: 3px solid var(--acento); background: var(--acento-suave); padding: 0.6rem 0.8rem; font-size: 0.875rem; display: grid; gap: 0.25rem; }
+.pista.control { border-color: var(--refuta); background: var(--refuta-suave); }
+details { border: 1px solid var(--borde); border-radius: 2px; background: var(--papel); }
+details > summary { cursor: pointer; padding: 0.5rem 0.75rem; font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-media); }
+details > div { padding: 0 0.75rem 0.75rem; display: grid; gap: 0.4rem; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+.fila { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 2px; background: var(--borde); border: 1px solid var(--borde); }
+.fila > div { background: var(--papel); padding: 0.35rem 0.5rem; display: grid; gap: 0.1rem; min-width: 0; }
+.fila .k { font-family: var(--mono); font-size: 0.6875rem; color: var(--tinta-tenue); word-break: break-all; }
+.fila .w { font-family: var(--mono); font-size: 0.8125rem; word-break: break-all; }
+.fila > div.marcada { background: var(--marca); outline: 2px solid var(--refuta); outline-offset: -2px; }
+.fila > div.ledger { outline: 2px solid var(--acento); outline-offset: -2px; }
+.fila > div.vacia .w { color: var(--tinta-tenue); font-style: italic; }
+
+.veredictos { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; }
+.veredictos button { display: grid; gap: 0.25rem; text-align: left; padding: 0.7rem 0.8rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem/1.35 var(--cuerpo); }
+.veredictos button b { font-family: var(--mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.veredictos button kbd { font-family: var(--mono); font-size: 0.6875rem; color: var(--tinta-tenue); border: 1px solid var(--borde); padding: 0 0.3rem; border-radius: 2px; }
+.veredictos button.elegido { border-color: var(--acento); background: var(--acento-suave); color: var(--tinta); }
+textarea { width: 100%; font: 400 0.875rem/1.45 var(--cuerpo); color: var(--tinta); background: var(--papel); border: 1px solid var(--borde); border-radius: 2px; padding: 0.5rem 0.6rem; resize: vertical; }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.nav .grupo { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.aviso { font-size: 0.875rem; color: var(--tinta-media); min-height: 1.3em; }
+.aviso.bien { color: var(--conforme); } .aviso.mal { color: var(--refuta); }
+.lista { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.875rem; color: var(--tinta-media); }
+.lista b { color: var(--tinta); font-weight: 600; }
+[hidden] { display: none !important; }
+@media (max-width: 40rem) { .cabeza { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="marco">
+  <div>
+    <h1>Adjudicar una ficha</h1>
+    <p class="glosa">Abra una <code>ficha_L*.csv</code> de <code>docs/resultados/&lt;corrida&gt;/adjudicacion/</code>, juzgue cada caso y descargue la ficha con los veredictos. Las trece columnas fijas salen tal cual entraron, de modo que la firma de la ficha se conserva y <code>make adjudicar-calcular</code> la acepta. Nada sale de este navegador; el borrador se guarda aquí mismo por si cierra la pestaña.</p>
+  </div>
+
+  <div class="caja">
+    <div class="barra">
+      <input type="file" id="fichero" accept=".csv,text/csv">
+      <select id="filtro">
+        <option value="pendientes">Pendientes</option>
+        <option value="todos">Todos</option>
+        <option value="falso_positivo">falso_positivo</option>
+        <option value="atribucion">atribucion</option>
+        <option value="nativa">nativa</option>
+        <option value="indecidible">indecidible</option>
+      </select>
+      <button type="button" id="descargar" disabled>Descargar la ficha con veredictos</button>
+      <button type="button" id="olvidar" disabled>Borrar el borrador</button>
+    </div>
+    <div class="progreso"><i id="barra"></i></div>
+    <div class="cuenta" id="cuenta"></div>
+    <p class="aviso" id="aviso"></p>
+  </div>
+
+  <details id="guia" open>
+    <summary>Cómo leerse un caso, en el orden que menos cuesta</summary>
+    <div>
+      <ol class="lista">
+        <li><b>En control = sí</b> → la fila es legítima por construcción: es rara pero correcta y nadie la corrompió. Lo esperado es <b>falso_positivo</b>. Si se ve rescatando muchas de estas, está rescatando de más en toda la ficha.</li>
+        <li><b>El ledger nombra una instancia</b> → la fila sí estaba corrompida. Compare la columna marcada (amarillo) con la que el ledger tocó (azul). Mismo hecho señalado por otra columna: <b>atribucion</b>. Algo sin relación con la corrupción anotada: mire el valor, puede ser <b>nativa</b> o <b>falso_positivo</b>.</li>
+        <li><b>Sin anotación</b> → nadie tocó la fila. Si el valor incumple de verdad lo que la regla exige y el incumplimiento es real en el dato oficial: <b>nativa</b>. Si la que está mal es la regla (un dominio que el DDI no cierra, un rango que el documento no declara así): <b>falso_positivo</b>.</li>
+        <li><b>indecidible</b> es un veredicto legítimo cuando la ficha no trae lo necesario para juzgar (un código que exigiría el DIVIPOLA, una fecha que depende de otro registro). Nunca borre una fila.</li>
+      </ol>
+      <p class="glosa">Deje nota siempre en <b>nativa</b> y en <b>indecidible</b>: son los dos veredictos que un revisor va a querer comprobar. Teclas: <code>1</code>–<code>4</code> veredicto, <code>←</code> <code>→</code> moverse, <code>Ctrl+Enter</code> siguiente pendiente.</p>
+    </div>
+  </details>
+
+  <div class="caja caso" id="caso" hidden>
+    <div class="nav">
+      <div class="grupo">
+        <button type="button" id="anterior">← anterior</button>
+        <button type="button" id="siguiente">siguiente →</button>
+        <span class="mono" id="posicion"></span>
+      </div>
+      <div class="grupo" id="etiquetas"></div>
+    </div>
+
+    <div class="cabeza">
+      <div><h2>Línea · caso</h2><span class="v" id="c-id"></span></div>
+      <div><h2>row_id</h2><span class="v" id="c-row"></span></div>
+      <div><h2>Columna marcada</h2><span class="v grande" id="c-col"></span></div>
+      <div><h2>Valor de la celda</h2><span class="v grande" id="c-val"></span></div>
+      <div><h2>Estrato</h2><span class="v" id="c-estrato"></span></div>
+      <div><h2>Estrato declarado</h2><span class="v" id="c-estrato-d"></span></div>
+    </div>
+
+    <div id="pista" class="pista"></div>
+
+    <div class="cabeza">
+      <div><h2>Lo que dice el ledger de esta fila</h2><span class="v" id="c-ledger"></span></div>
+      <div><h2>Instancias nativas en el dato oficial</h2><span class="v" id="c-nativa"></span></div>
+    </div>
+
+    <details>
+      <summary>La regla y lo que exige</summary>
+      <div>
+        <h2>Origen: <span id="c-origen"></span></h2>
+        <pre id="c-regla"></pre>
+        <h2>Mensaje</h2>
+        <pre id="c-mensaje"></pre>
+      </div>
+    </details>
+
+    <div>
+      <h2>La fila completa (amarillo: columna marcada · azul: columnas que el ledger tocó)</h2>
+      <div class="fila" id="c-fila"></div>
+    </div>
+
+    <div class="veredictos" id="veredictos">
+      <button type="button" data-v="falso_positivo"><b>falso_positivo</b><span>La fila es legítima en esa columna. La herramienta se equivocó.</span><kbd>1</kbd></button>
+      <button type="button" data-v="atribucion"><b>atribucion</b><span>Sí estaba corrompida, pero se señaló por otra columna o se atribuyó a otra instancia.</span><kbd>2</kbd></button>
+      <button type="button" data-v="nativa"><b>nativa</b><span>Fallo real que el dato oficial ya traía y el ledger no anota.</span><kbd>3</kbd></button>
+      <button type="button" data-v="indecidible"><b>indecidible</b><span>No se puede juzgar con lo que trae la ficha.</span><kbd>4</kbd></button>
+    </div>
+    <div>
+      <h2>Nota (la que sostiene el veredicto ante un revisor)</h2>
+      <textarea id="nota" rows="2" placeholder="Por qué. Obligatoria en nativa e indecidible."></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const FIJAS = ["id_caso","linea","row_id","columna","estrato","estrato_declarado","regla","regla_origen","mensaje","valor","ledger_fila","en_control","nativa","fila_json"];
+  const VEREDICTOS = ["falso_positivo", "atribucion", "nativa", "indecidible"];
+  const E = { nombre: "", cabecera: [], filas: [], orden: [], i: 0, clave: "" };
+
+  // ---------------------------------------------------------------- CSV
+  // RFC 4180 completo: comillas dobladas y saltos de linea dentro de un campo,
+  // que fila_json y mensaje traen. Lo que entra sale igual, campo por campo.
+  function parsear(texto) {
+    const filas = []; let fila = []; let campo = ""; let entre = false; let i = 0;
+    if (texto.charCodeAt(0) === 0xfeff) i = 1;
+    for (; i < texto.length; i++) {
+      const c = texto[i];
+      if (entre) {
+        if (c === '"') { if (texto[i + 1] === '"') { campo += '"'; i++; } else entre = false; }
+        else campo += c;
+      } else if (c === '"') entre = true;
+      else if (c === ",") { fila.push(campo); campo = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && texto[i + 1] === "\n") i++;
+        fila.push(campo); filas.push(fila); fila = []; campo = "";
+      } else campo += c;
+    }
+    if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
+    return filas.filter((f) => !(f.length === 1 && f[0] === ""));
+  }
+  const citar = (v) => (/[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
+  function serializar(cabecera, filas) {
+    return [cabecera.map(citar).join(","), ...filas.map((f) => cabecera.map((c) => citar(f[c] ?? "")).join(","))].join("\n") + "\n";
+  }
+
+  // ---------------------------------------------------------------- borrador
+  function guardar() {
+    try {
+      const borrador = {};
+      for (const f of E.filas) if (f.veredicto || f.nota) borrador[f.id_caso] = { v: f.veredicto, n: f.nota };
+      localStorage.setItem(E.clave, JSON.stringify(borrador));
+    } catch (_) { /* sin almacenamiento: la descarga sigue funcionando */ }
+  }
+  function recuperar() {
+    try {
+      const b = JSON.parse(localStorage.getItem(E.clave) || "{}"); let n = 0;
+      for (const f of E.filas) if (b[f.id_caso] && !f.veredicto) { f.veredicto = b[f.id_caso].v || ""; f.nota = b[f.id_caso].n || ""; n++; }
+      return n;
+    } catch (_) { return 0; }
+  }
+
+  // ---------------------------------------------------------------- estado
+  function aviso(t, clase) { const a = $("#aviso"); a.textContent = t; a.className = "aviso " + (clase || ""); }
+  function pendientes() { return E.filas.filter((f) => !f.veredicto).length; }
+  function refiltrar() {
+    const m = $("#filtro").value;
+    E.orden = E.filas.map((f, k) => k).filter((k) => {
+      const f = E.filas[k];
+      return m === "todos" ? true : m === "pendientes" ? !f.veredicto : f.veredicto === m;
+    });
+    if (!E.orden.length && E.filas.length) { E.orden = E.filas.map((_, k) => k); if (m === "pendientes") aviso("No quedan pendientes. Descargue la ficha.", "bien"); }
+    E.i = Math.min(E.i, Math.max(0, E.orden.length - 1));
+    pintar();
+  }
+  function cuenta() {
+    const n = E.filas.length, p = pendientes();
+    const por = {}; for (const v of VEREDICTOS) por[v] = E.filas.filter((f) => f.veredicto === v).length;
+    $("#barra").style.width = n ? ((n - p) / n * 100) + "%" : "0";
+    $("#cuenta").innerHTML = `<span><b>${n - p}</b> de <b>${n}</b> juzgados</span>` +
+      VEREDICTOS.map((v) => `<span>${v} <b>${por[v]}</b></span>`).join("");
+    $("#descargar").disabled = !n;
+    $("#olvidar").disabled = !n;
+  }
+
+  // ---------------------------------------------------------------- pintar
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function columnasDelLedger(texto) {
+    // El ledger escribe "INSTANCIA [columna: 'a' -> 'b']" o varias separadas; se
+    // rescatan los nombres entre corchete y dos puntos.
+    const cols = new Set(); const re = /\[([A-Za-z_][\w]*)\s*:/g; let m;
+    while ((m = re.exec(texto || "")) !== null) cols.add(m[1]);
+    return cols;
+  }
+  function pintar() {
+    const caso = $("#caso");
+    if (!E.orden.length) { caso.hidden = true; cuenta(); return; }
+    caso.hidden = false;
+    const f = E.filas[E.orden[E.i]];
+    $("#posicion").textContent = `${E.i + 1} / ${E.orden.length}`;
+    $("#c-id").textContent = `${f.linea} · ${f.id_caso}`;
+    $("#c-row").textContent = f.row_id;
+    $("#c-col").textContent = f.columna;
+    $("#c-val").textContent = f.valor === "" ? "(vacío)" : f.valor;
+    $("#c-estrato").textContent = f.estrato;
+    $("#c-estrato-d").textContent = f.estrato_declarado;
+    $("#c-ledger").textContent = f.ledger_fila;
+    $("#c-nativa").textContent = f.nativa || "(ninguna)";
+    $("#c-origen").textContent = f.regla_origen;
+    $("#c-regla").textContent = f.regla.split(" | ").join("\n");
+    $("#c-mensaje").textContent = f.mensaje.split(" | ").join("\n");
+
+    const control = f.en_control === "si";
+    const anotada = f.ledger_fila && f.ledger_fila !== "(sin anotacion)";
+    $("#etiquetas").innerHTML =
+      (control ? `<span class="etiqueta control">en control</span>` : "") +
+      (anotada ? `<span class="etiqueta ledger">anotada en el ledger</span>` : `<span class="etiqueta">sin anotación</span>`) +
+      (f.nativa ? `<span class="etiqueta nativa">nativa en el oficial</span>` : "") +
+      (f.regla_origen === "candidata_por_columna" ? `<span class="etiqueta" title="La regla mostrada es una de las que pudieron fallar sobre esta columna, no necesariamente la que falló">regla candidata</span>` : "");
+
+    const pista = $("#pista");
+    const lcols = columnasDelLedger(f.ledger_fila);
+    if (control) {
+      pista.className = "pista control";
+      pista.innerHTML = `<b>Fila del bloque de control.</b> Legítima por construcción: rara pero correcta. Salvo que el valor incumpla de verdad lo que el documento exige, es <b>falso_positivo</b>.`;
+    } else if (anotada) {
+      const misma = lcols.has(f.columna);
+      pista.className = "pista";
+      pista.innerHTML = misma
+        ? `<b>El ledger tocó esta misma columna.</b> Si la detección cuenta como inválida es porque la evaluación la atribuyó a otra instancia; compruebe la instancia del ledger y, si es el mismo hecho, <b>atribucion</b>.`
+        : `<b>El ledger tocó otra columna</b> (${esc([...lcols].join(", ") || "?")}). Si lo marcado es consecuencia del mismo hecho, <b>atribucion</b>; si no tiene relación, juzgue el valor: <b>nativa</b> o <b>falso_positivo</b>.`;
+    } else {
+      pista.className = "pista";
+      pista.innerHTML = `<b>Nadie tocó esta fila.</b> ${f.nativa ? `El censo dice que ya violaba <code>${esc(f.nativa)}</code> en el oficial. ` : ""}Si el valor incumple de verdad lo que la regla exige, <b>nativa</b>; si la regla es la que está mal, <b>falso_positivo</b>.`;
+    }
+
+    let fila = {};
+    try { fila = JSON.parse(f.fila_json || "{}"); } catch (_) { fila = { "(fila_json ilegible)": f.fila_json }; }
+    const claves = Object.keys(fila);
+    if (!(f.columna in fila)) claves.unshift(f.columna);
+    $("#c-fila").innerHTML = claves.map((k) => {
+      const v = fila[k]; const vacia = v === undefined || v === null || v === "";
+      const cls = (k === f.columna ? " marcada" : lcols.has(k) ? " ledger" : "") + (vacia ? " vacia" : "");
+      return `<div class="${cls.trim()}"><span class="k">${esc(k)}</span><span class="w">${vacia ? "(vacío)" : esc(v)}</span></div>`;
+    }).join("");
+
+    for (const b of document.querySelectorAll("#veredictos button")) b.classList.toggle("elegido", b.dataset.v === f.veredicto);
+    $("#nota").value = f.nota || "";
+    cuenta();
+  }
+
+  // ---------------------------------------------------------------- acciones
+  function actual() { return E.orden.length ? E.filas[E.orden[E.i]] : null; }
+  function veredicto(v) {
+    const f = actual(); if (!f) return;
+    f.veredicto = v; guardar(); pintar();
+    if ((v === "nativa" || v === "indecidible") && !f.nota) { $("#nota").focus(); aviso("Deje la nota: este veredicto la necesita.", "mal"); }
+    else aviso("");
+  }
+  function mover(d) {
+    if (!E.orden.length) return;
+    $("#nota").blur();
+    E.i = (E.i + d + E.orden.length) % E.orden.length; pintar();
+  }
+  function siguientePendiente() {
+    const f = actual(); if (!f) return;
+    // Al cambiar de caso el foco sale de la nota: si se quedara, las teclas de
+    // veredicto del caso siguiente se escribirian dentro de la nota.
+    $("#nota").blur();
+    if (f.veredicto && (f.veredicto === "nativa" || f.veredicto === "indecidible") && !f.nota.trim()) { aviso("Falta la nota de este caso.", "mal"); $("#nota").focus(); return; }
+    if ($("#filtro").value === "pendientes") { refiltrar(); return; }
+    for (let k = 1; k <= E.orden.length; k++) { const j = (E.i + k) % E.orden.length; if (!E.filas[E.orden[j]].veredicto) { E.i = j; pintar(); return; } }
+    aviso("No quedan pendientes. Descargue la ficha.", "bien");
+  }
+  function descargar() {
+    const sinNota = E.filas.filter((f) => (f.veredicto === "nativa" || f.veredicto === "indecidible") && !f.nota.trim()).length;
+    const p = pendientes();
+    const texto = serializar(E.cabecera, E.filas);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
+    a.download = E.nombre || "ficha.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    aviso(p ? `Descargada con ${p} casos aún sin veredicto: el cálculo no correrá hasta que estén todos.`
+      : sinNota ? `Descargada. ${sinNota} nativa/indecidible sin nota; el cálculo corre, pero el revisor la va a pedir.`
+      : "Descargada y completa. Cópiela sobre la ficha original y corra make adjudicar-calcular.", p ? "mal" : "bien");
+  }
+
+  // ---------------------------------------------------------------- carga
+  $("#fichero").addEventListener("change", async (ev) => {
+    const fich = ev.target.files[0]; if (!fich) return;
+    const texto = await fich.text();
+    const filas = parsear(texto);
+    if (!filas.length) { aviso("El fichero está vacío.", "mal"); return; }
+    const cabecera = filas[0];
+    const faltan = FIJAS.filter((c) => !cabecera.includes(c));
+    if (faltan.length) { aviso(`No parece una ficha: faltan las columnas ${faltan.join(", ")}.`, "mal"); return; }
+    for (const c of ["veredicto", "nota"]) if (!cabecera.includes(c)) cabecera.push(c);
+    E.nombre = fich.name; E.cabecera = cabecera;
+    E.filas = filas.slice(1).map((r) => { const o = {}; cabecera.forEach((c, k) => { o[c] = r[k] ?? ""; }); o.veredicto = (o.veredicto || "").trim().toLowerCase(); o.nota = o.nota || ""; return o; });
+    E.clave = "dcgov:adjudicacion:" + fich.name + ":" + E.filas.length + ":" + (E.filas[0] && E.filas[0].id_caso);
+    const rec = recuperar();
+    E.i = 0; refiltrar();
+    aviso(`${E.filas.length} casos de ${E.filas[0] ? E.filas[0].linea : "?"}` + (rec ? `; recuperados ${rec} veredictos del borrador.` : "."), "bien");
+    $("#guia").open = false;
+  });
+  $("#filtro").addEventListener("change", () => { E.i = 0; refiltrar(); });
+  $("#descargar").addEventListener("click", descargar);
+  $("#olvidar").addEventListener("click", () => {
+    if (!confirm("¿Borrar el borrador guardado en este navegador y los veredictos de esta sesión?")) return;
+    try { localStorage.removeItem(E.clave); } catch (_) {}
+    for (const f of E.filas) { f.veredicto = ""; f.nota = ""; }
+    E.i = 0; refiltrar(); aviso("Borrador borrado.", "");
+  });
+  $("#anterior").addEventListener("click", () => mover(-1));
+  $("#siguiente").addEventListener("click", () => mover(1));
+  for (const b of document.querySelectorAll("#veredictos button")) b.addEventListener("click", () => veredicto(b.dataset.v));
+  $("#nota").addEventListener("input", () => { const f = actual(); if (f) { f.nota = $("#nota").value; guardar(); } });
+  document.addEventListener("keydown", (ev) => {
+    const enNota = ev.target === $("#nota");
+    if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); siguientePendiente(); return; }
+    if (enNota) return;
+    if (ev.key >= "1" && ev.key <= "4") veredicto(VEREDICTOS[Number(ev.key) - 1]);
+    else if (ev.key === "ArrowLeft") mover(-1);
+    else if (ev.key === "ArrowRight") mover(1);
+  });
+})();
+</script>
+</body>
+</html>
