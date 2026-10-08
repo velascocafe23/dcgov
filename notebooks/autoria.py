@@ -85,7 +85,11 @@ superficie = Superficie(
     muestra=f"corpus limpio de {FICHERO}, {limpio.count():,} filas",
     umbral=UMBRAL,
 )
-superficie.proponer().censar()
+# Los localizadores salen del mismo DDI que el contexto, por la ruta ya resuelta:
+# el cuaderno corre desde `notebooks/` y una ruta relativa al repositorio no vale.
+from dcgov.fuentes import variables_ddi
+
+superficie.proponer(localizadores={v.id for v in variables_ddi(DDI, FICHERO)}).censar()
 
 print(f"modelo      {superficie.corrida.modelo} · {superficie.corrida.segundos:.1f} s")
 print(f"propuestas  {len(superficie.propuestas)} · {superficie.conteo()}")

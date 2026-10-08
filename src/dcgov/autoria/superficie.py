@@ -57,7 +57,14 @@ class Superficie:
         from ..fuentes import variables_ddi
 
         if localizadores is None:
-            ddi = Path("docs/fuentes") / self.contexto.documento
+            # Relativa a la raiz del repositorio y no al directorio de trabajo: el
+            # cuaderno de Databricks corre desde `notebooks/`, y `docs/fuentes`
+            # resuelta desde ahi no existe. La primera corrida de autoria de la
+            # sesion 8 cayo con FileNotFoundError por esto, antes de proponer nada.
+            raiz = Path(__file__).resolve().parents[3]
+            ddi = raiz / "docs" / "fuentes" / self.contexto.documento
+            if not ddi.exists():
+                ddi = Path("docs/fuentes") / self.contexto.documento
             localizadores = {v.id for v in variables_ddi(ddi, self.contexto.fichero)}
         self.respuesta, segundos, modelo = ejecutar(self.proponente, self.contexto, self.corrida.modelo)
         self.corrida.modelo, self.corrida.segundos = modelo, segundos
