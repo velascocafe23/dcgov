@@ -1,0 +1,3791 @@
+{
+  "corrida": {
+    "documento": "airbnb_bogota.diccionario",
+    "fichero": "airbnb_bogota",
+    "huella_documento": "df63be9a0e11ace486345773bf465ca9dc3f891986779303bdab052117d1b9db",
+    "documentos_adicionales": [],
+    "huella_entrada": "fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361",
+    "caracteres_entrada": 16653,
+    "modelo": "databricks-claude-sonnet-4-5",
+    "tope_tokens": 16000,
+    "propuestas": 109,
+    "segundos": 145.8,
+    "llamadas": [
+      {
+        "paso": "individual",
+        "huella_entrada": "fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361",
+        "caracteres_entrada": 16653,
+        "segundos": 93.6,
+        "propuestas": 80
+      },
+      {
+        "paso": "pares",
+        "huella_entrada": "388313a297c55d4468e48b441cc06c53d775439c408f1fcef06ae16caa7ef038",
+        "caracteres_entrada": 17207,
+        "segundos": 52.2,
+        "propuestas": 29
+      }
+    ],
+    "huella_conjunto": "7f311912eeb8a6f4ea2bede91a9c8ca1012e825d7048215a7c48cd678e47e8ae"
+  },
+  "propuestas": [
+    {
+      "descripcion": "El identificador del listado debe ser un número entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "id"
+      ],
+      "expresion": "id IS NULL OR id = '' OR TRY_CAST(id AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C1",
+          "texto": "Airbnb's unique identifier for the listing"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 15040,
+        "tasa": 0.771084,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 77.11% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El identificador del host debe ser un número entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "host_id"
+      ],
+      "expresion": "host_id IS NULL OR host_id = '' OR TRY_CAST(host_id AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "Airbnb's unique identifier for the host/user"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 380,
+        "tasa": 0.019482,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.95% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de scraping debe tener formato válido yyyy-MM-dd",
+      "dimension": "conformity",
+      "columnas": [
+        "last_scraped"
+      ],
+      "expresion": "last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fuente debe ser neighbourhood search o previous scrape",
+      "dimension": "conformity",
+      "columnas": [
+        "source"
+      ],
+      "expresion": "source IS NULL OR source = '' OR source IN ('neighbourhood search', 'previous scrape')",
+      "citas": [
+        {
+          "localizador": "C5",
+          "texto": "One of \"neighbourhood search\" or \"previous scrape\". \"neighbourhood search\" means that the listing was found by searching the city, while \"previous scrape\" means that the listing was seen in another scrape performed in the last 65 days, and the listing was confirmed to be still available on the Airbnb site."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 19187,
+        "tasa": 0.983696,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 98.37% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha desde que el host está registrado debe tener formato válido",
+      "dimension": "conformity",
+      "columnas": [
+        "host_since"
+      ],
+      "expresion": "host_since IS NULL OR host_since = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C15",
+          "texto": "The date the host/user was created. For hosts that are Airbnb guests this could be the date they registered as a guest."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo host_is_superhost debe contener t o f",
+      "dimension": "conformity",
+      "columnas": [
+        "host_is_superhost"
+      ],
+      "expresion": "host_is_superhost IS NULL OR host_is_superhost = '' OR host_is_superhost IN ('t', 'f')",
+      "citas": [
+        {
+          "localizador": "C25",
+          "texto": "[t=true; f=false]"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo host_has_profile_pic debe contener t o f",
+      "dimension": "conformity",
+      "columnas": [
+        "host_has_profile_pic"
+      ],
+      "expresion": "host_has_profile_pic IS NULL OR host_has_profile_pic = '' OR host_has_profile_pic IN ('t', 'f')",
+      "citas": [
+        {
+          "localizador": "C32",
+          "texto": "[t=true; f=false]"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo host_identity_verified debe contener t o f",
+      "dimension": "conformity",
+      "columnas": [
+        "host_identity_verified"
+      ],
+      "expresion": "host_identity_verified IS NULL OR host_identity_verified = '' OR host_identity_verified IN ('t', 'f')",
+      "citas": [
+        {
+          "localizador": "C33",
+          "texto": "[t=true; f=false]"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La latitud debe ser un valor numérico válido en el sistema WGS84",
+      "dimension": "conformity",
+      "columnas": [
+        "latitude"
+      ],
+      "expresion": "latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La longitud debe ser un valor numérico válido en el sistema WGS84",
+      "dimension": "conformity",
+      "columnas": [
+        "longitude"
+      ],
+      "expresion": "longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C38",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La latitud debe estar en el rango válido para Bogotá (aproximadamente 4 a 5 grados norte)",
+      "dimension": "accuracy",
+      "columnas": [
+        "latitude"
+      ],
+      "expresion": "latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude AS DOUBLE) BETWEEN 3.5 AND 5.5)",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La longitud debe estar en el rango válido para Bogotá (aproximadamente -75 a -73 grados oeste)",
+      "dimension": "accuracy",
+      "columnas": [
+        "longitude"
+      ],
+      "expresion": "longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude AS DOUBLE) BETWEEN -75.5 AND -73.5)",
+      "citas": [
+        {
+          "localizador": "C38",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El tipo de habitación debe ser uno de los cuatro valores permitidos",
+      "dimension": "conformity",
+      "columnas": [
+        "room_type"
+      ],
+      "expresion": "room_type IS NULL OR room_type = '' OR room_type IN ('Entire home/apt', 'Private room', 'Shared room', 'Hotel')",
+      "citas": [
+        {
+          "localizador": "C40",
+          "texto": "[Entire home/apt|Private room|Shared room|Hotel]"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 29,
+        "tasa": 0.001487,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de personas que acomoda debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "accommodates"
+      ],
+      "expresion": "accommodates IS NULL OR accommodates = '' OR TRY_CAST(accommodates AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C41",
+          "texto": "The maximum capacity of the listing"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de baños debe ser un valor numérico válido",
+      "dimension": "conformity",
+      "columnas": [
+        "bathrooms"
+      ],
+      "expresion": "bathrooms IS NULL OR bathrooms = '' OR TRY_CAST(bathrooms AS DOUBLE) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C42",
+          "texto": "The number of bathrooms in the listing"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de habitaciones debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "bedrooms"
+      ],
+      "expresion": "bedrooms IS NULL OR bedrooms = '' OR TRY_CAST(bedrooms AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C44",
+          "texto": "The number of bedrooms"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 6,
+        "tasa": 0.000308,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de camas debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "beds"
+      ],
+      "expresion": "beds IS NULL OR beds = '' OR TRY_CAST(beds AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C45",
+          "texto": "The number of bed(s)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 239,
+        "tasa": 0.012253,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.23% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El precio debe tener formato de moneda con símbolo $ y separador de miles",
+      "dimension": "conformity",
+      "columnas": [
+        "price"
+      ],
+      "expresion": "price IS NULL OR price = '' OR price RLIKE '^\\\\$[0-9,]+(\\\\.\\\\d{2})?$'",
+      "citas": [
+        {
+          "localizador": "C47",
+          "texto": "daily price in local currency."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 711,
+        "tasa": 0.036452,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 3.65% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las noches mínimas deben ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "minimum_nights"
+      ],
+      "expresion": "minimum_nights IS NULL OR minimum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C53",
+          "texto": "minimum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 7,
+        "tasa": 0.000359,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las noches máximas deben ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "maximum_nights"
+      ],
+      "expresion": "maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(maximum_nights AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C54",
+          "texto": "maximum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 7,
+        "tasa": 0.000359,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las noches mínimas no pueden ser mayores que las noches máximas",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_nights",
+        "maximum_nights"
+      ],
+      "expresion": "minimum_nights IS NULL OR minimum_nights = '' OR maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C53",
+          "texto": "minimum number of night stay for the listing (calendar rules may be different)"
+        },
+        {
+          "localizador": "C54",
+          "texto": "maximum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor mínimo de minimum_nights debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "minimum_minimum_nights"
+      ],
+      "expresion": "minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C55",
+          "texto": "the smallest minimum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 7,
+        "tasa": 0.000359,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor máximo de minimum_nights debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "maximum_minimum_nights"
+      ],
+      "expresion": "maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR TRY_CAST(maximum_minimum_nights AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C56",
+          "texto": "the largest minimum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 7,
+        "tasa": 0.000359,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor mínimo de maximum_nights debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "minimum_maximum_nights"
+      ],
+      "expresion": "minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C57",
+          "texto": "the smallest maximum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 7,
+        "tasa": 0.000359,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor máximo de maximum_nights debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "maximum_maximum_nights"
+      ],
+      "expresion": "maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR TRY_CAST(maximum_maximum_nights AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C58",
+          "texto": "the largest maximum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 7,
+        "tasa": 0.000359,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El promedio de noches mínimas debe ser un valor numérico válido",
+      "dimension": "conformity",
+      "columnas": [
+        "minimum_nights_avg_ntm"
+      ],
+      "expresion": "minimum_nights_avg_ntm IS NULL OR minimum_nights_avg_ntm = '' OR TRY_CAST(minimum_nights_avg_ntm AS DOUBLE) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C59",
+          "texto": "the average minimum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El promedio de noches máximas debe ser un valor numérico válido",
+      "dimension": "conformity",
+      "columnas": [
+        "maximum_nights_avg_ntm"
+      ],
+      "expresion": "maximum_nights_avg_ntm IS NULL OR maximum_nights_avg_ntm = '' OR TRY_CAST(maximum_nights_avg_ntm AS DOUBLE) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C60",
+          "texto": "the average maximum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo has_availability debe contener t o f",
+      "dimension": "conformity",
+      "columnas": [
+        "has_availability"
+      ],
+      "expresion": "has_availability IS NULL OR has_availability = '' OR has_availability IN ('t', 'f')",
+      "citas": [
+        {
+          "localizador": "C62",
+          "texto": "[t=true; f=false]"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 125,
+        "tasa": 0.006409,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 30 días debe ser un entero válido entre 0 y 30",
+      "dimension": "conformity",
+      "columnas": [
+        "availability_30"
+      ],
+      "expresion": "availability_30 IS NULL OR availability_30 = '' OR (TRY_CAST(availability_30 AS INT) IS NOT NULL AND TRY_CAST(availability_30 AS INT) BETWEEN 0 AND 30)",
+      "citas": [
+        {
+          "localizador": "C63",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 60 días debe ser un entero válido entre 0 y 60",
+      "dimension": "conformity",
+      "columnas": [
+        "availability_60"
+      ],
+      "expresion": "availability_60 IS NULL OR availability_60 = '' OR (TRY_CAST(availability_60 AS INT) IS NOT NULL AND TRY_CAST(availability_60 AS INT) BETWEEN 0 AND 60)",
+      "citas": [
+        {
+          "localizador": "C64",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 90 días debe ser un entero válido entre 0 y 90",
+      "dimension": "conformity",
+      "columnas": [
+        "availability_90"
+      ],
+      "expresion": "availability_90 IS NULL OR availability_90 = '' OR (TRY_CAST(availability_90 AS INT) IS NOT NULL AND TRY_CAST(availability_90 AS INT) BETWEEN 0 AND 90)",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 365 días debe ser un entero válido entre 0 y 365",
+      "dimension": "conformity",
+      "columnas": [
+        "availability_365"
+      ],
+      "expresion": "availability_365 IS NULL OR availability_365 = '' OR (TRY_CAST(availability_365 AS INT) IS NOT NULL AND TRY_CAST(availability_365 AS INT) BETWEEN 0 AND 365)",
+      "citas": [
+        {
+          "localizador": "C66",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 30 días no puede exceder la disponibilidad a 60 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_30",
+        "availability_60"
+      ],
+      "expresion": "availability_30 IS NULL OR availability_30 = '' OR availability_60 IS NULL OR availability_60 = '' OR TRY_CAST(availability_30 AS INT) IS NULL OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_30 AS INT) <= TRY_CAST(availability_60 AS INT)",
+      "citas": [
+        {
+          "localizador": "C63",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        },
+        {
+          "localizador": "C64",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 60 días no puede exceder la disponibilidad a 90 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_60",
+        "availability_90"
+      ],
+      "expresion": "availability_60 IS NULL OR availability_60 = '' OR availability_90 IS NULL OR availability_90 = '' OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_60 AS INT) <= TRY_CAST(availability_90 AS INT)",
+      "citas": [
+        {
+          "localizador": "C64",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        },
+        {
+          "localizador": "C65",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La disponibilidad a 90 días no puede exceder la disponibilidad a 365 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_90",
+        "availability_365"
+      ],
+      "expresion": "availability_90 IS NULL OR availability_90 = '' OR availability_365 IS NULL OR availability_365 = '' OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_365 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) <= TRY_CAST(availability_365 AS INT)",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        },
+        {
+          "localizador": "C66",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de reseñas debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "number_of_reviews"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de reseñas en los últimos 12 meses debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "number_of_reviews_ltm"
+      ],
+      "expresion": "number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR TRY_CAST(number_of_reviews_ltm AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C69",
+          "texto": "The number of reviews the listing has (in the last 12 months)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de reseñas en los últimos 30 días debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "number_of_reviews_l30d"
+      ],
+      "expresion": "number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C70",
+          "texto": "The number of reviews the listing has (in the last 30 days)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las reseñas de los últimos 30 días no pueden exceder las de los últimos 12 meses",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews_l30d",
+        "number_of_reviews_ltm"
+      ],
+      "expresion": "number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews_l30d AS INT) <= TRY_CAST(number_of_reviews_ltm AS INT)",
+      "citas": [
+        {
+          "localizador": "C70",
+          "texto": "The number of reviews the listing has (in the last 30 days)"
+        },
+        {
+          "localizador": "C69",
+          "texto": "The number of reviews the listing has (in the last 12 months)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las reseñas de los últimos 12 meses no pueden exceder el total de reseñas",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews_ltm",
+        "number_of_reviews"
+      ],
+      "expresion": "number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) <= TRY_CAST(number_of_reviews AS INT)",
+      "citas": [
+        {
+          "localizador": "C69",
+          "texto": "The number of reviews the listing has (in the last 12 months)"
+        },
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de la primera reseña debe tener formato válido",
+      "dimension": "conformity",
+      "columnas": [
+        "first_review"
+      ],
+      "expresion": "first_review IS NULL OR first_review = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de la última reseña debe tener formato válido",
+      "dimension": "conformity",
+      "columnas": [
+        "last_review"
+      ],
+      "expresion": "last_review IS NULL OR last_review = '' OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La primera reseña no puede ser posterior a la última reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "first_review",
+        "last_review"
+      ],
+      "expresion": "first_review IS NULL OR first_review = '' OR last_review IS NULL OR last_review = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_review, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        },
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si hay reseñas debe existir fecha de primera reseña",
+      "dimension": "completeness",
+      "columnas": [
+        "number_of_reviews",
+        "first_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR (first_review IS NOT NULL AND first_review != '')",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si hay reseñas debe existir fecha de última reseña",
+      "dimension": "completeness",
+      "columnas": [
+        "number_of_reviews",
+        "last_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR (last_review IS NOT NULL AND last_review != '')",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo instant_bookable debe contener t o f",
+      "dimension": "conformity",
+      "columnas": [
+        "instant_bookable"
+      ],
+      "expresion": "instant_bookable IS NULL OR instant_bookable = '' OR instant_bookable IN ('t', 'f')",
+      "citas": [
+        {
+          "localizador": "C85",
+          "texto": "[t=true; f=false]. Whether the guest can automatically book the listing without the host requiring to accept their booking request. An indicator of a commercial listing."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El conteo calculado de listados del host debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "calculated_host_listings_count"
+      ],
+      "expresion": "calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El conteo de casas/apartamentos completos del host debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "calculated_host_listings_count_entire_homes"
+      ],
+      "expresion": "calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes = '' OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C87",
+          "texto": "The number of Entire home/apt listings the host has in the current scrape, in the city/region geography"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El conteo de habitaciones privadas del host debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "calculated_host_listings_count_private_rooms"
+      ],
+      "expresion": "calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms = '' OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C88",
+          "texto": "The number of Private room listings the host has in the current scrape, in the city/region geography"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El conteo de habitaciones compartidas del host debe ser un entero válido",
+      "dimension": "conformity",
+      "columnas": [
+        "calculated_host_listings_count_shared_rooms"
+      ],
+      "expresion": "calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C89",
+          "texto": "The number of Shared room listings the host has in the current scrape, in the city/region geography"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La suma de listados por tipo debe coincidir con el total de listados del host",
+      "dimension": "consistency",
+      "columnas": [
+        "calculated_host_listings_count",
+        "calculated_host_listings_count_entire_homes",
+        "calculated_host_listings_count_private_rooms",
+        "calculated_host_listings_count_shared_rooms"
+      ],
+      "expresion": "calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) = (TRY_CAST(calculated_host_listings_count_entire_homes AS INT) + TRY_CAST(calculated_host_listings_count_private_rooms AS INT) + TRY_CAST(calculated_host_listings_count_shared_rooms AS INT))",
+      "citas": [
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        },
+        {
+          "localizador": "C87",
+          "texto": "The number of Entire home/apt listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C88",
+          "texto": "The number of Private room listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C89",
+          "texto": "The number of Shared room listings the host has in the current scrape, in the city/region geography"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 82,
+        "tasa": 0.004204,
+        "umbral": 0.0025,
+        "veredicto": "revisar",
+        "motivo": "viola el 0.42% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El promedio de reseñas por mes debe ser un valor numérico válido",
+      "dimension": "conformity",
+      "columnas": [
+        "reviews_per_month"
+      ],
+      "expresion": "reviews_per_month IS NULL OR reviews_per_month = '' OR TRY_CAST(reviews_per_month AS DOUBLE) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C90",
+          "texto": "The average number of reviews per month the listing has over the lifetime of the listing."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El identificador del listado debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "id"
+      ],
+      "expresion": "id IS NOT NULL AND id != ''",
+      "citas": [
+        {
+          "localizador": "C1",
+          "texto": "Airbnb's unique identifier for the listing"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El identificador del host debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "host_id"
+      ],
+      "expresion": "host_id IS NOT NULL AND host_id != ''",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "Airbnb's unique identifier for the host/user"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de scraping debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "last_scraped"
+      ],
+      "expresion": "last_scraped IS NOT NULL AND last_scraped != ''",
+      "citas": [
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El tipo de habitación debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "room_type"
+      ],
+      "expresion": "room_type IS NOT NULL AND room_type != ''",
+      "citas": [
+        {
+          "localizador": "C40",
+          "texto": "[Entire home/apt|Private room|Shared room|Hotel]"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El precio debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "price"
+      ],
+      "expresion": "price IS NOT NULL AND price != ''",
+      "citas": [
+        {
+          "localizador": "C47",
+          "texto": "daily price in local currency."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La latitud debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "latitude"
+      ],
+      "expresion": "latitude IS NOT NULL AND latitude != ''",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La longitud debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "longitude"
+      ],
+      "expresion": "longitude IS NOT NULL AND longitude != ''",
+      "citas": [
+        {
+          "localizador": "C38",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El identificador del listado debe ser único",
+      "dimension": "uniqueness",
+      "columnas": [
+        "id"
+      ],
+      "expresion": "id IS NOT NULL AND id != ''",
+      "citas": [
+        {
+          "localizador": "C1",
+          "texto": "Airbnb's unique identifier for the listing"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 53."
+      },
+      "descarte": "repite la expresión de la propuesta 53",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de personas que acomoda debe ser mayor que cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "accommodates"
+      ],
+      "expresion": "accommodates IS NULL OR accommodates = '' OR TRY_CAST(accommodates AS INT) IS NULL OR TRY_CAST(accommodates AS INT) > 0",
+      "citas": [
+        {
+          "localizador": "C41",
+          "texto": "The maximum capacity of the listing"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de baños debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "bathrooms"
+      ],
+      "expresion": "bathrooms IS NULL OR bathrooms = '' OR TRY_CAST(bathrooms AS DOUBLE) IS NULL OR TRY_CAST(bathrooms AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C42",
+          "texto": "The number of bathrooms in the listing"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de habitaciones debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "bedrooms"
+      ],
+      "expresion": "bedrooms IS NULL OR bedrooms = '' OR TRY_CAST(bedrooms AS INT) IS NULL OR TRY_CAST(bedrooms AS INT) >= 0",
+      "citas": [
+        {
+          "localizador": "C44",
+          "texto": "The number of bedrooms"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de camas debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "beds"
+      ],
+      "expresion": "beds IS NULL OR beds = '' OR TRY_CAST(beds AS INT) IS NULL OR TRY_CAST(beds AS INT) >= 0",
+      "citas": [
+        {
+          "localizador": "C45",
+          "texto": "The number of bed(s)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las noches mínimas deben ser mayor o igual a uno",
+      "dimension": "accuracy",
+      "columnas": [
+        "minimum_nights"
+      ],
+      "expresion": "minimum_nights IS NULL OR minimum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) >= 1",
+      "citas": [
+        {
+          "localizador": "C53",
+          "texto": "minimum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las noches máximas deben ser mayor o igual a uno",
+      "dimension": "accuracy",
+      "columnas": [
+        "maximum_nights"
+      ],
+      "expresion": "maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) >= 1",
+      "citas": [
+        {
+          "localizador": "C54",
+          "texto": "maximum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de reseñas debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "number_of_reviews"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) >= 0",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El promedio de reseñas por mes debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "reviews_per_month"
+      ],
+      "expresion": "reviews_per_month IS NULL OR reviews_per_month = '' OR TRY_CAST(reviews_per_month AS DOUBLE) IS NULL OR TRY_CAST(reviews_per_month AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C90",
+          "texto": "The average number of reviews per month the listing has over the lifetime of the listing."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de host_since no puede ser posterior a last_scraped",
+      "dimension": "consistency",
+      "columnas": [
+        "host_since",
+        "last_scraped"
+      ],
+      "expresion": "host_since IS NULL OR host_since = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C15",
+          "texto": "The date the host/user was created. For hosts that are Airbnb guests this could be the date they registered as a guest."
+        },
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de first_review no puede ser posterior a last_scraped",
+      "dimension": "consistency",
+      "columnas": [
+        "first_review",
+        "last_scraped"
+      ],
+      "expresion": "first_review IS NULL OR first_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        },
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de last_review no puede ser posterior a last_scraped",
+      "dimension": "consistency",
+      "columnas": [
+        "last_review",
+        "last_scraped"
+      ],
+      "expresion": "last_review IS NULL OR last_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        },
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si no hay reseñas no debe haber fecha de primera reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews",
+        "first_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) > 0 OR first_review IS NULL OR first_review = ''",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 4089,
+        "tasa": 0.209639,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 20.96% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si no hay reseñas no debe haber fecha de última reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews",
+        "last_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) > 0 OR last_review IS NULL OR last_review = ''",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 4089,
+        "tasa": 0.209639,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 20.96% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor mínimo de minimum_nights no puede exceder minimum_nights",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_minimum_nights",
+        "minimum_nights"
+      ],
+      "expresion": "minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR minimum_nights IS NULL OR minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(minimum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C55",
+          "texto": "the smallest minimum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C53",
+          "texto": "minimum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor máximo de minimum_nights no puede ser menor que minimum_nights",
+      "dimension": "consistency",
+      "columnas": [
+        "maximum_minimum_nights",
+        "minimum_nights"
+      ],
+      "expresion": "maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR minimum_nights IS NULL OR minimum_nights = '' OR TRY_CAST(maximum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_minimum_nights AS INT) >= TRY_CAST(minimum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C56",
+          "texto": "the largest minimum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C53",
+          "texto": "minimum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor mínimo de maximum_nights no puede exceder maximum_nights",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_maximum_nights",
+        "maximum_nights"
+      ],
+      "expresion": "minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C57",
+          "texto": "the smallest maximum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C54",
+          "texto": "maximum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor máximo de maximum_nights no puede ser menor que maximum_nights",
+      "dimension": "consistency",
+      "columnas": [
+        "maximum_maximum_nights",
+        "maximum_nights"
+      ],
+      "expresion": "maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(maximum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights AS INT) >= TRY_CAST(maximum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C58",
+          "texto": "the largest maximum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C54",
+          "texto": "maximum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El mínimo de minimum_nights no puede exceder el máximo de minimum_nights",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_minimum_nights",
+        "maximum_minimum_nights"
+      ],
+      "expresion": "minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(maximum_minimum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C55",
+          "texto": "the smallest minimum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C56",
+          "texto": "the largest minimum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El mínimo de maximum_nights no puede exceder el máximo de maximum_nights",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_maximum_nights",
+        "maximum_maximum_nights"
+      ],
+      "expresion": "minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_maximum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C57",
+          "texto": "the smallest maximum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C58",
+          "texto": "the largest maximum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El conteo de listados del host debe ser al menos 1 si el listado existe",
+      "dimension": "accuracy",
+      "columnas": [
+        "calculated_host_listings_count"
+      ],
+      "expresion": "calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) >= 1",
+      "citas": [
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la primera reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews",
+        "first_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR first_review IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la última reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews",
+        "last_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR last_review IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de primera reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews",
+        "first_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) > 0 OR first_review IS NULL OR first_review = ''",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 72."
+      },
+      "descarte": "repite la expresión de la propuesta 72",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de última reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews",
+        "last_review"
+      ],
+      "expresion": "number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) > 0 OR last_review IS NULL OR last_review = ''",
+      "citas": [
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        },
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 73."
+      },
+      "descarte": "repite la expresión de la propuesta 73",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de la primera reseña no puede ser posterior a la fecha de la última reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "first_review",
+        "last_review"
+      ],
+      "expresion": "first_review IS NULL OR first_review = '' OR last_review IS NULL OR last_review = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_review, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        },
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 43."
+      },
+      "descarte": "repite la expresión de la propuesta 43",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número de reseñas en los últimos 12 meses no puede superar el número total de reseñas",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews_ltm",
+        "number_of_reviews"
+      ],
+      "expresion": "number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) <= TRY_CAST(number_of_reviews AS INT)",
+      "citas": [
+        {
+          "localizador": "C69",
+          "texto": "The number of reviews the listing has (in the last 12 months)"
+        },
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 40."
+      },
+      "descarte": "repite la expresión de la propuesta 40",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número de reseñas en los últimos 30 días no puede superar el número de reseñas en los últimos 12 meses",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews_l30d",
+        "number_of_reviews_ltm"
+      ],
+      "expresion": "number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews_l30d AS INT) <= TRY_CAST(number_of_reviews_ltm AS INT)",
+      "citas": [
+        {
+          "localizador": "C70",
+          "texto": "The number of reviews the listing has (in the last 30 days)"
+        },
+        {
+          "localizador": "C69",
+          "texto": "The number of reviews the listing has (in the last 12 months)"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 39."
+      },
+      "descarte": "repite la expresión de la propuesta 39",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número de reseñas en los últimos 30 días no puede superar el número total de reseñas",
+      "dimension": "consistency",
+      "columnas": [
+        "number_of_reviews_l30d",
+        "number_of_reviews"
+      ],
+      "expresion": "number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews_l30d AS INT) <= TRY_CAST(number_of_reviews AS INT)",
+      "citas": [
+        {
+          "localizador": "C70",
+          "texto": "The number of reviews the listing has (in the last 30 days)"
+        },
+        {
+          "localizador": "C68",
+          "texto": "The number of reviews the listing has"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El mínimo de noches mínimas no puede superar el máximo de noches mínimas",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_minimum_nights",
+        "maximum_minimum_nights"
+      ],
+      "expresion": "minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(maximum_minimum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C55",
+          "texto": "the smallest minimum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C56",
+          "texto": "the largest minimum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 78."
+      },
+      "descarte": "repite la expresión de la propuesta 78",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El mínimo de noches máximas no puede superar el máximo de noches máximas",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_maximum_nights",
+        "maximum_maximum_nights"
+      ],
+      "expresion": "minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_maximum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C57",
+          "texto": "the smallest maximum_night value from the calender (looking 365 nights in the future)"
+        },
+        {
+          "localizador": "C58",
+          "texto": "the largest maximum_night value from the calender (looking 365 nights in the future)"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 79."
+      },
+      "descarte": "repite la expresión de la propuesta 79",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 30 días no puede superar los 30 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_30"
+      ],
+      "expresion": "availability_30 IS NULL OR availability_30 = '' OR TRY_CAST(availability_30 AS INT) IS NULL OR TRY_CAST(availability_30 AS INT) <= 30",
+      "citas": [
+        {
+          "localizador": "C63",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 60 días no puede superar los 60 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_60"
+      ],
+      "expresion": "availability_60 IS NULL OR availability_60 = '' OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_60 AS INT) <= 60",
+      "citas": [
+        {
+          "localizador": "C64",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 90 días no puede superar los 90 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_90"
+      ],
+      "expresion": "availability_90 IS NULL OR availability_90 = '' OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) <= 90",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 365 días no puede superar los 365 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_365"
+      ],
+      "expresion": "availability_365 IS NULL OR availability_365 = '' OR TRY_CAST(availability_365 AS INT) IS NULL OR TRY_CAST(availability_365 AS INT) <= 365",
+      "citas": [
+        {
+          "localizador": "C66",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 30 días no puede superar la disponibilidad a 60 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_30",
+        "availability_60"
+      ],
+      "expresion": "availability_30 IS NULL OR availability_30 = '' OR availability_60 IS NULL OR availability_60 = '' OR TRY_CAST(availability_30 AS INT) IS NULL OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_30 AS INT) <= TRY_CAST(availability_60 AS INT)",
+      "citas": [
+        {
+          "localizador": "C63",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        },
+        {
+          "localizador": "C64",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 33."
+      },
+      "descarte": "repite la expresión de la propuesta 33",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 60 días no puede superar la disponibilidad a 90 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_60",
+        "availability_90"
+      ],
+      "expresion": "availability_60 IS NULL OR availability_60 = '' OR availability_90 IS NULL OR availability_90 = '' OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_60 AS INT) <= TRY_CAST(availability_90 AS INT)",
+      "citas": [
+        {
+          "localizador": "C64",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        },
+        {
+          "localizador": "C65",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 34."
+      },
+      "descarte": "repite la expresión de la propuesta 34",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La disponibilidad a 90 días no puede superar la disponibilidad a 365 días",
+      "dimension": "consistency",
+      "columnas": [
+        "availability_90",
+        "availability_365"
+      ],
+      "expresion": "availability_90 IS NULL OR availability_90 = '' OR availability_365 IS NULL OR availability_365 = '' OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_365 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) <= TRY_CAST(availability_365 AS INT)",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        },
+        {
+          "localizador": "C66",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 35."
+      },
+      "descarte": "repite la expresión de la propuesta 35",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número de listados de casas enteras del host no puede superar el total de listados calculados del host",
+      "dimension": "consistency",
+      "columnas": [
+        "calculated_host_listings_count_entire_homes",
+        "calculated_host_listings_count"
+      ],
+      "expresion": "calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)",
+      "citas": [
+        {
+          "localizador": "C87",
+          "texto": "The number of Entire home/apt listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número de listados de habitaciones privadas del host no puede superar el total de listados calculados del host",
+      "dimension": "consistency",
+      "columnas": [
+        "calculated_host_listings_count_private_rooms",
+        "calculated_host_listings_count"
+      ],
+      "expresion": "calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)",
+      "citas": [
+        {
+          "localizador": "C88",
+          "texto": "The number of Private room listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número de listados de habitaciones compartidas del host no puede superar el total de listados calculados del host",
+      "dimension": "consistency",
+      "columnas": [
+        "calculated_host_listings_count_shared_rooms",
+        "calculated_host_listings_count"
+      ],
+      "expresion": "calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)",
+      "citas": [
+        {
+          "localizador": "C89",
+          "texto": "The number of Shared room listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados del host",
+      "dimension": "consistency",
+      "columnas": [
+        "calculated_host_listings_count_entire_homes",
+        "calculated_host_listings_count_private_rooms",
+        "calculated_host_listings_count_shared_rooms",
+        "calculated_host_listings_count"
+      ],
+      "expresion": "calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR (TRY_CAST(calculated_host_listings_count_entire_homes AS INT) + TRY_CAST(calculated_host_listings_count_private_rooms AS INT) + TRY_CAST(calculated_host_listings_count_shared_rooms AS INT)) <= TRY_CAST(calculated_host_listings_count AS INT)",
+      "citas": [
+        {
+          "localizador": "C87",
+          "texto": "The number of Entire home/apt listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C88",
+          "texto": "The number of Private room listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C89",
+          "texto": "The number of Shared room listings the host has in the current scrape, in the city/region geography"
+        },
+        {
+          "localizador": "C86",
+          "texto": "The number of listings the host has in the current scrape, in the city/region geography."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.0025,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de última reseña no puede ser posterior a la fecha de último scraping",
+      "dimension": "consistency",
+      "columnas": [
+        "last_review",
+        "last_scraped"
+      ],
+      "expresion": "last_review IS NULL OR last_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C76",
+          "texto": "The date of the last/newest review"
+        },
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 71."
+      },
+      "descarte": "repite la expresión de la propuesta 71",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de primera reseña no puede ser posterior a la fecha de último scraping",
+      "dimension": "consistency",
+      "columnas": [
+        "first_review",
+        "last_scraped"
+      ],
+      "expresion": "first_review IS NULL OR first_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        },
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 70."
+      },
+      "descarte": "repite la expresión de la propuesta 70",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha host_since no puede ser posterior a la fecha de último scraping",
+      "dimension": "consistency",
+      "columnas": [
+        "host_since",
+        "last_scraped"
+      ],
+      "expresion": "host_since IS NULL OR host_since = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C15",
+          "texto": "The date the host/user was created. For hosts that are Airbnb guests this could be the date they registered as a guest."
+        },
+        {
+          "localizador": "C4",
+          "texto": "UTC. The date and time this listing was \"scraped\"."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 69."
+      },
+      "descarte": "repite la expresión de la propuesta 69",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha host_since no puede ser posterior a la fecha de primera reseña",
+      "dimension": "consistency",
+      "columnas": [
+        "host_since",
+        "first_review"
+      ],
+      "expresion": "host_since IS NULL OR host_since = '' OR first_review IS NULL OR first_review = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') <= TRY_TO_DATE(first_review, 'yyyy-MM-dd')",
+      "citas": [
+        {
+          "localizador": "C15",
+          "texto": "The date the host/user was created. For hosts that are Airbnb guests this could be the date they registered as a guest."
+        },
+        {
+          "localizador": "C75",
+          "texto": "The date of the first/oldest review"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l."
+      },
+      "descarte": "la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El número mínimo de noches debe ser menor o igual al número máximo de noches",
+      "dimension": "consistency",
+      "columnas": [
+        "minimum_nights",
+        "maximum_nights"
+      ],
+      "expresion": "minimum_nights IS NULL OR minimum_nights = '' OR maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)",
+      "citas": [
+        {
+          "localizador": "C53",
+          "texto": "minimum number of night stay for the listing (calendar rules may be different)"
+        },
+        {
+          "localizador": "C54",
+          "texto": "maximum number of night stay for the listing (calendar rules may be different)"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 21."
+      },
+      "descarte": "repite la expresión de la propuesta 21",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La latitud debe estar en el rango válido para Bogotá (aproximadamente entre 4 y 5 grados norte)",
+      "dimension": "accuracy",
+      "columnas": [
+        "latitude"
+      ],
+      "expresion": "latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude AS DOUBLE) >= 3.5 AND TRY_CAST(latitude AS DOUBLE) <= 5.5)",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La longitud debe estar en el rango válido para Bogotá (aproximadamente entre -75 y -73 grados oeste)",
+      "dimension": "accuracy",
+      "columnas": [
+        "longitude"
+      ],
+      "expresion": "longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude AS DOUBLE) >= -75.5 AND TRY_CAST(longitude AS DOUBLE) <= -73.5)",
+      "citas": [
+        {
+          "localizador": "C38",
+          "texto": "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de airbnb_bogota, 19,505 filas",
+        "filas": 19505,
+        "evaluables": 19505,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si has_availability es falso, todas las disponibilidades futuras deben ser cero",
+      "dimension": "consistency",
+      "columnas": [
+        "has_availability",
+        "availability_30",
+        "availability_60",
+        "availability_90",
+        "availability_365"
+      ],
+      "expresion": "has_availability IS NULL OR has_availability = '' OR has_availability != 'f' OR (availability_30 IS NOT NULL AND availability_30 != '' AND TRY_CAST(availability_30 AS INT) IS NOT NULL AND TRY_CAST(availability_30 AS INT) = 0) OR availability_30 IS NULL OR availability_30 = '' OR TRY_CAST(availability_30 AS INT) IS NULL",
+      "citas": [
+        {
+          "localizador": "C62",
+          "texto": "[t=true; f=false]"
+        },
+        {
+          "localizador": "C63",
+          "texto": "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la regla relaciona 5 columnas y cita 2 variables: cada una necesita su sustento."
+      },
+      "descarte": "la regla relaciona 5 columnas y cita 2 variables: cada una necesita su sustento",
+      "paso": "pares"
+    }
+  ]
+}

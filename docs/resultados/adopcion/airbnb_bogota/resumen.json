@@ -1,0 +1,65 @@
+{
+  "fuente": "airbnb_bogota",
+  "titulo": "Inside Airbnb, listados de Bogotá",
+  "productor": "Inside Airbnb (datos de Airbnb)",
+  "pais": "Colombia",
+  "sector": "privado",
+  "licencia": "CC BY 4.0",
+  "corrida": "2026-10-08T14:34:33+00:00",
+  "modelo": "databricks-claude-sonnet-4-5",
+  "motor": "spark local",
+  "filas": 19505,
+  "columnas": 90,
+  "campos_documentados": 54,
+  "huella_documento": "df63be9a0e11ace486345773bf465ca9dc3f891986779303bdab052117d1b9db",
+  "huella_entrada": "fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361",
+  "propuestas": 109,
+  "por_paso": {
+    "individual": 80,
+    "pares": 29
+  },
+  "descartadas_por_forma": 25,
+  "motivos_de_descarte": {
+    "la expresion no se puede ejecutar": 9,
+    "repite la expresión de la propuesta 53": 1,
+    "repite la expresión de la propuesta 72": 1,
+    "repite la expresión de la propuesta 73": 1,
+    "repite la expresión de la propuesta 43": 1,
+    "repite la expresión de la propuesta 40": 1,
+    "repite la expresión de la propuesta 39": 1,
+    "repite la expresión de la propuesta 78": 1,
+    "repite la expresión de la propuesta 79": 1,
+    "repite la expresión de la propuesta 33": 1,
+    "repite la expresión de la propuesta 34": 1,
+    "repite la expresión de la propuesta 35": 1,
+    "repite la expresión de la propuesta 71": 1,
+    "repite la expresión de la propuesta 70": 1,
+    "repite la expresión de la propuesta 69": 1,
+    "repite la expresión de la propuesta 21": 1,
+    "la regla relaciona 5 columnas y cita 2 variables": 1
+  },
+  "devueltas_por_el_censo": 8,
+  "aceptadas": 76,
+  "aceptadas_entre_campos": 21,
+  "aceptadas_con_cita": 76,
+  "columnas_gobernadas": 38,
+  "contrato_valida": true,
+  "reproches_del_validador": 0,
+  "segundos_modelo": 145.8,
+  "llamadas": [
+    {
+      "paso": "individual",
+      "huella_entrada": "fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361",
+      "caracteres_entrada": 16653,
+      "segundos": 93.6,
+      "propuestas": 80
+    },
+    {
+      "paso": "pares",
+      "huella_entrada": "388313a297c55d4468e48b441cc06c53d775439c408f1fcef06ae16caa7ef038",
+      "caracteres_entrada": 17207,
+      "segundos": 52.2,
+      "propuestas": 29
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+DICCIONARIO DE DATOS de SECOP II, contratos electrónicos (Agencia Nacional de Contratación Pública, Colombia Compra Eficiente; licencia CC BY-SA 4.0). Fuente del diccionario: https://www.datos.gov.co/api/views/jbjy-vk9h.json. Un campo por apartado; el localizador de cada campo es C seguido de su número, y la cita debe copiar literalmente la frase del apartado.
+
+## C1 · nombre_entidad
+Tipo: text
+Descripción: Nombre de la entidad del estado que publica el contrato
+
+## C2 · nit_entidad
+Tipo: number
+Descripción: NIT de la entidad del estado que publica el contrato
+
+## C3 · departamento
+Tipo: text
+Descripción: Departamento en el cual se registró la entidad del estado que publica el contrato
+
+## C4 · ciudad
+Tipo: text
+Descripción: Ciudad en el cual se registró la entidad del estado que publica el contrato
+
+## C5 · localizaci_n
+Tipo: text
+Descripción: Ubicación completa de la entidad del estado que publica el contrato
+
+## C6 · orden
+Tipo: text
+Descripción: Orden entidad del estado que publica el contrato
+
+## C7 · sector
+Tipo: text
+Descripción: Sector entidad del estado que publica el contrato
+
+## C8 · rama
+Tipo: text
+Descripción: Rama del estado de la entidad que publica el contrato
+
+## C9 · entidad_centralizada
+Tipo: text
+Descripción: Define si la entidad es descentralizada o centralizada
+
+## C10 · proceso_de_compra
+Tipo: text
+Descripción: Identificador del proceso de compra publicado
+
+## C11 · id_contrato
+Tipo: text
+Descripción: Identificador del contrato firmado, generado por la plataforma
+
+## C12 · referencia_del_contrato
+Tipo: text
+Descripción: Identificador del contrato firmado, generado por la entidad del estado
+
+## C13 · estado_contrato
+Tipo: text
+Descripción: Estado del contrato, frente a su ejecución, firma o liquidación
+
+## C14 · codigo_de_categoria_principal
+Tipo: text
+Descripción: Codigo UNSPSC de la categoría principal para el contrato
+
+## C15 · descripcion_del_proceso
+Tipo: text
+Descripción: Descripción del objeto del proceso de compra
+
+## C16 · tipo_de_contrato
+Tipo: text
+Descripción: Tipo de contrato de acuerdo a su marco jurídico
+
+## C17 · modalidad_de_contratacion
+Tipo: text
+Descripción: Modalidad de contratación de acuerdo al modelo de selección
+
+## C18 · justificacion_modalidad_de
+Tipo: text
+Descripción: Justificación de la modalidad, el escenario bajo el cual se toma la decisión de definir una u otra modalidad de contratación
+
+## C19 · fecha_de_firma
+Tipo: calendar_date
+Descripción: Fecha de firma del contrato electronico
+
+## C20 · fecha_de_inicio_del_contrato
+Tipo: calendar_date
+Descripción: Fecha de inicio de las responsabilidades contractuales
+
+## C21 · fecha_de_fin_del_contrato
+Tipo: calendar_date
+Descripción: Fecha de fin de las responsabilidades contractuales
+
+## C22 · condiciones_de_entrega
+Tipo: text
+Descripción: Condiciones bajo las cuales se entrega el producto o servicio
+
+## C23 · tipodocproveedor
+Tipo: text
+Descripción: Tipo de documento del proveedor adjudicado
+
+## C24 · documento_proveedor
+Tipo: text
+Descripción: Número de documento del proveedor adjudicado
+
+## C25 · proveedor_adjudicado
+Tipo: text
+Descripción: Nombre del proveedor adjudicado
+
+## C26 · es_grupo
+Tipo: text
+Descripción: Determina el proveedor es un grupo de entidades, existe un conjunto de datos de CCE que contiene la conformación de los grupos
+
+## C27 · es_pyme
+Tipo: text
+Descripción: Determina si la empresa es una Pyme
+
+## C28 · habilita_pago_adelantado
+Tipo: text
+Descripción: Determina si el contrato tiene habilitada la opción de pago de adelantos
+
+## C29 · liquidaci_n
+Tipo: text
+Descripción: Determina si el contrato ha sido liquidado
+
+## C30 · obligaci_n_ambiental
+Tipo: text
+Descripción: Determina si el contrato tiene compromisos de cumplimiento a obligaciones ambientales
+
+## C31 · obligaciones_postconsumo
+Tipo: text
+Descripción: Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la entrega del producto o prestación del servicio
+
+## C32 · reversion
+Tipo: text
+Descripción: Determina si el contrato ha sido reversado
+
+## C33 · origen_de_los_recursos
+Tipo: text
+Descripción: Origen de los Recursos, a nivel presupuestal
+
+## C34 · destino_gasto
+Tipo: text
+Descripción: Destino del gasto, a nivel presupuestal
+
+## C35 · valor_del_contrato
+Tipo: number
+Descripción: Valor total del contrato
+
+## C36 · valor_de_pago_adelantado
+Tipo: number
+Descripción: Valor del pago por adelantado
+
+## C37 · valor_facturado
+Tipo: number
+Descripción: Valor Facturado a la fecha
+
+## C38 · valor_pendiente_de_pago
+Tipo: number
+Descripción: Valor Pendiente de Pago a la fecha
+
+## C39 · valor_pagado
+Tipo: number
+Descripción: Valor Pagado a la fecha
+
+## C40 · valor_amortizado
+Tipo: number
+Descripción: Valor Amortizado a la fecha
+
+## C41 · valor_pendiente_de
+Tipo: number
+Descripción: Valor Pendiente de Amortizacion a la fecha
+
+## C42 · valor_pendiente_de_ejecucion
+Tipo: number
+Descripción: Valor Pendiente de Ejecucion a la fecha
+
+## C43 · saldo_cdp
+Tipo: number
+Descripción: Saldo del CDP asignado al proceso y al contrato
+
+## C44 · saldo_vigencia
+Tipo: number
+Descripción: Saldo actual para la vigencia del CDP asignado al proceso y al contrato
+
+## C45 · espostconflicto
+Tipo: text
+Descripción: Determina si el proceso está asociado a algún evento de acuerdo de paz
+
+## C46 · dias_adicionados
+Tipo: number
+Descripción: Días adicionados al contrato electrónico
+
+## C47 · puntos_del_acuerdo
+Tipo: text
+Descripción: Pilares del acuerdo de paz, si el contrato es post conflicto
+
+## C48 · pilares_del_acuerdo
+Tipo: text
+Descripción: Pilares del acuerdo de paz
+
+## C49 · urlproceso
+Tipo: url
+Descripción: URL del proceso de compra en la plataforma SECOP II
+
+## C50 · nombre_representante_legal
+Tipo: text
+Descripción: Nombre del representante legal de la entidad
+
+## C51 · nacionalidad_representante_legal
+Tipo: text
+Descripción: Nacionalidad del representante legal de la entidad
+
+## C52 · domicilio_representante_legal
+Tipo: text
+Descripción: Dirección de domicilio del representante legal de la entidad
+
+## C53 · tipo_de_identificaci_n_representante_legal
+Tipo: text
+Descripción: Tipo de identificación del representante legal de la entidad
+
+## C54 · identificaci_n_representante_legal
+Tipo: text
+Descripción: Numero de identificación del representante legal de la entidad
+
+## C55 · g_nero_representante_legal
+Tipo: text
+Descripción: Género sexual del representante legal de la entidad
+
+## C56 · presupuesto_general_de_la_nacion_pgn
+Tipo: number
+Descripción: Valor de origen de los recursos que corresponde al Presupuesto General de la Nacion – PGN
+
+## C57 · sistema_general_de_participaciones
+Tipo: number
+Descripción: Valor de origen de los recursos que corresponde al Sistema General de Participaciones
+
+## C58 · sistema_general_de_regal_as
+Tipo: number
+Descripción: Valor de origen de los recursos que corresponde al Sistema General de Regalías
+
+## C59 · recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_
+Tipo: number
+Descripción: Indica el valor de recursos de la entidad en el contrato electronico
+
+## C60 · recursos_de_credito
+Tipo: number
+Descripción: Valor de origen de los recursos que corresponde a Recursos de Credito
+
+## C61 · recursos_propios
+Tipo: number
+Descripción: Valor de origen de los recursos que corresponde a Recursos Propios
+
+## C62 · ultima_actualizacion
+Tipo: calendar_date
+Descripción: Fecha de última actualización del contrato electronico
+
+## C63 · codigo_entidad
+Tipo: number
+Descripción: Codigo de la entidad en la plataforma SECOPII
+
+## C64 · codigo_proveedor
+Tipo: text
+Descripción: Codigo del proveedor edn la plataforma SECOPII
+
+## C65 · fecha_inicio_liquidacion
+Tipo: calendar_date
+Descripción: Fecha de inicio de liquidación del contrato electrónico
+
+## C66 · fecha_fin_liquidacion
+Tipo: calendar_date
+Descripción: Fecha de fin de liquidación del contrato electrónico
+
+## C67 · objeto_del_contrato
+Tipo: text
+Descripción: Objeto del contrato electrónico
+
+## C68 · duraci_n_del_contrato
+Tipo: text
+Descripción: Describe la duración del contrato en el tiempo
+
+## C69 · nombre_del_banco
+Tipo: text
+Descripción: Indica el nombre del banco en donde se consignaran los pagos del contrato
+
+## C70 · tipo_de_cuenta
+Tipo: text
+Descripción: Tipo de cuenta en la que se se consignaran los pago del contrato
+
+## C71 · n_mero_de_cuenta
+Tipo: text
+Descripción: Numero de cuenta en donde se haran los pagos del contrato
+
+## C72 · el_contrato_puede_ser_prorrogado
+Tipo: text
+Descripción: Indica si el contrato puede ser o no prorrogado
+
+## C73 · fecha_de_notificaci_n_de_prorrogaci_n
+Tipo: calendar_date
+Descripción: Infica la fecha de notificación de la prorrogación del contrato
+
+## C74 · nombre_ordenador_del_gasto
+Tipo: text
+Descripción: Describe el nombre del ordenador del gasto de la entidad compradora
+
+## C75 · tipo_de_documento_ordenador_del_gasto
+Tipo: text
+Descripción: Indica el tipo de documento del ordenador del gasto de la entidad compradora
+
+## C76 · n_mero_de_documento_ordenador_del_gasto
+Tipo: text
+Descripción: Indica el número de documento del ordenador del gasto
+
+## C77 · nombre_supervisor
+Tipo: text
+Descripción: Describe el nombre del supervisor de la entidad compradora
+
+## C78 · tipo_de_documento_supervisor
+Tipo: text
+Descripción: Indica el tipo de documento del supervisor de la entidad compradora
+
+## C79 · n_mero_de_documento_supervisor
+Tipo: text
+Descripción: Indica el número de documento del supervisor
+
+## C80 · nombre_ordenador_de_pago
+Tipo: text
+Descripción: Describe el nombre del Ordenador de Pago de la entidad compradora
+
+## C81 · tipo_de_documento_ordenador_de_pago
+Tipo: text
+Descripción: Indica el tipo de documento del Ordenador de Pago de la entidad compradora
+
+## C82 · n_mero_de_documento_ordenador_de_pago
+Tipo: text
+Descripción: Indica el número de documento del Ordenador de Pago
+
+## C83 · documentos_tipo
+Tipo: text
+Descripción: Indica si se utilizaron documentos tipo en el contrato
+
+## C84 · descripcion_documentos_tipo
+Tipo: text
+Descripción: Descripción de los documentos tipo utilizados
+
+## C85 · direcci_n_de_ejecuci_n_del_contrato
+Tipo: text
+Descripción: Dirección en donde se ejecuto el contrato durante su vigencia
+
+## C86 · criterios_de_sostenibilidad_ambiental
+Tipo: text
+Descripción: Indica si se definieron Criterios de sostenibilidad ambiental
+
+## C87 · requisitos_ambientales_en_las_especificaciones_t_cnicas
+Tipo: text
+Descripción: Indica si se definieron Requisitos ambientales en las especificaciones técnicas
+
+## C88 · criterios_ambientales_en_la_evaluaci_n_de_las_ofertas
+Tipo: text
+Descripción: Indica si se definieron Criterios ambientales en la evaluación de las ofertas
+
+## C89 · obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental
+Tipo: text
+Descripción: Indica si se definieron Obligaciones contractuales o poscontractuales a nivel ambiental
+
+## C90 · uso_de_etiquetado_ecol_gico
+Tipo: text
+Descripción: Indica si se definieron el Uso de etiquetado ecológico
+
+## C91 · obligaciones_posconsumo
+Tipo: text
+Descripción: Indica si se definieron Obligaciones posconsumo
+
+## C92 · fecha_inicio_obligaciones_posconsumo
+Tipo: calendar_date
+Descripción: Fecha inicio obligaciones posconsumo
+
+## C93 · fecha_fin_obligaciones_posconsumo
+Tipo: calendar_date
+Descripción: Fecha fin obligaciones posconsumo
+
+## C94 · fecha_inicio_reversi_n
+Tipo: calendar_date
+Descripción: Fecha inicio reversión
+
+## C95 · fecha_fin_reversi_n
+Tipo: calendar_date
+Descripción: Fecha fin reversión

@@ -1,0 +1,17 @@
+{
+  "fuente": "nyc_tlc_yellow",
+  "titulo": "NYC TLC, viajes en taxi amarillo (enero 2026)",
+  "productor": "New York City Taxi and Limousine Commission",
+  "licencia": "datos abiertos de NYC (sin licencia declarada en la página; términos de NYC Open Data)",
+  "preparado": "2026-10-08T14:09:50+00:00",
+  "filas": 50000,
+  "columnas": 21,
+  "campos_documentados": 20,
+  "huella_documento": "ee9c7b1e9c3922098a7a7d5deef086ce6cdb6d1f30b93b403787828351ddea55",
+  "origen": {
+    "parquet": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet",
+    "huella_parquet": "8b3933fe6f0d7b6d8826613c0dd724edc680ff7c49e2bd4c7635c05102728637",
+    "pdf": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf",
+    "huella_pdf": "b9e9f0ecfa6bd9cc847283379173fd764fe1ab76d2fa143329f541cb1f479993"
+  }
+}

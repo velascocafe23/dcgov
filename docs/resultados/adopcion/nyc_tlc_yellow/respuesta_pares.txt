@@ -1,0 +1,133 @@
+```yaml
+- descripcion: La fecha de dropoff debe ser posterior o igual a la fecha de pickup
+  dimension: consistency
+  columnas: [tpep_pickup_datetime, tpep_dropoff_datetime]
+  citas:
+    - localizador: C2
+      texto: "The date and time when the meter was engaged."
+    - localizador: C3
+      texto: "The date and time when the meter was disengaged."
+  expresion: tpep_pickup_datetime IS NULL OR tpep_pickup_datetime = '' OR tpep_dropoff_datetime IS NULL OR tpep_dropoff_datetime = '' OR TRY_TO_TIMESTAMP(tpep_dropoff_datetime, 'yyyy-MM-dd HH:mm:ss') >= TRY_TO_TIMESTAMP(tpep_pickup_datetime, 'yyyy-MM-dd HH:mm:ss')
+
+- descripcion: El Airport_fee solo debe aplicarse cuando el pickup es en aeropuertos JFK o LaGuardia, indicado por RatecodeID 2
+  dimension: consistency
+  columnas: [Airport_fee, RatecodeID]
+  citas:
+    - localizador: C6
+      texto: "2 = JFK"
+    - localizador: C19
+      texto: "For pick up only at LaGuardia and John F. Kennedy Airports."
+  expresion: Airport_fee IS NULL OR Airport_fee = '' OR TRY_CAST(Airport_fee AS DOUBLE) IS NULL OR TRY_CAST(Airport_fee AS DOUBLE) = 0 OR RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) = 2
+
+- descripcion: Las propinas solo se registran automáticamente para pagos con tarjeta de crédito (payment_type 1)
+  dimension: consistency
+  columnas: [tip_amount, payment_type]
+  citas:
+    - localizador: C10
+      texto: "1 = Credit card 2 = Cash"
+    - localizador: C14
+      texto: "Tip amount – This field is automatically populated for credit card tips. Cash tips are not included."
+  expresion: tip_amount IS NULL OR tip_amount = '' OR TRY_CAST(tip_amount AS DOUBLE) IS NULL OR TRY_CAST(tip_amount AS DOUBLE) = 0 OR TRY_CAST(tip_amount AS DOUBLE) < 0 OR payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) = 1
+
+- descripcion: El total_amount debe ser consistente con la suma de los componentes de tarifa
+  dimension: accuracy
+  columnas: [total_amount, fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge, congestion_surcharge, Airport_fee, cbd_congestion_fee]
+  citas:
+    - localizador: C17
+      texto: "The total amount charged to passengers. Does not include cash tips."
+    - localizador: C11
+      texto: "The time-and-distance fare calculated by the meter."
+    - localizador: C12
+      texto: "Miscellaneous extras and surcharges."
+    - localizador: C13
+      texto: "Tax that is automatically triggered based on the metered rate in use."
+    - localizador: C14
+      texto: "Tip amount – This field is automatically populated for credit card tips."
+    - localizador: C15
+      texto: "Total amount of all tolls paid in trip."
+    - localizador: C16
+      texto: "Improvement surcharge assessed trips at the flag drop."
+    - localizador: C18
+      texto: "Total amount collected in trip for NYS congestion surcharge."
+    - localizador: C19
+      texto: "For pick up only at LaGuardia and John F. Kennedy Airports."
+    - localizador: C20
+      texto: "Per-trip charge for MTA's Congestion Relief Zone starting Jan. 5, 2025."
+  expresion: total_amount IS NULL OR total_amount = '' OR TRY_CAST(total_amount AS DOUBLE) IS NULL OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR ABS(TRY_CAST(total_amount AS DOUBLE) - (COALESCE(TRY_CAST(fare_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(extra AS DOUBLE), 0) + COALESCE(TRY_CAST(mta_tax AS DOUBLE), 0) + COALESCE(TRY_CAST(tip_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(tolls_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(improvement_surcharge AS DOUBLE), 0) + COALESCE(TRY_CAST(congestion_surcharge AS DOUBLE), 0) + COALESCE(TRY_CAST(Airport_fee AS DOUBLE), 0) + COALESCE(TRY_CAST(cbd_congestion_fee AS DOUBLE), 0))) < 0.02
+
+- descripcion: Para viajes sin cargo (payment_type 3) el fare_amount debe ser cero o negativo
+  dimension: consistency
+  columnas: [payment_type, fare_amount]
+  citas:
+    - localizador: C10
+      texto: "3 = No charge"
+    - localizador: C11
+      texto: "The time-and-distance fare calculated by the meter."
+  expresion: payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) IS NULL OR TRY_CAST(payment_type AS INT) != 3 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0
+
+- descripcion: Para viajes anulados (payment_type 6) el total_amount debe ser cero o negativo
+  dimension: consistency
+  columnas: [payment_type, total_amount]
+  citas:
+    - localizador: C10
+      texto: "6 = Voided trip"
+    - localizador: C17
+      texto: "The total amount charged to passengers."
+  expresion: payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) IS NULL OR TRY_CAST(payment_type AS INT) != 6 OR total_amount IS NULL OR total_amount = '' OR TRY_CAST(total_amount AS DOUBLE) IS NULL OR TRY_CAST(total_amount AS DOUBLE) <= 0
+
+- descripcion: La distancia del viaje debe ser mayor a cero cuando hay un fare_amount positivo
+  dimension: consistency
+  columnas: [trip_distance, fare_amount]
+  citas:
+    - localizador: C5
+      texto: "The elapsed trip distance in miles reported by the taximeter."
+    - localizador: C11
+      texto: "The time-and-distance fare calculated by the meter."
+  expresion: fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0 OR trip_distance IS NULL OR trip_distance = '' OR TRY_CAST(trip_distance AS DOUBLE) IS NULL OR TRY_CAST(trip_distance AS DOUBLE) > 0
+
+- descripcion: El PULocationID y DOLocationID deben ser diferentes para viajes con distancia positiva
+  dimension: consistency
+  columnas: [PULocationID, DOLocationID, trip_distance]
+  citas:
+    - localizador: C8
+      texto: "TLC Taxi Zone in which the taximeter was engaged."
+    - localizador: C9
+      texto: "TLC Taxi Zone in which the taximeter was disengaged."
+    - localizador: C5
+      texto: "The elapsed trip distance in miles reported by the taximeter."
+  expresion: trip_distance IS NULL OR trip_distance = '' OR TRY_CAST(trip_distance AS DOUBLE) IS NULL OR TRY_CAST(trip_distance AS DOUBLE) <= 0.1 OR PULocationID IS NULL OR PULocationID = '' OR DOLocationID IS NULL OR DOLocationID = '' OR TRY_CAST(PULocationID AS INT) IS NULL OR TRY_CAST(DOLocationID AS INT) IS NULL OR TRY_CAST(PULocationID AS INT) != TRY_CAST(DOLocationID AS INT)
+
+- descripcion: Para tarifa negociada (RatecodeID 5) no aplica el cálculo estándar por taxímetro
+  dimension: consistency
+  columnas: [RatecodeID, fare_amount, trip_distance]
+  citas:
+    - localizador: C6
+      texto: "5 = Negotiated fare"
+    - localizador: C11
+      texto: "The time-and-distance fare calculated by the meter."
+    - localizador: C5
+      texto: "The elapsed trip distance in miles reported by the taximeter."
+  expresion: RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) IS NULL OR TRY_CAST(RatecodeID AS INT) != 5 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR trip_distance IS NULL OR trip_distance = ''
+
+- descripcion: El mta_tax se activa automáticamente según la tarifa en uso, debe estar presente cuando hay fare_amount positivo con tarifa estándar
+  dimension: consistency
+  columnas: [mta_tax, fare_amount, RatecodeID]
+  citas:
+    - localizador: C13
+      texto: "Tax that is automatically triggered based on the metered rate in use."
+    - localizador: C11
+      texto: "The time-and-distance fare calculated by the meter."
+    - localizador: C6
+      texto: "1 = Standard rate"
+  expresion: RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) IS NULL OR TRY_CAST(RatecodeID AS INT) != 1 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0 OR mta_tax IS NULL OR mta_tax = '' OR TRY_CAST(mta_tax AS DOUBLE) IS NULL OR TRY_CAST(mta_tax AS DOUBLE) >= 0
+
+- descripcion: El improvement_surcharge se aplica al inicio del viaje (flag drop), debe estar presente cuando hay fare_amount positivo
+  dimension: consistency
+  columnas: [improvement_surcharge, fare_amount]
+  citas:
+    - localizador: C16
+      texto: "Improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015."
+    - localizador: C11
+      texto: "The time-and-distance fare calculated by the meter."
+  expresion: fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0 OR improvement_surcharge IS NULL OR improvement_surcharge = '' OR TRY_CAST(improvement_surcharge AS DOUBLE) IS NULL OR TRY_CAST(improvement_surcharge AS DOUBLE) >= 0
+```

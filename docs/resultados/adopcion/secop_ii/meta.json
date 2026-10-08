@@ -1,0 +1,17 @@
+{
+  "fuente": "secop_ii",
+  "titulo": "SECOP II, contratos electrónicos",
+  "productor": "Agencia Nacional de Contratación Pública, Colombia Compra Eficiente",
+  "licencia": "CC BY-SA 4.0",
+  "preparado": "2026-10-08T14:05:45+00:00",
+  "filas": 50000,
+  "columnas": 95,
+  "campos_documentados": 95,
+  "huella_documento": "f80dab6effc8fbcea56035942723008b8acf798d4e0ad7ed7fa37765ee2dcc42",
+  "origen": {
+    "metadatos": "https://www.datos.gov.co/api/views/jbjy-vk9h.json",
+    "csv": "https://www.datos.gov.co/resource/jbjy-vk9h.csv",
+    "huella_csv": "f4d3b737561363e2bd0395c78b3a409c0c2d8176fd044cfb2ae62395377d5b50",
+    "licencia_portal": "Creative Commons Attribution | Share Alike 4.0 International"
+  }
+}

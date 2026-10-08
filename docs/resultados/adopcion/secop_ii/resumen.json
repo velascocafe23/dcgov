@@ -1,0 +1,49 @@
+{
+  "fuente": "secop_ii",
+  "titulo": "SECOP II, contratos electrónicos",
+  "productor": "Agencia Nacional de Contratación Pública, Colombia Compra Eficiente",
+  "pais": "Colombia",
+  "sector": "público",
+  "licencia": "CC BY-SA 4.0",
+  "corrida": "2026-10-08T14:09:09+00:00",
+  "modelo": "databricks-claude-sonnet-4-5",
+  "motor": "spark local",
+  "filas": 50000,
+  "columnas": 95,
+  "campos_documentados": 95,
+  "huella_documento": "f80dab6effc8fbcea56035942723008b8acf798d4e0ad7ed7fa37765ee2dcc42",
+  "huella_entrada": "8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc",
+  "propuestas": 90,
+  "por_paso": {
+    "individual": 66,
+    "pares": 24
+  },
+  "descartadas_por_forma": 26,
+  "motivos_de_descarte": {
+    "la expresión convierte tipos sin TRY_CAST": 26
+  },
+  "devueltas_por_el_censo": 12,
+  "aceptadas": 52,
+  "aceptadas_entre_campos": 22,
+  "aceptadas_con_cita": 52,
+  "columnas_gobernadas": 46,
+  "contrato_valida": true,
+  "reproches_del_validador": 0,
+  "segundos_modelo": 128.2,
+  "llamadas": [
+    {
+      "paso": "individual",
+      "huella_entrada": "8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc",
+      "caracteres_entrada": 16176,
+      "segundos": 84.1,
+      "propuestas": 66
+    },
+    {
+      "paso": "pares",
+      "huella_entrada": "155254ad47ae5d096f8fe06339eb381a4516f9ad969b89b62732dfc33d4c05c6",
+      "caracteres_entrada": 16730,
+      "segundos": 44.1,
+      "propuestas": 24
+    }
+  ]
+}

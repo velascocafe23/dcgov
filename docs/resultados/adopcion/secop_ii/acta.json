@@ -1,0 +1,3076 @@
+{
+  "corrida": {
+    "documento": "secop_ii.diccionario",
+    "fichero": "secop_ii",
+    "huella_documento": "f80dab6effc8fbcea56035942723008b8acf798d4e0ad7ed7fa37765ee2dcc42",
+    "documentos_adicionales": [],
+    "huella_entrada": "8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc",
+    "caracteres_entrada": 16176,
+    "modelo": "databricks-claude-sonnet-4-5",
+    "tope_tokens": 16000,
+    "propuestas": 90,
+    "segundos": 128.2,
+    "llamadas": [
+      {
+        "paso": "individual",
+        "huella_entrada": "8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc",
+        "caracteres_entrada": 16176,
+        "segundos": 84.1,
+        "propuestas": 66
+      },
+      {
+        "paso": "pares",
+        "huella_entrada": "155254ad47ae5d096f8fe06339eb381a4516f9ad969b89b62732dfc33d4c05c6",
+        "caracteres_entrada": 16730,
+        "segundos": 44.1,
+        "propuestas": 24
+      }
+    ],
+    "huella_conjunto": "bbab5020c6734f43c936998cfa711f63470b87fee936ab98e7c05e265763c3cb"
+  },
+  "propuestas": [
+    {
+      "descripcion": "El NIT de la entidad debe ser un número válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "nit_entidad"
+      ],
+      "expresion": "nit_entidad IS NULL OR nit_entidad = '' OR TRY_CAST(nit_entidad AS BIGINT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C2",
+          "texto": "NIT de la entidad del estado que publica el contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El código de entidad debe ser un número válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "codigo_entidad"
+      ],
+      "expresion": "codigo_entidad IS NULL OR codigo_entidad = '' OR TRY_CAST(codigo_entidad AS BIGINT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C63",
+          "texto": "Codigo de la entidad en la plataforma SECOPII"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de firma debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_de_firma"
+      ],
+      "expresion": "fecha_de_firma IS NULL OR fecha_de_firma = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C19",
+          "texto": "Fecha de firma del contrato electronico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de inicio del contrato debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_de_inicio_del_contrato"
+      ],
+      "expresion": "fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C20",
+          "texto": "Fecha de inicio de las responsabilidades contractuales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de fin del contrato debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_de_fin_del_contrato"
+      ],
+      "expresion": "fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C21",
+          "texto": "Fecha de fin de las responsabilidades contractuales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de inicio debe ser anterior o igual a la fecha de fin del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_de_inicio_del_contrato",
+        "fecha_de_fin_del_contrato"
+      ],
+      "expresion": "fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C20",
+          "texto": "Fecha de inicio de las responsabilidades contractuales"
+        },
+        {
+          "localizador": "C21",
+          "texto": "Fecha de fin de las responsabilidades contractuales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 6,
+        "tasa": 0.00012,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo es_grupo debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "es_grupo"
+      ],
+      "expresion": "es_grupo IS NULL OR es_grupo = '' OR es_grupo IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C26",
+          "texto": "Determina el proveedor es un grupo de entidades, existe un conjunto de datos de CCE que contiene la conformación de los grupos"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo es_pyme debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "es_pyme"
+      ],
+      "expresion": "es_pyme IS NULL OR es_pyme = '' OR es_pyme IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C27",
+          "texto": "Determina si la empresa es una Pyme"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo habilita_pago_adelantado debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "habilita_pago_adelantado"
+      ],
+      "expresion": "habilita_pago_adelantado IS NULL OR habilita_pago_adelantado = '' OR habilita_pago_adelantado IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C28",
+          "texto": "Determina si el contrato tiene habilitada la opción de pago de adelantos"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 4931,
+        "tasa": 0.09862,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 9.86% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo liquidación debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "liquidaci_n"
+      ],
+      "expresion": "liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C29",
+          "texto": "Determina si el contrato ha sido liquidado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo obligación_ambiental debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "obligaci_n_ambiental"
+      ],
+      "expresion": "obligaci_n_ambiental IS NULL OR obligaci_n_ambiental = '' OR obligaci_n_ambiental IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C30",
+          "texto": "Determina si el contrato tiene compromisos de cumplimiento a obligaciones ambientales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo obligaciones_postconsumo debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "obligaciones_postconsumo"
+      ],
+      "expresion": "obligaciones_postconsumo IS NULL OR obligaciones_postconsumo = '' OR obligaciones_postconsumo IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C31",
+          "texto": "Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la entrega del producto o prestación del servicio"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo reversión debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "reversion"
+      ],
+      "expresion": "reversion IS NULL OR reversion = '' OR reversion IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C32",
+          "texto": "Determina si el contrato ha sido reversado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor del contrato debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_del_contrato"
+      ],
+      "expresion": "valor_del_contrato IS NULL OR valor_del_contrato = '' OR (TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor de pago adelantado debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_de_pago_adelantado"
+      ],
+      "expresion": "valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR (TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C36",
+          "texto": "Valor del pago por adelantado"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor de pago adelantado no debe superar el valor total del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_de_pago_adelantado",
+        "valor_del_contrato"
+      ],
+      "expresion": "valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR valor_del_contrato IS NULL OR valor_del_contrato = '' OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C36",
+          "texto": "Valor del pago por adelantado"
+        },
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si habilita pago adelantado es No, el valor de pago adelantado debe ser cero o vacío",
+      "dimension": "consistency",
+      "columnas": [
+        "habilita_pago_adelantado",
+        "valor_de_pago_adelantado"
+      ],
+      "expresion": "habilita_pago_adelantado IS NULL OR habilita_pago_adelantado = '' OR habilita_pago_adelantado != 'No' OR valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) = 0",
+      "citas": [
+        {
+          "localizador": "C28",
+          "texto": "Determina si el contrato tiene habilitada la opción de pago de adelantos"
+        },
+        {
+          "localizador": "C36",
+          "texto": "Valor del pago por adelantado"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor facturado debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_facturado"
+      ],
+      "expresion": "valor_facturado IS NULL OR valor_facturado = '' OR (TRY_CAST(valor_facturado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_facturado AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Valor Facturado a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor pendiente de pago debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_pendiente_de_pago"
+      ],
+      "expresion": "valor_pendiente_de_pago IS NULL OR valor_pendiente_de_pago = '' OR (TRY_CAST(valor_pendiente_de_pago AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pendiente_de_pago AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C38",
+          "texto": "Valor Pendiente de Pago a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor pagado debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_pagado"
+      ],
+      "expresion": "valor_pagado IS NULL OR valor_pagado = '' OR (TRY_CAST(valor_pagado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pagado AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C39",
+          "texto": "Valor Pagado a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor amortizado debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_amortizado"
+      ],
+      "expresion": "valor_amortizado IS NULL OR valor_amortizado = '' OR (TRY_CAST(valor_amortizado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_amortizado AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C40",
+          "texto": "Valor Amortizado a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor pendiente de amortización debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_pendiente_de"
+      ],
+      "expresion": "valor_pendiente_de IS NULL OR valor_pendiente_de = '' OR (TRY_CAST(valor_pendiente_de AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pendiente_de AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C41",
+          "texto": "Valor Pendiente de Amortizacion a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor pendiente de ejecución debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "valor_pendiente_de_ejecucion"
+      ],
+      "expresion": "valor_pendiente_de_ejecucion IS NULL OR valor_pendiente_de_ejecucion = '' OR (TRY_CAST(valor_pendiente_de_ejecucion AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pendiente_de_ejecucion AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C42",
+          "texto": "Valor Pendiente de Ejecucion a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo espostconflicto debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "espostconflicto"
+      ],
+      "expresion": "espostconflicto IS NULL OR espostconflicto = '' OR espostconflicto IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C45",
+          "texto": "Determina si el proceso está asociado a algún evento de acuerdo de paz"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Los días adicionados deben ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "dias_adicionados"
+      ],
+      "expresion": "dias_adicionados IS NULL OR dias_adicionados = '' OR (TRY_CAST(dias_adicionados AS INT) IS NOT NULL AND TRY_CAST(dias_adicionados AS INT) >= 0)",
+      "citas": [
+        {
+          "localizador": "C46",
+          "texto": "Días adicionados al contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de última actualización debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "ultima_actualizacion"
+      ],
+      "expresion": "ultima_actualizacion IS NULL OR ultima_actualizacion = '' OR TRY_TO_TIMESTAMP(ultima_actualizacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C62",
+          "texto": "Fecha de última actualización del contrato electronico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si el contrato está liquidado, debe tener fecha de inicio de liquidación",
+      "dimension": "completeness",
+      "columnas": [
+        "liquidaci_n",
+        "fecha_inicio_liquidacion"
+      ],
+      "expresion": "liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n != 'Si' OR (fecha_inicio_liquidacion IS NOT NULL AND fecha_inicio_liquidacion != '')",
+      "citas": [
+        {
+          "localizador": "C29",
+          "texto": "Determina si el contrato ha sido liquidado"
+        },
+        {
+          "localizador": "C65",
+          "texto": "Fecha de inicio de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 8,
+        "tasa": 0.00016,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de inicio de liquidación debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_inicio_liquidacion"
+      ],
+      "expresion": "fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "Fecha de inicio de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de fin de liquidación debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_fin_liquidacion"
+      ],
+      "expresion": "fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_fin_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C66",
+          "texto": "Fecha de fin de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de inicio de liquidación debe ser anterior o igual a la fecha de fin de liquidación",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_inicio_liquidacion",
+        "fecha_fin_liquidacion"
+      ],
+      "expresion": "fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_fin_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "Fecha de inicio de liquidación del contrato electrónico"
+        },
+        {
+          "localizador": "C66",
+          "texto": "Fecha de fin de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo el_contrato_puede_ser_prorrogado debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "el_contrato_puede_ser_prorrogado"
+      ],
+      "expresion": "el_contrato_puede_ser_prorrogado IS NULL OR el_contrato_puede_ser_prorrogado = '' OR el_contrato_puede_ser_prorrogado IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C72",
+          "texto": "Indica si el contrato puede ser o no prorrogado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de notificación de prórroga debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_de_notificaci_n_de_prorrogaci_n"
+      ],
+      "expresion": "fecha_de_notificaci_n_de_prorrogaci_n IS NULL OR fecha_de_notificaci_n_de_prorrogaci_n = '' OR TRY_TO_TIMESTAMP(fecha_de_notificaci_n_de_prorrogaci_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C73",
+          "texto": "Infica la fecha de notificación de la prorrogación del contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo documentos_tipo debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "documentos_tipo"
+      ],
+      "expresion": "documentos_tipo IS NULL OR documentos_tipo = '' OR documentos_tipo IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C83",
+          "texto": "Indica si se utilizaron documentos tipo en el contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 8115,
+        "tasa": 0.1623,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 16.23% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo criterios_de_sostenibilidad_ambiental debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "criterios_de_sostenibilidad_ambiental"
+      ],
+      "expresion": "criterios_de_sostenibilidad_ambiental IS NULL OR criterios_de_sostenibilidad_ambiental = '' OR criterios_de_sostenibilidad_ambiental IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C86",
+          "texto": "Indica si se definieron Criterios de sostenibilidad ambiental"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 49332,
+        "tasa": 0.98664,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 98.66% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo requisitos_ambientales_en_las_especificaciones_técnicas debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "requisitos_ambientales_en_las_especificaciones_t_cnicas"
+      ],
+      "expresion": "requisitos_ambientales_en_las_especificaciones_t_cnicas IS NULL OR requisitos_ambientales_en_las_especificaciones_t_cnicas = '' OR requisitos_ambientales_en_las_especificaciones_t_cnicas IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C87",
+          "texto": "Indica si se definieron Requisitos ambientales en las especificaciones técnicas"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 49983,
+        "tasa": 0.99966,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 99.97% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo criterios_ambientales_en_la_evaluación_de_las_ofertas debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "criterios_ambientales_en_la_evaluaci_n_de_las_ofertas"
+      ],
+      "expresion": "criterios_ambientales_en_la_evaluaci_n_de_las_ofertas IS NULL OR criterios_ambientales_en_la_evaluaci_n_de_las_ofertas = '' OR criterios_ambientales_en_la_evaluaci_n_de_las_ofertas IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C88",
+          "texto": "Indica si se definieron Criterios ambientales en la evaluación de las ofertas"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 49982,
+        "tasa": 0.99964,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 99.96% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental"
+      ],
+      "expresion": "obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental IS NULL OR obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental = '' OR obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C89",
+          "texto": "Indica si se definieron Obligaciones contractuales o poscontractuales a nivel ambiental"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 49999,
+        "tasa": 0.99998,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 100.00% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo uso_de_etiquetado_ecológico debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "uso_de_etiquetado_ecol_gico"
+      ],
+      "expresion": "uso_de_etiquetado_ecol_gico IS NULL OR uso_de_etiquetado_ecol_gico = '' OR uso_de_etiquetado_ecol_gico IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C90",
+          "texto": "Indica si se definieron el Uso de etiquetado ecológico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 49966,
+        "tasa": 0.99932,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 99.93% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El campo obligaciones_posconsumo de la sección ambiental debe contener Si o No cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "obligaciones_posconsumo"
+      ],
+      "expresion": "obligaciones_posconsumo IS NULL OR obligaciones_posconsumo = '' OR obligaciones_posconsumo IN ('Si', 'No')",
+      "citas": [
+        {
+          "localizador": "C91",
+          "texto": "Indica si se definieron Obligaciones posconsumo"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 1186,
+        "tasa": 0.02372,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 2.37% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha inicio obligaciones posconsumo debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_inicio_obligaciones_posconsumo"
+      ],
+      "expresion": "fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C92",
+          "texto": "Fecha inicio obligaciones posconsumo"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha fin obligaciones posconsumo debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_fin_obligaciones_posconsumo"
+      ],
+      "expresion": "fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C93",
+          "texto": "Fecha fin obligaciones posconsumo"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha inicio obligaciones posconsumo debe ser anterior o igual a la fecha fin",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_inicio_obligaciones_posconsumo",
+        "fecha_fin_obligaciones_posconsumo"
+      ],
+      "expresion": "fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = '' OR fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C92",
+          "texto": "Fecha inicio obligaciones posconsumo"
+        },
+        {
+          "localizador": "C93",
+          "texto": "Fecha fin obligaciones posconsumo"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha inicio reversión debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_inicio_reversi_n"
+      ],
+      "expresion": "fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C94",
+          "texto": "Fecha inicio reversión"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha fin reversión debe tener formato válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "fecha_fin_reversi_n"
+      ],
+      "expresion": "fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_fin_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C95",
+          "texto": "Fecha fin reversión"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha inicio reversión debe ser anterior o igual a la fecha fin reversión",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_inicio_reversi_n",
+        "fecha_fin_reversi_n"
+      ],
+      "expresion": "fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_fin_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C94",
+          "texto": "Fecha inicio reversión"
+        },
+        {
+          "localizador": "C95",
+          "texto": "Fecha fin reversión"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si el contrato ha sido reversado, debe tener fecha de inicio de reversión",
+      "dimension": "completeness",
+      "columnas": [
+        "reversion",
+        "fecha_inicio_reversi_n"
+      ],
+      "expresion": "reversion IS NULL OR reversion = '' OR reversion != 'Si' OR (fecha_inicio_reversi_n IS NOT NULL AND fecha_inicio_reversi_n != '')",
+      "citas": [
+        {
+          "localizador": "C32",
+          "texto": "Determina si el contrato ha sido reversado"
+        },
+        {
+          "localizador": "C94",
+          "texto": "Fecha inicio reversión"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El presupuesto general de la nación debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "presupuesto_general_de_la_nacion_pgn"
+      ],
+      "expresion": "presupuesto_general_de_la_nacion_pgn IS NULL OR presupuesto_general_de_la_nacion_pgn = '' OR (TRY_CAST(presupuesto_general_de_la_nacion_pgn AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(presupuesto_general_de_la_nacion_pgn AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C56",
+          "texto": "Valor de origen de los recursos que corresponde al Presupuesto General de la Nacion – PGN"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El sistema general de participaciones debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "sistema_general_de_participaciones"
+      ],
+      "expresion": "sistema_general_de_participaciones IS NULL OR sistema_general_de_participaciones = '' OR (TRY_CAST(sistema_general_de_participaciones AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(sistema_general_de_participaciones AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C57",
+          "texto": "Valor de origen de los recursos que corresponde al Sistema General de Participaciones"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El sistema general de regalías debe ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "sistema_general_de_regal_as"
+      ],
+      "expresion": "sistema_general_de_regal_as IS NULL OR sistema_general_de_regal_as = '' OR (TRY_CAST(sistema_general_de_regal_as AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(sistema_general_de_regal_as AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C58",
+          "texto": "Valor de origen de los recursos que corresponde al Sistema General de Regalías"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Los recursos propios de alcaldías, gobernaciones y resguardos indígenas deben ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_"
+      ],
+      "expresion": "recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ IS NULL OR recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ = '' OR (TRY_CAST(recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C59",
+          "texto": "Indica el valor de recursos de la entidad en el contrato electronico"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Los recursos de crédito deben ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "recursos_de_credito"
+      ],
+      "expresion": "recursos_de_credito IS NULL OR recursos_de_credito = '' OR (TRY_CAST(recursos_de_credito AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(recursos_de_credito AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C60",
+          "texto": "Valor de origen de los recursos que corresponde a Recursos de Credito"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Los recursos propios deben ser un número no negativo cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "recursos_propios"
+      ],
+      "expresion": "recursos_propios IS NULL OR recursos_propios = '' OR (TRY_CAST(recursos_propios AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(recursos_propios AS DECIMAL(20,2)) >= 0)",
+      "citas": [
+        {
+          "localizador": "C61",
+          "texto": "Valor de origen de los recursos que corresponde a Recursos Propios"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El identificador del contrato debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "id_contrato"
+      ],
+      "expresion": "id_contrato IS NOT NULL AND id_contrato != ''",
+      "citas": [
+        {
+          "localizador": "C11",
+          "texto": "Identificador del contrato firmado, generado por la plataforma"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El identificador del proceso de compra debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "proceso_de_compra"
+      ],
+      "expresion": "proceso_de_compra IS NOT NULL AND proceso_de_compra != ''",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "Identificador del proceso de compra publicado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El nombre de la entidad debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "nombre_entidad"
+      ],
+      "expresion": "nombre_entidad IS NOT NULL AND nombre_entidad != ''",
+      "citas": [
+        {
+          "localizador": "C1",
+          "texto": "Nombre de la entidad del estado que publica el contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El proveedor adjudicado debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "proveedor_adjudicado"
+      ],
+      "expresion": "proveedor_adjudicado IS NOT NULL AND proveedor_adjudicado != ''",
+      "citas": [
+        {
+          "localizador": "C25",
+          "texto": "Nombre del proveedor adjudicado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El documento del proveedor debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "documento_proveedor"
+      ],
+      "expresion": "documento_proveedor IS NOT NULL AND documento_proveedor != ''",
+      "citas": [
+        {
+          "localizador": "C24",
+          "texto": "Número de documento del proveedor adjudicado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor del contrato debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "valor_del_contrato"
+      ],
+      "expresion": "valor_del_contrato IS NOT NULL AND valor_del_contrato != ''",
+      "citas": [
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El estado del contrato debe estar presente",
+      "dimension": "completeness",
+      "columnas": [
+        "estado_contrato"
+      ],
+      "expresion": "estado_contrato IS NOT NULL AND estado_contrato != ''",
+      "citas": [
+        {
+          "localizador": "C13",
+          "texto": "Estado del contrato, frente a su ejecución, firma o liquidación"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El código UNSPSC debe tener formato numérico de 8 dígitos cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "codigo_de_categoria_principal"
+      ],
+      "expresion": "codigo_de_categoria_principal IS NULL OR codigo_de_categoria_principal = '' OR codigo_de_categoria_principal RLIKE '^[0-9]{8}$'",
+      "citas": [
+        {
+          "localizador": "C14",
+          "texto": "Codigo UNSPSC de la categoría principal para el contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 50000,
+        "tasa": 1.0,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 100.00% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La URL del proceso debe tener formato de URL válido cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "urlproceso"
+      ],
+      "expresion": "urlproceso IS NULL OR urlproceso = '' OR urlproceso RLIKE '^https?://.*'",
+      "citas": [
+        {
+          "localizador": "C49",
+          "texto": "URL del proceso de compra en la plataforma SECOP II"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El saldo CDP debe ser un número cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "saldo_cdp"
+      ],
+      "expresion": "saldo_cdp IS NULL OR saldo_cdp = '' OR TRY_CAST(saldo_cdp AS DECIMAL(20,2)) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C43",
+          "texto": "Saldo del CDP asignado al proceso y al contrato"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El saldo vigencia debe ser un número cuando está presente",
+      "dimension": "conformity",
+      "columnas": [
+        "saldo_vigencia"
+      ],
+      "expresion": "saldo_vigencia IS NULL OR saldo_vigencia = '' OR TRY_CAST(saldo_vigencia AS DECIMAL(20,2)) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C44",
+          "texto": "Saldo actual para la vigencia del CDP asignado al proceso y al contrato"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de firma debe ser anterior o igual a la fecha de inicio del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_de_firma",
+        "fecha_de_inicio_del_contrato"
+      ],
+      "expresion": "fecha_de_firma IS NULL OR fecha_de_firma = '' OR fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_firma, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C19",
+          "texto": "Fecha de firma del contrato electronico"
+        },
+        {
+          "localizador": "C20",
+          "texto": "Fecha de inicio de las responsabilidades contractuales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 1656,
+        "tasa": 0.03312,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 3.31% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor pagado no debe superar el valor del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_pagado",
+        "valor_del_contrato"
+      ],
+      "expresion": "valor_pagado IS NULL OR valor_pagado = '' OR valor_del_contrato IS NULL OR valor_del_contrato = '' OR TRY_CAST(valor_pagado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_pagado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C39",
+          "texto": "Valor Pagado a la fecha"
+        },
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El valor facturado no debe superar el valor del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_facturado",
+        "valor_del_contrato"
+      ],
+      "expresion": "valor_facturado IS NULL OR valor_facturado = '' OR valor_del_contrato IS NULL OR valor_del_contrato = '' OR TRY_CAST(valor_facturado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_facturado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Valor Facturado a la fecha"
+        },
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Si el contrato habilita pago adelantado, debe existir un valor de pago adelantado mayor a cero",
+      "dimension": "consistency",
+      "columnas": [
+        "habilita_pago_adelantado",
+        "valor_de_pago_adelantado"
+      ],
+      "expresion": "habilita_pago_adelantado IS NULL OR habilita_pago_adelantado = '' OR habilita_pago_adelantado != 'Si' OR (valor_de_pago_adelantado IS NOT NULL AND valor_de_pago_adelantado != '' AND TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) > 0)",
+      "citas": [
+        {
+          "localizador": "C28",
+          "texto": "Determina si el contrato tiene habilitada la opción de pago de adelantos"
+        },
+        {
+          "localizador": "C36",
+          "texto": "Valor del pago por adelantado"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si el contrato ha sido liquidado, deben existir fechas de inicio y fin de liquidación",
+      "dimension": "completeness",
+      "columnas": [
+        "liquidaci_n",
+        "fecha_inicio_liquidacion",
+        "fecha_fin_liquidacion"
+      ],
+      "expresion": "liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n != 'Si' OR (fecha_inicio_liquidacion IS NOT NULL AND fecha_inicio_liquidacion != '' AND fecha_fin_liquidacion IS NOT NULL AND fecha_fin_liquidacion != '')",
+      "citas": [
+        {
+          "localizador": "C29",
+          "texto": "Determina si el contrato ha sido liquidado"
+        },
+        {
+          "localizador": "C65",
+          "texto": "Fecha de inicio de liquidación del contrato electrónico"
+        },
+        {
+          "localizador": "C66",
+          "texto": "Fecha de fin de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 9,
+        "tasa": 0.00018,
+        "umbral": 0.003333,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de inicio del contrato no puede ser posterior a la fecha de fin del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_de_inicio_del_contrato",
+        "fecha_de_fin_del_contrato"
+      ],
+      "expresion": "fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C20",
+          "texto": "Fecha de inicio de las responsabilidades contractuales"
+        },
+        {
+          "localizador": "C21",
+          "texto": "Fecha de fin de las responsabilidades contractuales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 6,
+        "tasa": 0.00012,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de firma debe ser anterior o igual a la fecha de inicio del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_de_firma",
+        "fecha_de_inicio_del_contrato"
+      ],
+      "expresion": "fecha_de_firma IS NULL OR fecha_de_firma = '' OR fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C19",
+          "texto": "Fecha de firma del contrato electronico"
+        },
+        {
+          "localizador": "C20",
+          "texto": "Fecha de inicio de las responsabilidades contractuales"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 1656,
+        "tasa": 0.03312,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 3.31% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El valor de pago adelantado no puede superar el valor del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_del_contrato",
+        "valor_de_pago_adelantado"
+      ],
+      "expresion": "valor_del_contrato IS NULL OR valor_del_contrato = '' OR valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        },
+        {
+          "localizador": "C36",
+          "texto": "Valor del pago por adelantado"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El valor facturado no puede superar el valor del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_del_contrato",
+        "valor_facturado"
+      ],
+      "expresion": "valor_del_contrato IS NULL OR valor_del_contrato = '' OR valor_facturado IS NULL OR valor_facturado = '' OR TRY_CAST(valor_facturado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C35",
+          "texto": "Valor total del contrato"
+        },
+        {
+          "localizador": "C37",
+          "texto": "Valor Facturado a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El valor pagado no puede superar el valor facturado",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_facturado",
+        "valor_pagado"
+      ],
+      "expresion": "valor_facturado IS NULL OR valor_facturado = '' OR valor_pagado IS NULL OR valor_pagado = '' OR TRY_CAST(valor_pagado AS DECIMAL(20,2)) <= TRY_CAST(valor_facturado AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Valor Facturado a la fecha"
+        },
+        {
+          "localizador": "C39",
+          "texto": "Valor Pagado a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si el contrato ha sido reversado, deben existir fechas de inicio y fin de reversión",
+      "dimension": "completeness",
+      "columnas": [
+        "reversion",
+        "fecha_inicio_reversi_n",
+        "fecha_fin_reversi_n"
+      ],
+      "expresion": "reversion IS NULL OR reversion = '' OR reversion != 'Si' OR (fecha_inicio_reversi_n IS NOT NULL AND fecha_inicio_reversi_n != '' AND fecha_fin_reversi_n IS NOT NULL AND fecha_fin_reversi_n != '')",
+      "citas": [
+        {
+          "localizador": "C32",
+          "texto": "Determina si el contrato ha sido reversado"
+        },
+        {
+          "localizador": "C94",
+          "texto": "Fecha inicio reversión"
+        },
+        {
+          "localizador": "C95",
+          "texto": "Fecha fin reversión"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.003333,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existen obligaciones posconsumo, deben existir fechas de inicio y fin de obligaciones posconsumo",
+      "dimension": "completeness",
+      "columnas": [
+        "obligaciones_postconsumo",
+        "fecha_inicio_obligaciones_posconsumo",
+        "fecha_fin_obligaciones_posconsumo"
+      ],
+      "expresion": "obligaciones_postconsumo IS NULL OR obligaciones_postconsumo = '' OR obligaciones_postconsumo != 'Si' OR (fecha_inicio_obligaciones_posconsumo IS NOT NULL AND fecha_inicio_obligaciones_posconsumo != '' AND fecha_fin_obligaciones_posconsumo IS NOT NULL AND fecha_fin_obligaciones_posconsumo != '')",
+      "citas": [
+        {
+          "localizador": "C31",
+          "texto": "Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la entrega del producto o prestación del servicio"
+        },
+        {
+          "localizador": "C92",
+          "texto": "Fecha inicio obligaciones posconsumo"
+        },
+        {
+          "localizador": "C93",
+          "texto": "Fecha fin obligaciones posconsumo"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.003333,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de inicio de liquidación debe ser posterior o igual a la fecha de fin del contrato",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_de_fin_del_contrato",
+        "fecha_inicio_liquidacion"
+      ],
+      "expresion": "fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") >= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C21",
+          "texto": "Fecha de fin de las responsabilidades contractuales"
+        },
+        {
+          "localizador": "C65",
+          "texto": "Fecha de inicio de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 941,
+        "tasa": 0.01882,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.88% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de inicio de liquidación no puede ser posterior a la fecha de fin de liquidación",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_inicio_liquidacion",
+        "fecha_fin_liquidacion"
+      ],
+      "expresion": "fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_fin_liquidacion, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C65",
+          "texto": "Fecha de inicio de liquidación del contrato electrónico"
+        },
+        {
+          "localizador": "C66",
+          "texto": "Fecha de fin de liquidación del contrato electrónico"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de inicio de obligaciones posconsumo no puede ser posterior a la fecha de fin de obligaciones posconsumo",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_inicio_obligaciones_posconsumo",
+        "fecha_fin_obligaciones_posconsumo"
+      ],
+      "expresion": "fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = '' OR fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C92",
+          "texto": "Fecha inicio obligaciones posconsumo"
+        },
+        {
+          "localizador": "C93",
+          "texto": "Fecha fin obligaciones posconsumo"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La fecha de inicio de reversión no puede ser posterior a la fecha de fin de reversión",
+      "dimension": "consistency",
+      "columnas": [
+        "fecha_inicio_reversi_n",
+        "fecha_fin_reversi_n"
+      ],
+      "expresion": "fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") <= TRY_TO_TIMESTAMP(fecha_fin_reversi_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\")",
+      "citas": [
+        {
+          "localizador": "C94",
+          "texto": "Fecha inicio reversión"
+        },
+        {
+          "localizador": "C95",
+          "texto": "Fecha fin reversión"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si el proceso es postconflicto, deben existir puntos o pilares del acuerdo",
+      "dimension": "completeness",
+      "columnas": [
+        "espostconflicto",
+        "puntos_del_acuerdo",
+        "pilares_del_acuerdo"
+      ],
+      "expresion": "espostconflicto IS NULL OR espostconflicto = '' OR espostconflicto != 'Si' OR ((puntos_del_acuerdo IS NOT NULL AND puntos_del_acuerdo != '') OR (pilares_del_acuerdo IS NOT NULL AND pilares_del_acuerdo != ''))",
+      "citas": [
+        {
+          "localizador": "C45",
+          "texto": "Determina si el proceso está asociado a algún evento de acuerdo de paz"
+        },
+        {
+          "localizador": "C47",
+          "texto": "Pilares del acuerdo de paz, si el contrato es post conflicto"
+        },
+        {
+          "localizador": "C48",
+          "texto": "Pilares del acuerdo de paz"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.003333,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existe información bancaria, deben estar completos nombre del banco, tipo de cuenta y número de cuenta",
+      "dimension": "completeness",
+      "columnas": [
+        "nombre_del_banco",
+        "tipo_de_cuenta",
+        "n_mero_de_cuenta"
+      ],
+      "expresion": "(nombre_del_banco IS NULL OR nombre_del_banco = '') AND (tipo_de_cuenta IS NULL OR tipo_de_cuenta = '') AND (n_mero_de_cuenta IS NULL OR n_mero_de_cuenta = '') OR (nombre_del_banco IS NOT NULL AND nombre_del_banco != '' AND tipo_de_cuenta IS NOT NULL AND tipo_de_cuenta != '' AND n_mero_de_cuenta IS NOT NULL AND n_mero_de_cuenta != '')",
+      "citas": [
+        {
+          "localizador": "C69",
+          "texto": "Indica el nombre del banco en donde se consignaran los pagos del contrato"
+        },
+        {
+          "localizador": "C70",
+          "texto": "Tipo de cuenta en la que se se consignaran los pago del contrato"
+        },
+        {
+          "localizador": "C71",
+          "texto": "Numero de cuenta en donde se haran los pagos del contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.003333,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si el contrato puede ser prorrogado y existe fecha de notificación, esta debe ser válida",
+      "dimension": "consistency",
+      "columnas": [
+        "el_contrato_puede_ser_prorrogado",
+        "fecha_de_notificaci_n_de_prorrogaci_n"
+      ],
+      "expresion": "el_contrato_puede_ser_prorrogado IS NULL OR el_contrato_puede_ser_prorrogado = '' OR el_contrato_puede_ser_prorrogado != 'Si' OR fecha_de_notificaci_n_de_prorrogaci_n IS NULL OR fecha_de_notificaci_n_de_prorrogaci_n = '' OR TRY_TO_TIMESTAMP(fecha_de_notificaci_n_de_prorrogaci_n, \"yyyy-MM-dd'T'HH:mm:ss.SSS\") IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C72",
+          "texto": "Indica si el contrato puede ser o no prorrogado"
+        },
+        {
+          "localizador": "C73",
+          "texto": "Infica la fecha de notificación de la prorrogación del contrato"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existe tipo de documento del proveedor, debe existir el número de documento del proveedor",
+      "dimension": "completeness",
+      "columnas": [
+        "tipodocproveedor",
+        "documento_proveedor"
+      ],
+      "expresion": "tipodocproveedor IS NULL OR tipodocproveedor = '' OR (documento_proveedor IS NOT NULL AND documento_proveedor != '')",
+      "citas": [
+        {
+          "localizador": "C23",
+          "texto": "Tipo de documento del proveedor adjudicado"
+        },
+        {
+          "localizador": "C24",
+          "texto": "Número de documento del proveedor adjudicado"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existe tipo de documento del representante legal, debe existir el número de identificación del representante legal",
+      "dimension": "completeness",
+      "columnas": [
+        "tipo_de_identificaci_n_representante_legal",
+        "identificaci_n_representante_legal"
+      ],
+      "expresion": "tipo_de_identificaci_n_representante_legal IS NULL OR tipo_de_identificaci_n_representante_legal = '' OR (identificaci_n_representante_legal IS NOT NULL AND identificaci_n_representante_legal != '')",
+      "citas": [
+        {
+          "localizador": "C53",
+          "texto": "Tipo de identificación del representante legal de la entidad"
+        },
+        {
+          "localizador": "C54",
+          "texto": "Numero de identificación del representante legal de la entidad"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existe tipo de documento del ordenador del gasto, debe existir el número de documento del ordenador del gasto",
+      "dimension": "completeness",
+      "columnas": [
+        "tipo_de_documento_ordenador_del_gasto",
+        "n_mero_de_documento_ordenador_del_gasto"
+      ],
+      "expresion": "tipo_de_documento_ordenador_del_gasto IS NULL OR tipo_de_documento_ordenador_del_gasto = '' OR (n_mero_de_documento_ordenador_del_gasto IS NOT NULL AND n_mero_de_documento_ordenador_del_gasto != '')",
+      "citas": [
+        {
+          "localizador": "C75",
+          "texto": "Indica el tipo de documento del ordenador del gasto de la entidad compradora"
+        },
+        {
+          "localizador": "C76",
+          "texto": "Indica el número de documento del ordenador del gasto"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existe tipo de documento del supervisor, debe existir el número de documento del supervisor",
+      "dimension": "completeness",
+      "columnas": [
+        "tipo_de_documento_supervisor",
+        "n_mero_de_documento_supervisor"
+      ],
+      "expresion": "tipo_de_documento_supervisor IS NULL OR tipo_de_documento_supervisor = '' OR (n_mero_de_documento_supervisor IS NOT NULL AND n_mero_de_documento_supervisor != '')",
+      "citas": [
+        {
+          "localizador": "C78",
+          "texto": "Indica el tipo de documento del supervisor de la entidad compradora"
+        },
+        {
+          "localizador": "C79",
+          "texto": "Indica el número de documento del supervisor"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si existe tipo de documento del ordenador de pago, debe existir el número de documento del ordenador de pago",
+      "dimension": "completeness",
+      "columnas": [
+        "tipo_de_documento_ordenador_de_pago",
+        "n_mero_de_documento_ordenador_de_pago"
+      ],
+      "expresion": "tipo_de_documento_ordenador_de_pago IS NULL OR tipo_de_documento_ordenador_de_pago = '' OR (n_mero_de_documento_ordenador_de_pago IS NOT NULL AND n_mero_de_documento_ordenador_de_pago != '')",
+      "citas": [
+        {
+          "localizador": "C81",
+          "texto": "Indica el tipo de documento del Ordenador de Pago de la entidad compradora"
+        },
+        {
+          "localizador": "C82",
+          "texto": "Indica el número de documento del Ordenador de Pago"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Si se utilizaron documentos tipo, debe existir descripción de los documentos tipo",
+      "dimension": "completeness",
+      "columnas": [
+        "documentos_tipo",
+        "descripcion_documentos_tipo"
+      ],
+      "expresion": "documentos_tipo IS NULL OR documentos_tipo = '' OR documentos_tipo != 'Si' OR (descripcion_documentos_tipo IS NOT NULL AND descripcion_documentos_tipo != '')",
+      "citas": [
+        {
+          "localizador": "C83",
+          "texto": "Indica si se utilizaron documentos tipo en el contrato"
+        },
+        {
+          "localizador": "C84",
+          "texto": "Descripción de los documentos tipo utilizados"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de secop_ii, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El valor pendiente de pago debe ser consistente con el valor facturado menos el valor pagado",
+      "dimension": "accuracy",
+      "columnas": [
+        "valor_facturado",
+        "valor_pagado",
+        "valor_pendiente_de_pago"
+      ],
+      "expresion": "valor_facturado IS NULL OR valor_facturado = '' OR valor_pagado IS NULL OR valor_pagado = '' OR valor_pendiente_de_pago IS NULL OR valor_pendiente_de_pago = '' OR ABS(TRY_CAST(valor_pendiente_de_pago AS DECIMAL(20,2)) - (TRY_CAST(valor_facturado AS DECIMAL(20,2)) - TRY_CAST(valor_pagado AS DECIMAL(20,2)))) < 0.01",
+      "citas": [
+        {
+          "localizador": "C37",
+          "texto": "Valor Facturado a la fecha"
+        },
+        {
+          "localizador": "C39",
+          "texto": "Valor Pagado a la fecha"
+        },
+        {
+          "localizador": "C38",
+          "texto": "Valor Pendiente de Pago a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El valor amortizado no puede superar el valor de pago adelantado",
+      "dimension": "consistency",
+      "columnas": [
+        "valor_de_pago_adelantado",
+        "valor_amortizado"
+      ],
+      "expresion": "valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR valor_amortizado IS NULL OR valor_amortizado = '' OR TRY_CAST(valor_amortizado AS DECIMAL(20,2)) <= TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2))",
+      "citas": [
+        {
+          "localizador": "C36",
+          "texto": "Valor del pago por adelantado"
+        },
+        {
+          "localizador": "C40",
+          "texto": "Valor Amortizado a la fecha"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga."
+      },
+      "descarte": "la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga",
+      "paso": "pares"
+    }
+  ]
+}

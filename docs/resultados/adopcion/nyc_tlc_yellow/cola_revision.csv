@@ -1,0 +1,37 @@
+n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
+1,VendorID debe ser 6 (Myle Technologies Inc) o 7 (Helix) según los proveedores válidos,VendorID,C1,50000,0,1.0,48984,0.97968,revisar,viola el 97.97% de los registros oficiales
+2,La fecha de dropoff debe ser posterior o igual a la fecha de pickup,"tpep_pickup_datetime,tpep_dropoff_datetime","C2,C3",50000,0,1.0,0,0.0,aceptada,
+3,El número de pasajeros debe ser mayor que cero cuando está informado,passenger_count,C4,50000,0,1.0,305,0.0061,aceptada,
+4,La distancia del viaje debe ser mayor o igual a cero,trip_distance,C5,50000,0,1.0,0,0.0,aceptada,
+5,RatecodeID debe estar entre los códigos válidos (1-6 o 99),RatecodeID,C6,0,0,0.0,0,0.0,cita que no aparece en el documento: '1 = Standard rate 2 = JFK 3 = Newark 4 = Nassau or Westchester 5 = Negotiated fa',cita que no aparece en el documento: '1 = Standard rate 2 = JFK 3 = Newark 4 = Nassau or Westchester 5 = Negotiated fa'
+6,El flag de store and forward debe ser Y o N,store_and_fwd_flag,C7,50000,0,1.0,0,0.0,aceptada,
+7,PULocationID debe estar informado como zona TLC válida,PULocationID,C8,50000,0,1.0,0,0.0,aceptada,
+8,DOLocationID debe estar informado como zona TLC válida,DOLocationID,C9,50000,0,1.0,0,0.0,aceptada,
+9,payment_type debe estar entre los tipos de pago válidos (0-6),payment_type,C10,0,0,0.0,0,0.0,cita que no aparece en el documento: '0 = Flex Fare trip 1 = Credit card 2 = Cash 3 = No charge 4 = Dispute 5 = Unknow',cita que no aparece en el documento: '0 = Flex Fare trip 1 = Credit card 2 = Cash 3 = No charge 4 = Dispute 5 = Unknow'
+10,El importe de la tarifa debe ser mayor o igual a cero,fare_amount,C11,50000,0,1.0,947,0.01894,revisar,viola el 1.89% de los registros oficiales
+11,Los extras y recargos deben ser mayores o iguales a cero,extra,C12,50000,0,1.0,478,0.00956,aceptada,
+12,El impuesto MTA debe ser mayor o igual a cero,mta_tax,C13,50000,0,1.0,887,0.01774,revisar,viola el 1.77% de los registros oficiales
+13,El importe de propina debe ser mayor o igual a cero,tip_amount,C14,0,0,0.0,0,0.0,cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti',cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'
+14,"Las propinas en efectivo no se registran, solo las de tarjeta de crédito tienen propina","payment_type,tip_amount","C10,C14",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti',cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'
+15,El importe de peajes debe ser mayor o igual a cero,tolls_amount,C15,50000,0,1.0,86,0.00172,aceptada,
+16,El recargo de mejora debe ser mayor o igual a cero,improvement_surcharge,C16,0,0,0.0,0,0.0,cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge',cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge'
+17,El importe total debe ser mayor o igual a cero,total_amount,C17,50000,0,1.0,969,0.01938,revisar,viola el 1.94% de los registros oficiales
+18,El recargo por congestión debe ser mayor o igual a cero,congestion_surcharge,C18,50000,0,1.0,765,0.0153,revisar,viola el 1.53% de los registros oficiales
+19,La tarifa de aeropuerto debe ser mayor o igual a cero y solo aplica a recogidas en LaGuardia y JFK,Airport_fee,C19,50000,0,1.0,167,0.00334,aceptada,
+20,La tarifa de congestión CBD debe ser mayor o igual a cero,cbd_congestion_fee,C20,50000,0,1.0,681,0.01362,revisar,viola el 1.36% de los registros oficiales
+21,El importe total debe aproximarse a la suma de sus componentes,"total_amount,fare_amount,extra,mta_tax,tip_amount,tolls_amount,improvement_surcharge,congestion_surcharge,Airport_fee,cbd_congestion_fee","C17,C11",0,0,0.0,0,0.0,la regla relaciona 10 columnas y cita 2 variables: cada una necesita su sustento,la regla relaciona 10 columnas y cita 2 variables: cada una necesita su sustento
+22,La fecha de pickup debe estar en formato válido yyyy-MM-dd HH:mm:ss,tpep_pickup_datetime,C2,50000,0,1.0,0,0.0,aceptada,
+23,La fecha de dropoff debe estar en formato válido yyyy-MM-dd HH:mm:ss,tpep_dropoff_datetime,C3,50000,0,1.0,0,0.0,aceptada,
+24,Para viajes sin cargo el importe total debe ser cero o cercano a cero,"payment_type,total_amount","C10,C17",50000,0,1.0,332,0.00664,revisar,viola el 0.66% de los registros oficiales
+25,Para viajes anulados el importe total debe ser cero o cercano a cero,"payment_type,total_amount","C10,C17",50000,0,1.0,0,0.0,aceptada,
+26,La fecha de dropoff debe ser posterior o igual a la fecha de pickup,"tpep_pickup_datetime,tpep_dropoff_datetime","C2,C3",0,0,0.0,0,0.0,repite la expresión de la propuesta 2,repite la expresión de la propuesta 2
+27,"El Airport_fee solo debe aplicarse cuando el pickup es en aeropuertos JFK o LaGuardia, indicado por RatecodeID 2","Airport_fee,RatecodeID","C6,C19",0,0,0.0,0,0.0,cita sin texto del documento,cita sin texto del documento
+28,Las propinas solo se registran automáticamente para pagos con tarjeta de crédito (payment_type 1),"tip_amount,payment_type","C10,C14",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti',cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'
+29,El total_amount debe ser consistente con la suma de los componentes de tarifa,"total_amount,fare_amount,extra,mta_tax,tip_amount,tolls_amount,improvement_surcharge,congestion_surcharge,Airport_fee,cbd_congestion_fee","C17,C11,C12,C13,C14,C15,C16,C18,C19,C20",50000,0,1.0,9025,0.1805,revisar,viola el 18.05% de los registros oficiales
+30,Para viajes sin cargo (payment_type 3) el fare_amount debe ser cero o negativo,"payment_type,fare_amount","C10,C11",50000,0,1.0,332,0.00664,revisar,viola el 0.66% de los registros oficiales
+31,Para viajes anulados (payment_type 6) el total_amount debe ser cero o negativo,"payment_type,total_amount","C10,C17",50000,0,1.0,0,0.0,aceptada,
+32,La distancia del viaje debe ser mayor a cero cuando hay un fare_amount positivo,"trip_distance,fare_amount","C5,C11",50000,0,1.0,930,0.0186,revisar,viola el 1.86% de los registros oficiales
+33,El PULocationID y DOLocationID deben ser diferentes para viajes con distancia positiva,"PULocationID,DOLocationID,trip_distance","C8,C9,C5",50000,0,1.0,2035,0.0407,revisar,viola el 4.07% de los registros oficiales
+34,Para tarifa negociada (RatecodeID 5) no aplica el cálculo estándar por taxímetro,"RatecodeID,fare_amount,trip_distance","C6,C11,C5",50000,0,1.0,1371,0.02742,revisar,viola el 2.74% de los registros oficiales
+35,"El mta_tax se activa automáticamente según la tarifa en uso, debe estar presente cuando hay fare_amount positivo con tarifa estándar","mta_tax,fare_amount,RatecodeID","C13,C11,C6",50000,0,1.0,0,0.0,aceptada,
+36,"El improvement_surcharge se aplica al inicio del viaje (flag drop), debe estar presente cuando hay fare_amount positivo","improvement_surcharge,fare_amount","C16,C11",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge',cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge'

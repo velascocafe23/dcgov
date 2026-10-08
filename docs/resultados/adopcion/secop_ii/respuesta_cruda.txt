@@ -1,0 +1,551 @@
+```yaml
+- descripcion: El NIT de la entidad debe ser un número válido cuando está presente
+  dimension: conformity
+  columnas: [nit_entidad]
+  citas:
+    - localizador: C2
+      texto: NIT de la entidad del estado que publica el contrato
+  expresion: nit_entidad IS NULL OR nit_entidad = '' OR TRY_CAST(nit_entidad AS BIGINT) IS NOT NULL
+
+- descripcion: El código de entidad debe ser un número válido cuando está presente
+  dimension: conformity
+  columnas: [codigo_entidad]
+  citas:
+    - localizador: C63
+      texto: Codigo de la entidad en la plataforma SECOPII
+  expresion: codigo_entidad IS NULL OR codigo_entidad = '' OR TRY_CAST(codigo_entidad AS BIGINT) IS NOT NULL
+
+- descripcion: La fecha de firma debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_de_firma]
+  citas:
+    - localizador: C19
+      texto: Fecha de firma del contrato electronico
+  expresion: fecha_de_firma IS NULL OR fecha_de_firma = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha de inicio del contrato debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_de_inicio_del_contrato]
+  citas:
+    - localizador: C20
+      texto: Fecha de inicio de las responsabilidades contractuales
+  expresion: fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha de fin del contrato debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_de_fin_del_contrato]
+  citas:
+    - localizador: C21
+      texto: Fecha de fin de las responsabilidades contractuales
+  expresion: fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha de inicio debe ser anterior o igual a la fecha de fin del contrato
+  dimension: consistency
+  columnas: [fecha_de_inicio_del_contrato, fecha_de_fin_del_contrato]
+  citas:
+    - localizador: C20
+      texto: Fecha de inicio de las responsabilidades contractuales
+    - localizador: C21
+      texto: Fecha de fin de las responsabilidades contractuales
+  expresion: fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: El campo es_grupo debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [es_grupo]
+  citas:
+    - localizador: C26
+      texto: Determina el proveedor es un grupo de entidades, existe un conjunto de datos de CCE que contiene la conformación de los grupos
+  expresion: es_grupo IS NULL OR es_grupo = '' OR es_grupo IN ('Si', 'No')
+
+- descripcion: El campo es_pyme debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [es_pyme]
+  citas:
+    - localizador: C27
+      texto: Determina si la empresa es una Pyme
+  expresion: es_pyme IS NULL OR es_pyme = '' OR es_pyme IN ('Si', 'No')
+
+- descripcion: El campo habilita_pago_adelantado debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [habilita_pago_adelantado]
+  citas:
+    - localizador: C28
+      texto: Determina si el contrato tiene habilitada la opción de pago de adelantos
+  expresion: habilita_pago_adelantado IS NULL OR habilita_pago_adelantado = '' OR habilita_pago_adelantado IN ('Si', 'No')
+
+- descripcion: El campo liquidación debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [liquidaci_n]
+  citas:
+    - localizador: C29
+      texto: Determina si el contrato ha sido liquidado
+  expresion: liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n IN ('Si', 'No')
+
+- descripcion: El campo obligación_ambiental debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [obligaci_n_ambiental]
+  citas:
+    - localizador: C30
+      texto: Determina si el contrato tiene compromisos de cumplimiento a obligaciones ambientales
+  expresion: obligaci_n_ambiental IS NULL OR obligaci_n_ambiental = '' OR obligaci_n_ambiental IN ('Si', 'No')
+
+- descripcion: El campo obligaciones_postconsumo debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [obligaciones_postconsumo]
+  citas:
+    - localizador: C31
+      texto: Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la entrega del producto o prestación del servicio
+  expresion: obligaciones_postconsumo IS NULL OR obligaciones_postconsumo = '' OR obligaciones_postconsumo IN ('Si', 'No')
+
+- descripcion: El campo reversión debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [reversion]
+  citas:
+    - localizador: C32
+      texto: Determina si el contrato ha sido reversado
+  expresion: reversion IS NULL OR reversion = '' OR reversion IN ('Si', 'No')
+
+- descripcion: El valor del contrato debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_del_contrato]
+  citas:
+    - localizador: C35
+      texto: Valor total del contrato
+  expresion: valor_del_contrato IS NULL OR valor_del_contrato = '' OR (TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor de pago adelantado debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_de_pago_adelantado]
+  citas:
+    - localizador: C36
+      texto: Valor del pago por adelantado
+  expresion: valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR (TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor de pago adelantado no debe superar el valor total del contrato
+  dimension: consistency
+  columnas: [valor_de_pago_adelantado, valor_del_contrato]
+  citas:
+    - localizador: C36
+      texto: Valor del pago por adelantado
+    - localizador: C35
+      texto: Valor total del contrato
+  expresion: valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR valor_del_contrato IS NULL OR valor_del_contrato = '' OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))
+
+- descripcion: Si habilita pago adelantado es No, el valor de pago adelantado debe ser cero o vacío
+  dimension: consistency
+  columnas: [habilita_pago_adelantado, valor_de_pago_adelantado]
+  citas:
+    - localizador: C28
+      texto: Determina si el contrato tiene habilitada la opción de pago de adelantos
+    - localizador: C36
+      texto: Valor del pago por adelantado
+  expresion: habilita_pago_adelantado IS NULL OR habilita_pago_adelantado = '' OR habilita_pago_adelantado != 'No' OR valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) = 0
+
+- descripcion: El valor facturado debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_facturado]
+  citas:
+    - localizador: C37
+      texto: Valor Facturado a la fecha
+  expresion: valor_facturado IS NULL OR valor_facturado = '' OR (TRY_CAST(valor_facturado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_facturado AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor pendiente de pago debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_pendiente_de_pago]
+  citas:
+    - localizador: C38
+      texto: Valor Pendiente de Pago a la fecha
+  expresion: valor_pendiente_de_pago IS NULL OR valor_pendiente_de_pago = '' OR (TRY_CAST(valor_pendiente_de_pago AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pendiente_de_pago AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor pagado debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_pagado]
+  citas:
+    - localizador: C39
+      texto: Valor Pagado a la fecha
+  expresion: valor_pagado IS NULL OR valor_pagado = '' OR (TRY_CAST(valor_pagado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pagado AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor amortizado debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_amortizado]
+  citas:
+    - localizador: C40
+      texto: Valor Amortizado a la fecha
+  expresion: valor_amortizado IS NULL OR valor_amortizado = '' OR (TRY_CAST(valor_amortizado AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_amortizado AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor pendiente de amortización debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_pendiente_de]
+  citas:
+    - localizador: C41
+      texto: Valor Pendiente de Amortizacion a la fecha
+  expresion: valor_pendiente_de IS NULL OR valor_pendiente_de = '' OR (TRY_CAST(valor_pendiente_de AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pendiente_de AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El valor pendiente de ejecución debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [valor_pendiente_de_ejecucion]
+  citas:
+    - localizador: C42
+      texto: Valor Pendiente de Ejecucion a la fecha
+  expresion: valor_pendiente_de_ejecucion IS NULL OR valor_pendiente_de_ejecucion = '' OR (TRY_CAST(valor_pendiente_de_ejecucion AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(valor_pendiente_de_ejecucion AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El campo espostconflicto debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [espostconflicto]
+  citas:
+    - localizador: C45
+      texto: Determina si el proceso está asociado a algún evento de acuerdo de paz
+  expresion: espostconflicto IS NULL OR espostconflicto = '' OR espostconflicto IN ('Si', 'No')
+
+- descripcion: Los días adicionados deben ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [dias_adicionados]
+  citas:
+    - localizador: C46
+      texto: Días adicionados al contrato electrónico
+  expresion: dias_adicionados IS NULL OR dias_adicionados = '' OR (TRY_CAST(dias_adicionados AS INT) IS NOT NULL AND TRY_CAST(dias_adicionados AS INT) >= 0)
+
+- descripcion: La fecha de última actualización debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [ultima_actualizacion]
+  citas:
+    - localizador: C62
+      texto: Fecha de última actualización del contrato electronico
+  expresion: ultima_actualizacion IS NULL OR ultima_actualizacion = '' OR TRY_TO_TIMESTAMP(ultima_actualizacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: Si el contrato está liquidado, debe tener fecha de inicio de liquidación
+  dimension: completeness
+  columnas: [liquidaci_n, fecha_inicio_liquidacion]
+  citas:
+    - localizador: C29
+      texto: Determina si el contrato ha sido liquidado
+    - localizador: C65
+      texto: Fecha de inicio de liquidación del contrato electrónico
+  expresion: liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n != 'Si' OR (fecha_inicio_liquidacion IS NOT NULL AND fecha_inicio_liquidacion != '')
+
+- descripcion: La fecha de inicio de liquidación debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_inicio_liquidacion]
+  citas:
+    - localizador: C65
+      texto: Fecha de inicio de liquidación del contrato electrónico
+  expresion: fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha de fin de liquidación debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_fin_liquidacion]
+  citas:
+    - localizador: C66
+      texto: Fecha de fin de liquidación del contrato electrónico
+  expresion: fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha de inicio de liquidación debe ser anterior o igual a la fecha de fin de liquidación
+  dimension: consistency
+  columnas: [fecha_inicio_liquidacion, fecha_fin_liquidacion]
+  citas:
+    - localizador: C65
+      texto: Fecha de inicio de liquidación del contrato electrónico
+    - localizador: C66
+      texto: Fecha de fin de liquidación del contrato electrónico
+  expresion: fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: El campo el_contrato_puede_ser_prorrogado debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [el_contrato_puede_ser_prorrogado]
+  citas:
+    - localizador: C72
+      texto: Indica si el contrato puede ser o no prorrogado
+  expresion: el_contrato_puede_ser_prorrogado IS NULL OR el_contrato_puede_ser_prorrogado = '' OR el_contrato_puede_ser_prorrogado IN ('Si', 'No')
+
+- descripcion: La fecha de notificación de prórroga debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_de_notificaci_n_de_prorrogaci_n]
+  citas:
+    - localizador: C73
+      texto: Infica la fecha de notificación de la prorrogación del contrato
+  expresion: fecha_de_notificaci_n_de_prorrogaci_n IS NULL OR fecha_de_notificaci_n_de_prorrogaci_n = '' OR TRY_TO_TIMESTAMP(fecha_de_notificaci_n_de_prorrogaci_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: El campo documentos_tipo debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [documentos_tipo]
+  citas:
+    - localizador: C83
+      texto: Indica si se utilizaron documentos tipo en el contrato
+  expresion: documentos_tipo IS NULL OR documentos_tipo = '' OR documentos_tipo IN ('Si', 'No')
+
+- descripcion: El campo criterios_de_sostenibilidad_ambiental debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [criterios_de_sostenibilidad_ambiental]
+  citas:
+    - localizador: C86
+      texto: Indica si se definieron Criterios de sostenibilidad ambiental
+  expresion: criterios_de_sostenibilidad_ambiental IS NULL OR criterios_de_sostenibilidad_ambiental = '' OR criterios_de_sostenibilidad_ambiental IN ('Si', 'No')
+
+- descripcion: El campo requisitos_ambientales_en_las_especificaciones_técnicas debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [requisitos_ambientales_en_las_especificaciones_t_cnicas]
+  citas:
+    - localizador: C87
+      texto: Indica si se definieron Requisitos ambientales en las especificaciones técnicas
+  expresion: requisitos_ambientales_en_las_especificaciones_t_cnicas IS NULL OR requisitos_ambientales_en_las_especificaciones_t_cnicas = '' OR requisitos_ambientales_en_las_especificaciones_t_cnicas IN ('Si', 'No')
+
+- descripcion: El campo criterios_ambientales_en_la_evaluación_de_las_ofertas debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [criterios_ambientales_en_la_evaluaci_n_de_las_ofertas]
+  citas:
+    - localizador: C88
+      texto: Indica si se definieron Criterios ambientales en la evaluación de las ofertas
+  expresion: criterios_ambientales_en_la_evaluaci_n_de_las_ofertas IS NULL OR criterios_ambientales_en_la_evaluaci_n_de_las_ofertas = '' OR criterios_ambientales_en_la_evaluaci_n_de_las_ofertas IN ('Si', 'No')
+
+- descripcion: El campo obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental]
+  citas:
+    - localizador: C89
+      texto: Indica si se definieron Obligaciones contractuales o poscontractuales a nivel ambiental
+  expresion: obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental IS NULL OR obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental = '' OR obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental IN ('Si', 'No')
+
+- descripcion: El campo uso_de_etiquetado_ecológico debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [uso_de_etiquetado_ecol_gico]
+  citas:
+    - localizador: C90
+      texto: Indica si se definieron el Uso de etiquetado ecológico
+  expresion: uso_de_etiquetado_ecol_gico IS NULL OR uso_de_etiquetado_ecol_gico = '' OR uso_de_etiquetado_ecol_gico IN ('Si', 'No')
+
+- descripcion: El campo obligaciones_posconsumo de la sección ambiental debe contener Si o No cuando está presente
+  dimension: conformity
+  columnas: [obligaciones_posconsumo]
+  citas:
+    - localizador: C91
+      texto: Indica si se definieron Obligaciones posconsumo
+  expresion: obligaciones_posconsumo IS NULL OR obligaciones_posconsumo = '' OR obligaciones_posconsumo IN ('Si', 'No')
+
+- descripcion: La fecha inicio obligaciones posconsumo debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_inicio_obligaciones_posconsumo]
+  citas:
+    - localizador: C92
+      texto: Fecha inicio obligaciones posconsumo
+  expresion: fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha fin obligaciones posconsumo debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_fin_obligaciones_posconsumo]
+  citas:
+    - localizador: C93
+      texto: Fecha fin obligaciones posconsumo
+  expresion: fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha inicio obligaciones posconsumo debe ser anterior o igual a la fecha fin
+  dimension: consistency
+  columnas: [fecha_inicio_obligaciones_posconsumo, fecha_fin_obligaciones_posconsumo]
+  citas:
+    - localizador: C92
+      texto: Fecha inicio obligaciones posconsumo
+    - localizador: C93
+      texto: Fecha fin obligaciones posconsumo
+  expresion: fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = '' OR fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: La fecha inicio reversión debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_inicio_reversi_n]
+  citas:
+    - localizador: C94
+      texto: Fecha inicio reversión
+  expresion: fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha fin reversión debe tener formato válido cuando está presente
+  dimension: conformity
+  columnas: [fecha_fin_reversi_n]
+  citas:
+    - localizador: C95
+      texto: Fecha fin reversión
+  expresion: fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: La fecha inicio reversión debe ser anterior o igual a la fecha fin reversión
+  dimension: consistency
+  columnas: [fecha_inicio_reversi_n, fecha_fin_reversi_n]
+  citas:
+    - localizador: C94
+      texto: Fecha inicio reversión
+    - localizador: C95
+      texto: Fecha fin reversión
+  expresion: fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: Si el contrato ha sido reversado, debe tener fecha de inicio de reversión
+  dimension: completeness
+  columnas: [reversion, fecha_inicio_reversi_n]
+  citas:
+    - localizador: C32
+      texto: Determina si el contrato ha sido reversado
+    - localizador: C94
+      texto: Fecha inicio reversión
+  expresion: reversion IS NULL OR reversion = '' OR reversion != 'Si' OR (fecha_inicio_reversi_n IS NOT NULL AND fecha_inicio_reversi_n != '')
+
+- descripcion: El presupuesto general de la nación debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [presupuesto_general_de_la_nacion_pgn]
+  citas:
+    - localizador: C56
+      texto: Valor de origen de los recursos que corresponde al Presupuesto General de la Nacion – PGN
+  expresion: presupuesto_general_de_la_nacion_pgn IS NULL OR presupuesto_general_de_la_nacion_pgn = '' OR (TRY_CAST(presupuesto_general_de_la_nacion_pgn AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(presupuesto_general_de_la_nacion_pgn AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El sistema general de participaciones debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [sistema_general_de_participaciones]
+  citas:
+    - localizador: C57
+      texto: Valor de origen de los recursos que corresponde al Sistema General de Participaciones
+  expresion: sistema_general_de_participaciones IS NULL OR sistema_general_de_participaciones = '' OR (TRY_CAST(sistema_general_de_participaciones AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(sistema_general_de_participaciones AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El sistema general de regalías debe ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [sistema_general_de_regal_as]
+  citas:
+    - localizador: C58
+      texto: Valor de origen de los recursos que corresponde al Sistema General de Regalías
+  expresion: sistema_general_de_regal_as IS NULL OR sistema_general_de_regal_as = '' OR (TRY_CAST(sistema_general_de_regal_as AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(sistema_general_de_regal_as AS DECIMAL(20,2)) >= 0)
+
+- descripcion: Los recursos propios de alcaldías, gobernaciones y resguardos indígenas deben ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_]
+  citas:
+    - localizador: C59
+      texto: Indica el valor de recursos de la entidad en el contrato electronico
+  expresion: recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ IS NULL OR recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ = '' OR (TRY_CAST(recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_ AS DECIMAL(20,2)) >= 0)
+
+- descripcion: Los recursos de crédito deben ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [recursos_de_credito]
+  citas:
+    - localizador: C60
+      texto: Valor de origen de los recursos que corresponde a Recursos de Credito
+  expresion: recursos_de_credito IS NULL OR recursos_de_credito = '' OR (TRY_CAST(recursos_de_credito AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(recursos_de_credito AS DECIMAL(20,2)) >= 0)
+
+- descripcion: Los recursos propios deben ser un número no negativo cuando está presente
+  dimension: conformity
+  columnas: [recursos_propios]
+  citas:
+    - localizador: C61
+      texto: Valor de origen de los recursos que corresponde a Recursos Propios
+  expresion: recursos_propios IS NULL OR recursos_propios = '' OR (TRY_CAST(recursos_propios AS DECIMAL(20,2)) IS NOT NULL AND TRY_CAST(recursos_propios AS DECIMAL(20,2)) >= 0)
+
+- descripcion: El identificador del contrato debe estar presente
+  dimension: completeness
+  columnas: [id_contrato]
+  citas:
+    - localizador: C11
+      texto: Identificador del contrato firmado, generado por la plataforma
+  expresion: id_contrato IS NOT NULL AND id_contrato != ''
+
+- descripcion: El identificador del proceso de compra debe estar presente
+  dimension: completeness
+  columnas: [proceso_de_compra]
+  citas:
+    - localizador: C10
+      texto: Identificador del proceso de compra publicado
+  expresion: proceso_de_compra IS NOT NULL AND proceso_de_compra != ''
+
+- descripcion: El nombre de la entidad debe estar presente
+  dimension: completeness
+  columnas: [nombre_entidad]
+  citas:
+    - localizador: C1
+      texto: Nombre de la entidad del estado que publica el contrato
+  expresion: nombre_entidad IS NOT NULL AND nombre_entidad != ''
+
+- descripcion: El proveedor adjudicado debe estar presente
+  dimension: completeness
+  columnas: [proveedor_adjudicado]
+  citas:
+    - localizador: C25
+      texto: Nombre del proveedor adjudicado
+  expresion: proveedor_adjudicado IS NOT NULL AND proveedor_adjudicado != ''
+
+- descripcion: El documento del proveedor debe estar presente
+  dimension: completeness
+  columnas: [documento_proveedor]
+  citas:
+    - localizador: C24
+      texto: Número de documento del proveedor adjudicado
+  expresion: documento_proveedor IS NOT NULL AND documento_proveedor != ''
+
+- descripcion: El valor del contrato debe estar presente
+  dimension: completeness
+  columnas: [valor_del_contrato]
+  citas:
+    - localizador: C35
+      texto: Valor total del contrato
+  expresion: valor_del_contrato IS NOT NULL AND valor_del_contrato != ''
+
+- descripcion: El estado del contrato debe estar presente
+  dimension: completeness
+  columnas: [estado_contrato]
+  citas:
+    - localizador: C13
+      texto: Estado del contrato, frente a su ejecución, firma o liquidación
+  expresion: estado_contrato IS NOT NULL AND estado_contrato != ''
+
+- descripcion: El código UNSPSC debe tener formato numérico de 8 dígitos cuando está presente
+  dimension: conformity
+  columnas: [codigo_de_categoria_principal]
+  citas:
+    - localizador: C14
+      texto: Codigo UNSPSC de la categoría principal para el contrato
+  expresion: codigo_de_categoria_principal IS NULL OR codigo_de_categoria_principal = '' OR codigo_de_categoria_principal RLIKE '^[0-9]{8}$'
+
+- descripcion: La URL del proceso debe tener formato de URL válido cuando está presente
+  dimension: conformity
+  columnas: [urlproceso]
+  citas:
+    - localizador: C49
+      texto: URL del proceso de compra en la plataforma SECOP II
+  expresion: urlproceso IS NULL OR urlproceso = '' OR urlproceso RLIKE '^https?://.*'
+
+- descripcion: El saldo CDP debe ser un número cuando está presente
+  dimension: conformity
+  columnas: [saldo_cdp]
+  citas:
+    - localizador: C43
+      texto: Saldo del CDP asignado al proceso y al contrato
+  expresion: saldo_cdp IS NULL OR saldo_cdp = '' OR TRY_CAST(saldo_cdp AS DECIMAL(20,2)) IS NOT NULL
+
+- descripcion: El saldo vigencia debe ser un número cuando está presente
+  dimension: conformity
+  columnas: [saldo_vigencia]
+  citas:
+    - localizador: C44
+      texto: Saldo actual para la vigencia del CDP asignado al proceso y al contrato
+  expresion: saldo_vigencia IS NULL OR saldo_vigencia = '' OR TRY_CAST(saldo_vigencia AS DECIMAL(20,2)) IS NOT NULL
+
+- descripcion: La fecha de firma debe ser anterior o igual a la fecha de inicio del contrato
+  dimension: consistency
+  columnas: [fecha_de_firma, fecha_de_inicio_del_contrato]
+  citas:
+    - localizador: C19
+      texto: Fecha de firma del contrato electronico
+    - localizador: C20
+      texto: Fecha de inicio de las responsabilidades contractuales
+  expresion: fecha_de_firma IS NULL OR fecha_de_firma = '' OR fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_firma, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: El valor pagado no debe superar el valor del contrato
+  dimension: consistency
+  columnas: [valor_pagado, valor_del_contrato]
+  citas:
+    - localizador: C39
+      texto: Valor Pagado a la fecha
+    - localizador: C35
+      texto: Valor total del contrato
+  expresion: valor_pagado IS NULL OR valor_pagado = '' OR valor_del_contrato IS NULL OR valor_del_contrato = '' OR TRY_CAST(valor_pagado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_pagado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))
+
+- descripcion: El valor facturado no debe superar el valor del contrato
+  dimension: consistency
+  columnas: [valor_facturado, valor_del_contrato]
+  citas:
+    - localizador: C37
+      texto: Valor Facturado a la fecha
+    - localizador: C35
+      texto: Valor total del contrato
+  expresion: valor_facturado IS NULL OR valor_facturado = '' OR valor_del_contrato IS NULL OR valor_del_contrato = '' OR TRY_CAST(valor_facturado AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_del_contrato AS DECIMAL(20,2)) IS NULL OR TRY_CAST(valor_facturado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))
+```

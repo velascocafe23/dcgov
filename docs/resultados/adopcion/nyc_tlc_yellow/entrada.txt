@@ -1,0 +1,115 @@
+Genera reglas de calidad de datos para la tabla tlc.yellow_tripdata, descrita a continuacion a partir de su documentacion oficial. Todos los valores llegan como texto. Las marcas de tiempo vienen como yyyy-MM-dd HH:mm:ss. Los importes vienen como números con punto decimal.
+
+Las expresiones se ejecutan en Spark SQL de Databricks con el modo ANSI activo, y por eso:
+- Para leer un numero o una fecha desde el texto usa TRY_CAST(columna AS INT) o TRY_TO_DATE(columna, 'dd/MM/yyyy'). CAST y :: se descartan: un valor no convertible aborta la ejecucion completa.
+- Para expresiones regulares usa columna RLIKE 'patron'. El operador ~ no existe.
+- Escribe cada condicion de modo que un registro al que la regla no aplica la CUMPLA: antepon las salvedades, por ejemplo columna IS NULL OR columna = '' OR columna = 'codigo de sin informacion' OR (...). Una condicion que devuelve NULL sobre muchos registros no se puede evaluar y se descarta.
+- Solo funciones estandar de Spark SQL, sin subconsultas ni otras tablas.
+
+DICCIONARIO DE DATOS de NYC TLC, viajes en taxi amarillo (enero 2026) (New York City Taxi and Limousine Commission; licencia datos abiertos de NYC (sin licencia declarada en la página; términos de NYC Open Data)). Fuente del diccionario: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf. Un campo por apartado; el localizador de cada campo es C seguido de su número, y la cita debe copiar literalmente la frase del apartado.
+
+## C1 · VendorID
+Tipo: Int32
+Descripción: 6 = Myle Technologies Inc 7 = Helix
+
+## C2 · tpep_pickup_datetime
+Tipo: datetime64[us]
+Descripción: The date and time when the meter was engaged.
+
+## C3 · tpep_dropoff_datetime
+Tipo: datetime64[us]
+Descripción: The date and time when the meter was disengaged.
+
+## C4 · passenger_count
+Tipo: Int64
+Descripción: The number of passengers in the vehicle.
+
+## C5 · trip_distance
+Tipo: Float64
+Descripción: The elapsed trip distance in miles reported by the taximeter. The final rate code in effect at the end of the trip. 1 = Standard rate 2 = JFK 3 = Newark
+
+## C6 · RatecodeID
+Tipo: Int64
+Descripción: 4 = Nassau or Westchester 5 = Negotiated fare 6 = Group ride 99 = Null/unknown This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server.
+
+## C7 · store_and_fwd_flag
+Tipo: string
+Descripción: Y = store and forward trip N = not a store and forward trip
+
+## C8 · PULocationID
+Tipo: Int32
+Descripción: TLC Taxi Zone in which the taximeter was engaged.
+
+## C9 · DOLocationID
+Tipo: Int32
+Descripción: TLC Taxi Zone in which the taximeter was disengaged. A numeric code signifying how the passenger paid for the trip. 0 = Flex Fare trip 1 = Credit card 2 = Cash
+
+## C10 · payment_type
+Tipo: Int64
+Descripción: 3 = No charge 4 = Dispute 5 = Unknown 6 = Voided trip The time-and-distance fare calculated by the meter. For additional
+
+## C11 · fare_amount
+Tipo: Float64
+Descripción: information on the following columns, see https://www.nyc.gov/site/tlc/passengers/taxi-fare.page
+
+## C12 · extra
+Tipo: Float64
+Descripción: Miscellaneous extras and surcharges.
+
+## C13 · mta_tax
+Tipo: Float64
+Descripción: Tax that is automatically triggered based on the metered rate in use. Tip amount – This field is automatically populated for credit card tips. Cash
+
+## C14 · tip_amount
+Tipo: Float64
+Descripción: tips are not included.
+
+## C15 · tolls_amount
+Tipo: Float64
+Descripción: Total amount of all tolls paid in trip. Improvement surcharge assessed trips at the flag drop. The improvement
+
+## C16 · improvement_surcharge
+Tipo: Float64
+Descripción: surcharge began being levied in 2015.
+
+## C17 · total_amount
+Tipo: Float64
+Descripción: The total amount charged to passengers. Does not include cash tips.
+
+## C18 · congestion_surcharge
+Tipo: Float64
+Descripción: Total amount collected in trip for NYS congestion surcharge.
+
+## C19 · Airport_fee
+Tipo: Float64
+Descripción: For pick up only at LaGuardia and John F. Kennedy Airports.
+
+## C20 · cbd_congestion_fee
+Tipo: Float64
+Descripción: Per-trip charge for MTA's Congestion Relief Zone starting Jan. 5, 2025.
+
+
+Columnas de la tabla: VendorID, tpep_pickup_datetime, tpep_dropoff_datetime, passenger_count, trip_distance, RatecodeID, store_and_fwd_flag, PULocationID, DOLocationID, payment_type, fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge, total_amount, congestion_surcharge, Airport_fee, cbd_congestion_fee.
+
+Cada regla debe cumplir tres condiciones, y una regla que no las cumpla sera descartada:
+
+1. Relacionar el contenido de la tabla con lo que declara el documento. Son preferibles
+   las reglas que relacionan dos o mas variables entre si, porque el documento define
+   que combinaciones admite el instrumento.
+2. Citar el documento. Por cada variable que la regla invoca, el identificador de esa
+   variable en el documento que la sustenta (el identificador V del DDI, o el
+   localizador propio de un documento adicional si lo hay) y la frase textual de ese
+   documento. No inventes identificadores ni parafrasees las citas: copialas del
+   documento.
+3. Ser ejecutable como una expresion SQL sobre la tabla, escrita como la condicion que
+   un registro valido CUMPLE. Un registro que la incumple es el que se detecta.
+
+Responde unicamente con una lista YAML, sin texto antes ni despues, con esta forma:
+
+- descripcion: la regla en una frase, como la defenderia una persona
+  dimension: una de accuracy, completeness, conformity, consistency, coverage, timeliness, uniqueness
+  columnas: [nombres de las columnas que la regla relaciona]
+  citas:
+    - localizador: identificador de la variable en el documento
+      texto: la frase textual del documento
+  expresion: la condicion SQL que cumple un registro valido

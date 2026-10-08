@@ -1,0 +1,81 @@
+DICCIONARIO DE DATOS de NYC TLC, viajes en taxi amarillo (enero 2026) (New York City Taxi and Limousine Commission; licencia datos abiertos de NYC (sin licencia declarada en la página; términos de NYC Open Data)). Fuente del diccionario: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf. Un campo por apartado; el localizador de cada campo es C seguido de su número, y la cita debe copiar literalmente la frase del apartado.
+
+## C1 · VendorID
+Tipo: Int32
+Descripción: 6 = Myle Technologies Inc 7 = Helix
+
+## C2 · tpep_pickup_datetime
+Tipo: datetime64[us]
+Descripción: The date and time when the meter was engaged.
+
+## C3 · tpep_dropoff_datetime
+Tipo: datetime64[us]
+Descripción: The date and time when the meter was disengaged.
+
+## C4 · passenger_count
+Tipo: Int64
+Descripción: The number of passengers in the vehicle.
+
+## C5 · trip_distance
+Tipo: Float64
+Descripción: The elapsed trip distance in miles reported by the taximeter. The final rate code in effect at the end of the trip. 1 = Standard rate 2 = JFK 3 = Newark
+
+## C6 · RatecodeID
+Tipo: Int64
+Descripción: 4 = Nassau or Westchester 5 = Negotiated fare 6 = Group ride 99 = Null/unknown This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server.
+
+## C7 · store_and_fwd_flag
+Tipo: string
+Descripción: Y = store and forward trip N = not a store and forward trip
+
+## C8 · PULocationID
+Tipo: Int32
+Descripción: TLC Taxi Zone in which the taximeter was engaged.
+
+## C9 · DOLocationID
+Tipo: Int32
+Descripción: TLC Taxi Zone in which the taximeter was disengaged. A numeric code signifying how the passenger paid for the trip. 0 = Flex Fare trip 1 = Credit card 2 = Cash
+
+## C10 · payment_type
+Tipo: Int64
+Descripción: 3 = No charge 4 = Dispute 5 = Unknown 6 = Voided trip The time-and-distance fare calculated by the meter. For additional
+
+## C11 · fare_amount
+Tipo: Float64
+Descripción: information on the following columns, see https://www.nyc.gov/site/tlc/passengers/taxi-fare.page
+
+## C12 · extra
+Tipo: Float64
+Descripción: Miscellaneous extras and surcharges.
+
+## C13 · mta_tax
+Tipo: Float64
+Descripción: Tax that is automatically triggered based on the metered rate in use. Tip amount – This field is automatically populated for credit card tips. Cash
+
+## C14 · tip_amount
+Tipo: Float64
+Descripción: tips are not included.
+
+## C15 · tolls_amount
+Tipo: Float64
+Descripción: Total amount of all tolls paid in trip. Improvement surcharge assessed trips at the flag drop. The improvement
+
+## C16 · improvement_surcharge
+Tipo: Float64
+Descripción: surcharge began being levied in 2015.
+
+## C17 · total_amount
+Tipo: Float64
+Descripción: The total amount charged to passengers. Does not include cash tips.
+
+## C18 · congestion_surcharge
+Tipo: Float64
+Descripción: Total amount collected in trip for NYS congestion surcharge.
+
+## C19 · Airport_fee
+Tipo: Float64
+Descripción: For pick up only at LaGuardia and John F. Kennedy Airports.
+
+## C20 · cbd_congestion_fee
+Tipo: Float64
+Descripción: Per-trip charge for MTA's Congestion Relief Zone starting Jan. 5, 2025.

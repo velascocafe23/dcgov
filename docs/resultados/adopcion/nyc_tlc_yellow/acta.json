@@ -1,0 +1,1316 @@
+{
+  "corrida": {
+    "documento": "nyc_tlc_yellow.diccionario",
+    "fichero": "nyc_tlc_yellow",
+    "huella_documento": "ee9c7b1e9c3922098a7a7d5deef086ce6cdb6d1f30b93b403787828351ddea55",
+    "documentos_adicionales": [],
+    "huella_entrada": "70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4",
+    "caracteres_entrada": 5837,
+    "modelo": "databricks-claude-sonnet-4-5",
+    "tope_tokens": 16000,
+    "propuestas": 36,
+    "segundos": 60.4,
+    "llamadas": [
+      {
+        "paso": "individual",
+        "huella_entrada": "70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4",
+        "caracteres_entrada": 5837,
+        "segundos": 31.5,
+        "propuestas": 25
+      },
+      {
+        "paso": "pares",
+        "huella_entrada": "9c5ac3a718d9d68a541e68f69a3155ad93cf43e00b23cb107c82b35ac0c33037",
+        "caracteres_entrada": 6391,
+        "segundos": 28.9,
+        "propuestas": 11
+      }
+    ],
+    "huella_conjunto": "6ced2dd404d776acd5bf57be4c2dc3697ac5b125aeecb392d46875a7d4a571c1"
+  },
+  "propuestas": [
+    {
+      "descripcion": "VendorID debe ser 6 (Myle Technologies Inc) o 7 (Helix) según los proveedores válidos",
+      "dimension": "conformity",
+      "columnas": [
+        "VendorID"
+      ],
+      "expresion": "VendorID IS NULL OR VendorID = '' OR TRY_CAST(VendorID AS INT) IN (6, 7)",
+      "citas": [
+        {
+          "localizador": "C1",
+          "texto": "6 = Myle Technologies Inc 7 = Helix"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 48984,
+        "tasa": 0.97968,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 97.97% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de dropoff debe ser posterior o igual a la fecha de pickup",
+      "dimension": "consistency",
+      "columnas": [
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime"
+      ],
+      "expresion": "tpep_pickup_datetime IS NULL OR tpep_pickup_datetime = '' OR tpep_dropoff_datetime IS NULL OR tpep_dropoff_datetime = '' OR TRY_TO_TIMESTAMP(tpep_dropoff_datetime, 'yyyy-MM-dd HH:mm:ss') >= TRY_TO_TIMESTAMP(tpep_pickup_datetime, 'yyyy-MM-dd HH:mm:ss')",
+      "citas": [
+        {
+          "localizador": "C2",
+          "texto": "The date and time when the meter was engaged."
+        },
+        {
+          "localizador": "C3",
+          "texto": "The date and time when the meter was disengaged."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El número de pasajeros debe ser mayor que cero cuando está informado",
+      "dimension": "accuracy",
+      "columnas": [
+        "passenger_count"
+      ],
+      "expresion": "passenger_count IS NULL OR passenger_count = '' OR TRY_CAST(passenger_count AS BIGINT) > 0",
+      "citas": [
+        {
+          "localizador": "C4",
+          "texto": "The number of passengers in the vehicle."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 305,
+        "tasa": 0.0061,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La distancia del viaje debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "trip_distance"
+      ],
+      "expresion": "trip_distance IS NULL OR trip_distance = '' OR TRY_CAST(trip_distance AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C5",
+          "texto": "The elapsed trip distance in miles reported by the taximeter."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "RatecodeID debe estar entre los códigos válidos (1-6 o 99)",
+      "dimension": "conformity",
+      "columnas": [
+        "RatecodeID"
+      ],
+      "expresion": "RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS BIGINT) IN (1, 2, 3, 4, 5, 6, 99)",
+      "citas": [
+        {
+          "localizador": "C6",
+          "texto": "1 = Standard rate 2 = JFK 3 = Newark 4 = Nassau or Westchester 5 = Negotiated fare 6 = Group ride 99 = Null/unknown"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: '1 = Standard rate 2 = JFK 3 = Newark 4 = Nassau or Westchester 5 = Negotiated fa'."
+      },
+      "descarte": "cita que no aparece en el documento: '1 = Standard rate 2 = JFK 3 = Newark 4 = Nassau or Westchester 5 = Negotiated fa'",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El flag de store and forward debe ser Y o N",
+      "dimension": "conformity",
+      "columnas": [
+        "store_and_fwd_flag"
+      ],
+      "expresion": "store_and_fwd_flag IS NULL OR store_and_fwd_flag = '' OR store_and_fwd_flag IN ('Y', 'N')",
+      "citas": [
+        {
+          "localizador": "C7",
+          "texto": "Y = store and forward trip N = not a store and forward trip"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "PULocationID debe estar informado como zona TLC válida",
+      "dimension": "completeness",
+      "columnas": [
+        "PULocationID"
+      ],
+      "expresion": "PULocationID IS NOT NULL AND PULocationID != '' AND TRY_CAST(PULocationID AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C8",
+          "texto": "TLC Taxi Zone in which the taximeter was engaged."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "DOLocationID debe estar informado como zona TLC válida",
+      "dimension": "completeness",
+      "columnas": [
+        "DOLocationID"
+      ],
+      "expresion": "DOLocationID IS NOT NULL AND DOLocationID != '' AND TRY_CAST(DOLocationID AS INT) IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C9",
+          "texto": "TLC Taxi Zone in which the taximeter was disengaged."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "payment_type debe estar entre los tipos de pago válidos (0-6)",
+      "dimension": "conformity",
+      "columnas": [
+        "payment_type"
+      ],
+      "expresion": "payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS BIGINT) IN (0, 1, 2, 3, 4, 5, 6)",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "0 = Flex Fare trip 1 = Credit card 2 = Cash 3 = No charge 4 = Dispute 5 = Unknown 6 = Voided trip"
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: '0 = Flex Fare trip 1 = Credit card 2 = Cash 3 = No charge 4 = Dispute 5 = Unknow'."
+      },
+      "descarte": "cita que no aparece en el documento: '0 = Flex Fare trip 1 = Credit card 2 = Cash 3 = No charge 4 = Dispute 5 = Unknow'",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El importe de la tarifa debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "fare_amount"
+      ],
+      "expresion": "fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 947,
+        "tasa": 0.01894,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.89% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Los extras y recargos deben ser mayores o iguales a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "extra"
+      ],
+      "expresion": "extra IS NULL OR extra = '' OR TRY_CAST(extra AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C12",
+          "texto": "Miscellaneous extras and surcharges."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 478,
+        "tasa": 0.00956,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El impuesto MTA debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "mta_tax"
+      ],
+      "expresion": "mta_tax IS NULL OR mta_tax = '' OR TRY_CAST(mta_tax AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C13",
+          "texto": "Tax that is automatically triggered based on the metered rate in use."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 887,
+        "tasa": 0.01774,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.77% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El importe de propina debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "tip_amount"
+      ],
+      "expresion": "tip_amount IS NULL OR tip_amount = '' OR TRY_CAST(tip_amount AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C14",
+          "texto": "Tip amount – This field is automatically populated for credit card tips. Cash tips are not included."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'."
+      },
+      "descarte": "cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Las propinas en efectivo no se registran, solo las de tarjeta de crédito tienen propina",
+      "dimension": "consistency",
+      "columnas": [
+        "payment_type",
+        "tip_amount"
+      ],
+      "expresion": "payment_type IS NULL OR payment_type = '' OR tip_amount IS NULL OR tip_amount = '' OR TRY_CAST(payment_type AS BIGINT) != 2 OR TRY_CAST(tip_amount AS DOUBLE) = 0",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "1 = Credit card 2 = Cash"
+        },
+        {
+          "localizador": "C14",
+          "texto": "Tip amount – This field is automatically populated for credit card tips. Cash tips are not included."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'."
+      },
+      "descarte": "cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El importe de peajes debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "tolls_amount"
+      ],
+      "expresion": "tolls_amount IS NULL OR tolls_amount = '' OR TRY_CAST(tolls_amount AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C15",
+          "texto": "Total amount of all tolls paid in trip."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 86,
+        "tasa": 0.00172,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El recargo de mejora debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "improvement_surcharge"
+      ],
+      "expresion": "improvement_surcharge IS NULL OR improvement_surcharge = '' OR TRY_CAST(improvement_surcharge AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C16",
+          "texto": "Improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge'."
+      },
+      "descarte": "cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge'",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El importe total debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "total_amount"
+      ],
+      "expresion": "total_amount IS NULL OR total_amount = '' OR TRY_CAST(total_amount AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C17",
+          "texto": "The total amount charged to passengers. Does not include cash tips."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 969,
+        "tasa": 0.01938,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.94% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El recargo por congestión debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "congestion_surcharge"
+      ],
+      "expresion": "congestion_surcharge IS NULL OR congestion_surcharge = '' OR TRY_CAST(congestion_surcharge AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C18",
+          "texto": "Total amount collected in trip for NYS congestion surcharge."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 765,
+        "tasa": 0.0153,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.53% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La tarifa de aeropuerto debe ser mayor o igual a cero y solo aplica a recogidas en LaGuardia y JFK",
+      "dimension": "accuracy",
+      "columnas": [
+        "Airport_fee"
+      ],
+      "expresion": "Airport_fee IS NULL OR Airport_fee = '' OR TRY_CAST(Airport_fee AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C19",
+          "texto": "For pick up only at LaGuardia and John F. Kennedy Airports."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 167,
+        "tasa": 0.00334,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La tarifa de congestión CBD debe ser mayor o igual a cero",
+      "dimension": "accuracy",
+      "columnas": [
+        "cbd_congestion_fee"
+      ],
+      "expresion": "cbd_congestion_fee IS NULL OR cbd_congestion_fee = '' OR TRY_CAST(cbd_congestion_fee AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C20",
+          "texto": "Per-trip charge for MTA's Congestion Relief Zone starting Jan. 5, 2025."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 681,
+        "tasa": 0.01362,
+        "umbral": 0.01,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.36% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "El importe total debe aproximarse a la suma de sus componentes",
+      "dimension": "consistency",
+      "columnas": [
+        "total_amount",
+        "fare_amount",
+        "extra",
+        "mta_tax",
+        "tip_amount",
+        "tolls_amount",
+        "improvement_surcharge",
+        "congestion_surcharge",
+        "Airport_fee",
+        "cbd_congestion_fee"
+      ],
+      "expresion": "total_amount IS NULL OR total_amount = '' OR fare_amount IS NULL OR fare_amount = '' OR ABS(TRY_CAST(total_amount AS DOUBLE) - (COALESCE(TRY_CAST(fare_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(extra AS DOUBLE), 0) + COALESCE(TRY_CAST(mta_tax AS DOUBLE), 0) + COALESCE(TRY_CAST(tip_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(tolls_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(improvement_surcharge AS DOUBLE), 0) + COALESCE(TRY_CAST(congestion_surcharge AS DOUBLE), 0) + COALESCE(TRY_CAST(Airport_fee AS DOUBLE), 0) + COALESCE(TRY_CAST(cbd_congestion_fee AS DOUBLE), 0))) < 0.02",
+      "citas": [
+        {
+          "localizador": "C17",
+          "texto": "The total amount charged to passengers. Does not include cash tips."
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: la regla relaciona 10 columnas y cita 2 variables: cada una necesita su sustento."
+      },
+      "descarte": "la regla relaciona 10 columnas y cita 2 variables: cada una necesita su sustento",
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de pickup debe estar en formato válido yyyy-MM-dd HH:mm:ss",
+      "dimension": "conformity",
+      "columnas": [
+        "tpep_pickup_datetime"
+      ],
+      "expresion": "tpep_pickup_datetime IS NULL OR tpep_pickup_datetime = '' OR TRY_TO_TIMESTAMP(tpep_pickup_datetime, 'yyyy-MM-dd HH:mm:ss') IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C2",
+          "texto": "The date and time when the meter was engaged."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de dropoff debe estar en formato válido yyyy-MM-dd HH:mm:ss",
+      "dimension": "conformity",
+      "columnas": [
+        "tpep_dropoff_datetime"
+      ],
+      "expresion": "tpep_dropoff_datetime IS NULL OR tpep_dropoff_datetime = '' OR TRY_TO_TIMESTAMP(tpep_dropoff_datetime, 'yyyy-MM-dd HH:mm:ss') IS NOT NULL",
+      "citas": [
+        {
+          "localizador": "C3",
+          "texto": "The date and time when the meter was disengaged."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.01,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Para viajes sin cargo el importe total debe ser cero o cercano a cero",
+      "dimension": "consistency",
+      "columnas": [
+        "payment_type",
+        "total_amount"
+      ],
+      "expresion": "payment_type IS NULL OR payment_type = '' OR total_amount IS NULL OR total_amount = '' OR TRY_CAST(payment_type AS BIGINT) != 3 OR TRY_CAST(total_amount AS DOUBLE) <= 0.02",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "3 = No charge"
+        },
+        {
+          "localizador": "C17",
+          "texto": "The total amount charged to passengers. Does not include cash tips."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 332,
+        "tasa": 0.00664,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 0.66% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "Para viajes anulados el importe total debe ser cero o cercano a cero",
+      "dimension": "consistency",
+      "columnas": [
+        "payment_type",
+        "total_amount"
+      ],
+      "expresion": "payment_type IS NULL OR payment_type = '' OR total_amount IS NULL OR total_amount = '' OR TRY_CAST(payment_type AS BIGINT) != 6 OR TRY_CAST(total_amount AS DOUBLE) <= 0.02",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "6 = Voided trip"
+        },
+        {
+          "localizador": "C17",
+          "texto": "The total amount charged to passengers. Does not include cash tips."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "individual"
+    },
+    {
+      "descripcion": "La fecha de dropoff debe ser posterior o igual a la fecha de pickup",
+      "dimension": "consistency",
+      "columnas": [
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime"
+      ],
+      "expresion": "tpep_pickup_datetime IS NULL OR tpep_pickup_datetime = '' OR tpep_dropoff_datetime IS NULL OR tpep_dropoff_datetime = '' OR TRY_TO_TIMESTAMP(tpep_dropoff_datetime, 'yyyy-MM-dd HH:mm:ss') >= TRY_TO_TIMESTAMP(tpep_pickup_datetime, 'yyyy-MM-dd HH:mm:ss')",
+      "citas": [
+        {
+          "localizador": "C2",
+          "texto": "The date and time when the meter was engaged."
+        },
+        {
+          "localizador": "C3",
+          "texto": "The date and time when the meter was disengaged."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: repite la expresión de la propuesta 2."
+      },
+      "descarte": "repite la expresión de la propuesta 2",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El Airport_fee solo debe aplicarse cuando el pickup es en aeropuertos JFK o LaGuardia, indicado por RatecodeID 2",
+      "dimension": "consistency",
+      "columnas": [
+        "Airport_fee",
+        "RatecodeID"
+      ],
+      "expresion": "Airport_fee IS NULL OR Airport_fee = '' OR TRY_CAST(Airport_fee AS DOUBLE) IS NULL OR TRY_CAST(Airport_fee AS DOUBLE) = 0 OR RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) = 2",
+      "citas": [
+        {
+          "localizador": "C6",
+          "texto": "2 = JFK"
+        },
+        {
+          "localizador": "C19",
+          "texto": "For pick up only at LaGuardia and John F. Kennedy Airports."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita sin texto del documento."
+      },
+      "descarte": "cita sin texto del documento",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Las propinas solo se registran automáticamente para pagos con tarjeta de crédito (payment_type 1)",
+      "dimension": "consistency",
+      "columnas": [
+        "tip_amount",
+        "payment_type"
+      ],
+      "expresion": "tip_amount IS NULL OR tip_amount = '' OR TRY_CAST(tip_amount AS DOUBLE) IS NULL OR TRY_CAST(tip_amount AS DOUBLE) = 0 OR TRY_CAST(tip_amount AS DOUBLE) < 0 OR payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) = 1",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "1 = Credit card 2 = Cash"
+        },
+        {
+          "localizador": "C14",
+          "texto": "Tip amount – This field is automatically populated for credit card tips. Cash tips are not included."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'."
+      },
+      "descarte": "cita que no aparece en el documento: 'Tip amount – This field is automatically populated for credit card tips. Cash ti'",
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El total_amount debe ser consistente con la suma de los componentes de tarifa",
+      "dimension": "accuracy",
+      "columnas": [
+        "total_amount",
+        "fare_amount",
+        "extra",
+        "mta_tax",
+        "tip_amount",
+        "tolls_amount",
+        "improvement_surcharge",
+        "congestion_surcharge",
+        "Airport_fee",
+        "cbd_congestion_fee"
+      ],
+      "expresion": "total_amount IS NULL OR total_amount = '' OR TRY_CAST(total_amount AS DOUBLE) IS NULL OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR ABS(TRY_CAST(total_amount AS DOUBLE) - (COALESCE(TRY_CAST(fare_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(extra AS DOUBLE), 0) + COALESCE(TRY_CAST(mta_tax AS DOUBLE), 0) + COALESCE(TRY_CAST(tip_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(tolls_amount AS DOUBLE), 0) + COALESCE(TRY_CAST(improvement_surcharge AS DOUBLE), 0) + COALESCE(TRY_CAST(congestion_surcharge AS DOUBLE), 0) + COALESCE(TRY_CAST(Airport_fee AS DOUBLE), 0) + COALESCE(TRY_CAST(cbd_congestion_fee AS DOUBLE), 0))) < 0.02",
+      "citas": [
+        {
+          "localizador": "C17",
+          "texto": "The total amount charged to passengers. Does not include cash tips."
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        },
+        {
+          "localizador": "C12",
+          "texto": "Miscellaneous extras and surcharges."
+        },
+        {
+          "localizador": "C13",
+          "texto": "Tax that is automatically triggered based on the metered rate in use."
+        },
+        {
+          "localizador": "C14",
+          "texto": "Tip amount – This field is automatically populated for credit card tips."
+        },
+        {
+          "localizador": "C15",
+          "texto": "Total amount of all tolls paid in trip."
+        },
+        {
+          "localizador": "C16",
+          "texto": "Improvement surcharge assessed trips at the flag drop."
+        },
+        {
+          "localizador": "C18",
+          "texto": "Total amount collected in trip for NYS congestion surcharge."
+        },
+        {
+          "localizador": "C19",
+          "texto": "For pick up only at LaGuardia and John F. Kennedy Airports."
+        },
+        {
+          "localizador": "C20",
+          "texto": "Per-trip charge for MTA's Congestion Relief Zone starting Jan. 5, 2025."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 9025,
+        "tasa": 0.1805,
+        "umbral": 0.001,
+        "veredicto": "revisar",
+        "motivo": "viola el 18.05% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Para viajes sin cargo (payment_type 3) el fare_amount debe ser cero o negativo",
+      "dimension": "consistency",
+      "columnas": [
+        "payment_type",
+        "fare_amount"
+      ],
+      "expresion": "payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) IS NULL OR TRY_CAST(payment_type AS INT) != 3 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "3 = No charge"
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 332,
+        "tasa": 0.00664,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 0.66% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Para viajes anulados (payment_type 6) el total_amount debe ser cero o negativo",
+      "dimension": "consistency",
+      "columnas": [
+        "payment_type",
+        "total_amount"
+      ],
+      "expresion": "payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) IS NULL OR TRY_CAST(payment_type AS INT) != 6 OR total_amount IS NULL OR total_amount = '' OR TRY_CAST(total_amount AS DOUBLE) IS NULL OR TRY_CAST(total_amount AS DOUBLE) <= 0",
+      "citas": [
+        {
+          "localizador": "C10",
+          "texto": "6 = Voided trip"
+        },
+        {
+          "localizador": "C17",
+          "texto": "The total amount charged to passengers."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.005,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "La distancia del viaje debe ser mayor a cero cuando hay un fare_amount positivo",
+      "dimension": "consistency",
+      "columnas": [
+        "trip_distance",
+        "fare_amount"
+      ],
+      "expresion": "fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0 OR trip_distance IS NULL OR trip_distance = '' OR TRY_CAST(trip_distance AS DOUBLE) IS NULL OR TRY_CAST(trip_distance AS DOUBLE) > 0",
+      "citas": [
+        {
+          "localizador": "C5",
+          "texto": "The elapsed trip distance in miles reported by the taximeter."
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 930,
+        "tasa": 0.0186,
+        "umbral": 0.005,
+        "veredicto": "revisar",
+        "motivo": "viola el 1.86% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El PULocationID y DOLocationID deben ser diferentes para viajes con distancia positiva",
+      "dimension": "consistency",
+      "columnas": [
+        "PULocationID",
+        "DOLocationID",
+        "trip_distance"
+      ],
+      "expresion": "trip_distance IS NULL OR trip_distance = '' OR TRY_CAST(trip_distance AS DOUBLE) IS NULL OR TRY_CAST(trip_distance AS DOUBLE) <= 0.1 OR PULocationID IS NULL OR PULocationID = '' OR DOLocationID IS NULL OR DOLocationID = '' OR TRY_CAST(PULocationID AS INT) IS NULL OR TRY_CAST(DOLocationID AS INT) IS NULL OR TRY_CAST(PULocationID AS INT) != TRY_CAST(DOLocationID AS INT)",
+      "citas": [
+        {
+          "localizador": "C8",
+          "texto": "TLC Taxi Zone in which the taximeter was engaged."
+        },
+        {
+          "localizador": "C9",
+          "texto": "TLC Taxi Zone in which the taximeter was disengaged."
+        },
+        {
+          "localizador": "C5",
+          "texto": "The elapsed trip distance in miles reported by the taximeter."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 2035,
+        "tasa": 0.0407,
+        "umbral": 0.003333,
+        "veredicto": "revisar",
+        "motivo": "viola el 4.07% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "Para tarifa negociada (RatecodeID 5) no aplica el cálculo estándar por taxímetro",
+      "dimension": "consistency",
+      "columnas": [
+        "RatecodeID",
+        "fare_amount",
+        "trip_distance"
+      ],
+      "expresion": "RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) IS NULL OR TRY_CAST(RatecodeID AS INT) != 5 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR trip_distance IS NULL OR trip_distance = ''",
+      "citas": [
+        {
+          "localizador": "C6",
+          "texto": "5 = Negotiated fare"
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        },
+        {
+          "localizador": "C5",
+          "texto": "The elapsed trip distance in miles reported by the taximeter."
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 1371,
+        "tasa": 0.02742,
+        "umbral": 0.003333,
+        "veredicto": "revisar",
+        "motivo": "viola el 2.74% de los registros oficiales"
+      },
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: el censo la devuelve a revision."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El mta_tax se activa automáticamente según la tarifa en uso, debe estar presente cuando hay fare_amount positivo con tarifa estándar",
+      "dimension": "consistency",
+      "columnas": [
+        "mta_tax",
+        "fare_amount",
+        "RatecodeID"
+      ],
+      "expresion": "RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) IS NULL OR TRY_CAST(RatecodeID AS INT) != 1 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0 OR mta_tax IS NULL OR mta_tax = '' OR TRY_CAST(mta_tax AS DOUBLE) IS NULL OR TRY_CAST(mta_tax AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C13",
+          "texto": "Tax that is automatically triggered based on the metered rate in use."
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        },
+        {
+          "localizador": "C6",
+          "texto": "1 = Standard rate"
+        }
+      ],
+      "censo": {
+        "muestra": "muestra de nyc_tlc_yellow, 50,000 filas",
+        "filas": 50000,
+        "evaluables": 50000,
+        "noEvaluables": 0,
+        "coberturaEvaluable": 1.0,
+        "coberturaMinima": 0.5,
+        "violacionesNativas": 0,
+        "tasa": 0.0,
+        "umbral": 0.003333,
+        "veredicto": "aceptada",
+        "motivo": ""
+      },
+      "revision": {
+        "decision": "aceptada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala."
+      },
+      "descarte": null,
+      "paso": "pares"
+    },
+    {
+      "descripcion": "El improvement_surcharge se aplica al inicio del viaje (flag drop), debe estar presente cuando hay fare_amount positivo",
+      "dimension": "consistency",
+      "columnas": [
+        "improvement_surcharge",
+        "fare_amount"
+      ],
+      "expresion": "fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR TRY_CAST(fare_amount AS DOUBLE) <= 0 OR improvement_surcharge IS NULL OR improvement_surcharge = '' OR TRY_CAST(improvement_surcharge AS DOUBLE) IS NULL OR TRY_CAST(improvement_surcharge AS DOUBLE) >= 0",
+      "citas": [
+        {
+          "localizador": "C16",
+          "texto": "Improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015."
+        },
+        {
+          "localizador": "C11",
+          "texto": "The time-and-distance fare calculated by the meter."
+        }
+      ],
+      "censo": null,
+      "revision": {
+        "decision": "rechazada",
+        "revisor": "adopcion",
+        "fecha": "2026-10-08",
+        "justificacion": "Estudio de adopción: se acepta lo que el censo avala. Motivo: cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge'."
+      },
+      "descarte": "cita que no aparece en el documento: 'Improvement surcharge assessed trips at the flag drop. The improvement surcharge'",
+      "paso": "pares"
+    }
+  ]
+}

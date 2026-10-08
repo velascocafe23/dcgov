@@ -1,0 +1,253 @@
+```yaml
+- descripcion: Si el contrato habilita pago adelantado, debe existir un valor de pago adelantado mayor a cero
+  dimension: consistency
+  columnas: [habilita_pago_adelantado, valor_de_pago_adelantado]
+  citas:
+    - localizador: C28
+      texto: "Determina si el contrato tiene habilitada la opción de pago de adelantos"
+    - localizador: C36
+      texto: "Valor del pago por adelantado"
+  expresion: habilita_pago_adelantado IS NULL OR habilita_pago_adelantado = '' OR habilita_pago_adelantado != 'Si' OR (valor_de_pago_adelantado IS NOT NULL AND valor_de_pago_adelantado != '' AND TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) > 0)
+
+- descripcion: Si el contrato ha sido liquidado, deben existir fechas de inicio y fin de liquidación
+  dimension: completeness
+  columnas: [liquidaci_n, fecha_inicio_liquidacion, fecha_fin_liquidacion]
+  citas:
+    - localizador: C29
+      texto: "Determina si el contrato ha sido liquidado"
+    - localizador: C65
+      texto: "Fecha de inicio de liquidación del contrato electrónico"
+    - localizador: C66
+      texto: "Fecha de fin de liquidación del contrato electrónico"
+  expresion: liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n != 'Si' OR (fecha_inicio_liquidacion IS NOT NULL AND fecha_inicio_liquidacion != '' AND fecha_fin_liquidacion IS NOT NULL AND fecha_fin_liquidacion != '')
+
+- descripcion: La fecha de inicio del contrato no puede ser posterior a la fecha de fin del contrato
+  dimension: consistency
+  columnas: [fecha_de_inicio_del_contrato, fecha_de_fin_del_contrato]
+  citas:
+    - localizador: C20
+      texto: "Fecha de inicio de las responsabilidades contractuales"
+    - localizador: C21
+      texto: "Fecha de fin de las responsabilidades contractuales"
+  expresion: fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: La fecha de firma debe ser anterior o igual a la fecha de inicio del contrato
+  dimension: consistency
+  columnas: [fecha_de_firma, fecha_de_inicio_del_contrato]
+  citas:
+    - localizador: C19
+      texto: "Fecha de firma del contrato electronico"
+    - localizador: C20
+      texto: "Fecha de inicio de las responsabilidades contractuales"
+  expresion: fecha_de_firma IS NULL OR fecha_de_firma = '' OR fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: El valor de pago adelantado no puede superar el valor del contrato
+  dimension: consistency
+  columnas: [valor_del_contrato, valor_de_pago_adelantado]
+  citas:
+    - localizador: C35
+      texto: "Valor total del contrato"
+    - localizador: C36
+      texto: "Valor del pago por adelantado"
+  expresion: valor_del_contrato IS NULL OR valor_del_contrato = '' OR valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))
+
+- descripcion: El valor facturado no puede superar el valor del contrato
+  dimension: consistency
+  columnas: [valor_del_contrato, valor_facturado]
+  citas:
+    - localizador: C35
+      texto: "Valor total del contrato"
+    - localizador: C37
+      texto: "Valor Facturado a la fecha"
+  expresion: valor_del_contrato IS NULL OR valor_del_contrato = '' OR valor_facturado IS NULL OR valor_facturado = '' OR TRY_CAST(valor_facturado AS DECIMAL(20,2)) <= TRY_CAST(valor_del_contrato AS DECIMAL(20,2))
+
+- descripcion: El valor pagado no puede superar el valor facturado
+  dimension: consistency
+  columnas: [valor_facturado, valor_pagado]
+  citas:
+    - localizador: C37
+      texto: "Valor Facturado a la fecha"
+    - localizador: C39
+      texto: "Valor Pagado a la fecha"
+  expresion: valor_facturado IS NULL OR valor_facturado = '' OR valor_pagado IS NULL OR valor_pagado = '' OR TRY_CAST(valor_pagado AS DECIMAL(20,2)) <= TRY_CAST(valor_facturado AS DECIMAL(20,2))
+
+- descripcion: Si el contrato ha sido reversado, deben existir fechas de inicio y fin de reversión
+  dimension: completeness
+  columnas: [reversion, fecha_inicio_reversi_n, fecha_fin_reversi_n]
+  citas:
+    - localizador: C32
+      texto: "Determina si el contrato ha sido reversado"
+    - localizador: C94
+      texto: "Fecha inicio reversión"
+    - localizador: C95
+      texto: "Fecha fin reversión"
+  expresion: reversion IS NULL OR reversion = '' OR reversion != 'Si' OR (fecha_inicio_reversi_n IS NOT NULL AND fecha_inicio_reversi_n != '' AND fecha_fin_reversi_n IS NOT NULL AND fecha_fin_reversi_n != '')
+
+- descripcion: Si existen obligaciones posconsumo, deben existir fechas de inicio y fin de obligaciones posconsumo
+  dimension: completeness
+  columnas: [obligaciones_postconsumo, fecha_inicio_obligaciones_posconsumo, fecha_fin_obligaciones_posconsumo]
+  citas:
+    - localizador: C31
+      texto: "Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la entrega del producto o prestación del servicio"
+    - localizador: C92
+      texto: "Fecha inicio obligaciones posconsumo"
+    - localizador: C93
+      texto: "Fecha fin obligaciones posconsumo"
+  expresion: obligaciones_postconsumo IS NULL OR obligaciones_postconsumo = '' OR obligaciones_postconsumo != 'Si' OR (fecha_inicio_obligaciones_posconsumo IS NOT NULL AND fecha_inicio_obligaciones_posconsumo != '' AND fecha_fin_obligaciones_posconsumo IS NOT NULL AND fecha_fin_obligaciones_posconsumo != '')
+
+- descripcion: La fecha de inicio de liquidación debe ser posterior o igual a la fecha de fin del contrato
+  dimension: consistency
+  columnas: [fecha_de_fin_del_contrato, fecha_inicio_liquidacion]
+  citas:
+    - localizador: C21
+      texto: "Fecha de fin de las responsabilidades contractuales"
+    - localizador: C65
+      texto: "Fecha de inicio de liquidación del contrato electrónico"
+  expresion: fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") >= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: La fecha de inicio de liquidación no puede ser posterior a la fecha de fin de liquidación
+  dimension: consistency
+  columnas: [fecha_inicio_liquidacion, fecha_fin_liquidacion]
+  citas:
+    - localizador: C65
+      texto: "Fecha de inicio de liquidación del contrato electrónico"
+    - localizador: C66
+      texto: "Fecha de fin de liquidación del contrato electrónico"
+  expresion: fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: La fecha de inicio de obligaciones posconsumo no puede ser posterior a la fecha de fin de obligaciones posconsumo
+  dimension: consistency
+  columnas: [fecha_inicio_obligaciones_posconsumo, fecha_fin_obligaciones_posconsumo]
+  citas:
+    - localizador: C92
+      texto: "Fecha inicio obligaciones posconsumo"
+    - localizador: C93
+      texto: "Fecha fin obligaciones posconsumo"
+  expresion: fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = '' OR fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: La fecha de inicio de reversión no puede ser posterior a la fecha de fin de reversión
+  dimension: consistency
+  columnas: [fecha_inicio_reversi_n, fecha_fin_reversi_n]
+  citas:
+    - localizador: C94
+      texto: "Fecha inicio reversión"
+    - localizador: C95
+      texto: "Fecha fin reversión"
+  expresion: fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+
+- descripcion: Si el proceso es postconflicto, deben existir puntos o pilares del acuerdo
+  dimension: completeness
+  columnas: [espostconflicto, puntos_del_acuerdo, pilares_del_acuerdo]
+  citas:
+    - localizador: C45
+      texto: "Determina si el proceso está asociado a algún evento de acuerdo de paz"
+    - localizador: C47
+      texto: "Pilares del acuerdo de paz, si el contrato es post conflicto"
+    - localizador: C48
+      texto: "Pilares del acuerdo de paz"
+  expresion: espostconflicto IS NULL OR espostconflicto = '' OR espostconflicto != 'Si' OR ((puntos_del_acuerdo IS NOT NULL AND puntos_del_acuerdo != '') OR (pilares_del_acuerdo IS NOT NULL AND pilares_del_acuerdo != ''))
+
+- descripcion: Si existe información bancaria, deben estar completos nombre del banco, tipo de cuenta y número de cuenta
+  dimension: completeness
+  columnas: [nombre_del_banco, tipo_de_cuenta, n_mero_de_cuenta]
+  citas:
+    - localizador: C69
+      texto: "Indica el nombre del banco en donde se consignaran los pagos del contrato"
+    - localizador: C70
+      texto: "Tipo de cuenta en la que se se consignaran los pago del contrato"
+    - localizador: C71
+      texto: "Numero de cuenta en donde se haran los pagos del contrato"
+  expresion: (nombre_del_banco IS NULL OR nombre_del_banco = '') AND (tipo_de_cuenta IS NULL OR tipo_de_cuenta = '') AND (n_mero_de_cuenta IS NULL OR n_mero_de_cuenta = '') OR (nombre_del_banco IS NOT NULL AND nombre_del_banco != '' AND tipo_de_cuenta IS NOT NULL AND tipo_de_cuenta != '' AND n_mero_de_cuenta IS NOT NULL AND n_mero_de_cuenta != '')
+
+- descripcion: Si el contrato puede ser prorrogado y existe fecha de notificación, esta debe ser válida
+  dimension: consistency
+  columnas: [el_contrato_puede_ser_prorrogado, fecha_de_notificaci_n_de_prorrogaci_n]
+  citas:
+    - localizador: C72
+      texto: "Indica si el contrato puede ser o no prorrogado"
+    - localizador: C73
+      texto: "Infica la fecha de notificación de la prorrogación del contrato"
+  expresion: el_contrato_puede_ser_prorrogado IS NULL OR el_contrato_puede_ser_prorrogado = '' OR el_contrato_puede_ser_prorrogado != 'Si' OR fecha_de_notificaci_n_de_prorrogaci_n IS NULL OR fecha_de_notificaci_n_de_prorrogaci_n = '' OR TRY_TO_TIMESTAMP(fecha_de_notificaci_n_de_prorrogaci_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+
+- descripcion: Si existe tipo de documento del proveedor, debe existir el número de documento del proveedor
+  dimension: completeness
+  columnas: [tipodocproveedor, documento_proveedor]
+  citas:
+    - localizador: C23
+      texto: "Tipo de documento del proveedor adjudicado"
+    - localizador: C24
+      texto: "Número de documento del proveedor adjudicado"
+  expresion: tipodocproveedor IS NULL OR tipodocproveedor = '' OR (documento_proveedor IS NOT NULL AND documento_proveedor != '')
+
+- descripcion: Si existe tipo de documento del representante legal, debe existir el número de identificación del representante legal
+  dimension: completeness
+  columnas: [tipo_de_identificaci_n_representante_legal, identificaci_n_representante_legal]
+  citas:
+    - localizador: C53
+      texto: "Tipo de identificación del representante legal de la entidad"
+    - localizador: C54
+      texto: "Numero de identificación del representante legal de la entidad"
+  expresion: tipo_de_identificaci_n_representante_legal IS NULL OR tipo_de_identificaci_n_representante_legal = '' OR (identificaci_n_representante_legal IS NOT NULL AND identificaci_n_representante_legal != '')
+
+- descripcion: Si existe tipo de documento del ordenador del gasto, debe existir el número de documento del ordenador del gasto
+  dimension: completeness
+  columnas: [tipo_de_documento_ordenador_del_gasto, n_mero_de_documento_ordenador_del_gasto]
+  citas:
+    - localizador: C75
+      texto: "Indica el tipo de documento del ordenador del gasto de la entidad compradora"
+    - localizador: C76
+      texto: "Indica el número de documento del ordenador del gasto"
+  expresion: tipo_de_documento_ordenador_del_gasto IS NULL OR tipo_de_documento_ordenador_del_gasto = '' OR (n_mero_de_documento_ordenador_del_gasto IS NOT NULL AND n_mero_de_documento_ordenador_del_gasto != '')
+
+- descripcion: Si existe tipo de documento del supervisor, debe existir el número de documento del supervisor
+  dimension: completeness
+  columnas: [tipo_de_documento_supervisor, n_mero_de_documento_supervisor]
+  citas:
+    - localizador: C78
+      texto: "Indica el tipo de documento del supervisor de la entidad compradora"
+    - localizador: C79
+      texto: "Indica el número de documento del supervisor"
+  expresion: tipo_de_documento_supervisor IS NULL OR tipo_de_documento_supervisor = '' OR (n_mero_de_documento_supervisor IS NOT NULL AND n_mero_de_documento_supervisor != '')
+
+- descripcion: Si existe tipo de documento del ordenador de pago, debe existir el número de documento del ordenador de pago
+  dimension: completeness
+  columnas: [tipo_de_documento_ordenador_de_pago, n_mero_de_documento_ordenador_de_pago]
+  citas:
+    - localizador: C81
+      texto: "Indica el tipo de documento del Ordenador de Pago de la entidad compradora"
+    - localizador: C82
+      texto: "Indica el número de documento del Ordenador de Pago"
+  expresion: tipo_de_documento_ordenador_de_pago IS NULL OR tipo_de_documento_ordenador_de_pago = '' OR (n_mero_de_documento_ordenador_de_pago IS NOT NULL AND n_mero_de_documento_ordenador_de_pago != '')
+
+- descripcion: Si se utilizaron documentos tipo, debe existir descripción de los documentos tipo
+  dimension: completeness
+  columnas: [documentos_tipo, descripcion_documentos_tipo]
+  citas:
+    - localizador: C83
+      texto: "Indica si se utilizaron documentos tipo en el contrato"
+    - localizador: C84
+      texto: "Descripción de los documentos tipo utilizados"
+  expresion: documentos_tipo IS NULL OR documentos_tipo = '' OR documentos_tipo != 'Si' OR (descripcion_documentos_tipo IS NOT NULL AND descripcion_documentos_tipo != '')
+
+- descripcion: El valor pendiente de pago debe ser consistente con el valor facturado menos el valor pagado
+  dimension: accuracy
+  columnas: [valor_facturado, valor_pagado, valor_pendiente_de_pago]
+  citas:
+    - localizador: C37
+      texto: "Valor Facturado a la fecha"
+    - localizador: C39
+      texto: "Valor Pagado a la fecha"
+    - localizador: C38
+      texto: "Valor Pendiente de Pago a la fecha"
+  expresion: valor_facturado IS NULL OR valor_facturado = '' OR valor_pagado IS NULL OR valor_pagado = '' OR valor_pendiente_de_pago IS NULL OR valor_pendiente_de_pago = '' OR ABS(TRY_CAST(valor_pendiente_de_pago AS DECIMAL(20,2)) - (TRY_CAST(valor_facturado AS DECIMAL(20,2)) - TRY_CAST(valor_pagado AS DECIMAL(20,2)))) < 0.01
+
+- descripcion: El valor amortizado no puede superar el valor de pago adelantado
+  dimension: consistency
+  columnas: [valor_de_pago_adelantado, valor_amortizado]
+  citas:
+    - localizador: C36
+      texto: "Valor del pago por adelantado"
+    - localizador: C40
+      texto: "Valor Amortizado a la fecha"
+  expresion: valor_de_pago_adelantado IS NULL OR valor_de_pago_adelantado = '' OR valor_amortizado IS NULL OR valor_amortizado = '' OR TRY_CAST(valor_amortizado AS DECIMAL(20,2)) <= TRY_CAST(valor_de_pago_adelantado AS DECIMAL(20,2))
+```

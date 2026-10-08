@@ -1,0 +1,17 @@
+{
+  "fuente": "airbnb_bogota",
+  "titulo": "Inside Airbnb, listados de Bogotá",
+  "productor": "Inside Airbnb (datos de Airbnb)",
+  "licencia": "CC BY 4.0",
+  "preparado": "2026-10-08T14:31:11+00:00",
+  "filas": 19505,
+  "columnas": 90,
+  "campos_documentados": 54,
+  "huella_documento": "df63be9a0e11ace486345773bf465ca9dc3f891986779303bdab052117d1b9db",
+  "origen": {
+    "csv": "https://data.insideairbnb.com/colombia/dc/bogotá/2026-09-14/data/listings.csv.gz",
+    "huella_csv": "aa529c45a5ae997e1fa2e6c12b663dbfaf2818df399a37e2348c95711e6c3a26",
+    "diccionario": "https://docs.google.com/spreadsheets/d/1iWCNJcSutYqpULSQHlNyGInUvHg2BoUGoNRIGa6Szc4/export?format=csv",
+    "huella_diccionario": "c0e01564c33e488e9076415138fc001059f8d2d507fdeb2511c1958ee0a122e1"
+  }
+}

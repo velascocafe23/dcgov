@@ -1,0 +1,3034 @@
+# Generado por la superficie de autoria de dcgov; no editar a mano.
+apiVersion: v3.1.0
+kind: DataContract
+id: urn:dcgov:secop_ii
+name: SECOP II, contratos electrónicos
+version: 0.1.0
+status: draft
+domain: estadisticas-vitales
+description:
+  purpose: Contrato de calidad para secop.contratos_electronicos.
+customProperties:
+- property: dcgovPerfil
+  value: procedencia/1.0
+- property: dcgovFuente
+  value:
+    documento: secop_ii.diccionario
+    fichero: secop_ii
+    huella: f80dab6effc8fbcea56035942723008b8acf798d4e0ad7ed7fa37765ee2dcc42
+schema:
+- name: secop.contratos_electronicos
+  physicalType: table
+  description: Todos los valores como texto, codigos sin ceros a la izquierda. Reglas producidas por la superficie
+    de autoria de dcgov.
+  quality:
+  - id: dcgov-R006
+    type: custom
+    engine: dqx
+    description: La fecha de inicio debe ser anterior o igual a la fecha de fin del contrato
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C20
+      description: Fecha de inicio de las responsabilidades contractuales
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C21
+      description: Fecha de fin de las responsabilidades contractuales
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C20
+      - C21
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 6
+        tasa: 0.00012
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r006
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR fecha_de_fin_del_contrato
+            IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            IS NULL OR TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato,
+            "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_de_inicio_del_contrato
+          - fecha_de_fin_del_contrato
+  - id: dcgov-R016
+    type: custom
+    engine: dqx
+    description: Si el contrato está liquidado, debe tener fecha de inicio de liquidación
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C29
+      description: Determina si el contrato ha sido liquidado
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C65
+      description: Fecha de inicio de liquidación del contrato electrónico
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C29
+      - C65
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 8
+        tasa: 0.00016
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r016
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n != 'Si' OR (fecha_inicio_liquidacion
+            IS NOT NULL AND fecha_inicio_liquidacion != '')
+          columns:
+          - liquidaci_n
+          - fecha_inicio_liquidacion
+  - id: dcgov-R019
+    type: custom
+    engine: dqx
+    description: La fecha de inicio de liquidación debe ser anterior o igual a la fecha de fin de liquidación
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C65
+      description: Fecha de inicio de liquidación del contrato electrónico
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C66
+      description: Fecha de fin de liquidación del contrato electrónico
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C65
+      - C66
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r019
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR fecha_fin_liquidacion
+            IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion,
+            "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_inicio_liquidacion
+          - fecha_fin_liquidacion
+  - id: dcgov-R024
+    type: custom
+    engine: dqx
+    description: La fecha inicio obligaciones posconsumo debe ser anterior o igual a la fecha fin
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C92
+      description: Fecha inicio obligaciones posconsumo
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C93
+      description: Fecha fin obligaciones posconsumo
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C92
+      - C93
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r024
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = ''
+            OR fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo,
+            "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo,
+            "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_inicio_obligaciones_posconsumo
+          - fecha_fin_obligaciones_posconsumo
+  - id: dcgov-R027
+    type: custom
+    engine: dqx
+    description: La fecha inicio reversión debe ser anterior o igual a la fecha fin reversión
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C94
+      description: Fecha inicio reversión
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C95
+      description: Fecha fin reversión
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C94
+      - C95
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r027
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR fecha_fin_reversi_n IS NULL
+            OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            IS NULL OR TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NULL OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n,
+            "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_inicio_reversi_n
+          - fecha_fin_reversi_n
+  - id: dcgov-R028
+    type: custom
+    engine: dqx
+    description: Si el contrato ha sido reversado, debe tener fecha de inicio de reversión
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C32
+      description: Determina si el contrato ha sido reversado
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C94
+      description: Fecha inicio reversión
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C32
+      - C94
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r028
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: reversion IS NULL OR reversion = '' OR reversion != 'Si' OR (fecha_inicio_reversi_n IS NOT
+            NULL AND fecha_inicio_reversi_n != '')
+          columns:
+          - reversion
+          - fecha_inicio_reversi_n
+  - id: dcgov-R037
+    type: custom
+    engine: dqx
+    description: Si el contrato ha sido liquidado, deben existir fechas de inicio y fin de liquidación
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C29
+      description: Determina si el contrato ha sido liquidado
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C65
+      description: Fecha de inicio de liquidación del contrato electrónico
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C66
+      description: Fecha de fin de liquidación del contrato electrónico
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C29
+      - C65
+      - C66
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 9
+        tasa: 0.00018
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r037
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n != 'Si' OR (fecha_inicio_liquidacion
+            IS NOT NULL AND fecha_inicio_liquidacion != '' AND fecha_fin_liquidacion IS NOT NULL AND fecha_fin_liquidacion
+            != '')
+          columns:
+          - liquidaci_n
+          - fecha_inicio_liquidacion
+          - fecha_fin_liquidacion
+  - id: dcgov-R038
+    type: custom
+    engine: dqx
+    description: La fecha de inicio del contrato no puede ser posterior a la fecha de fin del contrato
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C20
+      description: Fecha de inicio de las responsabilidades contractuales
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C21
+      description: Fecha de fin de las responsabilidades contractuales
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C20
+      - C21
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 6
+        tasa: 0.00012
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r038
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR fecha_de_fin_del_contrato
+            IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            <= TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_de_inicio_del_contrato
+          - fecha_de_fin_del_contrato
+  - id: dcgov-R039
+    type: custom
+    engine: dqx
+    description: Si el contrato ha sido reversado, deben existir fechas de inicio y fin de reversión
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C32
+      description: Determina si el contrato ha sido reversado
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C94
+      description: Fecha inicio reversión
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C95
+      description: Fecha fin reversión
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C32
+      - C94
+      - C95
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r039
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: reversion IS NULL OR reversion = '' OR reversion != 'Si' OR (fecha_inicio_reversi_n IS NOT
+            NULL AND fecha_inicio_reversi_n != '' AND fecha_fin_reversi_n IS NOT NULL AND fecha_fin_reversi_n !=
+            '')
+          columns:
+          - reversion
+          - fecha_inicio_reversi_n
+          - fecha_fin_reversi_n
+  - id: dcgov-R040
+    type: custom
+    engine: dqx
+    description: Si existen obligaciones posconsumo, deben existir fechas de inicio y fin de obligaciones posconsumo
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C31
+      description: Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la entrega
+        del producto o prestación del servicio
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C92
+      description: Fecha inicio obligaciones posconsumo
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C93
+      description: Fecha fin obligaciones posconsumo
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C31
+      - C92
+      - C93
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r040
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: obligaciones_postconsumo IS NULL OR obligaciones_postconsumo = '' OR obligaciones_postconsumo
+            != 'Si' OR (fecha_inicio_obligaciones_posconsumo IS NOT NULL AND fecha_inicio_obligaciones_posconsumo
+            != '' AND fecha_fin_obligaciones_posconsumo IS NOT NULL AND fecha_fin_obligaciones_posconsumo != '')
+          columns:
+          - obligaciones_postconsumo
+          - fecha_inicio_obligaciones_posconsumo
+          - fecha_fin_obligaciones_posconsumo
+  - id: dcgov-R041
+    type: custom
+    engine: dqx
+    description: La fecha de inicio de liquidación no puede ser posterior a la fecha de fin de liquidación
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C65
+      description: Fecha de inicio de liquidación del contrato electrónico
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C66
+      description: Fecha de fin de liquidación del contrato electrónico
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C65
+      - C66
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r041
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR fecha_fin_liquidacion
+            IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            <= TRY_TO_TIMESTAMP(fecha_fin_liquidacion, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_inicio_liquidacion
+          - fecha_fin_liquidacion
+  - id: dcgov-R042
+    type: custom
+    engine: dqx
+    description: La fecha de inicio de obligaciones posconsumo no puede ser posterior a la fecha de fin de obligaciones
+      posconsumo
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C92
+      description: Fecha inicio obligaciones posconsumo
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C93
+      description: Fecha fin obligaciones posconsumo
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C92
+      - C93
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r042
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = ''
+            OR fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo,
+            "yyyy-MM-dd'T'HH:mm:ss.SSS") <= TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_inicio_obligaciones_posconsumo
+          - fecha_fin_obligaciones_posconsumo
+  - id: dcgov-R043
+    type: custom
+    engine: dqx
+    description: La fecha de inicio de reversión no puede ser posterior a la fecha de fin de reversión
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C94
+      description: Fecha inicio reversión
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C95
+      description: Fecha fin reversión
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C94
+      - C95
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r043
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR fecha_fin_reversi_n IS NULL
+            OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+            <= TRY_TO_TIMESTAMP(fecha_fin_reversi_n, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+          columns:
+          - fecha_inicio_reversi_n
+          - fecha_fin_reversi_n
+  - id: dcgov-R044
+    type: custom
+    engine: dqx
+    description: Si el proceso es postconflicto, deben existir puntos o pilares del acuerdo
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C45
+      description: Determina si el proceso está asociado a algún evento de acuerdo de paz
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C47
+      description: Pilares del acuerdo de paz, si el contrato es post conflicto
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C48
+      description: Pilares del acuerdo de paz
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C45
+      - C47
+      - C48
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r044
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: espostconflicto IS NULL OR espostconflicto = '' OR espostconflicto != 'Si' OR ((puntos_del_acuerdo
+            IS NOT NULL AND puntos_del_acuerdo != '') OR (pilares_del_acuerdo IS NOT NULL AND pilares_del_acuerdo
+            != ''))
+          columns:
+          - espostconflicto
+          - puntos_del_acuerdo
+          - pilares_del_acuerdo
+  - id: dcgov-R045
+    type: custom
+    engine: dqx
+    description: Si existe información bancaria, deben estar completos nombre del banco, tipo de cuenta y número
+      de cuenta
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C69
+      description: Indica el nombre del banco en donde se consignaran los pagos del contrato
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C70
+      description: Tipo de cuenta en la que se se consignaran los pago del contrato
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C71
+      description: Numero de cuenta en donde se haran los pagos del contrato
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C69
+      - C70
+      - C71
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r045
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: (nombre_del_banco IS NULL OR nombre_del_banco = '') AND (tipo_de_cuenta IS NULL OR tipo_de_cuenta
+            = '') AND (n_mero_de_cuenta IS NULL OR n_mero_de_cuenta = '') OR (nombre_del_banco IS NOT NULL AND nombre_del_banco
+            != '' AND tipo_de_cuenta IS NOT NULL AND tipo_de_cuenta != '' AND n_mero_de_cuenta IS NOT NULL AND n_mero_de_cuenta
+            != '')
+          columns:
+          - nombre_del_banco
+          - tipo_de_cuenta
+          - n_mero_de_cuenta
+  - id: dcgov-R046
+    type: custom
+    engine: dqx
+    description: Si el contrato puede ser prorrogado y existe fecha de notificación, esta debe ser válida
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C72
+      description: Indica si el contrato puede ser o no prorrogado
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C73
+      description: Infica la fecha de notificación de la prorrogación del contrato
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C72
+      - C73
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r046
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: el_contrato_puede_ser_prorrogado IS NULL OR el_contrato_puede_ser_prorrogado = '' OR el_contrato_puede_ser_prorrogado
+            != 'Si' OR fecha_de_notificaci_n_de_prorrogaci_n IS NULL OR fecha_de_notificaci_n_de_prorrogaci_n =
+            '' OR TRY_TO_TIMESTAMP(fecha_de_notificaci_n_de_prorrogaci_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+          columns:
+          - el_contrato_puede_ser_prorrogado
+          - fecha_de_notificaci_n_de_prorrogaci_n
+  - id: dcgov-R047
+    type: custom
+    engine: dqx
+    description: Si existe tipo de documento del proveedor, debe existir el número de documento del proveedor
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C23
+      description: Tipo de documento del proveedor adjudicado
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C24
+      description: Número de documento del proveedor adjudicado
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C23
+      - C24
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r047
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: tipodocproveedor IS NULL OR tipodocproveedor = '' OR (documento_proveedor IS NOT NULL AND
+            documento_proveedor != '')
+          columns:
+          - tipodocproveedor
+          - documento_proveedor
+  - id: dcgov-R048
+    type: custom
+    engine: dqx
+    description: Si existe tipo de documento del representante legal, debe existir el número de identificación del
+      representante legal
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C53
+      description: Tipo de identificación del representante legal de la entidad
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C54
+      description: Numero de identificación del representante legal de la entidad
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C53
+      - C54
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r048
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: tipo_de_identificaci_n_representante_legal IS NULL OR tipo_de_identificaci_n_representante_legal
+            = '' OR (identificaci_n_representante_legal IS NOT NULL AND identificaci_n_representante_legal != '')
+          columns:
+          - tipo_de_identificaci_n_representante_legal
+          - identificaci_n_representante_legal
+  - id: dcgov-R049
+    type: custom
+    engine: dqx
+    description: Si existe tipo de documento del ordenador del gasto, debe existir el número de documento del ordenador
+      del gasto
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C75
+      description: Indica el tipo de documento del ordenador del gasto de la entidad compradora
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C76
+      description: Indica el número de documento del ordenador del gasto
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C75
+      - C76
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r049
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: tipo_de_documento_ordenador_del_gasto IS NULL OR tipo_de_documento_ordenador_del_gasto = ''
+            OR (n_mero_de_documento_ordenador_del_gasto IS NOT NULL AND n_mero_de_documento_ordenador_del_gasto
+            != '')
+          columns:
+          - tipo_de_documento_ordenador_del_gasto
+          - n_mero_de_documento_ordenador_del_gasto
+  - id: dcgov-R050
+    type: custom
+    engine: dqx
+    description: Si existe tipo de documento del supervisor, debe existir el número de documento del supervisor
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C78
+      description: Indica el tipo de documento del supervisor de la entidad compradora
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C79
+      description: Indica el número de documento del supervisor
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C78
+      - C79
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r050
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: tipo_de_documento_supervisor IS NULL OR tipo_de_documento_supervisor = '' OR (n_mero_de_documento_supervisor
+            IS NOT NULL AND n_mero_de_documento_supervisor != '')
+          columns:
+          - tipo_de_documento_supervisor
+          - n_mero_de_documento_supervisor
+  - id: dcgov-R051
+    type: custom
+    engine: dqx
+    description: Si existe tipo de documento del ordenador de pago, debe existir el número de documento del ordenador
+      de pago
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C81
+      description: Indica el tipo de documento del Ordenador de Pago de la entidad compradora
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C82
+      description: Indica el número de documento del Ordenador de Pago
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C81
+      - C82
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r051
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: tipo_de_documento_ordenador_de_pago IS NULL OR tipo_de_documento_ordenador_de_pago = '' OR
+            (n_mero_de_documento_ordenador_de_pago IS NOT NULL AND n_mero_de_documento_ordenador_de_pago != '')
+          columns:
+          - tipo_de_documento_ordenador_de_pago
+          - n_mero_de_documento_ordenador_de_pago
+  - id: dcgov-R052
+    type: custom
+    engine: dqx
+    description: Si se utilizaron documentos tipo, debe existir descripción de los documentos tipo
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C83
+      description: Indica si se utilizaron documentos tipo en el contrato
+    - type: sourceDocumentation
+      url: docs/fuentes/secop_ii.diccionario#C84
+      description: Descripción de los documentos tipo utilizados
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C83
+      - C84
+    - property: dcgovCenso
+      value:
+        muestra: muestra de secop_ii, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+    implementation:
+      name: dcgov_r052
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: documentos_tipo IS NULL OR documentos_tipo = '' OR documentos_tipo != 'Si' OR (descripcion_documentos_tipo
+            IS NOT NULL AND descripcion_documentos_tipo != '')
+          columns:
+          - documentos_tipo
+          - descripcion_documentos_tipo
+  properties:
+  - name: row_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: nombre_entidad
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R031
+      type: custom
+      engine: dqx
+      description: El nombre de la entidad debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C1
+        description: Nombre de la entidad del estado que publica el contrato
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C1
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r031
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: nombre_entidad IS NOT NULL AND nombre_entidad != ''
+            columns:
+            - nombre_entidad
+  - name: nit_entidad
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R001
+      type: custom
+      engine: dqx
+      description: El NIT de la entidad debe ser un número válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C2
+        description: NIT de la entidad del estado que publica el contrato
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C2
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r001
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: nit_entidad IS NULL OR nit_entidad = '' OR TRY_CAST(nit_entidad AS BIGINT) IS NOT NULL
+            columns:
+            - nit_entidad
+  - name: departamento
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: ciudad
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: localizaci_n
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: orden
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: sector
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: rama
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: entidad_centralizada
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: proceso_de_compra
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R030
+      type: custom
+      engine: dqx
+      description: El identificador del proceso de compra debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C10
+        description: Identificador del proceso de compra publicado
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C10
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r030
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: proceso_de_compra IS NOT NULL AND proceso_de_compra != ''
+            columns:
+            - proceso_de_compra
+  - name: id_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R029
+      type: custom
+      engine: dqx
+      description: El identificador del contrato debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C11
+        description: Identificador del contrato firmado, generado por la plataforma
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C11
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r029
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: id_contrato IS NOT NULL AND id_contrato != ''
+            columns:
+            - id_contrato
+  - name: referencia_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: estado_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R035
+      type: custom
+      engine: dqx
+      description: El estado del contrato debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C13
+        description: Estado del contrato, frente a su ejecución, firma o liquidación
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C13
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r035
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: estado_contrato IS NOT NULL AND estado_contrato != ''
+            columns:
+            - estado_contrato
+  - name: codigo_de_categoria_principal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: descripcion_del_proceso
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipo_de_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: modalidad_de_contratacion
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: justificacion_modalidad_de
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: fecha_de_firma
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R003
+      type: custom
+      engine: dqx
+      description: La fecha de firma debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C19
+        description: Fecha de firma del contrato electronico
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C19
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r003
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_de_firma IS NULL OR fecha_de_firma = '' OR TRY_TO_TIMESTAMP(fecha_de_firma, "yyyy-MM-dd'T'HH:mm:ss.SSS")
+              IS NOT NULL
+            columns:
+            - fecha_de_firma
+  - name: fecha_de_inicio_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R004
+      type: custom
+      engine: dqx
+      description: La fecha de inicio del contrato debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C20
+        description: Fecha de inicio de las responsabilidades contractuales
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C20
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r004
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_de_inicio_del_contrato IS NULL OR fecha_de_inicio_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_inicio_del_contrato,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_de_inicio_del_contrato
+  - name: fecha_de_fin_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R005
+      type: custom
+      engine: dqx
+      description: La fecha de fin del contrato debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C21
+        description: Fecha de fin de las responsabilidades contractuales
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C21
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r005
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_de_fin_del_contrato IS NULL OR fecha_de_fin_del_contrato = '' OR TRY_TO_TIMESTAMP(fecha_de_fin_del_contrato,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_de_fin_del_contrato
+  - name: condiciones_de_entrega
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipodocproveedor
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: documento_proveedor
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R033
+      type: custom
+      engine: dqx
+      description: El documento del proveedor debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C24
+        description: Número de documento del proveedor adjudicado
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C24
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r033
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: documento_proveedor IS NOT NULL AND documento_proveedor != ''
+            columns:
+            - documento_proveedor
+  - name: proveedor_adjudicado
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R032
+      type: custom
+      engine: dqx
+      description: El proveedor adjudicado debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C25
+        description: Nombre del proveedor adjudicado
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C25
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r032
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: proveedor_adjudicado IS NOT NULL AND proveedor_adjudicado != ''
+            columns:
+            - proveedor_adjudicado
+  - name: es_grupo
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R007
+      type: custom
+      engine: dqx
+      description: El campo es_grupo debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C26
+        description: Determina el proveedor es un grupo de entidades, existe un conjunto de datos de CCE que contiene
+          la conformación de los grupos
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C26
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r007
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: es_grupo IS NULL OR es_grupo = '' OR es_grupo IN ('Si', 'No')
+            columns:
+            - es_grupo
+  - name: es_pyme
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R008
+      type: custom
+      engine: dqx
+      description: El campo es_pyme debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C27
+        description: Determina si la empresa es una Pyme
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C27
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r008
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: es_pyme IS NULL OR es_pyme = '' OR es_pyme IN ('Si', 'No')
+            columns:
+            - es_pyme
+  - name: habilita_pago_adelantado
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: liquidaci_n
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R009
+      type: custom
+      engine: dqx
+      description: El campo liquidación debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C29
+        description: Determina si el contrato ha sido liquidado
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C29
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r009
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: liquidaci_n IS NULL OR liquidaci_n = '' OR liquidaci_n IN ('Si', 'No')
+            columns:
+            - liquidaci_n
+  - name: obligaci_n_ambiental
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R010
+      type: custom
+      engine: dqx
+      description: El campo obligación_ambiental debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C30
+        description: Determina si el contrato tiene compromisos de cumplimiento a obligaciones ambientales
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C30
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r010
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: obligaci_n_ambiental IS NULL OR obligaci_n_ambiental = '' OR obligaci_n_ambiental IN ('Si',
+              'No')
+            columns:
+            - obligaci_n_ambiental
+  - name: obligaciones_postconsumo
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R011
+      type: custom
+      engine: dqx
+      description: El campo obligaciones_postconsumo debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C31
+        description: Determina si el contrato tiene compromisos de cumplimiento a obligaciones posteriores a la
+          entrega del producto o prestación del servicio
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C31
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r011
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: obligaciones_postconsumo IS NULL OR obligaciones_postconsumo = '' OR obligaciones_postconsumo
+              IN ('Si', 'No')
+            columns:
+            - obligaciones_postconsumo
+  - name: reversion
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R012
+      type: custom
+      engine: dqx
+      description: El campo reversión debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C32
+        description: Determina si el contrato ha sido reversado
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C32
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r012
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: reversion IS NULL OR reversion = '' OR reversion IN ('Si', 'No')
+            columns:
+            - reversion
+  - name: origen_de_los_recursos
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: destino_gasto
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R034
+      type: custom
+      engine: dqx
+      description: El valor del contrato debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C35
+        description: Valor total del contrato
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C35
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r034
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: valor_del_contrato IS NOT NULL AND valor_del_contrato != ''
+            columns:
+            - valor_del_contrato
+  - name: valor_de_pago_adelantado
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_facturado
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_pendiente_de_pago
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_pagado
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_amortizado
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_pendiente_de
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: valor_pendiente_de_ejecucion
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: saldo_cdp
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: saldo_vigencia
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: espostconflicto
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R013
+      type: custom
+      engine: dqx
+      description: El campo espostconflicto debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C45
+        description: Determina si el proceso está asociado a algún evento de acuerdo de paz
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C45
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r013
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: espostconflicto IS NULL OR espostconflicto = '' OR espostconflicto IN ('Si', 'No')
+            columns:
+            - espostconflicto
+  - name: dias_adicionados
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R014
+      type: custom
+      engine: dqx
+      description: Los días adicionados deben ser un número no negativo cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C46
+        description: Días adicionados al contrato electrónico
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C46
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r014
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: dias_adicionados IS NULL OR dias_adicionados = '' OR (TRY_CAST(dias_adicionados AS INT)
+              IS NOT NULL AND TRY_CAST(dias_adicionados AS INT) >= 0)
+            columns:
+            - dias_adicionados
+  - name: puntos_del_acuerdo
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: pilares_del_acuerdo
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: urlproceso
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R036
+      type: custom
+      engine: dqx
+      description: La URL del proceso debe tener formato de URL válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C49
+        description: URL del proceso de compra en la plataforma SECOP II
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C49
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r036
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: urlproceso IS NULL OR urlproceso = '' OR urlproceso RLIKE '^https?://.*'
+            columns:
+            - urlproceso
+  - name: nombre_representante_legal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: nacionalidad_representante_legal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: domicilio_representante_legal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipo_de_identificaci_n_representante_legal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: identificaci_n_representante_legal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: g_nero_representante_legal
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: presupuesto_general_de_la_nacion_pgn
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: sistema_general_de_participaciones
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: sistema_general_de_regal_as
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: recursos_propios_alcald_as_gobernaciones_y_resguardos_ind_genas_
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: recursos_de_credito
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: recursos_propios
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: ultima_actualizacion
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R015
+      type: custom
+      engine: dqx
+      description: La fecha de última actualización debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C62
+        description: Fecha de última actualización del contrato electronico
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C62
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r015
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: ultima_actualizacion IS NULL OR ultima_actualizacion = '' OR TRY_TO_TIMESTAMP(ultima_actualizacion,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - ultima_actualizacion
+  - name: codigo_entidad
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R002
+      type: custom
+      engine: dqx
+      description: El código de entidad debe ser un número válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C63
+        description: Codigo de la entidad en la plataforma SECOPII
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C63
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r002
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: codigo_entidad IS NULL OR codigo_entidad = '' OR TRY_CAST(codigo_entidad AS BIGINT) IS NOT
+              NULL
+            columns:
+            - codigo_entidad
+  - name: codigo_proveedor
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: fecha_inicio_liquidacion
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R017
+      type: custom
+      engine: dqx
+      description: La fecha de inicio de liquidación debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C65
+        description: Fecha de inicio de liquidación del contrato electrónico
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C65
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r017
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_inicio_liquidacion IS NULL OR fecha_inicio_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_inicio_liquidacion,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_inicio_liquidacion
+  - name: fecha_fin_liquidacion
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R018
+      type: custom
+      engine: dqx
+      description: La fecha de fin de liquidación debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C66
+        description: Fecha de fin de liquidación del contrato electrónico
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C66
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r018
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_fin_liquidacion IS NULL OR fecha_fin_liquidacion = '' OR TRY_TO_TIMESTAMP(fecha_fin_liquidacion,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_fin_liquidacion
+  - name: objeto_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: duraci_n_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: nombre_del_banco
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipo_de_cuenta
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: n_mero_de_cuenta
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: el_contrato_puede_ser_prorrogado
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R020
+      type: custom
+      engine: dqx
+      description: El campo el_contrato_puede_ser_prorrogado debe contener Si o No cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C72
+        description: Indica si el contrato puede ser o no prorrogado
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C72
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r020
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: el_contrato_puede_ser_prorrogado IS NULL OR el_contrato_puede_ser_prorrogado = '' OR el_contrato_puede_ser_prorrogado
+              IN ('Si', 'No')
+            columns:
+            - el_contrato_puede_ser_prorrogado
+  - name: fecha_de_notificaci_n_de_prorrogaci_n
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R021
+      type: custom
+      engine: dqx
+      description: La fecha de notificación de prórroga debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C73
+        description: Infica la fecha de notificación de la prorrogación del contrato
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C73
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r021
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_de_notificaci_n_de_prorrogaci_n IS NULL OR fecha_de_notificaci_n_de_prorrogaci_n =
+              '' OR TRY_TO_TIMESTAMP(fecha_de_notificaci_n_de_prorrogaci_n, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT
+              NULL
+            columns:
+            - fecha_de_notificaci_n_de_prorrogaci_n
+  - name: nombre_ordenador_del_gasto
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipo_de_documento_ordenador_del_gasto
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: n_mero_de_documento_ordenador_del_gasto
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: nombre_supervisor
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipo_de_documento_supervisor
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: n_mero_de_documento_supervisor
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: nombre_ordenador_de_pago
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tipo_de_documento_ordenador_de_pago
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: n_mero_de_documento_ordenador_de_pago
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: documentos_tipo
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: descripcion_documentos_tipo
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: direcci_n_de_ejecuci_n_del_contrato
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: criterios_de_sostenibilidad_ambiental
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: requisitos_ambientales_en_las_especificaciones_t_cnicas
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: criterios_ambientales_en_la_evaluaci_n_de_las_ofertas
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: obligaciones_contractuales_o_poscontractuales_a_nivel_ambiental
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: uso_de_etiquetado_ecol_gico
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: obligaciones_posconsumo
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: fecha_inicio_obligaciones_posconsumo
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R022
+      type: custom
+      engine: dqx
+      description: La fecha inicio obligaciones posconsumo debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C92
+        description: Fecha inicio obligaciones posconsumo
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C92
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r022
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_inicio_obligaciones_posconsumo IS NULL OR fecha_inicio_obligaciones_posconsumo = ''
+              OR TRY_TO_TIMESTAMP(fecha_inicio_obligaciones_posconsumo, "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_inicio_obligaciones_posconsumo
+  - name: fecha_fin_obligaciones_posconsumo
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R023
+      type: custom
+      engine: dqx
+      description: La fecha fin obligaciones posconsumo debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C93
+        description: Fecha fin obligaciones posconsumo
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C93
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r023
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_fin_obligaciones_posconsumo IS NULL OR fecha_fin_obligaciones_posconsumo = '' OR TRY_TO_TIMESTAMP(fecha_fin_obligaciones_posconsumo,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_fin_obligaciones_posconsumo
+  - name: fecha_inicio_reversi_n
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R025
+      type: custom
+      engine: dqx
+      description: La fecha inicio reversión debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C94
+        description: Fecha inicio reversión
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C94
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r025
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_inicio_reversi_n IS NULL OR fecha_inicio_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_inicio_reversi_n,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_inicio_reversi_n
+  - name: fecha_fin_reversi_n
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R026
+      type: custom
+      engine: dqx
+      description: La fecha fin reversión debe tener formato válido cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/secop_ii.diccionario#C95
+        description: Fecha fin reversión
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C95
+      - property: dcgovCenso
+        value:
+          muestra: muestra de secop_ii, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 8b132e123fbe14fcc41127fb8cb40832d69880310339b4d585d6db65cef41dcc
+      implementation:
+        name: dcgov_r026
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_fin_reversi_n IS NULL OR fecha_fin_reversi_n = '' OR TRY_TO_TIMESTAMP(fecha_fin_reversi_n,
+              "yyyy-MM-dd'T'HH:mm:ss.SSS") IS NOT NULL
+            columns:
+            - fecha_fin_reversi_n

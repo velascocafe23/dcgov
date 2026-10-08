@@ -1,0 +1,803 @@
+# Generado por la superficie de autoria de dcgov; no editar a mano.
+apiVersion: v3.1.0
+kind: DataContract
+id: urn:dcgov:nyc_tlc_yellow
+name: NYC TLC, viajes en taxi amarillo (enero 2026)
+version: 0.1.0
+status: draft
+domain: estadisticas-vitales
+description:
+  purpose: Contrato de calidad para tlc.yellow_tripdata.
+customProperties:
+- property: dcgovPerfil
+  value: procedencia/1.0
+- property: dcgovFuente
+  value:
+    documento: nyc_tlc_yellow.diccionario
+    fichero: nyc_tlc_yellow
+    huella: ee9c7b1e9c3922098a7a7d5deef086ce6cdb6d1f30b93b403787828351ddea55
+schema:
+- name: tlc.yellow_tripdata
+  physicalType: table
+  description: Todos los valores como texto, codigos sin ceros a la izquierda. Reglas producidas por la superficie
+    de autoria de dcgov.
+  quality:
+  - id: dcgov-R001
+    type: custom
+    engine: dqx
+    description: La fecha de dropoff debe ser posterior o igual a la fecha de pickup
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C2
+      description: The date and time when the meter was engaged.
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C3
+      description: The date and time when the meter was disengaged.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C2
+      - C3
+    - property: dcgovCenso
+      value:
+        muestra: muestra de nyc_tlc_yellow, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+    implementation:
+      name: dcgov_r001
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: tpep_pickup_datetime IS NULL OR tpep_pickup_datetime = '' OR tpep_dropoff_datetime IS NULL
+            OR tpep_dropoff_datetime = '' OR TRY_TO_TIMESTAMP(tpep_dropoff_datetime, 'yyyy-MM-dd HH:mm:ss') >= TRY_TO_TIMESTAMP(tpep_pickup_datetime,
+            'yyyy-MM-dd HH:mm:ss')
+          columns:
+          - tpep_pickup_datetime
+          - tpep_dropoff_datetime
+  - id: dcgov-R012
+    type: custom
+    engine: dqx
+    description: Para viajes anulados el importe total debe ser cero o cercano a cero
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C10
+      description: 6 = Voided trip
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C17
+      description: The total amount charged to passengers. Does not include cash tips.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C10
+      - C17
+    - property: dcgovCenso
+      value:
+        muestra: muestra de nyc_tlc_yellow, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+    implementation:
+      name: dcgov_r012
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: payment_type IS NULL OR payment_type = '' OR total_amount IS NULL OR total_amount = '' OR
+            TRY_CAST(payment_type AS BIGINT) != 6 OR TRY_CAST(total_amount AS DOUBLE) <= 0.02
+          columns:
+          - payment_type
+          - total_amount
+  - id: dcgov-R013
+    type: custom
+    engine: dqx
+    description: Para viajes anulados (payment_type 6) el total_amount debe ser cero o negativo
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C10
+      description: 6 = Voided trip
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C17
+      description: The total amount charged to passengers.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C10
+      - C17
+    - property: dcgovCenso
+      value:
+        muestra: muestra de nyc_tlc_yellow, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+    implementation:
+      name: dcgov_r013
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: payment_type IS NULL OR payment_type = '' OR TRY_CAST(payment_type AS INT) IS NULL OR TRY_CAST(payment_type
+            AS INT) != 6 OR total_amount IS NULL OR total_amount = '' OR TRY_CAST(total_amount AS DOUBLE) IS NULL
+            OR TRY_CAST(total_amount AS DOUBLE) <= 0
+          columns:
+          - payment_type
+          - total_amount
+  - id: dcgov-R014
+    type: custom
+    engine: dqx
+    description: El mta_tax se activa automáticamente según la tarifa en uso, debe estar presente cuando hay fare_amount
+      positivo con tarifa estándar
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C13
+      description: Tax that is automatically triggered based on the metered rate in use.
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C11
+      description: The time-and-distance fare calculated by the meter.
+    - type: sourceDocumentation
+      url: docs/fuentes/nyc_tlc_yellow.diccionario#C6
+      description: 1 = Standard rate
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C13
+      - C11
+      - C6
+    - property: dcgovCenso
+      value:
+        muestra: muestra de nyc_tlc_yellow, 50,000 filas
+        filas: 50000
+        evaluables: 50000
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+    implementation:
+      name: dcgov_r014
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: RatecodeID IS NULL OR RatecodeID = '' OR TRY_CAST(RatecodeID AS INT) IS NULL OR TRY_CAST(RatecodeID
+            AS INT) != 1 OR fare_amount IS NULL OR fare_amount = '' OR TRY_CAST(fare_amount AS DOUBLE) IS NULL OR
+            TRY_CAST(fare_amount AS DOUBLE) <= 0 OR mta_tax IS NULL OR mta_tax = '' OR TRY_CAST(mta_tax AS DOUBLE)
+            IS NULL OR TRY_CAST(mta_tax AS DOUBLE) >= 0
+          columns:
+          - mta_tax
+          - fare_amount
+          - RatecodeID
+  properties:
+  - name: row_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: VendorID
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tpep_pickup_datetime
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R010
+      type: custom
+      engine: dqx
+      description: La fecha de pickup debe estar en formato válido yyyy-MM-dd HH:mm:ss
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C2
+        description: The date and time when the meter was engaged.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C2
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r010
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: tpep_pickup_datetime IS NULL OR tpep_pickup_datetime = '' OR TRY_TO_TIMESTAMP(tpep_pickup_datetime,
+              'yyyy-MM-dd HH:mm:ss') IS NOT NULL
+            columns:
+            - tpep_pickup_datetime
+  - name: tpep_dropoff_datetime
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R011
+      type: custom
+      engine: dqx
+      description: La fecha de dropoff debe estar en formato válido yyyy-MM-dd HH:mm:ss
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C3
+        description: The date and time when the meter was disengaged.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C3
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r011
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: tpep_dropoff_datetime IS NULL OR tpep_dropoff_datetime = '' OR TRY_TO_TIMESTAMP(tpep_dropoff_datetime,
+              'yyyy-MM-dd HH:mm:ss') IS NOT NULL
+            columns:
+            - tpep_dropoff_datetime
+  - name: passenger_count
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R002
+      type: custom
+      engine: dqx
+      description: El número de pasajeros debe ser mayor que cero cuando está informado
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C4
+        description: The number of passengers in the vehicle.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C4
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 305
+          tasa: 0.0061
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r002
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: passenger_count IS NULL OR passenger_count = '' OR TRY_CAST(passenger_count AS BIGINT) >
+              0
+            columns:
+            - passenger_count
+  - name: trip_distance
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R003
+      type: custom
+      engine: dqx
+      description: La distancia del viaje debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C5
+        description: The elapsed trip distance in miles reported by the taximeter.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C5
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r003
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: trip_distance IS NULL OR trip_distance = '' OR TRY_CAST(trip_distance AS DOUBLE) >= 0
+            columns:
+            - trip_distance
+  - name: RatecodeID
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: store_and_fwd_flag
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R004
+      type: custom
+      engine: dqx
+      description: El flag de store and forward debe ser Y o N
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C7
+        description: Y = store and forward trip N = not a store and forward trip
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C7
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r004
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: store_and_fwd_flag IS NULL OR store_and_fwd_flag = '' OR store_and_fwd_flag IN ('Y', 'N')
+            columns:
+            - store_and_fwd_flag
+  - name: PULocationID
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R005
+      type: custom
+      engine: dqx
+      description: PULocationID debe estar informado como zona TLC válida
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C8
+        description: TLC Taxi Zone in which the taximeter was engaged.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C8
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r005
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: PULocationID IS NOT NULL AND PULocationID != '' AND TRY_CAST(PULocationID AS INT) IS NOT
+              NULL
+            columns:
+            - PULocationID
+  - name: DOLocationID
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R006
+      type: custom
+      engine: dqx
+      description: DOLocationID debe estar informado como zona TLC válida
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C9
+        description: TLC Taxi Zone in which the taximeter was disengaged.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C9
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r006
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: DOLocationID IS NOT NULL AND DOLocationID != '' AND TRY_CAST(DOLocationID AS INT) IS NOT
+              NULL
+            columns:
+            - DOLocationID
+  - name: payment_type
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: fare_amount
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: extra
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R007
+      type: custom
+      engine: dqx
+      description: Los extras y recargos deben ser mayores o iguales a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C12
+        description: Miscellaneous extras and surcharges.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C12
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 478
+          tasa: 0.00956
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r007
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: extra IS NULL OR extra = '' OR TRY_CAST(extra AS DOUBLE) >= 0
+            columns:
+            - extra
+  - name: mta_tax
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tip_amount
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: tolls_amount
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R008
+      type: custom
+      engine: dqx
+      description: El importe de peajes debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C15
+        description: Total amount of all tolls paid in trip.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C15
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 86
+          tasa: 0.00172
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r008
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: tolls_amount IS NULL OR tolls_amount = '' OR TRY_CAST(tolls_amount AS DOUBLE) >= 0
+            columns:
+            - tolls_amount
+  - name: improvement_surcharge
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: total_amount
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: congestion_surcharge
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: Airport_fee
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R009
+      type: custom
+      engine: dqx
+      description: La tarifa de aeropuerto debe ser mayor o igual a cero y solo aplica a recogidas en LaGuardia
+        y JFK
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/nyc_tlc_yellow.diccionario#C19
+        description: For pick up only at LaGuardia and John F. Kennedy Airports.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C19
+      - property: dcgovCenso
+        value:
+          muestra: muestra de nyc_tlc_yellow, 50,000 filas
+          filas: 50000
+          evaluables: 50000
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 167
+          tasa: 0.00334
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4
+      implementation:
+        name: dcgov_r009
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: Airport_fee IS NULL OR Airport_fee = '' OR TRY_CAST(Airport_fee AS DOUBLE) >= 0
+            columns:
+            - Airport_fee
+  - name: cbd_congestion_fee
+    logicalType: string
+    physicalType: STRING
+    required: false

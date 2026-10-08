@@ -1,0 +1,52 @@
+{
+  "fuente": "nyc_tlc_yellow",
+  "titulo": "NYC TLC, viajes en taxi amarillo (enero 2026)",
+  "productor": "New York City Taxi and Limousine Commission",
+  "pais": "Estados Unidos",
+  "sector": "público",
+  "licencia": "datos abiertos de NYC (sin licencia declarada en la página; términos de NYC Open Data)",
+  "corrida": "2026-10-08T14:11:48+00:00",
+  "modelo": "databricks-claude-sonnet-4-5",
+  "motor": "spark local",
+  "filas": 50000,
+  "columnas": 20,
+  "campos_documentados": 20,
+  "huella_documento": "ee9c7b1e9c3922098a7a7d5deef086ce6cdb6d1f30b93b403787828351ddea55",
+  "huella_entrada": "70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4",
+  "propuestas": 36,
+  "por_paso": {
+    "individual": 25,
+    "pares": 11
+  },
+  "descartadas_por_forma": 10,
+  "motivos_de_descarte": {
+    "cita que no aparece en el documento": 7,
+    "la regla relaciona 10 columnas y cita 2 variables": 1,
+    "repite la expresión de la propuesta 2": 1,
+    "cita sin texto del documento": 1
+  },
+  "devueltas_por_el_censo": 12,
+  "aceptadas": 14,
+  "aceptadas_entre_campos": 4,
+  "aceptadas_con_cita": 14,
+  "columnas_gobernadas": 15,
+  "contrato_valida": true,
+  "reproches_del_validador": 0,
+  "segundos_modelo": 60.4,
+  "llamadas": [
+    {
+      "paso": "individual",
+      "huella_entrada": "70195a83b60a92fcbd4238aca59148f9bcf81ef027d0dcee0b319de1e91b79d4",
+      "caracteres_entrada": 5837,
+      "segundos": 31.5,
+      "propuestas": 25
+    },
+    {
+      "paso": "pares",
+      "huella_entrada": "9c5ac3a718d9d68a541e68f69a3155ad93cf43e00b23cb107c82b35ac0c33037",
+      "caracteres_entrada": 6391,
+      "segundos": 28.9,
+      "propuestas": 11
+    }
+  ]
+}

@@ -1,0 +1,4145 @@
+# Generado por la superficie de autoria de dcgov; no editar a mano.
+apiVersion: v3.1.0
+kind: DataContract
+id: urn:dcgov:airbnb_bogota
+name: Inside Airbnb, listados de Bogotá
+version: 0.1.0
+status: draft
+domain: estadisticas-vitales
+description:
+  purpose: Contrato de calidad para airbnb.listings_bogota.
+customProperties:
+- property: dcgovPerfil
+  value: procedencia/1.0
+- property: dcgovFuente
+  value:
+    documento: airbnb_bogota.diccionario
+    fichero: airbnb_bogota
+    huella: df63be9a0e11ace486345773bf465ca9dc3f891986779303bdab052117d1b9db
+schema:
+- name: airbnb.listings_bogota
+  physicalType: table
+  description: Todos los valores como texto, codigos sin ceros a la izquierda. Reglas producidas por la superficie
+    de autoria de dcgov.
+  quality:
+  - id: dcgov-R014
+    type: custom
+    engine: dqx
+    description: Las noches mínimas no pueden ser mayores que las noches máximas
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C53
+      description: minimum number of night stay for the listing (calendar rules may be different)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C54
+      description: maximum number of night stay for the listing (calendar rules may be different)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C53
+      - C54
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r014
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_nights IS NULL OR minimum_nights = '' OR maximum_nights IS NULL OR maximum_nights
+            = '' OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights
+            AS INT) <= TRY_CAST(maximum_nights AS INT)
+          columns:
+          - minimum_nights
+          - maximum_nights
+  - id: dcgov-R026
+    type: custom
+    engine: dqx
+    description: La disponibilidad a 30 días no puede exceder la disponibilidad a 60 días
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C63
+      description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+        Note a listing may not be available because it has been booked by a guest or blocked by the host.
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C64
+      description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+        Note a listing may not be available because it has been booked by a guest or blocked by the host.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C63
+      - C64
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r026
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: availability_30 IS NULL OR availability_30 = '' OR availability_60 IS NULL OR availability_60
+            = '' OR TRY_CAST(availability_30 AS INT) IS NULL OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_30
+            AS INT) <= TRY_CAST(availability_60 AS INT)
+          columns:
+          - availability_30
+          - availability_60
+  - id: dcgov-R027
+    type: custom
+    engine: dqx
+    description: La disponibilidad a 60 días no puede exceder la disponibilidad a 90 días
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C64
+      description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+        Note a listing may not be available because it has been booked by a guest or blocked by the host.
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C65
+      description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+        Note a listing may not be available because it has been booked by a guest or blocked by the host.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C64
+      - C65
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r027
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: availability_60 IS NULL OR availability_60 = '' OR availability_90 IS NULL OR availability_90
+            = '' OR TRY_CAST(availability_60 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_60
+            AS INT) <= TRY_CAST(availability_90 AS INT)
+          columns:
+          - availability_60
+          - availability_90
+  - id: dcgov-R028
+    type: custom
+    engine: dqx
+    description: La disponibilidad a 90 días no puede exceder la disponibilidad a 365 días
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C65
+      description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+        Note a listing may not be available because it has been booked by a guest or blocked by the host.
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C66
+      description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+        Note a listing may not be available because it has been booked by a guest or blocked by the host.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C65
+      - C66
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r028
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: availability_90 IS NULL OR availability_90 = '' OR availability_365 IS NULL OR availability_365
+            = '' OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_365 AS INT) IS NULL OR TRY_CAST(availability_90
+            AS INT) <= TRY_CAST(availability_365 AS INT)
+          columns:
+          - availability_90
+          - availability_365
+  - id: dcgov-R032
+    type: custom
+    engine: dqx
+    description: Las reseñas de los últimos 30 días no pueden exceder las de los últimos 12 meses
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C70
+      description: The number of reviews the listing has (in the last 30 days)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C69
+      description: The number of reviews the listing has (in the last 12 months)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C70
+      - C69
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r032
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR number_of_reviews_ltm IS
+            NULL OR number_of_reviews_ltm = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm
+            AS INT) IS NULL OR TRY_CAST(number_of_reviews_l30d AS INT) <= TRY_CAST(number_of_reviews_ltm AS INT)
+          columns:
+          - number_of_reviews_l30d
+          - number_of_reviews_ltm
+  - id: dcgov-R033
+    type: custom
+    engine: dqx
+    description: Las reseñas de los últimos 12 meses no pueden exceder el total de reseñas
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C69
+      description: The number of reviews the listing has (in the last 12 months)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C68
+      description: The number of reviews the listing has
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C69
+      - C68
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r033
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR number_of_reviews IS NULL OR
+            number_of_reviews = '' OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews
+            AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) <= TRY_CAST(number_of_reviews AS INT)
+          columns:
+          - number_of_reviews_ltm
+          - number_of_reviews
+  - id: dcgov-R034
+    type: custom
+    engine: dqx
+    description: Si hay reseñas debe existir fecha de primera reseña
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C68
+      description: The number of reviews the listing has
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C75
+      description: The date of the first/oldest review
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C68
+      - C75
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r034
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
+            IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR (first_review IS NOT NULL AND first_review != '')
+          columns:
+          - number_of_reviews
+          - first_review
+  - id: dcgov-R035
+    type: custom
+    engine: dqx
+    description: Si hay reseñas debe existir fecha de última reseña
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C68
+      description: The number of reviews the listing has
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C76
+      description: The date of the last/newest review
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C68
+      - C76
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r035
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
+            IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR (last_review IS NOT NULL AND last_review != '')
+          columns:
+          - number_of_reviews
+          - last_review
+  - id: dcgov-R057
+    type: custom
+    engine: dqx
+    description: El valor mínimo de minimum_nights no puede exceder minimum_nights
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C55
+      description: the smallest minimum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C53
+      description: minimum number of night stay for the listing (calendar rules may be different)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C55
+      - C53
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r057
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR minimum_nights IS NULL OR
+            minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS
+            INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(minimum_nights AS INT)
+          columns:
+          - minimum_minimum_nights
+          - minimum_nights
+  - id: dcgov-R058
+    type: custom
+    engine: dqx
+    description: El valor máximo de minimum_nights no puede ser menor que minimum_nights
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C56
+      description: the largest minimum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C53
+      description: minimum number of night stay for the listing (calendar rules may be different)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C56
+      - C53
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r058
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR minimum_nights IS NULL OR
+            minimum_nights = '' OR TRY_CAST(maximum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS
+            INT) IS NULL OR TRY_CAST(maximum_minimum_nights AS INT) >= TRY_CAST(minimum_nights AS INT)
+          columns:
+          - maximum_minimum_nights
+          - minimum_nights
+  - id: dcgov-R059
+    type: custom
+    engine: dqx
+    description: El valor mínimo de maximum_nights no puede exceder maximum_nights
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C57
+      description: the smallest maximum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C54
+      description: maximum number of night stay for the listing (calendar rules may be different)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C57
+      - C54
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r059
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_nights IS NULL OR
+            maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS
+            INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)
+          columns:
+          - minimum_maximum_nights
+          - maximum_nights
+  - id: dcgov-R060
+    type: custom
+    engine: dqx
+    description: El valor máximo de maximum_nights no puede ser menor que maximum_nights
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C58
+      description: the largest maximum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C54
+      description: maximum number of night stay for the listing (calendar rules may be different)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C58
+      - C54
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r060
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR maximum_nights IS NULL OR
+            maximum_nights = '' OR TRY_CAST(maximum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS
+            INT) IS NULL OR TRY_CAST(maximum_maximum_nights AS INT) >= TRY_CAST(maximum_nights AS INT)
+          columns:
+          - maximum_maximum_nights
+          - maximum_nights
+  - id: dcgov-R061
+    type: custom
+    engine: dqx
+    description: El mínimo de minimum_nights no puede exceder el máximo de minimum_nights
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C55
+      description: the smallest minimum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C56
+      description: the largest minimum_night value from the calender (looking 365 nights in the future)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C55
+      - C56
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r061
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR maximum_minimum_nights IS
+            NULL OR maximum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_minimum_nights
+            AS INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(maximum_minimum_nights AS INT)
+          columns:
+          - minimum_minimum_nights
+          - maximum_minimum_nights
+  - id: dcgov-R062
+    type: custom
+    engine: dqx
+    description: El mínimo de maximum_nights no puede exceder el máximo de maximum_nights
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C57
+      description: the smallest maximum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C58
+      description: the largest maximum_night value from the calender (looking 365 nights in the future)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C57
+      - C58
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r062
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_maximum_nights IS
+            NULL OR maximum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights
+            AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_maximum_nights AS INT)
+          columns:
+          - minimum_maximum_nights
+          - maximum_maximum_nights
+  - id: dcgov-R064
+    type: custom
+    engine: dqx
+    description: Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la primera reseña
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C68
+      description: The number of reviews the listing has
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C75
+      description: The date of the first/oldest review
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C68
+      - C75
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r064
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
+            IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR first_review IS NOT NULL
+          columns:
+          - number_of_reviews
+          - first_review
+  - id: dcgov-R065
+    type: custom
+    engine: dqx
+    description: Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la última reseña
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C68
+      description: The number of reviews the listing has
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C76
+      description: The date of the last/newest review
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C68
+      - C76
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r065
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
+            IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR last_review IS NOT NULL
+          columns:
+          - number_of_reviews
+          - last_review
+  - id: dcgov-R066
+    type: custom
+    engine: dqx
+    description: El número de reseñas en los últimos 30 días no puede superar el número total de reseñas
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C70
+      description: The number of reviews the listing has (in the last 30 days)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C68
+      description: The number of reviews the listing has
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C70
+      - C68
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r066
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR number_of_reviews IS NULL
+            OR number_of_reviews = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NULL OR TRY_CAST(number_of_reviews
+            AS INT) IS NULL OR TRY_CAST(number_of_reviews_l30d AS INT) <= TRY_CAST(number_of_reviews AS INT)
+          columns:
+          - number_of_reviews_l30d
+          - number_of_reviews
+  - id: dcgov-R071
+    type: custom
+    engine: dqx
+    description: El número de listados de casas enteras del host no puede superar el total de listados calculados
+      del host
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C87
+      description: The number of Entire home/apt listings the host has in the current scrape, in the city/region
+        geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C86
+      description: The number of listings the host has in the current scrape, in the city/region geography.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C87
+      - C86
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r071
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes
+            = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_entire_homes
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes
+            AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
+          columns:
+          - calculated_host_listings_count_entire_homes
+          - calculated_host_listings_count
+  - id: dcgov-R072
+    type: custom
+    engine: dqx
+    description: El número de listados de habitaciones privadas del host no puede superar el total de listados calculados
+      del host
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C88
+      description: The number of Private room listings the host has in the current scrape, in the city/region geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C86
+      description: The number of listings the host has in the current scrape, in the city/region geography.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C88
+      - C86
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r072
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms
+            = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_private_rooms
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms
+            AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
+          columns:
+          - calculated_host_listings_count_private_rooms
+          - calculated_host_listings_count
+  - id: dcgov-R073
+    type: custom
+    engine: dqx
+    description: El número de listados de habitaciones compartidas del host no puede superar el total de listados
+      calculados del host
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C89
+      description: The number of Shared room listings the host has in the current scrape, in the city/region geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C86
+      description: The number of listings the host has in the current scrape, in the city/region geography.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C89
+      - C86
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r073
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms
+            = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_shared_rooms
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms
+            AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
+          columns:
+          - calculated_host_listings_count_shared_rooms
+          - calculated_host_listings_count
+  - id: dcgov-R074
+    type: custom
+    engine: dqx
+    description: La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados
+      del host
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C87
+      description: The number of Entire home/apt listings the host has in the current scrape, in the city/region
+        geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C88
+      description: The number of Private room listings the host has in the current scrape, in the city/region geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C89
+      description: The number of Shared room listings the host has in the current scrape, in the city/region geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C86
+      description: The number of listings the host has in the current scrape, in the city/region geography.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C87
+      - C88
+      - C89
+      - C86
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.0025
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r074
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR calculated_host_listings_count_entire_homes
+            IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count_private_rooms
+            IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count_shared_rooms
+            IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR (TRY_CAST(calculated_host_listings_count_entire_homes
+            AS INT) + TRY_CAST(calculated_host_listings_count_private_rooms AS INT) + TRY_CAST(calculated_host_listings_count_shared_rooms
+            AS INT)) <= TRY_CAST(calculated_host_listings_count AS INT)
+          columns:
+          - calculated_host_listings_count_entire_homes
+          - calculated_host_listings_count_private_rooms
+          - calculated_host_listings_count_shared_rooms
+          - calculated_host_listings_count
+  properties:
+  - name: row_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: id
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R042
+      type: custom
+      engine: dqx
+      description: El identificador del listado debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C1
+        description: Airbnb's unique identifier for the listing
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C1
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r042
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: id IS NOT NULL AND id != ''
+            columns:
+            - id
+  - name: listing_url
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: scrape_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: last_scraped
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R044
+      type: custom
+      engine: dqx
+      description: La fecha de scraping debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C4
+        description: UTC. The date and time this listing was "scraped".
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C4
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r044
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: last_scraped IS NOT NULL AND last_scraped != ''
+            columns:
+            - last_scraped
+  - name: source
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: name
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: description
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: neighborhood_overview
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: picture_url
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R043
+      type: custom
+      engine: dqx
+      description: El identificador del host debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C10
+        description: Airbnb's unique identifier for the host/user
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C10
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r043
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: host_id IS NOT NULL AND host_id != ''
+            columns:
+            - host_id
+  - name: host_url
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_profile_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_profile_url
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_name
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_since
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: hosts_time_as_user_years
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: hosts_time_as_user_months
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: hosts_time_as_host_years
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: hosts_time_as_host_months
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_location
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_about
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_response_time
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_response_rate
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_acceptance_rate
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_is_superhost
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R001
+      type: custom
+      engine: dqx
+      description: El campo host_is_superhost debe contener t o f
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C25
+        description: '[t=true; f=false]'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C25
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r001
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: host_is_superhost IS NULL OR host_is_superhost = '' OR host_is_superhost IN ('t', 'f')
+            columns:
+            - host_is_superhost
+  - name: host_thumbnail_url
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_picture_url
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_neighbourhood
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_listings_count
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_total_listings_count
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_verifications
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: host_has_profile_pic
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R002
+      type: custom
+      engine: dqx
+      description: El campo host_has_profile_pic debe contener t o f
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C32
+        description: '[t=true; f=false]'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C32
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r002
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: host_has_profile_pic IS NULL OR host_has_profile_pic = '' OR host_has_profile_pic IN ('t',
+              'f')
+            columns:
+            - host_has_profile_pic
+  - name: host_identity_verified
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R003
+      type: custom
+      engine: dqx
+      description: El campo host_identity_verified debe contener t o f
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C33
+        description: '[t=true; f=false]'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C33
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r003
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: host_identity_verified IS NULL OR host_identity_verified = '' OR host_identity_verified
+              IN ('t', 'f')
+            columns:
+            - host_identity_verified
+  - name: neighbourhood
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: neighbourhood_cleansed
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: neighbourhood_group_cleansed
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: latitude
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R004
+      type: custom
+      engine: dqx
+      description: La latitud debe ser un valor numérico válido en el sistema WGS84
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C37
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C37
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r004
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NOT NULL
+            columns:
+            - latitude
+    - id: dcgov-R006
+      type: custom
+      engine: dqx
+      description: La latitud debe estar en el rango válido para Bogotá (aproximadamente 4 a 5 grados norte)
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C37
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C37
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r006
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude
+              AS DOUBLE) BETWEEN 3.5 AND 5.5)
+            columns:
+            - latitude
+    - id: dcgov-R047
+      type: custom
+      engine: dqx
+      description: La latitud debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C37
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C37
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r047
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: latitude IS NOT NULL AND latitude != ''
+            columns:
+            - latitude
+    - id: dcgov-R075
+      type: custom
+      engine: dqx
+      description: La latitud debe estar en el rango válido para Bogotá (aproximadamente entre 4 y 5 grados norte)
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C37
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C37
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r075
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude
+              AS DOUBLE) >= 3.5 AND TRY_CAST(latitude AS DOUBLE) <= 5.5)
+            columns:
+            - latitude
+  - name: longitude
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R005
+      type: custom
+      engine: dqx
+      description: La longitud debe ser un valor numérico válido en el sistema WGS84
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C38
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C38
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r005
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NOT NULL
+            columns:
+            - longitude
+    - id: dcgov-R007
+      type: custom
+      engine: dqx
+      description: La longitud debe estar en el rango válido para Bogotá (aproximadamente -75 a -73 grados oeste)
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C38
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C38
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r007
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude
+              AS DOUBLE) BETWEEN -75.5 AND -73.5)
+            columns:
+            - longitude
+    - id: dcgov-R048
+      type: custom
+      engine: dqx
+      description: La longitud debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C38
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C38
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r048
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: longitude IS NOT NULL AND longitude != ''
+            columns:
+            - longitude
+    - id: dcgov-R076
+      type: custom
+      engine: dqx
+      description: La longitud debe estar en el rango válido para Bogotá (aproximadamente entre -75 y -73 grados
+        oeste)
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C38
+        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C38
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r076
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude
+              AS DOUBLE) >= -75.5 AND TRY_CAST(longitude AS DOUBLE) <= -73.5)
+            columns:
+            - longitude
+  - name: property_type
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: room_type
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R008
+      type: custom
+      engine: dqx
+      description: El tipo de habitación debe ser uno de los cuatro valores permitidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C40
+        description: '[Entire home/apt|Private room|Shared room|Hotel]'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C40
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 29
+          tasa: 0.001487
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r008
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: room_type IS NULL OR room_type = '' OR room_type IN ('Entire home/apt', 'Private room',
+              'Shared room', 'Hotel')
+            columns:
+            - room_type
+    - id: dcgov-R045
+      type: custom
+      engine: dqx
+      description: El tipo de habitación debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C40
+        description: '[Entire home/apt|Private room|Shared room|Hotel]'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C40
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r045
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: room_type IS NOT NULL AND room_type != ''
+            columns:
+            - room_type
+  - name: accommodates
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R009
+      type: custom
+      engine: dqx
+      description: El número de personas que acomoda debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C41
+        description: The maximum capacity of the listing
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C41
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r009
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: accommodates IS NULL OR accommodates = '' OR TRY_CAST(accommodates AS INT) IS NOT NULL
+            columns:
+            - accommodates
+    - id: dcgov-R049
+      type: custom
+      engine: dqx
+      description: El número de personas que acomoda debe ser mayor que cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C41
+        description: The maximum capacity of the listing
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C41
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r049
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: accommodates IS NULL OR accommodates = '' OR TRY_CAST(accommodates AS INT) IS NULL OR TRY_CAST(accommodates
+              AS INT) > 0
+            columns:
+            - accommodates
+  - name: bathrooms
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R010
+      type: custom
+      engine: dqx
+      description: El número de baños debe ser un valor numérico válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C42
+        description: The number of bathrooms in the listing
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C42
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r010
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: bathrooms IS NULL OR bathrooms = '' OR TRY_CAST(bathrooms AS DOUBLE) IS NOT NULL
+            columns:
+            - bathrooms
+    - id: dcgov-R050
+      type: custom
+      engine: dqx
+      description: El número de baños debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C42
+        description: The number of bathrooms in the listing
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C42
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r050
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: bathrooms IS NULL OR bathrooms = '' OR TRY_CAST(bathrooms AS DOUBLE) IS NULL OR TRY_CAST(bathrooms
+              AS DOUBLE) >= 0
+            columns:
+            - bathrooms
+  - name: bathrooms_text
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: bedrooms
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R011
+      type: custom
+      engine: dqx
+      description: El número de habitaciones debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C44
+        description: The number of bedrooms
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C44
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 6
+          tasa: 0.000308
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r011
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: bedrooms IS NULL OR bedrooms = '' OR TRY_CAST(bedrooms AS INT) IS NOT NULL
+            columns:
+            - bedrooms
+    - id: dcgov-R051
+      type: custom
+      engine: dqx
+      description: El número de habitaciones debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C44
+        description: The number of bedrooms
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C44
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r051
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: bedrooms IS NULL OR bedrooms = '' OR TRY_CAST(bedrooms AS INT) IS NULL OR TRY_CAST(bedrooms
+              AS INT) >= 0
+            columns:
+            - bedrooms
+  - name: beds
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R052
+      type: custom
+      engine: dqx
+      description: El número de camas debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C45
+        description: The number of bed(s)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C45
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r052
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: beds IS NULL OR beds = '' OR TRY_CAST(beds AS INT) IS NULL OR TRY_CAST(beds AS INT) >= 0
+            columns:
+            - beds
+  - name: amenities
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: price
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R046
+      type: custom
+      engine: dqx
+      description: El precio debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C47
+        description: daily price in local currency.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C47
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r046
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: price IS NOT NULL AND price != ''
+            columns:
+            - price
+  - name: price_quote_checkin_date
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: price_quote_checkout_date
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: price_quote_total_price
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: price_quote_price_per_night
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: price_quote_raw
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: minimum_nights
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R012
+      type: custom
+      engine: dqx
+      description: Las noches mínimas deben ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C53
+        description: minimum number of night stay for the listing (calendar rules may be different)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C53
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 7
+          tasa: 0.000359
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r012
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: minimum_nights IS NULL OR minimum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NOT
+              NULL
+            columns:
+            - minimum_nights
+    - id: dcgov-R053
+      type: custom
+      engine: dqx
+      description: Las noches mínimas deben ser mayor o igual a uno
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C53
+        description: minimum number of night stay for the listing (calendar rules may be different)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C53
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r053
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: minimum_nights IS NULL OR minimum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NULL
+              OR TRY_CAST(minimum_nights AS INT) >= 1
+            columns:
+            - minimum_nights
+  - name: maximum_nights
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R013
+      type: custom
+      engine: dqx
+      description: Las noches máximas deben ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C54
+        description: maximum number of night stay for the listing (calendar rules may be different)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C54
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 7
+          tasa: 0.000359
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r013
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(maximum_nights AS INT) IS NOT
+              NULL
+            columns:
+            - maximum_nights
+    - id: dcgov-R054
+      type: custom
+      engine: dqx
+      description: Las noches máximas deben ser mayor o igual a uno
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C54
+        description: maximum number of night stay for the listing (calendar rules may be different)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C54
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r054
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(maximum_nights AS INT) IS NULL
+              OR TRY_CAST(maximum_nights AS INT) >= 1
+            columns:
+            - maximum_nights
+  - name: minimum_minimum_nights
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R015
+      type: custom
+      engine: dqx
+      description: El valor mínimo de minimum_nights debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C55
+        description: the smallest minimum_night value from the calender (looking 365 nights in the future)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C55
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 7
+          tasa: 0.000359
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r015
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights
+              AS INT) IS NOT NULL
+            columns:
+            - minimum_minimum_nights
+  - name: maximum_minimum_nights
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R016
+      type: custom
+      engine: dqx
+      description: El valor máximo de minimum_nights debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C56
+        description: the largest minimum_night value from the calender (looking 365 nights in the future)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C56
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 7
+          tasa: 0.000359
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r016
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR TRY_CAST(maximum_minimum_nights
+              AS INT) IS NOT NULL
+            columns:
+            - maximum_minimum_nights
+  - name: minimum_maximum_nights
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R017
+      type: custom
+      engine: dqx
+      description: El valor mínimo de maximum_nights debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C57
+        description: the smallest maximum_night value from the calender (looking 365 nights in the future)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C57
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 7
+          tasa: 0.000359
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r017
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights
+              AS INT) IS NOT NULL
+            columns:
+            - minimum_maximum_nights
+  - name: maximum_maximum_nights
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R018
+      type: custom
+      engine: dqx
+      description: El valor máximo de maximum_nights debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C58
+        description: the largest maximum_night value from the calender (looking 365 nights in the future)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C58
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 7
+          tasa: 0.000359
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r018
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR TRY_CAST(maximum_maximum_nights
+              AS INT) IS NOT NULL
+            columns:
+            - maximum_maximum_nights
+  - name: minimum_nights_avg_ntm
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R019
+      type: custom
+      engine: dqx
+      description: El promedio de noches mínimas debe ser un valor numérico válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C59
+        description: the average minimum_night value from the calender (looking 365 nights in the future)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C59
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r019
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: minimum_nights_avg_ntm IS NULL OR minimum_nights_avg_ntm = '' OR TRY_CAST(minimum_nights_avg_ntm
+              AS DOUBLE) IS NOT NULL
+            columns:
+            - minimum_nights_avg_ntm
+  - name: maximum_nights_avg_ntm
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R020
+      type: custom
+      engine: dqx
+      description: El promedio de noches máximas debe ser un valor numérico válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C60
+        description: the average maximum_night value from the calender (looking 365 nights in the future)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C60
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r020
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: maximum_nights_avg_ntm IS NULL OR maximum_nights_avg_ntm = '' OR TRY_CAST(maximum_nights_avg_ntm
+              AS DOUBLE) IS NOT NULL
+            columns:
+            - maximum_nights_avg_ntm
+  - name: calendar_updated
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: has_availability
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R021
+      type: custom
+      engine: dqx
+      description: El campo has_availability debe contener t o f
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C62
+        description: '[t=true; f=false]'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C62
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 125
+          tasa: 0.006409
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r021
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: has_availability IS NULL OR has_availability = '' OR has_availability IN ('t', 'f')
+            columns:
+            - has_availability
+  - name: availability_30
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R022
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 30 días debe ser un entero válido entre 0 y 30
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C63
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C63
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r022
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_30 IS NULL OR availability_30 = '' OR (TRY_CAST(availability_30 AS INT) IS
+              NOT NULL AND TRY_CAST(availability_30 AS INT) BETWEEN 0 AND 30)
+            columns:
+            - availability_30
+    - id: dcgov-R067
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 30 días no puede superar los 30 días
+      dimension: consistency
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C63
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C63
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r067
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_30 IS NULL OR availability_30 = '' OR TRY_CAST(availability_30 AS INT) IS NULL
+              OR TRY_CAST(availability_30 AS INT) <= 30
+            columns:
+            - availability_30
+  - name: availability_60
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R023
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 60 días debe ser un entero válido entre 0 y 60
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C64
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C64
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r023
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_60 IS NULL OR availability_60 = '' OR (TRY_CAST(availability_60 AS INT) IS
+              NOT NULL AND TRY_CAST(availability_60 AS INT) BETWEEN 0 AND 60)
+            columns:
+            - availability_60
+    - id: dcgov-R068
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 60 días no puede superar los 60 días
+      dimension: consistency
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C64
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C64
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r068
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_60 IS NULL OR availability_60 = '' OR TRY_CAST(availability_60 AS INT) IS NULL
+              OR TRY_CAST(availability_60 AS INT) <= 60
+            columns:
+            - availability_60
+  - name: availability_90
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R024
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 90 días debe ser un entero válido entre 0 y 90
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C65
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C65
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r024
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_90 IS NULL OR availability_90 = '' OR (TRY_CAST(availability_90 AS INT) IS
+              NOT NULL AND TRY_CAST(availability_90 AS INT) BETWEEN 0 AND 90)
+            columns:
+            - availability_90
+    - id: dcgov-R069
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 90 días no puede superar los 90 días
+      dimension: consistency
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C65
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C65
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r069
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_90 IS NULL OR availability_90 = '' OR TRY_CAST(availability_90 AS INT) IS NULL
+              OR TRY_CAST(availability_90 AS INT) <= 90
+            columns:
+            - availability_90
+  - name: availability_365
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R025
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 365 días debe ser un entero válido entre 0 y 365
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C66
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C66
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r025
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_365 IS NULL OR availability_365 = '' OR (TRY_CAST(availability_365 AS INT)
+              IS NOT NULL AND TRY_CAST(availability_365 AS INT) BETWEEN 0 AND 365)
+            columns:
+            - availability_365
+    - id: dcgov-R070
+      type: custom
+      engine: dqx
+      description: La disponibilidad a 365 días no puede superar los 365 días
+      dimension: consistency
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C66
+        description: avaliability_x. The availability of the listing x days in the future as determined by the calendar.
+          Note a listing may not be available because it has been booked by a guest or blocked by the host.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C66
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r070
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: availability_365 IS NULL OR availability_365 = '' OR TRY_CAST(availability_365 AS INT) IS
+              NULL OR TRY_CAST(availability_365 AS INT) <= 365
+            columns:
+            - availability_365
+  - name: calendar_last_scraped
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: number_of_reviews
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R029
+      type: custom
+      engine: dqx
+      description: El número de reseñas debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C68
+        description: The number of reviews the listing has
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C68
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r029
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
+              IS NOT NULL
+            columns:
+            - number_of_reviews
+    - id: dcgov-R055
+      type: custom
+      engine: dqx
+      description: El número de reseñas debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C68
+        description: The number of reviews the listing has
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C68
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r055
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
+              IS NULL OR TRY_CAST(number_of_reviews AS INT) >= 0
+            columns:
+            - number_of_reviews
+  - name: number_of_reviews_ltm
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R030
+      type: custom
+      engine: dqx
+      description: El número de reseñas en los últimos 12 meses debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C69
+        description: The number of reviews the listing has (in the last 12 months)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C69
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r030
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR TRY_CAST(number_of_reviews_ltm
+              AS INT) IS NOT NULL
+            columns:
+            - number_of_reviews_ltm
+  - name: number_of_reviews_l30d
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R031
+      type: custom
+      engine: dqx
+      description: El número de reseñas en los últimos 30 días debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C70
+        description: The number of reviews the listing has (in the last 30 days)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C70
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r031
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR TRY_CAST(number_of_reviews_l30d
+              AS INT) IS NOT NULL
+            columns:
+            - number_of_reviews_l30d
+  - name: availability_eoy
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: number_of_reviews_ly
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: estimated_occupancy_l365d
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: estimated_revenue_l365d
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: first_review
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: last_review
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_rating
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_accuracy
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_cleanliness
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_checkin
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_communication
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_location
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: review_scores_value
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: license
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: instant_bookable
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R036
+      type: custom
+      engine: dqx
+      description: El campo instant_bookable debe contener t o f
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C85
+        description: '[t=true; f=false]. Whether the guest can automatically book the listing without the host requiring
+          to accept their booking request. An indicator of a commercial listing.'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C85
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r036
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: instant_bookable IS NULL OR instant_bookable = '' OR instant_bookable IN ('t', 'f')
+            columns:
+            - instant_bookable
+  - name: calculated_host_listings_count
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R037
+      type: custom
+      engine: dqx
+      description: El conteo calculado de listados del host debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C86
+        description: The number of listings the host has in the current scrape, in the city/region geography.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C86
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r037
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count
+              AS INT) IS NOT NULL
+            columns:
+            - calculated_host_listings_count
+    - id: dcgov-R063
+      type: custom
+      engine: dqx
+      description: El conteo de listados del host debe ser al menos 1 si el listado existe
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C86
+        description: The number of listings the host has in the current scrape, in the city/region geography.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C86
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r063
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count
+              AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) >= 1
+            columns:
+            - calculated_host_listings_count
+  - name: calculated_host_listings_count_entire_homes
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R038
+      type: custom
+      engine: dqx
+      description: El conteo de casas/apartamentos completos del host debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C87
+        description: The number of Entire home/apt listings the host has in the current scrape, in the city/region
+          geography
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C87
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r038
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes
+              = '' OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NOT NULL
+            columns:
+            - calculated_host_listings_count_entire_homes
+  - name: calculated_host_listings_count_private_rooms
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R039
+      type: custom
+      engine: dqx
+      description: El conteo de habitaciones privadas del host debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C88
+        description: The number of Private room listings the host has in the current scrape, in the city/region
+          geography
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C88
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r039
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms
+              = '' OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NOT NULL
+            columns:
+            - calculated_host_listings_count_private_rooms
+  - name: calculated_host_listings_count_shared_rooms
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R040
+      type: custom
+      engine: dqx
+      description: El conteo de habitaciones compartidas del host debe ser un entero válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C89
+        description: The number of Shared room listings the host has in the current scrape, in the city/region geography
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C89
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r040
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms
+              = '' OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NOT NULL
+            columns:
+            - calculated_host_listings_count_shared_rooms
+  - name: reviews_per_month
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R041
+      type: custom
+      engine: dqx
+      description: El promedio de reseñas por mes debe ser un valor numérico válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C90
+        description: The average number of reviews per month the listing has over the lifetime of the listing.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C90
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r041
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: reviews_per_month IS NULL OR reviews_per_month = '' OR TRY_CAST(reviews_per_month AS DOUBLE)
+              IS NOT NULL
+            columns:
+            - reviews_per_month
+    - id: dcgov-R056
+      type: custom
+      engine: dqx
+      description: El promedio de reseñas por mes debe ser mayor o igual a cero
+      dimension: accuracy
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C90
+        description: The average number of reviews per month the listing has over the lifetime of the listing.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C90
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r056
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: reviews_per_month IS NULL OR reviews_per_month = '' OR TRY_CAST(reviews_per_month AS DOUBLE)
+              IS NULL OR TRY_CAST(reviews_per_month AS DOUBLE) >= 0
+            columns:
+            - reviews_per_month
