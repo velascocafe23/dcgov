@@ -1,0 +1,366 @@
+```yaml
+- descripcion: El código de departamento de nacimiento debe corresponder a uno de los 33 departamentos válidos de Colombia
+  dimension: conformity
+  columnas: [cod_dpto]
+  citas:
+    - localizador: V1780
+      texto: "Departamento de Nacimiento Código, según la División Político- Administrativa del DANE. 05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arauca 85= Casanare 86= Putumayo 88= Archipiélago de San Andrés, Providencia y Santa Catalina 91= Amazonas 94= Guainía 95= Guaviare 97= Vaupés 99= Vichada"
+  expresion: cod_dpto IS NULL OR cod_dpto = '' OR cod_dpto IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+
+- descripcion: El área de nacimiento debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)
+  dimension: conformity
+  columnas: [areanac]
+  citas:
+    - localizador: V1782
+      texto: "1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+  expresion: areanac IS NULL OR areanac = '' OR areanac IN ('1','2','3','9')
+
+- descripcion: El sitio del parto debe ser uno de los cuatro valores válidos (institución de salud, domicilio, otro o sin información)
+  dimension: conformity
+  columnas: [sit_parto]
+  citas:
+    - localizador: V1783
+      texto: "1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información"
+  expresion: sit_parto IS NULL OR sit_parto = '' OR sit_parto IN ('1','2','3','9')
+
+- descripcion: Si el sitio del parto es 'Otro' (código 3), debe especificarse cuál en otro_sit
+  dimension: completeness
+  columnas: [sit_parto, otro_sit]
+  citas:
+    - localizador: V1783
+      texto: "1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información"
+    - localizador: R4
+      texto: "Otro: ¿Cual? Lugar diferente a institución de salud o domicilio. (vía pública, ambulancia, trasporte público, etc.)"
+  expresion: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '3' OR (otro_sit IS NOT NULL AND otro_sit != '')
+
+- descripcion: El sexo del nacido vivo debe ser masculino, femenino o indeterminado
+  dimension: conformity
+  columnas: [sexo]
+  citas:
+    - localizador: V1785
+      texto: "1 = Masculino 2 = Femenino 3 = Indeterminado"
+  expresion: sexo IS NULL OR sexo = '' OR sexo IN ('1','2','3')
+
+- descripcion: El peso del nacido vivo debe estar en uno de los nueve rangos válidos
+  dimension: conformity
+  columnas: [peso_nac]
+  citas:
+    - localizador: V1786
+      texto: "1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000 - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información"
+  expresion: peso_nac IS NULL OR peso_nac = '' OR peso_nac IN ('1','2','3','4','5','6','7','8','9')
+
+- descripcion: La talla del nacido vivo debe estar en uno de los siete rangos válidos
+  dimension: conformity
+  columnas: [talla_nac]
+  citas:
+    - localizador: V1787
+      texto: "1 = Menos de 20 2 = 20-29 3 = 30-39 4 = 40-49 5 = 50-59 6 = 60 y Más. 9 = Sin información"
+  expresion: talla_nac IS NULL OR talla_nac = '' OR talla_nac IN ('1','2','3','4','5','6','9')
+
+- descripcion: El año de ocurrencia debe ser 2023 según el DDI
+  dimension: conformity
+  columnas: [ano]
+  citas:
+    - localizador: V1788
+      texto: "Año de la ocurrencia 2023"
+  expresion: ano IS NULL OR ano = '' OR ano = '2023'
+
+- descripcion: El mes de ocurrencia debe estar entre 01 y 12
+  dimension: conformity
+  columnas: [mes]
+  citas:
+    - localizador: V1789
+      texto: "01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07 = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre"
+  expresion: mes IS NULL OR mes = '' OR mes IN ('1','2','3','4','5','6','7','8','9','10','11','12','01','02','03','04','05','06','07','08','09')
+
+- descripcion: El parto debe haber sido atendido por uno de los siete tipos de personal válidos
+  dimension: conformity
+  columnas: [aten_par]
+  citas:
+    - localizador: V1790
+      texto: "1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Partera 6 = Otro persona 9 = Sin información"
+  expresion: aten_par IS NULL OR aten_par = '' OR aten_par IN ('1','2','3','4','5','6','9')
+
+- descripcion: El tiempo de gestación debe estar en uno de los siete rangos válidos
+  dimension: conformity
+  columnas: [t_ges]
+  citas:
+    - localizador: V1791
+      texto: "1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información"
+  expresion: t_ges IS NULL OR t_ges = '' OR t_ges IN ('1','2','3','4','5','6','9')
+
+- descripcion: El tiempo de gestación agrupado CIE debe estar en uno de los siete rangos válidos
+  dimension: conformity
+  columnas: [t_ges_agru_cie]
+  citas:
+    - localizador: V1792
+      texto: "1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información"
+  expresion: t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR t_ges_agru_cie IN ('1','2','3','4','5','6','9')
+
+- descripcion: El número de consultas prenatales debe estar entre 0 y 25, o ser 99 (sin información)
+  dimension: conformity
+  columnas: [numconsul]
+  citas:
+    - localizador: V1793
+      texto: "00= Ninguna 99 = Sin información"
+    - localizador: R13
+      texto: "Permite ingresar valores numéricos entre 0 y 25."
+  expresion: numconsul IS NULL OR numconsul = '' OR (TRY_CAST(numconsul AS INT) IS NOT NULL AND TRY_CAST(numconsul AS INT) >= 0 AND TRY_CAST(numconsul AS INT) <= 25) OR numconsul = '99'
+
+- descripcion: El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información
+  dimension: conformity
+  columnas: [tipo_parto]
+  citas:
+    - localizador: V1794
+      texto: "1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado 9 = Sin información"
+  expresion: tipo_parto IS NULL OR tipo_parto = '' OR tipo_parto IN ('1','2','3','4','9')
+
+- descripcion: La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información
+  dimension: conformity
+  columnas: [mul_parto]
+  citas:
+    - localizador: V1795
+      texto: "1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 9 = Sin información"
+  expresion: mul_parto IS NULL OR mul_parto = '' OR mul_parto IN ('1','2','3','4','9')
+
+- descripcion: El APGAR al minuto debe estar entre 1 y 10, o ser 99 (sin información)
+  dimension: conformity
+  columnas: [apgar1]
+  citas:
+    - localizador: V1796
+      texto: "01 - 10 = Al minuto 99 = sin información"
+  expresion: apgar1 IS NULL OR apgar1 = '' OR apgar1 IN ('1','2','3','4','5','6','7','8','9','10','01','02','03','04','05','06','07','08','09','99')
+
+- descripcion: El APGAR a los cinco minutos debe estar entre 1 y 10, o ser 99 (sin información)
+  dimension: conformity
+  columnas: [apgar2]
+  citas:
+    - localizador: V1797
+      texto: "01 - 10 = A los cinco minutos 99 = sin información"
+  expresion: apgar2 IS NULL OR apgar2 = '' OR apgar2 IN ('1','2','3','4','5','6','7','8','9','10','01','02','03','04','05','06','07','08','09','99')
+
+- descripcion: El grupo sanguíneo debe ser A, B, O, AB o sin información
+  dimension: conformity
+  columnas: [idhemoclas]
+  citas:
+    - localizador: V1798
+      texto: "1 = A 2 = B 3 = O 4 = AB 9 = Sin información"
+  expresion: idhemoclas IS NULL OR idhemoclas = '' OR idhemoclas IN ('1','2','3','4','9')
+
+- descripcion: El factor RH debe ser positivo, negativo o sin información
+  dimension: conformity
+  columnas: [idfactorrh]
+  citas:
+    - localizador: V1799
+      texto: "1 = Positivo 2 = Negativo 9= Sin información"
+  expresion: idfactorrh IS NULL OR idfactorrh = '' OR idfactorrh IN ('1','2','3','9')
+
+- descripcion: La pertenencia étnica debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [idpertet]
+  citas:
+    - localizador: V1800
+      texto: "1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipiélago de San Andrés y Providencia 4 = Palenquero de San Basilio 5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente 6 = Ninguna de las anteriores 9 = Sin información"
+  expresion: idpertet IS NULL OR idpertet = '' OR idpertet IN ('1','2','3','4','5','6','9')
+
+- descripcion: La edad de la madre debe estar en uno de los diez rangos válidos
+  dimension: conformity
+  columnas: [edad_madre]
+  citas:
+    - localizador: V1801
+      texto: "1 = De 10-14 Años 2 = De 15-19 Años 3 = De 20-24 Años 4 = De 25-29 Años 5 = De 30-34 Años 6 = De 35-39 Años 7 = De 40-44 Años 8 = De 45-49 Años 9 = De 50-54 Años 99 = Sin información"
+  expresion: edad_madre IS NULL OR edad_madre = '' OR edad_madre IN ('1','2','3','4','5','6','7','8','9','99')
+
+- descripcion: El estado conyugal de la madre debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [est_civm]
+  citas:
+    - localizador: V1802
+      texto: "1 = No está casada y lleva dos o más años viviendo con su pareja 2 = No está casada y lleva menos de dos años viviendo con su pareja 3 = Está separada, divorciada 4 = Está viuda 5 = Está soltera 6 = Está casada 9 = Sin información"
+  expresion: est_civm IS NULL OR est_civm = '' OR est_civm IN ('1','2','3','4','5','6','9')
+
+- descripcion: El nivel educativo de la madre debe ser uno de los catorce valores válidos
+  dimension: conformity
+  columnas: [niv_edum]
+  citas:
+    - localizador: V1803
+      texto: "01 = Preescolar 02 = Básica primaria 03 = Básica secundaria 04 = Media académica o clásica 05 = Media técnica 06 = Normalista 07 = Técnica profesional 08 = Tecnológica 09 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum IN ('1','2','3','4','5','6','7','8','9','10','11','12','13','99','01','02','03','04','05','06','07','08','09')
+
+- descripcion: El último curso aprobado de la madre debe estar entre 0 y 99
+  dimension: conformity
+  columnas: [ultcurmad]
+  citas:
+    - localizador: V1804
+      texto: "99 = Sin información."
+    - localizador: V1804
+      texto: "Rango valido: max=99, min=0"
+  expresion: ultcurmad IS NULL OR ultcurmad = '' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 0 AND TRY_CAST(ultcurmad AS INT) <= 99)
+
+- descripcion: El departamento de residencia de la madre debe corresponder a uno de los 33 departamentos válidos de Colombia o estar vacío
+  dimension: conformity
+  columnas: [codptore]
+  citas:
+    - localizador: V1806
+      texto: "05 = Antioquia 08 = Atlántico 11 = Bogotá 13 = Bolivar 15 = Boyaca 17 = Caldas 18 = Caqueta 19 = Cauca 20 = Cesar 23 = Cordoba 25 = Cundinamarca 27 = Choco 41 = Huila 44 = La guajira 47 = Magdalena 50 = Meta 52 = Nariño 54 = Norte de Santander 63 = Quindio 66 = Risaralda 68 = Santander 70 = Sucre 73 = Tolima 76 = Valle del Cauca 81 = Arauca 85 = Casanare 86 = Putumayo 88 = Archipiélago de San Andrés, Providencia y Santa Catalina 91 = Amazonas 94 = Guainía 95 = Guaviare 97 = Vaupés 99 = Vichada"
+  expresion: codptore IS NULL OR codptore = '' OR codptore IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+
+- descripcion: El área de residencia de la madre debe ser cabecera, centro poblado, rural disperso, sin información o vacío
+  dimension: conformity
+  columnas: [area_res]
+  citas:
+    - localizador: V1808
+      texto: "1 = Cabecera municipal 2 = Centro poblado (inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+  expresion: area_res IS NULL OR area_res = '' OR area_res IN ('1','2','3','9')
+
+- descripcion: El número de hijos nacidos vivos debe estar entre 1 y 99
+  dimension: conformity
+  columnas: [n_hijosv]
+  citas:
+    - localizador: V1809
+      texto: "Rango valido: max=99, min=1"
+    - localizador: V1809
+      texto: "1 = 1 hijo 2 = 2 hijos 3 = 3 hijos 4 = 4 hijos 5 = 5 hijos 6 = 6 hijos 7 = 7 hijos 8 = 8 hijos 9 = 9 hijos 10 = 10 hijos 11 = 11 hijos 12 = 12 hijos 13 = 13 hijos 14 = 14 hijos 15 = 15 hijos 16 = 16 hijos 17 = 17 hijos 18 = 18 hijos 19 = 19 hijos 20 = 20 hijos 21 = 21 hijos 22 = 22 hijos 99 = Sin información"
+  expresion: n_hijosv IS NULL OR n_hijosv = '' OR (TRY_CAST(n_hijosv AS INT) IS NOT NULL AND TRY_CAST(n_hijosv AS INT) >= 1 AND TRY_CAST(n_hijosv AS INT) <= 99)
+
+- descripcion: Si el número de hijos nacidos vivos es mayor a 1, debe existir fecha del anterior hijo
+  dimension: completeness
+  columnas: [n_hijosv, fecha_nacm]
+  citas:
+    - localizador: V1809
+      texto: "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    - localizador: R30
+      texto: "Este dato solo se registra si en la variable número de hijos nacidos vivos es mayor a 1."
+  expresion: n_hijosv IS NULL OR n_hijosv = '' OR TRY_CAST(n_hijosv AS INT) IS NULL OR TRY_CAST(n_hijosv AS INT) <= 1 OR (fecha_nacm IS NOT NULL AND fecha_nacm != '')
+
+- descripcion: La fecha de nacimiento del anterior hijo debe ser una fecha válida cuando está presente
+  dimension: conformity
+  columnas: [fecha_nacm]
+  citas:
+    - localizador: V1810
+      texto: "Fecha de nacimiento del anterior hijo nacido vivo"
+    - localizador: R30
+      texto: "El formato es AAAA-MM-DD."
+  expresion: fecha_nacm IS NULL OR fecha_nacm = '' OR TRY_TO_DATE(fecha_nacm, 'dd/MM/yyyy') IS NOT NULL OR TRY_TO_DATE(fecha_nacm, 'yyyy-MM-dd') IS NOT NULL
+
+- descripcion: El número de embarazos debe estar entre 1 y 99
+  dimension: conformity
+  columnas: [n_emb]
+  citas:
+    - localizador: V1811
+      texto: "99 = Sin información"
+    - localizador: V1811
+      texto: "Rango valido: max=99, min=1"
+  expresion: n_emb IS NULL OR n_emb = '' OR (TRY_CAST(n_emb AS INT) IS NOT NULL AND TRY_CAST(n_emb AS INT) >= 1 AND TRY_CAST(n_emb AS INT) <= 99)
+
+- descripcion: El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos
+  dimension: consistency
+  columnas: [n_emb, n_hijosv]
+  citas:
+    - localizador: V1811
+      texto: "Número de embarazos, incluido el presente"
+    - localizador: V1809
+      texto: "Número de hijos nacidos vivos que ha tenido la madre, incluido el presente"
+    - localizador: R31
+      texto: "Hace referencia al número de embarazos que ha tenido la madre del nacido vivo, independientemente de si el producto haya nacido vivo o muerto."
+  expresion: n_emb IS NULL OR n_emb = '' OR n_hijosv IS NULL OR n_hijosv = '' OR TRY_CAST(n_emb AS INT) IS NULL OR TRY_CAST(n_hijosv AS INT) IS NULL OR n_emb = '99' OR n_hijosv = '99' OR TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)
+
+- descripcion: El régimen de seguridad social debe ser uno de los seis valores válidos
+  dimension: conformity
+  columnas: [seg_social]
+  citas:
+    - localizador: V1812
+      texto: "1 = Contributivo 2 = Subsidiado 3 = Excepción 4 = Especial 5 = No asegurado 9 = Sin información"
+  expresion: seg_social IS NULL OR seg_social = '' OR seg_social IN ('1','2','3','4','5','9')
+
+- descripcion: La entidad administradora en salud debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [idclasadmi]
+  citas:
+    - localizador: V1813
+      texto: "1 = Entidad promotora de salud 2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de salud 5 = Entidad exceptuada de salud 9 = Sin información"
+  expresion: idclasadmi IS NULL OR idclasadmi = '' OR idclasadmi IN ('1','2','3','4','5','9')
+
+- descripcion: La edad del padre debe ser mayor o igual a 13 años o 999 (sin información)
+  dimension: conformity
+  columnas: [edad_padre]
+  citas:
+    - localizador: V1814
+      texto: "999 = Sin información"
+    - localizador: V1814
+      texto: "Rango valido: max=999, min=13"
+  expresion: edad_padre IS NULL OR edad_padre = '' OR edad_padre = '999' OR (TRY_CAST(edad_padre AS INT) IS NOT NULL AND TRY_CAST(edad_padre AS INT) >= 13 AND TRY_CAST(edad_padre AS INT) <= 999)
+
+- descripcion: El nivel educativo del padre debe ser uno de los catorce valores válidos
+  dimension: conformity
+  columnas: [niv_edup]
+  citas:
+    - localizador: V1815
+      texto: "01 = Preescolar 02 = Básica primaria 03 = Básica secundaria 04 = Media académica o clásica 05 = Media técnica 06 = Normalista 07 = Técnica profesional 08 = Tecnológica 09 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+  expresion: niv_edup IS NULL OR niv_edup = '' OR niv_edup IN ('1','2','3','4','5','6','7','8','9','10','11','12','13','99','01','02','03','04','05','06','07','08','09')
+
+- descripcion: El último curso aprobado del padre debe estar entre 0 y 99
+  dimension: conformity
+  columnas: [ultcurpad]
+  citas:
+    - localizador: V1816
+      texto: "99 = Sin información"
+    - localizador: V1816
+      texto: "Rango valido: max=99, min=0"
+  expresion: ultcurpad IS NULL OR ultcurpad = '' OR (TRY_CAST(ultcurpad AS INT) IS NOT NULL AND TRY_CAST(ultcurpad AS INT) >= 0 AND TRY_CAST(ultcurpad AS INT) <= 99)
+
+- descripcion: La profesión de quien certifica debe ser uno de los seis valores válidos
+  dimension: conformity
+  columnas: [profesion]
+  citas:
+    - localizador: V1817
+      texto: "1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Funcionario de registro civil"
+  expresion: profesion IS NULL OR profesion = '' OR profesion IN ('1','2','3','4','5')
+
+- descripcion: El tipo de formulario debe ser certificado RUAF-ND, formato étnico o recuperación RNEC
+  dimension: conformity
+  columnas: [tipoformulario]
+  citas:
+    - localizador: V1818
+      texto: "1 = Certificado RUAF-ND 2 = Formato de Notificación Étnica 3 = Recuperación cruce RNEC"
+  expresion: tipoformulario IS NULL OR tipoformulario = '' OR tipoformulario IN ('1','2','3')
+
+- descripcion: Si el nivel educativo de la madre es preescolar (01), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1803
+      texto: "01 = Preescolar"
+    - localizador: R26
+      texto: "Preescolar: permite valores entre 1-3."
+  expresion: niv_edum IS NULL OR niv_edum = '' OR ultcurmad IS NULL OR ultcurmad = '' OR niv_edum NOT IN ('1','01') OR ultcurmad = '99' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 1 AND TRY_CAST(ultcurmad AS INT) <= 3)
+
+- descripcion: Si el nivel educativo de la madre es básica primaria (02), el último curso debe estar entre 1 y 5
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1803
+      texto: "02 = Básica primaria"
+    - localizador: R26
+      texto: "Básica primaria: permite valores entre 1-5."
+  expresion: niv_edum IS NULL OR niv_edum = '' OR ultcurmad IS NULL OR ultcurmad = '' OR niv_edum NOT IN ('2','02') OR ultcurmad = '99' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 1 AND TRY_CAST(ultcurmad AS INT) <= 5)
+
+- descripcion: Si el nivel educativo de la madre es básica secundaria (03), el último curso debe estar entre 6 y 9
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1803
+      texto: "03 = Básica secundaria"
+    - localizador: R26
+      texto: "Básica Secundaria: permite valores entre 6-9."
+  expresion: niv_edum IS NULL OR niv_edum = '' OR ultcurmad IS NULL OR ultcurmad = '' OR niv_edum NOT IN ('3','03') OR ultcurmad = '99' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 6 AND TRY_CAST(ultcurmad AS INT) <= 9)
+
+- descripcion: Si el nivel educativo de la madre es media académica o técnica (04 o 05), el último curso debe estar entre 10 y 11
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1803
+      texto: "04 = Media académica o clásica 05 = Media técnica"
+    - localizador: R26
+      texto: "Media académica o clásica: permite valores entre 10 -11. Media técnica: permite valores entre 10 -11."
+  expresion: niv_edum IS NULL OR niv_edum = '' OR ultcurmad IS

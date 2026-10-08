@@ -1,0 +1,935 @@
+Genera reglas de calidad de datos para la tabla de nacimientos descrita a continuacion, a partir de su documentacion oficial (DDI del DANE). La tabla almacena todos los valores como texto, y los codigos numericos sin ceros a la izquierda: el codigo que el DDI escribe 05 aparece como 5. Un valor ausente aparece como NULL o como cadena vacia. Las fechas viajan como texto, normalmente con la forma dd/MM/yyyy.
+
+Las expresiones se ejecutan en Spark SQL de Databricks con el modo ANSI activo, y por eso:
+- Para leer un numero o una fecha desde el texto usa TRY_CAST(columna AS INT) o TRY_TO_DATE(columna, 'dd/MM/yyyy'). CAST y :: se descartan: un valor no convertible aborta la ejecucion completa.
+- Para expresiones regulares usa columna RLIKE 'patron'. El operador ~ no existe.
+- Escribe cada condicion de modo que un registro al que la regla no aplica la CUMPLA: antepon las salvedades, por ejemplo columna IS NULL OR columna = '' OR columna = 'codigo de sin informacion' OR (...). Una condicion que devuelve NULL sobre muchos registros no se puede evaluar y se descarta.
+- Solo funciones estandar de Spark SQL, sin subconsultas ni otras tablas.
+
+## cod_dpto (V1780)
+Etiqueta: Departamento de Nacimiento
+Pregunta: Departamento de Nacimiento Código, según la División Político- Administrativa del DANE. 05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arau
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (33):
+  05 = Antioquia
+  08 = Atlántico
+  11 = Bogotá
+  13 = Bolivar
+  15 = Boyaca
+  17 = Caldas
+  18 = Caqueta
+  19 = Cauca
+  20 = Cesar
+  23 = Cordoba
+  25 = Cundinamarca
+  27 = Choco
+  41 = Huila
+  44 = La guajira
+  47 = Magdalena
+  50 = Meta
+  52 = Nariño
+  54 = Norte de Santander
+  63 = Quindio
+  66 = Risaralda
+  68 = Santander
+  70 = Sucre
+  73 = Tolima
+  76 = Valle del Cauca
+  81 = Arauca
+  85 = Casanare
+  86 = Putumayo
+  88 = Archipiélago de San Andrés, Providencia y Santa Catalina
+  91 = Amazonas
+  94 = Guainía
+  95 = Guaviare
+  97 = Vaupés
+  99 = Vichada
+
+## cod_munic (V1781)
+Etiqueta: Municipio de Nacimiento
+Pregunta: Departamento de Nacimiento Código, según la División Político- Administrativa del DANE. 05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arau
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (536):
+  001
+  002
+  003
+  004
+  006
+  010
+  011
+  013
+  015
+  016
+  019
+  020
+  021
+  022
+  025
+  026
+  029
+  030
+  031
+  032
+  034
+  035
+  036
+  038
+  040
+  041
+  042
+  043
+  044
+  045
+  047
+  050
+  051
+  052
+  053
+  054
+  055
+  058
+  059
+  060
+  ... y 496 categorias mas no listadas
+
+## areanac (V1782)
+Etiqueta: Área del Nacimiento
+Pregunta: Municipio de Nacimiento Código, según la División Político- Administrativa del DANE. Área del Nacimiento 1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (4):
+  1 = Cabecera municipal
+  2 = Centro poblado (Inspección, corregimiento o caserío)
+  3 = Rural disperso
+  9 = Sin información
+
+## sit_parto (V1783)
+Etiqueta: Sitio de la Parto
+Pregunta: Área del Nacimiento 1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información Otro sitio, ¿cuál?
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (4):
+  1 = Institución de salud
+  2 = Domicilio
+  3 = Otro
+  9 = Sin información
+
+## otro_sit (V1784)
+Etiqueta: Otro sitio, ¿cuál?
+Pregunta: Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información Otro sitio, ¿cuál? Sexo del nacido vivo 1 = Masculino 2 = Femenino 3= Indeterminado
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (540):
+  "
+  AL FRENTE DEL HOSPITAL
+  ALBERGUE
+  ALTA MAR EN TRASLADO DE REMISI
+  AMBUANCIA
+  AMBULACNIA DE BOMBEROS
+  AMBULANCIA
+  AMBULANCIA POR MEDICO DEL TR
+  AMBULANCIA VIA CHIQUINQUIRÁ
+  AMBULANCIA ACUATICA
+  AMBULANCIA AEREA RUTA PUERTO C
+  AMBULANCIA BASICA
+  AMBULANCIA BOMBEROS
+  AMBULANCIA BOMBEROS CAMINO AL
+  AMBULANCIA DE GAMEZA
+  AMBULANCIA DE INSTITUCIÓN DURA
+  AMBULANCIA DE REMISION
+  AMBULANCIA DE TRANSPORTE
+  AMBULANCIA DE TRASLADO
+  AMBULANCIA DE TRASLADO BASICO
+  AMBULANCIA DE TRASLADO VIA AGU
+  AMBULANCIA EN TRASLADO
+  AMBULANCIA EN VEREDA LA QUIEBR
+  AMBULANCIA ESE HOSPITAL SAN JO
+  AMBULANCIA INSTITUCIONAL
+  AMBULANCIA INSTITUCIONAL DURAN
+  AMBULANCIA INSTITUCIONAL ONZAG
+  AMBULANCIA INSTITUCIONAL SALIE
+  AMBULANCIA INSTITUCIONAL VÍA M
+  AMBULANCIA MARITIMA DE ESE CH
+  AMBULANCIA MEDICALIZADA
+  AMBULANCIA MOVIL INSTITUCIONAL
+  AMBULANCIA PROVENIENTE DE MAPI
+  AMBULANCIA REMISIONES DIVINO N
+  AMBULANCIA SANTA CECILIA
+  AMBULANCIA TRASLADO PRIMARIO
+  AMBULANCIA VIA GAMARRA AGUACHI
+  AMBULANCIA VIA PUERTO SANTANDE
+  AMBULANCIA VÍA QUICHAYA SILVI
+  ASOCIACION DE PARTERAS ASOPARU
+  ... y 500 categorias mas no listadas
+
+## sexo (V1785)
+Etiqueta: Sexo del nacido vivo
+Pregunta: Otro sitio, ¿cuál? Sexo del nacido vivo 1 = Masculino 2 = Femenino 3= Indeterminado Peso del nacido vivo, al nacer 1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000 - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (3):
+  1 = Masculino
+  2 = Femenino
+  3 = Indeterminado
+
+## peso_nac (V1786)
+Etiqueta: Peso del nacido vivo, al nacer
+Pregunta: Sexo del nacido vivo 1 = Masculino 2 = Femenino 3 = Indeterminado Peso del nacido vivo, al nacer 1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000 - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información Talla del nacido vivo, al nacer 1 = Menos de 20 2 = 20-29 3 = 30-39 4 = 40-49 5 = 50-59 6 = 60 y Más. 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (9):
+  1 = Menos de 1.000
+  2 = 1.000 - 1.499
+  3 = 1.500 - 1.999
+  4 = 2.000 - 2499
+  5 = 2.500 - 2.999
+  6 = 3.000 - 3499
+  7 = 3.500 - 3.999
+  8 = 4.000 y más
+  9 = Sin información
+
+## talla_nac (V1787)
+Etiqueta: Talla del nacido vivo, al nacer
+Pregunta: Peso del nacido vivo, al nacer 1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000 - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información Talla del nacido vivo, al nacer 1 = Menos de 20 2 = 20-29 3 = 30-39 4 = 40-49 5 = 50-59 6 = 60 y Más. 9 = Sin información Año de la ocurrencia 2023
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  1 = Menos de 20
+  2 = 20-29
+  3 = 30-39
+  4 = 40-49
+  5 = 50-59
+  6 = 60 y Más.
+  9 = Sin información
+
+## ano (V1788)
+Etiqueta: Año de la ocurrencia
+Pregunta: Talla del nacido vivo, al nacer 1 = Menos de 20 2 = 20-29 3 = 30-39 4 = 40-49 5 = 50-59 6 = 60 y Más. 9 = Sin información Año de la ocurrencia 2023 Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07 = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (1):
+  2023
+
+## mes (V1789)
+Etiqueta: Mes de la ocurrencia
+Pregunta: Año de la ocurrencia 2023 Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07 = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre El parto fue atendido por 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Partera 6 = Otro persona 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (12):
+  01 = Enero
+  02 = Febrero
+  03 = Marzo
+  04 = Abril
+  05 = Mayo
+  06 = Junio
+  07 = Julio
+  08 = Agosto
+  09 = Septiembre
+  10 = Octubre
+  11 = Noviembre
+  12 = Diciembre
+
+## aten_par (V1790)
+Etiqueta: El parto fue atendido por
+Pregunta: Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07 = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre El parto fue atendido por 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Partera 6 = Otro persona 9 = Sin información Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 2
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  1 = Médico
+  2 = Enfermero(a)
+  3 = Auxiliar de enfermería
+  4 = Promotor(a) de salud
+  5 = Partera
+  6 = Otro persona
+  9 = Sin información
+
+## t_ges (V1791)
+Etiqueta: Tiempo de gestación del nacido vivo
+Pregunta: El parto fue atendido por 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Partera 6 = Otro persona 9 = Sin información Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos de 22 2 
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  1 = Menos de 22
+  2 = De 22 a 27
+  3 = De 28 a 37
+  4 = De 38 a 41
+  5 = De 42 y más
+  6 = Ignorado
+  9 = Sin información
+
+## t_ges_agru_cie (V1792)
+Etiqueta: Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE
+Pregunta: Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información Número de consultas prenatales que tuvo la madre del nacido viv
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  1 = Menos de 22
+  2 = De 22 a 27
+  3 = De 28 a 36
+  4 = De 37 a 41
+  5 = De 42 y más
+  6 = Ignorado
+  9 = Sin información
+
+## numconsul (V1793)
+Etiqueta: Número de consultas prenatales que tuvo la madre del nacido vivo
+Pregunta: Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información Número de consultas prenatales que tuvo la madre del nacido vivo 00= Ninguna 99 = Sin información Tipo de parto de este nacimiento 1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (27):
+  00 = Ninguna
+  01
+  02
+  03
+  04
+  05
+  06
+  07
+  08
+  09
+  10
+  11
+  12
+  13
+  14
+  15
+  16
+  17
+  18
+  19
+  20
+  21
+  22
+  23
+  24
+  25
+  99 = Sin información
+
+## tipo_parto (V1794)
+Etiqueta: Tipo de parto de este nacimiento
+Pregunta: Número de consultas prenatales que tuvo la madre del nacido vivo 00= Ninguna 99 = Sin información Tipo de parto de este nacimiento 1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado 9 = Sin información Multiplicidad del embarazo 1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (5):
+  1 = Espontáneo
+  2 = Cesárea
+  3 = Instrumentado
+  4 = Ignorado
+  9 = Sin información
+
+## mul_parto (V1795)
+Etiqueta: Multiplicidad del embarazo
+Pregunta: Tipo de parto de este nacimiento 1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado 9 = Sin información Multiplicidad del embarazo 1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 9 = Sin información APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (5):
+  1 = Simple
+  2 = Doble
+  3 = Triple
+  4 = Cuádruple o más
+  9 = Sin información
+
+## apgar1 (V1796)
+Etiqueta: APGAR al minuto del nacido vivo
+Pregunta: Multiplicidad del embarazo 1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 9 = Sin información APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (11):
+  01 = Al minuto
+  02 = Al minuto
+  03 = Al minuto
+  04 = Al minuto
+  05 = Al minuto
+  06 = Al minuto
+  07 = Al minuto
+  08 = Al minuto
+  09 = Al minuto
+  10 = Al minuto
+  99 = Sin información
+
+## apgar2 (V1797)
+Etiqueta: APGAR a los cinco minutos del nacido vivo
+Pregunta: APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información Hemoclasificación del nacido vivo: Grupo Sanguíneo 1 = A 2 = B 3 = O 4 = AB 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (11):
+  01 = A los cinco minutos
+  02 = A los cinco minutos
+  03 = A los cinco minutos
+  04 = A los cinco minutos
+  05 = A los cinco minutos
+  06 = A los cinco minutos
+  07 = A los cinco minutos
+  08 = A los cinco minutos
+  09 = A los cinco minutos
+  10 = A los cinco minutos
+  99 = Sin información
+
+## idhemoclas (V1798)
+Etiqueta: Hemoclasificación del nacido vivo: Grupo Sanguíneo
+Pregunta: APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información Hemoclasificación del nacido vivo: Grupo Sanguíneo 1 = A 2 = B 3 = O 4 = AB 9 = Sin información Hemoclasificación del nacido vivo: Factor RH 1 = Positivo 2 = Negativo 9= Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (5):
+  1 = A
+  2 = B
+  3 = O
+  4 = AB
+  9 = Sin información
+
+## idfactorrh (V1799)
+Etiqueta: Hemoclasificación del nacido vivo: Factor RH
+Pregunta: Hemoclasificación del nacido vivo: Grupo Sanguíneo 1 = A 2 = B 3 = O 4 = AB 9 = Sin información Hemoclasificación del nacido vivo: Factor RH 1 = Positivo 2 = Negativo 9= Sin información De acuerdo con la cultura, pueblo o rasgos físicos, el nacido vivo es reconocido por sus padres como 1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipiélago de San Andrés y Providencia 4 = Palenquero de San Basil
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (3):
+  1 = Positivo
+  2 = Negativo
+  9 = Sin información
+
+## idpertet (V1800)
+Etiqueta: De acuerdo con la cultura, pueblo o rasgos físicos, el nacido vivo es reconocido por sus padres como
+Pregunta: Hemoclasificación del nacido vivo: Factor RH 1 = Positivo 2 = Negativo 9 = Sin información De acuerdo con la cultura, pueblo o rasgos físicos, el nacido vivo es reconocido por sus padres como 1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipiélago de San Andrés y Providencia 4 = Palenquero de San Basilio 5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente 6 = Ninguna de las anteriores 
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  1 = Indígena
+  2 = Rom (Gitano)
+  3 = Raizal del archipiélago de San Andrés y Providencia
+  4 = Palenquero de San Basilio
+  5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente
+  6 = Ninguna de las anteriores
+  9 = Sin información
+
+## edad_madre (V1801)
+Etiqueta: Edad de la madre a la fecha del parto
+Pregunta: De acuerdo con la cultura, pueblo o rasgos físicos, el nacido vivo es reconocido por sus padres como 1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipiélago de San Andrés y Providencia 4 = Palenquero de San Basilio 5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente 6 = Ninguna de las anteriores 9 = Sin información Edad de la madre a la fecha del parto 1 = De 10-14 Años 2 = De 15-19 Añ
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (10):
+  1 = De 10-14 Años
+  2 = De 15-19 Años
+  3 = De 20-24 Años
+  4 = De 25-29 Años
+  5 = De 30-34 Años
+  6 = De 35-39 Años
+  7 = De 40-44 Años
+  8 = De 45-49 Años
+  9 = De 50-54 Años
+  99 = Sin información
+
+## est_civm (V1802)
+Etiqueta: Estado conyugal de la madre
+Pregunta: Edad de la madre a la fecha del parto 1 = De 10-14 Años 2 = De 15-19 Años 3 = De 20-24 Años 4 = De 25-29 Años 5 = De 30-34 Años 6 = De 35-39 Años 7 = De 40-44 Años 8 = De 45-49 Años 9 = De 50-54 Años 99 = Sin información Estado conyugal de la madre 1 = No está casada y lleva dos o más años viviendo con su pareja 2 = No está casada y lleva menos de dos años viviendo con su pareja 3 = Está separada,
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  1 = No está casada y lleva dos o más años viviendo con su pareja
+  2 = No está casada y lleva menos de dos años viviendo con su pareja
+  3 = Está separada, divorciada
+  4 = Está viuda
+  5 = Está soltera
+  6 = Está casada
+  9 = Sin información
+
+## niv_edum (V1803)
+Etiqueta: Ultimo nivel de estudio que aprobó la madre
+Pregunta: Estado conyugal de la madre 1 = No está casada y lleva dos o más años viviendo con su pareja 2 = No está casada y lleva menos de dos años viviendo con su pareja 3 = Está separada, divorciada 4 = Está viuda 5 = Está soltera 6 = Está casada 9 = Sin información Nivel educativo del la madre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Nor
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (14):
+  01 = Preescolar
+  02 = Básica primaria
+  03 = Básica secundaria
+  04 = Media académica o clásica
+  05 = Media técnica
+  06 = Normalista
+  07 = Técnica profesional
+  08 = Tecnológica
+  09 = Profesional
+  10 = Especialización
+  11 = Maestría
+  12 = Doctorado
+  13 = Ninguno
+  99 = Sin información
+
+## ultcurmad (V1804)
+Etiqueta: Ultimo año o grado aprobado de la madre
+Pregunta: Nivel educativo del la madre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información Ultimo año o grado aprobado de la madre 99 = Sin información. País de residencia habitual de la madre en el ext
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Rango valido: max=99, min=0
+Categorias (1):
+  99 = Sin información.
+
+## codpres (V1805)
+Etiqueta: País de residencia habitual de la madre en el extranjero
+Pregunta: Ultimo año o grado aprobado de la madre 99 = Sin información. País de residencia habitual de la madre en el extranjero Código, según listado de países ISO 3166/2 Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE.
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (25):
+  "
+  068
+  076
+  152
+  170 = Colombia
+  214
+  218
+  276
+  320
+  324
+  332
+  380
+  422
+  430
+  484
+  531
+  533
+  591
+  604
+  608
+  630
+  660
+  724
+  840
+  862
+
+## codptore (V1806)
+Etiqueta: Departamento de residencia habitual de la madre
+Pregunta: País de residencia habitual de la madre en el extranjero Código, según listado de países ISO 3166/2 Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE. Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (34):
+  "
+  05 = Antioquia
+  08 = Atlántico
+  11 = Bogotá
+  13 = Bolivar
+  15 = Boyaca
+  17 = Caldas
+  18 = Caqueta
+  19 = Cauca
+  20 = Cesar
+  23 = Cordoba
+  25 = Cundinamarca
+  27 = Choco
+  41 = Huila
+  44 = La guajira
+  47 = Magdalena
+  50 = Meta
+  52 = Nariño
+  54 = Norte de Santander
+  63 = Quindio
+  66 = Risaralda
+  68 = Santander
+  70 = Sucre
+  73 = Tolima
+  76 = Valle del Cauca
+  81 = Arauca
+  85 = Casanare
+  86 = Putumayo
+  88 = Archipiélago de San Andrés, Providencia y Santa Catalina
+  91 = Amazonas
+  94 = Guainía
+  95 = Guaviare
+  97 = Vaupés
+  99 = Vichada
+
+## codmunre (V1807)
+Etiqueta: Municipio de residencia habitual de la madre
+Pregunta: Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE. Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE Área de residencia habitual de la madre 1 = Cabecera municipal 2 = Centro poblado (inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (581):
+  "
+  001
+  002
+  003
+  004
+  006
+  010
+  011
+  013
+  015
+  016
+  019
+  020
+  021
+  022
+  024
+  025
+  026
+  029
+  030
+  031
+  032
+  034
+  035
+  036
+  038
+  040
+  041
+  042
+  043
+  044
+  045
+  047
+  050
+  051
+  052
+  053
+  054
+  055
+  058
+  ... y 541 categorias mas no listadas
+
+## area_res (V1808)
+Etiqueta: Área de residencia habitual de la madre
+Pregunta: Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE Área de residencia habitual de la madre 1 = Cabecera municipal 2 = Centro poblado (inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo 2 = 2 hijos 3 = 3 hijos 
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (5):
+  "
+  1 = Cabecera municipal
+  2 = Centro poblado (inspección, corregimiento o caserío)
+  3 = Rural disperso
+  9 = Sin información
+
+## n_hijosv (V1809)
+Etiqueta: Número de hijos nacidos vivos que ha tenido la madre, incluido el presente
+Pregunta: Área de residencia habitual de la madre 1 = Cabecera municipal 2 = Centro poblado (inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo 2 = 2 hijos 3 = 3 hijos 4 = 4 hijos 5 = 5 hijos 6 = 6 hijos 7 = 7 hijos 8 = 8 hijos 9 = 9 hijos 10 = 10 hijos 11 = 11 hijos 12 = 12 hijos 13 = 13 hijos 14 
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Rango valido: max=99, min=1
+Categorias (23):
+  1 = 1 hijo
+  2 = 2 hijos
+  3 = 3 hijos
+  4 = 4 hijos
+  5 = 5 hijos
+  6 = 6 hijos
+  7 = 7 hijos
+  8 = 8 hijos
+  9 = 9 hijos
+  10 = 10 hijos
+  11 = 11 hijos
+  12 = 12 hijos
+  13 = 13 hijos
+  14 = 14 hijos
+  15 = 15 hijos
+  16 = 16 hijos
+  17 = 17 hijos
+  18 = 18 hijos
+  19 = 19 hijos
+  20 = 20 hijos
+  21 = 21 hijos
+  22 = 22 hijos
+  99 = Sin información
+
+## fecha_nacm (V1810)
+Etiqueta: Fecha de nacimiento del anterior hijo nacido vivo
+Pregunta: Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo 2 = 2 hijos 3 = 3 hijos 4 = 4 hijos 5 = 5 hijos 6 = 6 hijos 7 = 7 hijos 8 = 8 hijos 9 = 9 hijos 10 = 10 hijos 11 = 11 hijos 12 = 12 hijos 13 = 13 hijos 14 = 14 hijos 15 = 15 hijos 16 = 16 hijos 17 = 17 hijos 18 = 18 hijos 19 = 19 hijos 20 = 20 hijos 21 = 21 hijos 22 = 22 hijos 99 = Sin información Fecha de nacimi
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+
+## n_emb (V1811)
+Etiqueta: Número de embarazos, incluido el presente
+Pregunta: Fecha de nacimiento del anterior hijo nacido vivo Número de embarazos, incluido el presente 99 = Sin información Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción 4 = Especial 5 = No asegurado 9 = Sin información
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Rango valido: max=99, min=1
+Categorias (1):
+  99 = Sin información
+
+## seg_social (V1812)
+Etiqueta: Régimen de seguridad social en salud de la madre
+Pregunta: Número de embarazos, incluido el presente 99 = Sin información Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción 4 = Especial 5 = No asegurado 9 = Sin información Entidad Administradora en Salud a la que pertenece la madre 1 = Entidad promotora de salud 2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de sal
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (6):
+  1 = Contributivo
+  2 = Subsidiado
+  3 = Excepción
+  4 = Especial
+  5 = No asegurado
+  9 = Sin información
+
+## idclasadmi (V1813)
+Etiqueta: Entidad Administradora en Salud a la que pertenece la madre
+Pregunta: Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción 4 = Especial 5 = No asegurado 9 = Sin información Entidad Administradora en Salud a la que pertenece la madre 1 = Entidad promotora de salud 2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de salud 5 = Entidad exceptuada de salud 9 = Sin información Edad del
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (7):
+  "
+  1 = Entidad promotora de salud
+  2 = Entidad promotora de salud - Subsidiado
+  3 = Entidad adaptada de salud
+  4 = Entidad especial de salud
+  5 = Entidad exceptuada de salud
+  9 = Sin información
+
+## edad_padre (V1814)
+Etiqueta: Edad del padre en años cumplidos a la fecha del nacimiento de este hijo
+Pregunta: Entidad Administradora en Salud a la que pertenece la madre 1 = Entidad promotora de salud 2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de salud 5 = Entidad exceptuada de salud 9 = Sin información Edad del padre en años cumplidos a la fecha del nacimiento de este hijo 999 = Sin información Nivel educativo del padre 1 = Preescolar 2 = Básica primari
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Rango valido: max=999, min=13
+Categorias (1):
+  999 = Sin información
+
+## niv_edup (V1815)
+Etiqueta: Nivel educativo del padre, ultimo año de estudio que aprobó el padre
+Pregunta: Edad del padre en años cumplidos a la fecha del nacimiento de este hijo 999 = Sin información Nivel educativo del padre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información Último año o grado a
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (14):
+  01 = Preescolar
+  02 = Básica primaria
+  03 = Básica secundaria
+  04 = Media académica o clásica
+  05 = Media técnica
+  06 = Normalista
+  07 = Técnica profesional
+  08 = Tecnológica
+  09 = Profesional
+  10 = Especialización
+  11 = Maestría
+  12 = Doctorado
+  13 = Ninguno
+  99 = Sin información
+
+## ultcurpad (V1816)
+Etiqueta: Ultimo año o grado aprobado del padre
+Pregunta: Nivel educativo del padre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información Último año o grado aprobado del nivel educativo del padre 99 = Sin información Profesión de quien certifica el nac
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Rango valido: max=99, min=0
+Categorias (1):
+  99 = Sin información
+
+## profesion (V1817)
+Etiqueta: Profesión de quien certifica el nacimiento
+Pregunta: Último año o grado aprobado del nivel educativo del padre 99 = Sin información Profesión de quien certifica el nacimiento 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Funcionario de registro civil 9= Sin Información Tipo de formulario para la captura de información 1 = Certificado RUAF-ND 2 = Formato de Notificación Étnica 3 = Recuperación cruce RNEC
+Universo: Hecho vital, nacido vivo o defunción, ocurrido en el territorio nacional en cada año calendario.
+Informante: Madre o Familiar cercano.
+Categorias (6):
+  "
+  1 = Médico
+  2 = Enfermero(a)
+  3 = Auxiliar de enfermería
+  4 = Promotor(a) de salud
+  5 = Funcionario de registro civil
+
+## tipoformulario (V1818)
+Etiqueta: Fuente del Certificado
+Pregunta: Profesión de quien certifica el nacimiento 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a) de salud 5 = Funcionario de registro civil 9= Sin Información Tipo de formulario para la captura de información 1 = Certificado RUAF-ND 2 = Formato de Notificación Étnica 3 = Recuperación cruce RNEC
+Categorias (3):
+  1 = Certificado RUAF-ND
+  2 = Formato de Notificación Étnica
+  3 = Recuperación cruce RNEC
+
+
+==== DOCUMENTO ADICIONAL: Manual de usuarios del modulo de nacimientos y defunciones RUAF-ND, V3.0 (Ministerio de Salud y Proteccion Social) ====
+Sus localizadores empiezan por R. Cita este documento con ellos.
+
+MANUAL DE USUARIOS, MODULO DE NACIMIENTOS Y DEFUNCIONES RUAF-ND (Ministerio de Salud y Proteccion Social, V3.0, junio de 2026). Certificado de nacido vivo: variables de captura, con la descripcion y la validacion que el aplicativo aplica. El localizador de cada variable es R seguido de su numero.
+
+## R1 · 1. NÚMERO DEL CERTIFICADO
+Descripcion: Es el número que identifica el formulario de nacido vivo que se está certificando.
+Validacion: Este número se generará automáticamente al finalizar el diligenciamiento del certificado. Solo será habilitado para su digitación manual para el registro por contingencia.
+
+## R2 · 2. LUGAR DE NACIMIENTO
+Descripcion: Hace referencia al departamento y municipio donde ocurre el nacimiento.
+Validacion: Si es de otro país, se debe diligenciar de acuerdo al país de nacimiento. Sólo países vecinos. Selección a través de lista desplegable con departamento, municipio y centro poblado de la tabla División Político Administrativa del DANE (DIVIPOLA).
+
+## R3 · 3. AREA DEL NACIMIENTO
+Descripcion: Hace referencia al área geográfica donde ocurrió el parto. Cabecera municipal: es el área definida por el perímetro urbano. Es donde se localiza la sede de la Alcaldía Municipal. Centro poblado (Inspección, corregimiento o caserío): localización geográfica de núcleos o asentamientos de población. Se define como una concentración mínima de veinte (20) viviendas contiguas, vecinas o adosadas entre sí. Contempla los núcleos de población de los corregimientos municipales, inspecciones de Policía y caseríos. Rural disperso: Delimitación geográfica comprendida entre el perímetro de las cabeceras municipales y de los centros poblados, y el límite municipal. Se caracteriza por la disposición dispersa de viviendas y de explotaciones agropecuarias existentes en ella. Corresponde al territorio que no forma parte ni de la cabecera municipal ni de los centros poblados.
+Validacion: Selección a través de lista desplegable
+
+## R4 · 4. SITIO DEL PARTO
+Descripcion: Hace referencia al sitio donde ocurre el nacimiento. Institución de salud: Clínica, Hospital, Centro de salud. Domicilio: Lugar de residencia. Otro: ¿Cual? Lugar diferente a institución de salud o domicilio. (vía pública, ambulancia, trasporte público, etc.)
+Validacion: Selección a través de lista desplegable. Dispone de un cuadro de texto para diligenciar máximo 60 caracteres
+
+## R5 · 5. NOMBRE DE LA INSTITUCION
+Descripcion: Hace referencia al código y al nombre de la Institución de salud donde ocurrió el nacimiento. Tabla REPS y tabla IPS No REPS
+Validacion: Datos precargados por el sistema para el usuario que certifica en la institución de salud. Se habilita su diligenciamiento para el registro por contingencia a través de selección de la lista desplegable tabla de Registro Especial de Prestadores de servicios de salud REPS. Y el cargue de IPS No REPS.
+
+## R6 · 6. SEXO DEL NACIDO VIVO
+Descripcion: Desde la perspectiva biológica, el sexo se refiere a las características genéticas, endocrinas y morfológicas del cuerpo que diferencian a hombres y mujeres. Masculino: Poseen características tales como testículos y aparato reproductor masculino. Femenino: Poseen características tales como ovarios y aparato reproductor femenino. Indeterminado: para aquellos nacidos vivos en condición de intersexualidad o con ambigüedad genital.
+Validacion: Seleccione a través de lista desplegable. Requiere doble digitación por parte del certificador para su verificación.
+
+## R7 · 7. PESO DEL NACIDO VIVO, AL NACER (Gramos)
+Descripcion: Hace referencia al peso en gramos del nacido vivo, inmediatamente después del parto.
+Validacion: Permite registrar el peso en un rango ideal entre 500 y 5000 gramos, no obstante, si el valor ingresado esta fuera del rango el aplicativo permitirá el ingreso previa verificación del dato. Requiere doble digitación por parte del certificador para su verificación. Es un dato obligatorio cuando el parto es atendido en institución de salud.
+
+## R8 · 8. TALLA DEL NACIDO VIVO, AL NACER (Centímetros)
+Descripcion: Hace referencia a la talla del nacido vivo expresada en centímetros, inmediatamente después del parto.
+Validacion: Permite registrar la talla en un rango entre 20 y 60 centímetros, no obstante, si el valor ingresado esta fuera del rango el aplicativo permitirá el ingreso, previa verificación del dato. Requiere doble digitación por parte del certificador para su verificación. Es un dato obligatorio cuando el parto es atendido en institución de salud.
+
+## R9 · 9. FECHA DEL NACIMIENTO
+Descripcion: Hace referencia al año, mes y día en el que ocurre el parto.
+Validacion: Se registra en formato AAAA- MM-DD y el aplicativo dispone del calendario para su selección. La fecha no debe ser superior a la actual en el momento del registro. La opción Sin establecer aplica para los nacimientos ocurridos en domicilio u otro lugar diferente a la institución de salud cuando no se cuenta con información.
+
+## R10 · 10. HORA DEL NACIMIENTO
+Descripcion: Hace referencia a la hora y minutos en que ocurrió el nacimiento.
+Validacion: Se maneja el formato 24 horas (Hora militar). Se dispone lista desplegable para registrar las horas de 00 a 23 y los minutos del 00 al 59. El dato es obligatorio cuando el parto ocurre en institución de salud. La opción Sin establecer aplica para los nacimientos ocurridos en domicilio u otro lugar cuando no se cuenta con información.
+
+## R11 · 11. EL PARTO FUE ATENDIDO POR
+Descripcion: Hace referencia a la profesión u ocupación de quien atiende el parto. Médico: profesional que practica la medicina. Titulado o en ejercicio del servicio social Obligatorio. Enfermero(a): profesional que tiene por oficio asistir o atender a enfermos, heridos o lesionados bajo las prescripciones de un médico. Auxiliar de enfermería: persona con educación técnica que proporcionan atención básica de salud a los pacientes, y trabajan bajo la supervisión de una enfermera. Promotor(a) de Salud: son personas de la comunidad que poseen un conocimiento único sobre ella y establecen un vínculo para el mejoramiento de la salud de todos. Partera: Persona que tiene por oficio asistir a la mujer en el parto, aun sin tener estudios formales o titulación. Otra persona. ¿Cuál?: Hace referencia a otra persona que en la eventualidad pudo haber atendido el parto (Esposo o familiar, vecino, conductor)
+Validacion: Seleccione a través de lista desplegable
+
+## R12 · 12. TIEMPO DE GESTACION DEL NACIDO VIVO
+Descripcion: Hace referencia al tiempo de la gestación medido en semanas a través del cálculo entre la fecha del último periodo menstrual y la fecha en que ocurre el parto.
+Validacion: Permite registrar el dato en un rango entre la semana 20 y la 43. El dato es obligatorio para los partos ocurridos en institución de salud. La opción ignorada aplica para aquellos partos ocurridos en domicilio u otro lugar diferente a la institución de salud.
+
+## R13 · 13. NÚMERO DE CONSULTAS PRENATALES QUE TUVO LA MADRE DEL NACIDO VIVO
+Descripcion: Hace referencia al número de consultas para la atención en salud que tuvo la madre del nacido vivo en relación a la gestación y antes del parto.
+Validacion: Permite ingresar valores numéricos entre 0 y 25.
+
+## R14 · 14. TIPO DE PARTO DE ESTE NACIMIENTO
+Descripcion: Hace referencia al tipo de atención del parto. Espontáneo: Expulsión del feto por el canal vaginal. Cesárea: Operación, liberación del feto por la sección de las paredes abdominal y uterina. Instrumentado: Extracción del feto con ayuda de aparatos tales como fórceps, espátulas. Ignorado: Aplica para aquellos partos de los cuales se desconoce cuál ha sido el tipo de atención del mismo.
+Validacion: Selección a través de lista desplegable.
+
+## R15 · 15. MULTIPLICIDAD
+Descripcion: Hace referencia al número de productos en el parto actual. Selección a través de lista desplegable con las siguientes opciones: Simple: Un solo producto del parto actual Doble: Dos productos en el parto actual Triple: Tres productos en el parto actual. Cuádruple o más: Cuatro o más productos en el parto actual.
+Validacion: Selección a través de lista desplegable.
+
+## R16 · 16. APGAR DEL NACIDO VIVO
+Descripcion: El APGAR hace referencia a la valoración que se hace al nacido vivo al minuto y a los cinco minutos después del nacimiento. Corresponde a la sumatoria de 10 criterios evaluados.
+Validacion: Se dispone lista desplegable para escoger el resultado de la sumatoria de los criterios en un rango de 1 a 10. Este dato es obligatorio para los partos atendidos en Institución de salud.
+
+## R17 · 17. HEMOCLASIFICA CION
+Descripcion: Hace referencia al examen de laboratorio clínico que se realiza al nacido vivo para conocer el tipo de sangre y el factor RH.
+Validacion: Selección a través de lista desplegable con las siguientes opciones: A, B, O, AB. Para seleccionar el factor RH: Positivo Negativo
+
+## R18 · 18. TAMIZAJE NEONATAL. ¿SE HACE TOMA DE MUESTRA DE SANGRE DEL CORDÒN UMBILICAL?
+Descripcion: Hace referencia a la prueba de laboratorio que debe realizarse a todo recién nacido para identificar a aquellos que están en riesgo de padecer desórdenes metabólicos y que no son visibles al momento de su nacimiento. Esta indicado a si se realizó la toma de muestra del cordón umbilical o no. Sí No
+Validacion: Selección a través de lista desplegable. El dato es obligatorio si el parto ocurrió en institución de salud.
+
+## R19 · 19. DE ACUERDO CON LA CULTURA, CUAL ES LA PERTENENCIA ÉTNICA
+Descripcion: Hace referencia al sentido de pertenencia que expresan los padres del nacido vivo de acuerdo con su identidad y formas de interactuar y compartir ciertas creaciones, instituciones y comportamientos colectivos de un determinado grupo humano. Indígena: Es el grupo de familias de ascendencia amerindia, que tienen conciencia de identidad y comparten valores, rasgos, usos o costumbres de su cultura, así como formas de gobierno, gestión, control social o sistemas normativos propios que la distinguen de otras comunidades. ROM (Gitano): Persona que por su identidad es o se autoriza reconoce descendiente de las tradiciones de pueblos gitanos llegados al continente americano; tienen su propio idioma que es el romanes. Raizal de Archipiélago de San Andrés y Providencia: Persona quien se autor reconoce por sus características tri-étnicas distintivas afro- anglo-caribeñas, como identidad, valores, lengua, usos y costumbres propias de la población originaria del archipiélago de San Andrés, Providencia y Santa Catalina. Palanqueros de San Basilio: Persona afro descendiente que pertenece a la población de San Basilio de Palenque y que tiene características culturales propias en las que se destaca su lengua bantú, mezcla del español y dialectos africanos. En el Palenque de San Basilio todavía se conservan algunas tradiciones como el lenguaje, la comida, el baile, y cultura propia de los africanos y se encuentran ubicados en el departamento de Bolívar. Negro(a), mulato(a), afrocolombiano o afro descendiente: familias de ascendencia afrocolombiana que poseen una cultura propia, que comparten una historia y tienen sus propias tradiciones y costumbres, que revelan y conservan conciencia de identidad que las distinguen de otros grupos étnicos. Ninguno de los anteriores: este campo registra a todos aquellos que no pertenezcan a ninguno de los grupos étnicos mencionados. Para la opción "Población indígena" se requiere diligenciar el pueblo indígena al que pertenece y para ello se selecciona de la lista desplegable dispuesta por DANE.
+Validacion: Se selecciona de una lista desplegable
+
+## R20 · 20. PAIS DE NACIMIENTO DE LA MADRE
+Descripcion: Hace referencia al país de nacimiento de la madre del nacido vivo. Mensaje de advertencia cuando no es Colombia: “está seguro que el país de nacimiento no es Colombia?”
+Validacion: Se usa tabla de países y se diligencia digitando las primeras letras del país para ayudar a su selección
+
+## R21 · 21. TIPO DE DOCUMENTO DE IDENTIFICACION DE LA MADRE
+Descripcion: Hace referencia al tipo de documento de la madre del nacido vivo al momento de la atención del parto. Registro civil: documento expedido por la Registraduría Nacional del Estado Civil a través de la delegada de la Registraduría o notaria publica para la identificación de los menores de 7 años. Tarjeta de identidad: documento expedido por la Registraduría Nacional del Estado Civil para la identificación de los menores entre 7 y 17 años de edad. Cédula de ciudadanía: documento expedido por la Registraduría Nacional del Estado Civil con la que se identifican las personas al cumplir 18 años. Adulto sin identificación: aplica para las personas de 18 años en adelante afiliados de la población especial del régimen subsidiado que no están identificados por la Registraduría Nacional del Estado Civil y que se encuentran en el correspondiente listado censal. Menor sin identificación: aplica para las personas menores de 18 años afiliados de la población especial del régimen subsidiado que no están identificados por la Registraduría Nacional del Estado Civil y que se encuentran en el correspondiente listado censal. Cédula de extranjería: documento de identificación expedido por Migración Colombia de acuerdo con lo establecido en el Decreto 1067 de 2015, en los artículos 2.2,1.11.4.4 y el Pasaporte: documento que acredita la identidad de un extranjero o extranjero menor de 7 años, expedido por las autoridades de su respectivo país de origen, que acredita un permiso o autorización legal para salir o ingresar del país por los puertos o aeropuertos internacionales. Carnet diplomático: documento que identifica a extranjeros que cumplen funciones en las embajadas, legaciones, consulados y delegaciones en representación de gobiernos extranjeros. Permiso por protección temporal: documento de identificación que permite a los migrantes venezolanos permanecer en el país en condiciones de regularidad migratoria, con el derecho a trabajar y acceder a servicios como salud y educación. Es una forma de regularización migratoria que facilita la integración de los migrantes venezolanos en la sociedad colombiana. Pasaporte de la ONU: o pasaporte de las Naciones Unidas, es un documento de viaje especial expedido por la ONU a funcionarios y diplomáticos para facilitar sus desplazamientos internacionales en el marco de misiones de la ONU y otras organizaciones internacionales relacionadas. Permiso especial de permanencia: documento que sirve de identificación a los nacionales venezolanos en territorio colombiano. Por disposición de Decreto 1288 de 2018, el PEP les permite permanecer temporalmente en condiciones de regularización migratoria y acceder a la oferta institucional en materia de salud, educación y trabajo, así como a otro tipo de servicios como la apertura de cuentas bancarias. Salvo conducto de permanencia: documento de carácter temporal que expide la Unidad Administrativa de Migración Colombia al extranjero que lo requiera de acuerdo con el Decreto 1067 de 2015, en el artículo 2.2,1.11.4.9 o la norma que lo modifique o sustituya. Documento extranjero: documento de identificación expedido por el país de origen. Este solo debe utilizarse cuando el extranjero no posee ningún otro documento de los mencionados anteriormente. Sin información: aplica para aquellas madres que al momento del parto no cuentan con ningún tipo de identificación que la acredite como ciudadana nacional o extranjera.
+Validacion: Se selecciona de una lista desplegable Cuando la madre del nacido vivo es nacional de Colombia se disponen opciones de Registro civil, Tarjeta de identidad, Cedula de ciudadanía, Adulto sin identificación y menor sin identificación. Cuando la madre del nacido vivo es extranjera se disponen opciones de cedula de extranjería, pasaporte, carnet diplomático, permiso especial de permanenci a, salvoconducto de permanencia, documento extranjero.
+
+## R22 · 22. NUMERO DE IDENTIFICACION DE LA MADRE
+Descripcion: Hace referencia al número de identificación según el tipo de documento. Registro civil: Formato valido alfanumérico de 11 caracteres. Tarjeta de identidad: Formato valido numérico de 11 caracteres. Cédula de ciudadanía: Formato valido numérico entre 5 y 11 caracteres. Adulto sin identificación: La composición del número de identificación se encuentra en la tabla 3 del anexo de la circular 024 de 2019. Menor sin identificación: La composición del número de identificación se encuentra en la tabla 3 del anexo de la circular 024 de 2019. Cédula de extranjería: Formato valido numérico de 6 caracteres. Pasaporte: Formato valido alfanumérico de 16 caracteres. Pasaporte de la ONU: Formato válido de 16 caracteres. Carné diplomático: Formato valido alfanumérico de 11 caracteres. Salvo conducto de permanencia: Formato valido alfanumérico de 9 caracteres Permiso por protección temporal: Formato valido alfanumérico de 16 caracteres Permiso especial de permanencia: Formato valido numérico de 16 caracteres. Salvo conducto de permanencia: Formato valido alfanumérico de 9 caracteres. Documento extranjero: Formato valido alfanumérico de 16 caracteres. Sin información.
+Validacion: S e hace búsqueda en la base de datos suministrada por la Registraduría Nacional y con la base de datos única de afiliados (BDU A) proporcionando de forma automática las siguientes variables: - Apellido(s) y Nombre(s) de la Madre (tal y como figuran en el documento de identidad) - Edad de la madre a la fecha del parto (cumplida en años) - Régimen de seguridad social en salud de la madre Entidad administradora en salud a la que pertenece la madre En el caso de que el tipo y número de documento de identificación no se encuentre en las bases de datos, se habilitan los campos para su diligenciamiento.
+
+## R23 · 23. APELLIDO(S) Y NOMBRE(S) DE LA MADRE DEL NACIDO VIVO
+Descripcion: Es el apellido(s) y nombre(s) de la madre del nacido vivo tal como figuran en el documento de identidad.
+Validacion: Precargado según el tipo y número de documento de identidad de la madre. En el caso de que el tipo y número de documento de identificación no se encuentre en las bases de datos, el primer apellido y el primer nombre serán de diligenciamiento OBLIGATORIO con un máximo 60 caracteres en cada campo.
+
+## R24 · 24. EDAD DE LA MADRE DEL NACIDO VIVO, A LA FECHA DEL PARTO
+Descripcion: Hace referencia a la edad de la madre en años cumplidos al momento del parto.
+Validacion: Precargado según el tipo y número de documento de identidad de la madre. En el caso de que el tipo y número de documento de identificación no se encuentre en las bases de datos, la edad de la madre será de diligenciamiento OBLIGATORIO en un rango de edad entre los 10 y los 54 años.
+
+## R25 · 25. ESTADO CONYUGAL DE LA MADRE DEL NACIDO VIVO, A LA FECHA DEL PARTO
+Descripcion: Hace referencia al estado conyugal de la madre al momento del parto. • No está casada y lleva dos años o más viviendo con su pareja. • No está casada y lleva menos de dos años viviendo con su pareja. • Está separada o divorciada. • Esta viuda. • Esta soltera. • Está casada. • Sin información.
+Validacion: Se selecciona de una lista desplegable
+
+## R26 · 26. ÚLTIMO AÑO DE ESTUDIOS QUE APROBÓ
+Descripcion: La educación hace referencia al proceso de formación permanente, personal cultural y social de la persona humana, de su dignidad, de sus derechos y de sus deberes. En esta variable se consigna el nivel educativo, especificando el último año de estudios aprobado por la madre al momento del parto. Preescolar: educación recibida antes de iniciar la básica primaria. Básica primaria: es la educación que propicia una formación elemental mediante el acceso al conocimiento científico, tecnológico, artístico, humanístico y matemático para su vinculación con la sociedad y el trabajo. Básica Secundaria: es la educación que brinda una formación general mediante el acceso al conocimiento científico, tecnológico, artístico, humanístico y matemático para su vinculación con la sociedad y el trabajo, posterior al cumplimiento de los 5 años de la básica primaria. Media académica o clásica: es la educación que permitirá al estudiante, según sus intereses y capacidades, profundizar en un campo específico de las ciencias, las artes o las humanidades y acceder a la educación superior. Media técnica: es la educación que prepara a los estudiantes para el desempeño laboral en uno de los sectores de la producción y de los servicios, y para la continuación en la educación superior. Normalista: es la educación impartida en instituciones educativas especiales con el objetivo de formar educadores en el nivel de preescolar y en el ciclo de básica primaria. Técnica Profesional: es aquella que ofrece programas de formación en ocupaciones de carácter operativo e instrumental y de especialización en su respectivo campo de acción. Tecnológica: es aquella que ofrece programas de formación en ocupaciones, programas de formación académica en profesiones o disciplinas y programas de especialización. Profesional: es aquella que propicia la investigación científica o tecnológica; la formación académica en profesiones o disciplinas y la producción, desarrollo y transmisión del conocimiento en instituciones universitarias. Especialización: educación que busca profundizar a nivel teórico, técnico y metodológico en un área de una disciplina profesional o de un campo de aplicación. Maestría: educación enfocada a potenciar habilidades de gestión, profundización y actualización encaminadas a garantizar el crecimiento del sector productivo. Doctorado: educación superior formal que busca la formación de investigadores y la generación de nuevo conocimiento. Ninguno Sin información
+Validacion: Se selecciona de una lista desplegable. Preescolar: permite valores entre 1-3. Básica primaria: permite valores entre 1-5. Básica Secundaria: permite valores entre 6-9. Media académica o clásica: permite valores entre 10 -11. Media técnica: permite valores entre 10 -11. Normalista: permite valores entre 10 -13. Técnica Profesional: permite valores entre 1-2. Tecnológica: permite valores entre 1-3. Profesional: permite valores entre 1-6. Especialización: permite valores entre 1-2. Maestría: permite valores entre 1-3. Doctorado: permite valores entre 1-6.
+
+## R27 · 27. LUGAR DE RESIDENCIA HABITUAL
+Descripcion: Hace referencia al país o departamento y municipio en el que la madre del nacido vivo tiene su residencia habitual.
+Validacion: Selección a través de lista desplegable con los códigos de departamento, municipio y centro poblado de la tabla División Político Administrativa del DANE (DIVIPOLA)
+
+## R28 · 28. AREA DE LA RESIDENCIA HABITUAL
+Descripcion: Identifica el área geográfica donde reside habitualmente la madre del nacido vivo. Cabecera municipal: es el área definida por el perímetro urbano. Es donde se localiza la sede de la Alcaldía Municipal. Centro poblado: localización geográfica de núcleos o asentamientos de población. Se define como una concentración mínima de veinte (20) viviendas contiguas, vecinas o adosadas entre sí. Contempla los núcleos de población de los corregimientos municipales, inspecciones de Policía y caseríos. Rural disperso: Delimitación geográfica comprendida entre el perímetro de las cabeceras municipales y de los centros poblados, y el límite municipal. Se caracteriza por la disposición dispersa de viviendas y de explotaciones agropecuarias existentes en ella. Corresponde al territorio que no forma parte ni de la cabecera municipal ni de los centros poblados.
+Validacion: Selección a través de lista desplegable. En el caso que se seleccione “Cabecera municipal”, se habilitan los campos “Barrio”, “Dirección”, “Localidad o comuna”. • En el caso que se seleccione “Centro Poblado”, se habilita el campo “Inspección, Corregimiento o caserío”. • En el caso que se seleccione “Rural Disperso”, se habilita el campo “Vereda” En el caso que el país de residencia habitual no sea Colombia, se deshabilita el campo Área.
+
+## R29 · 29. NÚMERO DE HIJOS NACIDOS VIVOS QUE HA TENIDO, CONTANDO CON ESTE
+Descripcion: Hace referencia al número de nacidos vivos que ha tenido la madre en todo el curso de su vida, incluido el presente.
+Validacion: Debe ser mayor o igual 1 y menor a 20.
+
+## R30 · 30. FECHA DE NACIMIENTO DEL ANTERIOR HIJO NACIDO VIVO
+Descripcion: Hace referencia a la fecha del nacimiento del anterior hijo nacido vivo si lo hubiere.
+Validacion: Este dato solo se registra si en la variable número de hijos nacidos vivos es mayor a 1. El formato es AAAA-MM-DD.
+
+## R31 · 31. NUMERO DE EMBARAZOS, INCLUIDO EL PRESENTE
+Descripcion: Hace referencia al número de embarazos que ha tenido la madre del nacido vivo, independientemente de si el producto haya nacido vivo o muerto.
+Validacion: Permite ingresar valores entre 1 y 24
+
+## R32 · 32. REGIMEN DE SEGURIDAD SOCIAL DE LA MADRE
+Descripcion: Hace referencia al régimen de seguridad en salud al que está afiliada la madre. Contributivo: Persona que recibe servicio de salud de parte de una Empresa Promotora de Salud (EPS) por estar afiliada o cotizar como trabajador independiente o ser beneficiario de un afiliado del régimen contributivo. Subsidiado: Persona que recibe servicio de salud a través de subsidios del Estado por no contar con la capacidad de pago. No asegurado: Personas que no se encuentran afiliadas a ningún régimen de seguridad en salud. Excepción: Pertenecen los Empleados de Ecopetrol, Magisterio, Fuerzas militares y de la Policía Nacional. Especial: Personas que laboran o que son pensionados y jubilados de las Universidades que cuentan con servicios médicos.
+Validacion: Precargado según el tipo y número de documento de identidad de la madre. Selección a través de lista desplegable en el caso de que el tipo y número de documento de identificación de la madre no se encuentre en las bases de datos.
+
+## R33 · 33. ENTIDAD ADMINISTRADO RA EN SALUD A LA QUE PERTENECE LA MADRE
+Descripcion: Hace referencia al nombre completo de la empresa o entidad administradora de los planes de beneficio, según el régimen de seguridad social al que pertenece la madre.
+Validacion: A partir de la búsqueda en la base de datos suministrada por la Registraduría Nacional y con la base de datos única de afiliados (BDUA) esta información es precargada automáticamente. • En el caso de que el tipo y número de documento de identificación no se encuentre en las bases de datos, se habilitan los campos para su diligenciamiento y este se hará a través de la selección de una lista desplegable.
+
+## R34 · 34. EDAD DEL PADRE
+Descripcion: Hace referencia a la edad del padre del nacido vivo en años cumplidos al momento del nacimiento de este hijo.
+Validacion: Este campo permite ingresar valores numéricos mayor o igual a 12.
+
+## R35 · 35. ULTIMO AÑO DE ESTUDIOS QUE APROBO
+Descripcion: La educación hace referencia al proceso de formación permanente, personal cultural y social de la persona humana, de su dignidad, de sus derechos y de sus deberes. En esta variable se consigna el nivel educativo, especificando el último año de estudios aprobado por el padre del nacido vivo. Preescolar: educación recibida antes de iniciar la básica primaria. Básica primaria: es la educación que propicia una formación elemental mediante el acceso al conocimiento científico, tecnológico, artístico, humanístico y matemático para su vinculación con la sociedad y el trabajo. Básica Secundaria: es la educación que brinda una formación general mediante el acceso al conocimiento científico, tecnológico, artístico, humanístico y matemático para su vinculación con la sociedad y el trabajo, posterior al cumplimiento de los 5 años de la básica primaria. Media académica o clásica: es la educación que permitirá al estudiante, según sus intereses y capacidades, profundizar en un campo específico de las ciencias, las artes o las humanidades y acceder a la educación superior. Media técnica: es la educación que prepara a los estudiantes para el desempeño laboral en uno de los sectores de la producción y de los servicios, y para la continuación en la educación superior. Normalista: es la educación impartida en instituciones educativas especiales con el objetivo de formar educadores en el nivel de preescolar y en el ciclo de básica primaria. Técnica Profesional: es aquella que ofrece programas de formación en ocupaciones de carácter operativo e instrumental y de especialización en su respectivo campo de acción. Tecnológica: es aquella que ofrece programas de formación en ocupaciones, programas de formación académica en profesiones o disciplinas y programas de especialización. Profesional: es aquella que propicia la investigación científica o tecnológica; la formación académica en profesiones o disciplinas y la producción, desarrollo y transmisión del conocimiento en instituciones universitarias. Especialización: educación que busca profundizar a nivel teórico, técnico y metodológico en un área de una disciplina profesional o de un campo de aplicación. Maestría: educación enfocada a potenciar habilidades de gestión, profundización y actualización encaminadas a garantizar el crecimiento del sector productivo. Doctorado: educación superior formal que busca la formación de investigadores y la generación de nuevo conocimiento.
+Validacion: Se selecciona de una lista desplegable: Preescolar: permite valores entre 1-3 Básica primaria: permite valores entre 1-5. Básica Secundaria: permite valores entre 6-9. Media académica o clásica: permite valores entre 10 -11. Media técnica: permite valores entre 10 -11. Normalista: permite valores entre 10 -13. Técnica Profesional: permite valores entre 1-2. Tecnológica: permite valores entre 1-3. Profesional: permite valores entre 1-6. Especialización: permite valores entre 1-2. Maestría: permite valores entre 1-3. Doctorado: permite valores entre 1-6.
+
+## R36 · 36. TIPO DEL DOCUMENTO DE IDENTIFICACIÓN
+Descripcion: Es el tipo de documento de quien certifica el nacimiento. Cédula de ciudadanía: documento expedido por la Registraduría Nacional del Estado Civil con la que se identifican las personas al cumplir 18 años. Cédula de extranjería: documento de identificación expedido por Migración Colombia de acuerdo con lo establecido en el Decreto 1067 de 2015, en los artículos 2.2,1.11.4.4 y el 2.2,1.11.4.7 o la norma que lo modifique o sustituya. Pasaporte: documento que acredita la identidad de un extranjero o extranjero menor de 7 años, expedido por las autoridades de su respectivo país de origen, que acredita un permiso o autorización legal para salir o ingresar del país por los puertos o aeropuertos internacionales.
+Validacion: Datos precargados en el aplicativo Web para usuarios médicos de las IPS. Estos campos son habilitados para su diligenciamiento en certificados por contingencia. Selección de lista desplegable.
+
+## R37 · 37. NÚMERO DEL DOCUMENTO DE IDENTIFICACIÓN
+Descripcion: Es el número del documento de identificación de quien certifica el nacimiento de acuerdo con el tipo de documento seleccionado. Cédula de ciudadanía: Formato valido numérico entre 5 y 11 caracteres Cédula de extranjería: Formato valido numérico de 6 caracteres. Pasaporte: Formato valido alfanumérico de 16 caracteres.
+Validacion: Datos precargados en el aplicativo Web para usuarios médicos de las IPS. Estos campos son habilitados para su diligenciamiento en certificados por contingencia.
+
+## R38 · 38. APELLIDO(S) Y NOMBRE(S) DE QUIEN CERTIFICA EL NACIMIENTO
+Descripcion: Es el apellido(s) y nombre(s) de quien certifica el nacido vivo tal como figuran en el documento de identidad.
+Validacion: Datos precargados en el aplicativo Web para usuarios médicos de las IPS. En el caso de que el tipo y número de documento de identificación no se encuentre en las bases de datos, el primer apellido y nombre serán de diligenciamiento OBLIGATORIO con un máximo 60 caracteres en cada campo.
+
+## R39 · 39. PROFESIÓN DE QUIEN CERTIFICA EL NACIMIENTO
+Descripcion: Profesión u oficio de quien certifica el nacimiento. Médico: profesional que practica la medicina. Titulado o en ejercicio del servicio social Obligatorio. Enfermero(a): profesional que tiene por oficio asistir o atender a enfermos, heridos o lesionados bajo las prescripciones de un médico. Auxiliar de enfermería: persona con educación técnica que proporcionan atención básica de salud a los pacientes, y trabajan bajo la supervisión de una enfermera. Partera: Persona que tiene por oficio asistir a la mujer en el parto, aun sin tener estudios formales o titulación.
+Validacion: Datos precargados en el aplicativo para usuarios médicos de las IPS. Estos campos son habilitados para su diligenciamiento en certificados por contingencia. Seleccione de lista desplegable
+
+## R40 · 40. REGISTRO PROFESIONAL
+Descripcion: Número de la tarjeta o del registro profesional del médico que certifica el nacimiento.
+Validacion: Datos precargados en el aplicativo.
+
+## R41 · 41. LUGAR Y FECHA DE EXPEDICION
+Descripcion: Estas variables hacen referencia al departamento y municipio donde se expide el certificado de nacimiento, así como el año, mes y día de expedición. Hace referencia a si la mujer fallecida estaba embarazada cuando ocurrió la defunción o en el último año antes del fallecimiento. Este campo es obligatorio en los casos de defunciones de mujeres en edad fértil entre 10 y 54 años. 1. Cuando falleció 2. En los últimos 42 días (6 semanas) antes de la muerte. 3. Entre los 43 días y un año antes de la muerte. 4. No. 9. Sin información
+Validacion: Datos precargados en el aplicativo para usuarios médicos de las IPS. Selección a través de lista desplegable.
+
+
+Columnas de la tabla: cod_dpto, cod_munic, areanac, sit_parto, otro_sit, sexo, peso_nac, talla_nac, ano, mes, aten_par, t_ges, t_ges_agru_cie, numconsul, tipo_parto, mul_parto, apgar1, apgar2, idhemoclas, idfactorrh, idpertet, edad_madre, est_civm, niv_edum, ultcurmad, codpres, codptore, codmunre, area_res, n_hijosv, fecha_nacm, n_emb, seg_social, idclasadmi, edad_padre, niv_edup, ultcurpad, profesion, tipoformulario.
+
+Cada regla debe cumplir tres condiciones, y una regla que no las cumpla sera descartada:
+
+1. Relacionar el contenido de la tabla con lo que declara el documento. Son preferibles
+   las reglas que relacionan dos o mas variables entre si, porque el documento define
+   que combinaciones admite el instrumento.
+2. Citar el documento. Por cada variable que la regla invoca, el identificador de esa
+   variable en el documento que la sustenta (el identificador V del DDI, o el
+   localizador propio de un documento adicional si lo hay) y la frase textual de ese
+   documento. No inventes identificadores ni parafrasees las citas: copialas del
+   documento.
+3. Ser ejecutable como una expresion SQL sobre la tabla, escrita como la condicion que
+   un registro valido CUMPLE. Un registro que la incumple es el que se detecta.
+
+Responde unicamente con una lista YAML, sin texto antes ni despues, con esta forma:
+
+- descripcion: la regla en una frase, como la defenderia una persona
+  dimension: una de accuracy, completeness, conformity, consistency, coverage, timeliness, uniqueness
+  columnas: [nombres de las columnas que la regla relaciona]
+  citas:
+    - localizador: identificador de la variable en el documento
+      texto: la frase textual del documento
+  expresion: la condicion SQL que cumple un registro valido
+
+Ya se han propuesto reglas sobre variables individuales. Ahora propon UNICAMENTE
+reglas que relacionen dos o mas variables entre si: combinaciones de valores que el
+documento declara imposibles o exigidas, y condiciones bajo las que una variable
+debe o no debe tener valor segun otra. No repitas reglas de dominio de una sola
+variable. Cada regla debe citar, por cada variable que invoca, el identificador y la
+frase textual del documento que sostiene la relacion. Si el documento no sostiene
+ninguna relacion para un par de variables, no la propongas.

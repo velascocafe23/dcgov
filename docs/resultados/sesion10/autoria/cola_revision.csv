@@ -1,0 +1,67 @@
+n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
+1,El código de departamento de nacimiento debe corresponder a uno de los 33 departamentos válidos de Colombia,cod_dpto,V1780,50001,0,1.0,0,0.0,aceptada,
+2,"El área de nacimiento debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)",areanac,V1782,50001,0,1.0,0,0.0,aceptada,
+3,"El sitio del parto debe ser uno de los cuatro valores válidos (institución de salud, domicilio, otro o sin información)",sit_parto,V1783,50001,0,1.0,0,0.0,aceptada,
+4,"Si el sitio del parto es 'Otro' (código 3), debe especificarse cuál en otro_sit","sit_parto,otro_sit","V1783,R4",50001,0,1.0,0,0.0,aceptada,
+5,"El sexo del nacido vivo debe ser masculino, femenino o indeterminado",sexo,V1785,50001,0,1.0,0,0.0,aceptada,
+6,El peso del nacido vivo debe estar en uno de los nueve rangos válidos,peso_nac,V1786,50001,0,1.0,0,0.0,aceptada,
+7,La talla del nacido vivo debe estar en uno de los siete rangos válidos,talla_nac,V1787,50001,0,1.0,0,0.0,aceptada,
+8,El año de ocurrencia debe ser 2023 según el DDI,ano,V1788,50001,0,1.0,0,0.0,aceptada,
+9,El mes de ocurrencia debe estar entre 01 y 12,mes,V1789,50001,0,1.0,0,0.0,aceptada,
+10,El parto debe haber sido atendido por uno de los siete tipos de personal válidos,aten_par,V1790,50001,0,1.0,0,0.0,aceptada,
+11,El tiempo de gestación debe estar en uno de los siete rangos válidos,t_ges,V1791,50001,0,1.0,0,0.0,aceptada,
+12,El tiempo de gestación agrupado CIE debe estar en uno de los siete rangos válidos,t_ges_agru_cie,V1792,50001,0,1.0,0,0.0,aceptada,
+13,"El número de consultas prenatales debe estar entre 0 y 25, o ser 99 (sin información)",numconsul,"V1793,R13",50001,0,1.0,0,0.0,aceptada,
+14,"El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información",tipo_parto,V1794,50001,0,1.0,0,0.0,aceptada,
+15,"La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información",mul_parto,V1795,50001,0,1.0,0,0.0,aceptada,
+16,"El APGAR al minuto debe estar entre 1 y 10, o ser 99 (sin información)",apgar1,V1796,50001,0,1.0,0,0.0,aceptada,
+17,"El APGAR a los cinco minutos debe estar entre 1 y 10, o ser 99 (sin información)",apgar2,V1797,50001,0,1.0,0,0.0,aceptada,
+18,"El grupo sanguíneo debe ser A, B, O, AB o sin información",idhemoclas,V1798,50001,0,1.0,0,0.0,aceptada,
+19,"El factor RH debe ser positivo, negativo o sin información",idfactorrh,V1799,50001,0,1.0,0,0.0,aceptada,
+20,La pertenencia étnica debe ser uno de los siete valores válidos,idpertet,V1800,50001,0,1.0,0,0.0,aceptada,
+21,La edad de la madre debe estar en uno de los diez rangos válidos,edad_madre,V1801,50001,0,1.0,0,0.0,aceptada,
+22,El estado conyugal de la madre debe ser uno de los siete valores válidos,est_civm,V1802,50001,0,1.0,0,0.0,aceptada,
+23,El nivel educativo de la madre debe ser uno de los catorce valores válidos,niv_edum,V1803,50001,0,1.0,0,0.0,aceptada,
+24,El último curso aprobado de la madre debe estar entre 0 y 99,ultcurmad,"V1804,V1804",50001,0,1.0,0,0.0,aceptada,
+25,El departamento de residencia de la madre debe corresponder a uno de los 33 departamentos válidos de Colombia o estar vacío,codptore,V1806,50001,0,1.0,0,0.0,aceptada,
+26,"El área de residencia de la madre debe ser cabecera, centro poblado, rural disperso, sin información o vacío",area_res,V1808,50001,0,1.0,0,0.0,aceptada,
+27,El número de hijos nacidos vivos debe estar entre 1 y 99,n_hijosv,"V1809,V1809",50001,0,1.0,0,0.0,aceptada,
+28,"Si el número de hijos nacidos vivos es mayor a 1, debe existir fecha del anterior hijo","n_hijosv,fecha_nacm","V1809,R30",50001,0,1.0,825,0.0165,revisar,viola el 1.65% de los registros oficiales
+29,La fecha de nacimiento del anterior hijo debe ser una fecha válida cuando está presente,fecha_nacm,"V1810,R30",50001,0,1.0,0,0.0,aceptada,
+30,El número de embarazos debe estar entre 1 y 99,n_emb,"V1811,V1811",50001,0,1.0,0,0.0,aceptada,
+31,El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos,"n_emb,n_hijosv","V1811,V1809,R31",50001,0,1.0,615,0.0123,revisar,viola el 1.23% de los registros oficiales
+32,El régimen de seguridad social debe ser uno de los seis valores válidos,seg_social,V1812,50001,0,1.0,0,0.0,aceptada,
+33,La entidad administradora en salud debe ser uno de los siete valores válidos,idclasadmi,V1813,50001,0,1.0,0,0.0,aceptada,
+34,La edad del padre debe ser mayor o igual a 13 años o 999 (sin información),edad_padre,"V1814,V1814",50001,0,1.0,0,0.0,aceptada,
+35,El nivel educativo del padre debe ser uno de los catorce valores válidos,niv_edup,V1815,50001,0,1.0,0,0.0,aceptada,
+36,El último curso aprobado del padre debe estar entre 0 y 99,ultcurpad,"V1816,V1816",50001,0,1.0,0,0.0,aceptada,
+37,La profesión de quien certifica debe ser uno de los seis valores válidos,profesion,V1817,50001,0,1.0,0,0.0,aceptada,
+38,"El tipo de formulario debe ser certificado RUAF-ND, formato étnico o recuperación RNEC",tipoformulario,V1818,50001,0,1.0,0,0.0,aceptada,
+39,"Si el nivel educativo de la madre es preescolar (01), el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1803,R26",50001,0,1.0,0,0.0,aceptada,
+40,"Si el nivel educativo de la madre es básica primaria (02), el último curso debe estar entre 1 y 5","niv_edum,ultcurmad","V1803,R26",50001,0,1.0,0,0.0,aceptada,
+41,"Si el nivel educativo de la madre es básica secundaria (03), el último curso debe estar entre 6 y 9","niv_edum,ultcurmad","V1803,R26",50001,0,1.0,0,0.0,aceptada,
+42,"Si el nivel educativo de la madre es media académica o técnica (04 o 05), el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,"la expresion no se puede ejecutar: SparkRuntimeException: [CAST_INVALID_INPUT] The value '2' of the type ""STRING"" cannot be cast to ""BOOLEAN"" because it is malformed. Correct the value as per the syntax, or change its ","la expresion no se puede ejecutar: SparkRuntimeException: [CAST_INVALID_INPUT] The value '2' of the type ""STRING"" cannot be cast to ""BOOLEAN"" because it is malformed. Correct the value as per the syntax, or change its "
+43,"Si el sitio del parto es ""Otro"", debe especificarse cuál en otro_sit","sit_parto,otro_sit","V1783,V1784,R4",0,0,0.0,0,0.0,repite la expresión de la propuesta 4,repite la expresión de la propuesta 4
+44,El código de municipio debe corresponder al departamento indicado (primeros dos dígitos),"cod_dpto,cod_munic","V1780,V1781",50001,0,1.0,50001,1.0,revisar,viola el 100.00% de los registros oficiales
+45,El código de municipio de residencia debe corresponder al departamento de residencia,"codptore,codmunre","V1806,V1807",50001,0,1.0,49279,0.98556,revisar,viola el 98.56% de los registros oficiales
+46,"Si hay país de residencia en el extranjero, no debe haber departamento ni municipio de residencia en Colombia","codpres,codptore,codmunre","V1805,V1806,R28",50001,0,1.0,0,0.0,aceptada,
+47,El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos,"n_emb,n_hijosv","V1809,V1811,R31",50001,0,1.0,615,0.0123,revisar,viola el 1.23% de los registros oficiales
+48,"Si el número de hijos nacidos vivos es 1, no debe haber fecha de nacimiento del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810,R30",50001,0,1.0,0,0.0,aceptada,
+49,"Si el número de hijos nacidos vivos es mayor a 1, debe haber fecha de nacimiento del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810,R30",50001,0,1.0,359,0.00718,revisar,viola el 0.72% de los registros oficiales
+50,El año y mes de la ocurrencia deben ser consistentes con la fecha de nacimiento si está disponible,"ano,mes,fecha_nacm","V1788,V1789,R9",50001,0,1.0,0,0.0,aceptada,
+51,"Si la multiplicidad es simple, el parto debe tener un solo producto",mul_parto,"V1795,R15",50001,0,1.0,891,0.01782,revisar,viola el 1.78% de los registros oficiales
+52,El nivel educativo de la madre debe ser consistente con el último curso aprobado,"niv_edum,ultcurmad","V1803,V1804,R26",50001,0,1.0,0,0.0,aceptada,
+53,El nivel educativo del padre debe ser consistente con el último curso aprobado,"niv_edup,ultcurpad","V1815,V1816,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Ultimo año o grado aprobado del padre 99 = Sin información',cita que no aparece en el documento: 'Ultimo año o grado aprobado del padre 99 = Sin información'
+54,"Si el régimen de seguridad social es contributivo, subsidiado, excepción o especial, debe haber entidad administradora","seg_social,idclasadmi","V1812,V1813",50001,0,1.0,0,0.0,aceptada,
+55,"Si el régimen de seguridad social es no asegurado, no debe haber entidad administradora específica","seg_social,idclasadmi","V1812,V1813,R32",50001,0,1.0,0,0.0,aceptada,
+56,El tiempo de gestación agrupado CIE debe ser consistente con el tiempo de gestación original,"t_ges,t_ges_agru_cie","V1791,V1792",50001,0,1.0,0,0.0,aceptada,
+57,"Si el sitio del parto es institución de salud, el peso debe estar informado","sit_parto,peso_nac","V1783,V1786,R7",50001,0,1.0,0,0.0,aceptada,
+58,"Si el sitio del parto es institución de salud, la talla debe estar informada","sit_parto,talla_nac","V1783,V1787,R8",50001,0,1.0,2,4e-05,aceptada,
+59,"Si el sitio del parto es institución de salud, el tiempo de gestación debe estar informado","sit_parto,t_ges","V1783,V1791,R12",50001,0,1.0,17,0.00034,aceptada,
+60,"Si el sitio del parto es institución de salud, el APGAR al minuto debe estar informado","sit_parto,apgar1","V1783,V1796,R16",50001,0,1.0,0,0.0,aceptada,
+61,"Si el sitio del parto es institución de salud, el APGAR a los cinco minutos debe estar informado","sit_parto,apgar2","V1783,V1797,R16",50001,0,1.0,0,0.0,aceptada,
+62,"Si hay grupo sanguíneo informado, debe haber factor RH informado","idhemoclas,idfactorrh","V1798,V1799,R17",50001,0,1.0,2,4e-05,aceptada,
+63,"Si hay factor RH informado, debe haber grupo sanguíneo informado","idhemoclas,idfactorrh","V1798,V1799,R17",50001,0,1.0,0,0.0,aceptada,
+64,"Si el área de residencia es cabecera municipal, no debe estar vacía",area_res,"V1808,R28",0,0,0.0,0,0.0,repite la expresión de la propuesta 26,repite la expresión de la propuesta 26
+65,"Si hay país de residencia diferente a Colombia, el área de residencia no debe estar informada","codpres,area_res","V1805,V1808,R28",50001,0,1.0,0,0.0,aceptada,
+66,El profesional que certifica debe ser consistente con quien atendió el parto,"aten_par,profesion","V1790,V1817,R39",50001,0,1.0,2,4e-05,aceptada,
