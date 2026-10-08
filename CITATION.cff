@@ -7,8 +7,9 @@ authors:
     family-names: Velasco Ardila
     email: sebastian.velasco@upb.edu.co
     affiliation: Universidad Pontificia Bolivariana
-version: 0.1.0
-date-released: "2026-09-02"
+version: 1.7.0
+date-released: "2026-10-08"
+repository-code: "https://github.com/velascocafe23/dcgov"
 license: Apache-2.0
 keywords:
   - data contracts
