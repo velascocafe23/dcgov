@@ -326,7 +326,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
       <div><span class="rotulo">Autor</span><span>Sebastián Velasco Ardila</span></div>
       <div><span class="rotulo">Director</span><span>John Fernando Vargas</span></div>
       <div><span class="rotulo">Fuente del experimento</span><span>EEVV Nacimientos 2023 · DANE, catálogo 843</span></div>
-      <div><span class="rotulo">Estado</span><span>Informe V1.4 · 542 pruebas · 8 rondas de revisión</span></div>
+      <div><span class="rotulo">Estado</span><span>Informe V1.5 · 790 pruebas · cinco líneas medidas, L4 y L5 en tres iteraciones</span></div>
     </div>
   </div>
 </header>
@@ -388,7 +388,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
           <details class="a-mano" open>
             <summary>Escribir una regla a mano</summary>
             <div class="formulario">
-              <label class="campo"><span class="rotulo">Expresión — una condición sobre la fila</span>
+              <label class="campo"><span class="rotulo">Expresión: una condición sobre la fila</span>
                 <input id="expresion" spellcheck="false" placeholder="n_hijosv &lt;= n_emb">
               </label>
               <label class="campo"><span class="rotulo">Qué dice, en palabras</span>
@@ -405,7 +405,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
                   <input id="columnas" spellcheck="false" placeholder="n_hijosv, n_emb">
                 </label>
               </div>
-              <div class="campo"><span class="rotulo">Citas — una por variable que la regla invoca</span>
+              <div class="campo"><span class="rotulo">Citas: una por variable que la regla invoca</span>
                 <div id="citas"></div>
                 <button type="button" id="anadir-cita">añadir otra cita</button>
               </div>
@@ -523,7 +523,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
         <div class="via"><span class="ficha-via">TABLERO</span></div>
         <div class="cuerpo">
           <h3>Y la pregunta que el tablero tiene que contestar</h3>
-          <p>La versión del contrato es la dimensión central de todas las vistas. Sin ella, un cambio en los datos y un cambio en las reglas dibujan la misma curva, y la pregunta del ciclo de vida —<strong>la versión nueva, ¿detectó más o sólo molestó más?</strong>— no tiene respuesta.</p>
+          <p>La versión del contrato es la dimensión central de todas las vistas. Sin ella, un cambio en los datos y un cambio en las reglas dibujan la misma curva, y la pregunta del ciclo de vida (<strong>la versión nueva, ¿detectó más o sólo molestó más?</strong>) no tiene respuesta.</p>
           <p class="salida">→ dos páginas en Databricks AI/BI: los resultados del experimento y la frontera en operación</p>
         </div>
       </div>
@@ -537,7 +537,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
       <p class="rotulo">El experimento</p>
       <h2>Cinco formas de proponer reglas, una sola verdad-terreno</h2>
     </div>
-    <p class="glosa">Sobre 50.001 registros de EEVV Nacimientos 2023 se inyectan fallos de 31 tipos distintos, cada uno anotado en un ledger firmado: qué fila, qué columna, qué valor tenía y qué valor se le puso. Las cinco líneas se miden contra ese ledger con la misma función de evaluación. El acierto se cuenta por celda —fila y columna—, de modo que detectar la fila correcta por otra columna no cuenta.</p>
+    <p class="glosa">Sobre 50.001 registros de EEVV Nacimientos 2023 se inyectan fallos de 31 tipos distintos, cada uno anotado en un ledger firmado: qué fila, qué columna, qué valor tenía y qué valor se le puso. Las cinco líneas se miden contra ese ledger con la misma función de evaluación. El acierto se cuenta por celda (fila y columna), de modo que detectar la fila correcta por otra columna no cuenta.</p>
 
     <div class="tabla-caja">
       <table>
@@ -549,11 +549,11 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
           <tr><td><span class="linea">L2</span></td><td>LLM con estadísticas de los datos</td><td>Un modelo que ve los datos, no el documento</td></tr>
           <tr><td><span class="linea">L3</span></td><td>Metadatos estructurales del DDI</td><td>La procedencia que se extrae sin leer</td></tr>
           <tr class="propuesta"><td><span class="linea">L4</span></td><td>dcgov: LLM + DDI + citas + censo + revisión</td><td>La propuesta de este trabajo</td></tr>
-          <tr><td><span class="linea">L5</span></td><td>Mismo LLM y mismo DDI, sin el proceso</td><td>Ablación de L4: aísla el proceso del modelo</td></tr>
+          <tr><td><span class="linea">L5</span></td><td>Mismo LLM y mismos documentos, sin el proceso</td><td>Ablación de L4: aísla el proceso del modelo</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="nota-tabla">L4 y L5 reciben el enunciado del problema palabra por palabra idéntico, y una prueba lo verifica. La única diferencia entre ambas es el proceso: citas obligatorias, censo y revisión.</p>
+    <p class="nota-tabla">L4 y L5 reciben el mismo encabezado de instrucción palabra por palabra, y una prueba lo verifica. La diferencia es el proceso: citas obligatorias, censo con umbral por celda y revisión, más una pasada que pide reglas entre variables y que el informe declara como confusor.</p>
   </div>
 </section>
 
@@ -561,13 +561,13 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
   <div class="marco">
     <div class="encabeza">
       <p class="rotulo">El resultado que decide la hipótesis</p>
-      <h2>El bloque de la derecha está vacío en las tres filas</h2>
+      <h2>El bloque de la derecha está vacío en las tres filas que no leen el documento, y se llena en la cuarta</h2>
     </div>
     <p class="glosa">Cada celda es uno de los 31 tipos de fallo. Llena, la línea lo detectó. A la derecha de la separación, los 12 tipos que relacionan dos o más campos.</p>
 
     <div class="matriz-caja">
       <div class="matriz" id="matriz" role="img"
-           aria-label="Matriz de cobertura: L1 cubre 11 de 31 tipos, L2 cubre 3, L3 en su versión anterior cubre 0. Ninguna de las tres cubre ninguno de los 12 tipos que relacionan dos o más campos."></div>
+           aria-label="Matriz de cobertura: L1 cubre 11 de 31 instancias, L2 4, L3 16, L4 24 y L5 17. De las 12 que relacionan dos o más campos, L1, L2 y L3 cubren 0, L4 cubre 6 y L5 cubre 1."></div>
     </div>
     <div class="leyenda">
       <span><i class="muestra si"></i> tipo detectado</span>
@@ -576,23 +576,25 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
     </div>
 
     <div class="prosa">
-      <p>Una regla de una sola columna —no nula, dentro de un dominio, entre dos límites— la induce un perfilador en un minuto. Las 12 de la derecha no están en el esquema ni en las estadísticas: están en la prosa de dos o tres definiciones que hay que leer y relacionar. <strong>Las tres líneas que no leen el documento cubren 0 de las 12.</strong></p>
+      <p>Una regla de una sola columna (no nula, dentro de un dominio, entre dos límites) la induce un perfilador en un minuto. Las 12 de la derecha no están en el esquema ni en las estadísticas: están en la prosa de dos o tres definiciones que hay que leer y relacionar. <strong>Las tres líneas que no leen el documento cubren 0 de las 12; el contrato de dcgov cubre 6, y el mismo modelo sin el proceso cubre 1.</strong></p>
       <p>Y el modo de fallo de L1 es el que importa para quien opera: 0,92 % de falsos positivos sobre filas que no tienen nada de malo. Reglas inducidas de un mes de datos marcan como error el primer valor legítimo que ese mes no trajo.</p>
     </div>
 
     <div class="tabla-caja">
       <table>
         <thead>
-          <tr><th>Línea</th><th class="num">Instancias</th><th class="num">Recall</th><th class="num">Precisión</th><th class="num">FP filas limpias</th><th class="num">FP trampas</th></tr>
+          <tr><th>Línea</th><th class="num">Instancias</th><th class="num">Entre campos</th><th class="num">Recall</th><th class="num">Precisión</th><th class="num">FP filas limpias</th><th class="num">FP control</th></tr>
         </thead>
         <tbody>
-          <tr><td><span class="linea">L1</span></td><td class="num">11/31</td><td class="num">35,5 %</td><td class="num">56,4 %</td><td class="num">0,92 %</td><td class="num">0</td></tr>
-          <tr><td><span class="linea">L2</span></td><td class="num">3/31</td><td class="num">9,7 %</td><td class="num">100 %</td><td class="num">0</td><td class="num">0</td></tr>
-          <tr><td><span class="linea">L3</span></td><td class="num">0/31</td><td class="num">0</td><td class="num">—</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td><span class="linea">L1</span></td><td class="num">11/31</td><td class="num">0/12</td><td class="num">0,355</td><td class="num">0,564</td><td class="num">0,92 %</td><td class="num">0 %</td></tr>
+          <tr><td><span class="linea">L2</span></td><td class="num">4/31</td><td class="num">0/12</td><td class="num">0,129</td><td class="num">0,990</td><td class="num">0,01 %</td><td class="num">0,15 %</td></tr>
+          <tr><td><span class="linea">L3</span></td><td class="num">16/31</td><td class="num">0/12</td><td class="num">0,516</td><td class="num">1,0</td><td class="num">0 %</td><td class="num">0 %</td></tr>
+          <tr class="propuesta"><td><span class="linea">L4</span></td><td class="num">24/31</td><td class="num">6/12</td><td class="num">0,763</td><td class="num">0,776</td><td class="num">0,04 %</td><td class="num">0 %</td></tr>
+          <tr><td><span class="linea">L5</span></td><td class="num">17/31</td><td class="num">1/12</td><td class="num">0,549</td><td class="num">0,501</td><td class="num">1,38 %</td><td class="num">7,7 %</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="nota-tabla"><strong>Estas cifras de L3 son de la versión anterior a la enmienda del 2 de octubre de 2026</strong>, que compilaba cero reglas. La L3 vigente toma los metadatos estructurales del DDI y compila 94. Volver a medir las tres líneas sobre el mismo corpus congelado está pendiente, y hasta entonces esta tabla se lee con esa salvedad. L4 y L5 están implementadas y sin correr: son las que ponen a prueba la contribución propia, y no hay cifra de ellas que mostrar.</p>
+    <p class="nota-tabla"><strong>Iteración 3 de L4 y L5</strong> (ledger 4ee089ab). La cobertura se lee con la precisión y el control al lado: L5 consigue su única relación entre campos conservando la regla que el censo devuelve, y le cuesta el 7,7 % de los casos legítimos. Las precisiones son cotas inferiores hasta adjudicar las fichas, y L4 en las iteraciones 2 y 3 es cota inferior por un tope de salida del modelo ya corregido. Las tres iteraciones y las cinco predicciones refutadas están en el preregistro.</p>
   </div>
 </section>
 
@@ -618,7 +620,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
         <thead><tr><th>Línea</th><th>Camino</th><th>Coincidencia exigida</th></tr></thead>
         <tbody>
           <tr><td><span class="linea">L1</span>, <span class="linea">L3</span></td><td>Entradas versionadas, sin azar</td><td><strong>exacta</strong> · una diferencia es un defecto</td></tr>
-          <tr><td><span class="linea">L2</span>, <span class="linea">L4</span>, <span class="linea">L5</span></td><td>Pasan por un modelo de lenguaje</td><td>± 0,05 · tolerancia declarada, no medida</td></tr>
+          <tr><td><span class="linea">L2</span>, <span class="linea">L4</span>, <span class="linea">L5</span></td><td>Pasan por un modelo de lenguaje</td><td>± 0,05 · tolerancia declarada; L2 se movió 0,032 entre dos corridas</td></tr>
         </tbody>
       </table>
     </div>
@@ -636,7 +638,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
       <h2>Sobre una fuente que no es ésta</h2>
     </div>
     <div class="prosa">
-      <p>Hace falta una cosa que no es técnica: documentación de la fuente, en texto, con localizadores estables —un identificador de variable, un número de apartado— a los que una cita pueda apuntar y contra los que se pueda verificar carácter por carácter. Un diccionario de datos sirve. Un PDF escaneado sin capa de texto, no.</p>
+      <p>Hace falta una cosa que no es técnica: documentación de la fuente, en texto, con localizadores estables (un identificador de variable, un número de apartado) a los que una cita pueda apuntar y contra los que se pueda verificar carácter por carácter. Un diccionario de datos sirve. Un PDF escaneado sin capa de texto, no.</p>
     </div>
     <div class="ordenes">
       <div class="orden"><code>cp plantilla/fuente.ejemplo.yaml plantilla/mi_fuente.yaml</code><button type="button" data-copiar="cp plantilla/fuente.ejemplo.yaml plantilla/mi_fuente.yaml">Copiar</button></div>
@@ -677,14 +679,14 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
         <p>Manifiesto con las entradas y las cifras, contenedor, y el régimen que separa lo que debe coincidir exactamente de lo que no puede.</p>
       </article>
       <article>
-        <span class="estado"><i class="punto curso"></i>En curso</span>
-        <h3>Volver a medir L1–L3</h3>
-        <p>La L3 vigente compila 94 reglas desde los metadatos del DDI. La medición publicada es de la versión que compilaba cero.</p>
+        <span class="estado"><i class="punto listo"></i>Hecho</span>
+        <h3>Las cinco líneas medidas</h3>
+        <p>L1 11/31, L2 4/31, L3 16/31, L4 24/31 y L5 17/31 sobre el mismo corpus. L4 y L5 en tres iteraciones preinscritas, con el veredicto de P1 a P18 en el preregistro.</p>
       </article>
       <article>
         <span class="estado"><i class="punto falta"></i>Falta</span>
-        <h3>Correr L4 y L5</h3>
-        <p>Implementadas y sin ejecutar. Son las que ponen a prueba la contribución, y hasta que corran no hay cifra que la sostenga.</p>
+        <h3>Adjudicar y recalcular</h3>
+        <p>Las fichas de adjudicación están muestreadas y sin llenar; el paquete de recálculo se produce una vez con los microdatos presentes. Y la corrida corregida de la iteración 3, con el tope de salida igualado al de L5.</p>
       </article>
       <article>
         <span class="estado"><i class="punto curso"></i>En curso</span>
@@ -712,15 +714,17 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
 <script src="taller.js"></script>
 
 <script>
-// La matriz de cobertura, con los datos de la corrida de la sesion 4
-// (ledger 09c89895). Las 19 primeras instancias son de un solo campo y las 12
+// La matriz de cobertura, con los datos de la iteracion 3 (docs/resultados/sesion10,
+// ledger 4ee089ab). Las 19 primeras instancias son de un solo campo y las 12
 // ultimas relacionan dos o mas, que es el orden que hace legible el resultado.
 const ARIDAD = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,3,2,3,3,2];
-const IDS = ["A1","A2","A3","A4","B11","B12","B13","B14","B15","B16","B17","B18","B19","B20","B21","B22","B23","B24","B25","B26","B27","B28","B29","B2","B30","B31","B32","B3","B6","B8","B9"];
+const IDS = ["A1", "A2", "A3", "A4", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "B20", "B21", "B22", "B23", "B24", "B25", "B26", "B27", "B28", "B29", "B2", "B30", "B31", "B32", "B3", "B6", "B8", "B9"];
 const COBERTURA = {
   L1: "1100111100001111001000000000000",
-  L2: "1000000000011000000000000000000",
-  L3: "0000000000000000000000000000000",
+  L2: "1100000000011000000000000000000",
+  L3: "1110111111111101110000000000000",
+  L4: "1110111111111111111100001111001",
+  L5: "0110111111111111110000000000010",
 };
 const SIMPLES = ARIDAD.filter((n) => n < 2).length;
 
@@ -746,7 +750,7 @@ for (const [linea, bits] of Object.entries(COBERTURA)) {
 }
 const eje = document.createElement("div");
 eje.className = "matriz-eje";
-eje.innerHTML = '<div></div><div><span class="tramo">19 tipos de un solo campo</span>' +
+eje.innerHTML = '<div></div><div><span class="tramo">19 instancias de un solo campo</span>' +
   '<span class="tramo rel">12 que relacionan dos o más</span></div>';
 matriz.appendChild(eje);
 
