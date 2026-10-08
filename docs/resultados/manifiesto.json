@@ -1,6 +1,6 @@
 {
   "version_manifiesto": 1,
-  "corrida": "docs/resultados/sesion8",
+  "corrida": "docs/resultados/sesion9",
   "tolerancia_lineas_con_modelo": 0.05,
   "fuente_primaria": {
     "catalogo": "https://microdatos.dane.gov.co/index.php/catalog/843",
@@ -21,7 +21,7 @@
       "que_es": "el plan de inyeccion que construye la verdad-terreno"
     },
     "docs/preregistro.md": {
-      "sha256": "a8bf3222a399f0018efe384c4a8cc2c74d4cddf7822c5943f08d3cb84cb0010f",
+      "sha256": "83552c2361020e01618a4b14084a0c1482a96453bb778c582a8dc03373343d72",
       "que_es": "lo que se fijo antes de medir"
     },
     "src/dcgov/taxonomies/eevv_nacimientos_2023.py": {
@@ -34,26 +34,25 @@
     "docs/resultados/recalculo/nativas.csv"
   ],
   "evidencia": {
-    "docs/resultados/sesion8/README.md": "cee1de62ddf95984e170a466e2d8f5668520b1883cb51b183eaf06ff495aabf9",
-    "docs/resultados/sesion8/comparativa.csv": "3e91255c6f88c6f37c4ee187f7516a987e1233f08dc29faf284cb48af73930be",
-    "docs/resultados/sesion8/comparativa_consolidada.csv": "3e91255c6f88c6f37c4ee187f7516a987e1233f08dc29faf284cb48af73930be",
-    "docs/resultados/sesion8/detecciones_L1.csv": "4b25c1ff898cc97f3f5740e373950aa528e672fd3b52110204bd22a1d33f39b6",
-    "docs/resultados/sesion8/detecciones_L2.csv": "3cbe0e6de7caea73ec2e3c15bbdcdd33a5e01e6ef8654759a3db64879718a427",
-    "docs/resultados/sesion8/detecciones_L3.csv": "9e4b7f61c5bf27d188a73fba4c2dfa05f73a1fc08fcff38cb51c0bc6a3dd6ef5",
-    "docs/resultados/sesion8/detecciones_L4.csv": "24ed0a1aa673be367ac6204ed93973bd0794ce29af16f841d0177ce48c4f51bb",
-    "docs/resultados/sesion8/detecciones_L5.csv": "fe5c4b591ecfcb4fc2580a6d6751b9bb33d7b32b88e4218aa99fda0549818bc9",
-    "docs/resultados/sesion8/entrada_L5.txt": "3a54f76bad7e6462755d161766c134acccaf7a9e844f72721ecf4b3b94d57522",
-    "docs/resultados/sesion8/notas.json": "34dd3b7c228ebbbec8ab93dad87798a1b1aba8aff4d6347d09e59ac10ff84bfb",
-    "docs/resultados/sesion8/por_instancia_L1.csv": "67dbbf84ea8e8fc38735cec13046c35d6f4871e2fa013549474010e4cfc15f6c",
-    "docs/resultados/sesion8/por_instancia_L2.csv": "3fc6c1c2968ada31f49a9bcdf54b3085bf4118b5f77dee4fc41f7c460c225be3",
-    "docs/resultados/sesion8/por_instancia_L3.csv": "a8c10a78e997b52e2faa1375c9f2649b8935ba9d01628c417dc4ae26b8fbb90e",
-    "docs/resultados/sesion8/por_instancia_L4.csv": "b9f48b0516318a25783b449793a36a693997a483188964e4429033b780ffa32e",
-    "docs/resultados/sesion8/por_instancia_L5.csv": "3d6bd893317dfdde6a7a61a1f054de6e63aaed4945c6244b3c4cd6b7ac2d95a7",
-    "docs/resultados/sesion8/reglas_L1.yaml": "aa2005465415a345e39fdaf69acf8c5e63d8509d9f2da4eb915d9f04723be64e",
-    "docs/resultados/sesion8/reglas_L2.yaml": "5698123287a87b0483da8fbca686a31a9cb7eb765a301ec4465f916420349b66",
-    "docs/resultados/sesion8/reglas_L3.yaml": "f3fec148cb4eee60c5755d2d089f0ca1cdd1724e605cb4643490d411b4254c98",
-    "docs/resultados/sesion8/reglas_L4.yaml": "4b4b1f7439fce55a017661e88cf7d333f08540344e29f62dc06189b2881973d9",
-    "docs/resultados/sesion8/reglas_L5.yaml": "a89d2d2f3d959a2b28538ba8a0d61d4c7963188a08c331803e747f2a05e1d9ab",
+    "docs/resultados/sesion9/README.md": "732187487ea08ce18389fbc0f585d7eb7e8fa219266c448836f9d4509123abaf",
+    "docs/resultados/sesion9/comparativa.csv": "b86aecb19f2243386afd10ed06adb08fb5b0076b095c68ca4864650f58b83695",
+    "docs/resultados/sesion9/detecciones_L1.csv": "4b25c1ff898cc97f3f5740e373950aa528e672fd3b52110204bd22a1d33f39b6",
+    "docs/resultados/sesion9/detecciones_L2.csv": "3cbe0e6de7caea73ec2e3c15bbdcdd33a5e01e6ef8654759a3db64879718a427",
+    "docs/resultados/sesion9/detecciones_L3.csv": "9e4b7f61c5bf27d188a73fba4c2dfa05f73a1fc08fcff38cb51c0bc6a3dd6ef5",
+    "docs/resultados/sesion9/detecciones_L4.csv": "59549147f08aca6d1002e239865e8b139ce4285dddcc3ee61e17949e287dfacd",
+    "docs/resultados/sesion9/detecciones_L5.csv": "407e44986600746aacc531412742b01bb2b48bf89eec3396359f6b19e14bf6f4",
+    "docs/resultados/sesion9/entrada_L5.txt": "5ea1170585b8df5ce56a0bbf1f89715c2186794eab111e1708431cbfb834dc01",
+    "docs/resultados/sesion9/notas.json": "df637cfa2a9e8129bb897a17e966c62a344fa5d143a011378ca97b28adf544c7",
+    "docs/resultados/sesion9/por_instancia_L1.csv": "67dbbf84ea8e8fc38735cec13046c35d6f4871e2fa013549474010e4cfc15f6c",
+    "docs/resultados/sesion9/por_instancia_L2.csv": "3fc6c1c2968ada31f49a9bcdf54b3085bf4118b5f77dee4fc41f7c460c225be3",
+    "docs/resultados/sesion9/por_instancia_L3.csv": "a8c10a78e997b52e2faa1375c9f2649b8935ba9d01628c417dc4ae26b8fbb90e",
+    "docs/resultados/sesion9/por_instancia_L4.csv": "c80f7fe006b9d18c6d2e527b1f14ed58c401b6c8a0180373919a893019a2f929",
+    "docs/resultados/sesion9/por_instancia_L5.csv": "9a6dba0c1911683b900a28dbf64acc3f2d611b2dc637d77195b9937fe7526f4e",
+    "docs/resultados/sesion9/reglas_L1.yaml": "aa2005465415a345e39fdaf69acf8c5e63d8509d9f2da4eb915d9f04723be64e",
+    "docs/resultados/sesion9/reglas_L2.yaml": "5698123287a87b0483da8fbca686a31a9cb7eb765a301ec4465f916420349b66",
+    "docs/resultados/sesion9/reglas_L3.yaml": "f3fec148cb4eee60c5755d2d089f0ca1cdd1724e605cb4643490d411b4254c98",
+    "docs/resultados/sesion9/reglas_L4.yaml": "4a81dca1182daf7ad65042f019e18e2878a6029247636207e2a1bcffd623c797",
+    "docs/resultados/sesion9/reglas_L5.yaml": "b682aef6eb9a43b43a7ead2b56174f9a1f25cc54c7bf8824f2dbb3f06ae14c1f",
     "docs/resultados/aridad/aridad_por_instancia_L1.csv": "74e0d5334be82ac6ae275aac3b7c302d41e91ac436551da7a4aedc7f1fb6ba37",
     "docs/resultados/aridad/aridad_por_instancia_L2.csv": "cc910c47eeffa31e8a08ebc11bcf75b7e7fe3e8637f075d2aaa57b28eafac3e5",
     "docs/resultados/aridad/aridad_por_instancia_L3.csv": "fb83f55c545b26f899a073227db8634a570673547b9e12d6c03faeefd503af6a",
@@ -102,22 +101,22 @@
         "determinista": true
       },
       "L4": {
-        "recall": 0.4839,
-        "precision": 1.0,
-        "fp_filas_limpias": 0.0,
-        "fp_trampas": 0.0,
-        "detecciones": 1600.0,
-        "instancias_cubiertas": 15,
+        "recall": 0.6603,
+        "precision": 0.5588,
+        "fp_filas_limpias": 0.0167,
+        "fp_trampas": 0.069,
+        "detecciones": 4202.0,
+        "instancias_cubiertas": 20,
         "instancias_totales": 31,
         "determinista": false
       },
       "L5": {
-        "recall": 0.4516,
-        "precision": 1.0,
-        "fp_filas_limpias": 0.0,
-        "fp_trampas": 0.0,
-        "detecciones": 1400.0,
-        "instancias_cubiertas": 14,
+        "recall": 0.5726,
+        "precision": 0.0065,
+        "fp_filas_limpias": 1.0,
+        "fp_trampas": 1.0,
+        "detecciones": 390587.0,
+        "instancias_cubiertas": 18,
         "instancias_totales": 31,
         "determinista": false
       }
@@ -126,7 +125,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v80-x86_64-with-glibc2.39",
-    "commit": "151a837eead1806086f35725cb48b01b9f2a5129",
+    "commit": "63e6b8e0b8a82c29360a985aca4bf29b4479dd39",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
