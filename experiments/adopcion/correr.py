@@ -108,7 +108,14 @@ def main(argv: list[str]) -> int:
     )
 
     spark, motor = sesion_spark()
-    df = spark.createDataFrame(frame.astype(object).where(frame.notna(), None))
+    # Esquema explicito, todo texto: una columna enteramente nula no deja a
+    # Spark inferir un tipo, y la muestra ya viaja como texto.
+    from pyspark.sql.types import StringType, StructField, StructType
+
+    esquema = StructType([StructField(c, StringType(), True) for c in frame.columns])
+    filas = frame.astype(object).where(frame.notna(), None)
+    filas = filas.map(lambda v: None if v is None else str(v))
+    df = spark.createDataFrame(filas, schema=esquema)
     df.cache()
     n = df.count()
 

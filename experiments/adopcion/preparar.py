@@ -98,6 +98,27 @@ def _documento(decl: dict, campos: list[tuple[str, str, str]], origen_doc: str) 
     return "\n".join(bloques)
 
 
+def _tabla_con_cabecera(crudo: bytes, columnas: list[str]) -> pd.DataFrame:
+    """Lee un CSV cuya cabecera no esta necesariamente en la primera fila.
+
+    Las hojas de calculo exportadas traen titulos y filas vacias antes de la
+    cabecera. Se busca la primera fila que contenga todas las columnas
+    declaradas (sin distinguir mayusculas) y se lee desde ahi.
+    """
+    bruto = pd.read_csv(io.BytesIO(crudo), dtype=str, keep_default_na=False, header=None)
+    buscadas = [c.strip().lower() for c in columnas]
+    for i, fila in bruto.iterrows():
+        celdas = [str(v).strip().lower() for v in fila.tolist()]
+        if all(b in celdas for b in buscadas):
+            cabecera = [str(v).strip() for v in fila.tolist()]
+            tabla = bruto.iloc[i + 1 :].copy()
+            tabla.columns = cabecera
+            # Devuelve las columnas con el nombre tal como se declararon.
+            renombre = {c: d for c in cabecera for d in columnas if c.lower() == d.strip().lower()}
+            return tabla.rename(columns=renombre)
+    raise SystemExit(f"el diccionario no tiene una fila de cabecera con las columnas {columnas}")
+
+
 # ---------------------------------------------------------------- origenes
 
 
@@ -133,16 +154,24 @@ def csv_y_diccionario(decl: dict) -> tuple[pd.DataFrame, list[tuple[str, str, st
     )
     frame = frame.replace({"": None})
     dic_crudo = _descargar(o["diccionario"])
-    dic = pd.read_csv(io.BytesIO(dic_crudo), dtype=str, keep_default_na=False)
     nombre, tipo, desc = o["diccionario_columnas"]
-    # El diccionario de Inside Airbnb lleva varias tablas en una hoja; se queda con
-    # las filas cuyo campo exista en el CSV, en el orden del CSV.
+    dic = _tabla_con_cabecera(dic_crudo, [nombre, tipo, desc])
+    # El diccionario de Inside Airbnb lleva varias tablas en una hoja, con un
+    # titulo antes de la cabecera; se queda con las filas cuyo campo exista en
+    # el CSV, en el orden del CSV.
     por_nombre = {}
     for _, fila in dic.iterrows():
         f = str(fila.get(nombre, "")).strip()
         if f and f not in por_nombre:
             por_nombre[f] = (str(fila.get(tipo, "")).strip(), str(fila.get(desc, "")).strip())
+    if not por_nombre:
+        print(
+            "aviso: el diccionario no trae ninguna fila con campo; revise diccionario_columnas",
+            file=sys.stderr,
+        )
     campos = [(c, *por_nombre.get(c, ("", ""))) for c in frame.columns]
+    (DATOS / decl["fuente"]).mkdir(parents=True, exist_ok=True)
+    (DATOS / decl["fuente"] / "diccionario_crudo.csv").write_bytes(dic_crudo)
     origen = {
         "csv": o["csv"],
         "huella_csv": _huella(crudo),
