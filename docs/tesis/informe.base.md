@@ -1396,7 +1396,7 @@ Fuente: elaboración propia.
 
 Los artefactos congelados con su huella: corpus, taxonomía, los dos documentos del productor, el contrato, el preregistro y las decisiones de diseño. Un resultado que no se puede volver a producir no es un resultado.
 
-Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El perfilador de DQX cubrió A1 y A2 y no cubrió A3 ni A4; la generación asistida por estadísticas no cubrió A2, A3 ni A4. Por la regla que este mismo trabajo escribió, ese control no pasó, y las cifras que siguen deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar.
+Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El perfilador de DQX y la generación asistida por estadísticas cubrieron A1 y A2 y no A3 ni A4; el contrato estructural y el contrato de dcgov cubrieron A1, A2 y A3; el modelo sin el proceso cubrió A2 y A3 y no A1, el nulo en campo obligatorio, lo que condiciona su lectura; y ninguna línea cubrió A4. Por la regla que este mismo trabajo escribió, el control no pasó completo en ninguna línea, y las cifras deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar, y las tres líneas que la cubren lo hacen con una regla de dominio y no de tipo.
 
 [PENDIENTE — Medición de L4 y L5 con la superficie de autoría ya implementada, réplicas preregistradas y segundo caso de estudio.]
 
@@ -1580,7 +1580,7 @@ ANEXOS
 
 ANEXO A · PREREGISTRO DEL EXPERIMENTO
 
-El documento invoca el preregistro como garantía de que las predicciones se fijaron antes de medir. Esa garantía no vale si el lector no puede comprobarla, de modo que el preregistro se reproduce aquí íntegro. Su versión viva, con la fecha y la huella de cada enmienda, está en el repositorio del trabajo bajo `docs/preregistro.md`.
+El documento invoca el preregistro como garantía de que las predicciones se fijaron antes de medir. Esa garantía no vale si el lector no puede comprobarla, de modo que el preregistro se reproduce aquí íntegro. Su versión viva, con la fecha y la huella de cada enmienda, está en el repositorio del trabajo bajo «docs/preregistro.md».
 
 Preregistro del experimento
 
@@ -1668,11 +1668,21 @@ Muestra · Valor: 50.001 registros, estratificada por departamento · Justificac
 
 7. Qué no se decide aquí
 
-El catálogo DIVIPOLA. Mientras falte, B1, K16 y K18 quedan fuera y así se reporta. - El segundo caso de estudio (USAFacts). Tendrá su propio preregistro cuando se defina su taxonomía. - El protocolo de esfuerzo de especificación con un ingeniero humano. Si se consigue a alguien sin conocimiento del proyecto, entra como L6 con su propio preregistro.
+El catálogo DIVIPOLA. Mientras falte, B1, K16 y K18 quedan fuera y así se reporta.
+
+El segundo caso de estudio (USAFacts). Tendrá su propio preregistro cuando se defina su taxonomía.
+
+El protocolo de esfuerzo de especificación con un ingeniero humano. Si se consigue a alguien sin conocimiento del proyecto, entra como L6 con su propio preregistro.
 
 8. Amenazas reconocidas
 
-Circularidad. El oráculo usa los predicados de las instancias, y el contrato evaluado lo escribe un modelo sin acceso a ellos (defensa A + B del apartado 5.1.6). - Una sola fuente documental. La generalización a fuentes sin documentación formal no se afirma. - Variabilidad del modelo. Se mitiga con temperatura cero y tres réplicas; el rango se reporta. - El proceso puede perder propuestas bien intencionadas. Una respuesta mal formada se descarta en vez de recuperarse, y eso cuenta en contra de L4. Es deliberado y se reporta.
+Circularidad. El oráculo usa los predicados de las instancias, y el contrato evaluado lo escribe un modelo sin acceso a ellos (defensa A + B del apartado 5.1.6).
+
+Una sola fuente documental. La generalización a fuentes sin documentación formal no se afirma.
+
+Variabilidad del modelo. Se mitiga con temperatura cero y tres réplicas; el rango se reporta.
+
+El proceso puede perder propuestas bien intencionadas. Una respuesta mal formada se descarta en vez de recuperarse, y eso cuenta en contra de L4. Es deliberado y se reporta.
 
 Enmiendas
 
@@ -1710,7 +1720,9 @@ Qué cambia. Se incorporan dos documentos de terceros como fuente de procedencia
 
 Y se añade una estratificación que antes no existía. Cada instancia queda marcada según de quién es el documento que la funda:
 
-procedencia del productor: el predicado sale de un documento que el autor no escribió, y el autor no eligió el umbral. Hoy: B4 por el cruce peso/talla × gestación de la metodología, B30 corroborada por el RUAF-ND, y los dominios de n_emb y edad_padre, que el DDI no declaraba; - procedencia del autor: el predicado lo formuló el autor leyendo el DDI, que es el estado de las demás.
+procedencia del productor: el predicado sale de un documento que el autor no escribió, y el autor no eligió el umbral. Hoy: B4 por el cruce peso/talla × gestación de la metodología, B30 corroborada por el RUAF-ND, y los dominios de n_emb y edad_padre, que el DDI no declaraba;
+
+procedencia del autor: el predicado lo formuló el autor leyendo el DDI, que es el estado de las demás.
 
 La cobertura de L4 se reporta por separado sobre el primer estrato, y esa cifra es la que responde a la objeción de circularidad, porque sobre ese estrato el oráculo y el instrumento juzgado no tienen el mismo autor.
 
@@ -1780,23 +1792,23 @@ Se escribe después de cerrar la iteración 3, que la Enmienda 5 declara última
 
 Las tres iteraciones en una tabla
 
-L1 perfilador · Iteración: única · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0,92 % · FP control: 0 % · Tipos: 11/31 · Entre campos (con regla entre campos): 0/12
+L1 perfilador · Iteración: única · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0,92 % · FP control: 0 % · Instancias: 11/31 · Entre campos (con regla entre campos): 0/12
 
-L2 DQX asistido · Iteración: única, tope 16.000 · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0,01 % · FP control: 0,15 % · Tipos: 4/31 · Entre campos (con regla entre campos): 0/12
+L2 DQX asistido · Iteración: única, tope 16.000 · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0,01 % · FP control: 0,15 % · Instancias: 4/31 · Entre campos (con regla entre campos): 0/12
 
-L3 DDI estructural · Iteración: única, enmendada · Recall: 0,516 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 16/31 · Entre campos (con regla entre campos): 0/12
+L3 DDI estructural · Iteración: única, enmendada · Recall: 0,516 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Instancias: 16/31 · Entre campos (con regla entre campos): 0/12
 
-L4 dcgov · Iteración: 1 (preinscrita) · Recall: 0,484 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 15/31 · Entre campos (con regla entre campos): 1/12 (1)
+L4 dcgov · Iteración: 1 (preinscrita) · Recall: 0,484 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Instancias: 15/31 · Entre campos (con regla entre campos): 1/12 (1)
 
-L4 dcgov · Iteración: 2 (Enmienda 4) · Recall: 0,660 · Precisión: 0,559 · FP limpias: 1,67 % · FP control: 6,9 % · Tipos: 20/31 · Entre campos (con regla entre campos): 4/12 (3)
+L4 dcgov · Iteración: 2 (Enmienda 4) · Recall: 0,660 · Precisión: 0,559 · FP limpias: 1,67 % · FP control: 6,9 % · Instancias: 20/31 · Entre campos (con regla entre campos): 4/12 (3)
 
-L4 dcgov · Iteración: 3 (Enmienda 5) · Recall: 0,763 · Precisión: 0,776 · FP limpias: 0,04 % · FP control: 0,0 % · Tipos: 24/31 · Entre campos (con regla entre campos): 6/12 (5)
+L4 dcgov · Iteración: 3 (Enmienda 5) · Recall: 0,763 · Precisión: 0,776 · FP limpias: 0,04 % · FP control: 0,0 % · Instancias: 24/31 · Entre campos (con regla entre campos): 6/12 (5)
 
-L5 modelo sin proceso · Iteración: 1 · Recall: 0,452 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 14/31 · Entre campos (con regla entre campos): 0/12
+L5 modelo sin proceso · Iteración: 1 · Recall: 0,452 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Instancias: 14/31 · Entre campos (con regla entre campos): 0/12
 
-L5 modelo sin proceso · Iteración: 2 · Recall: 0,573 · Precisión: 0,0065 · FP limpias: 100 % · FP control: 100 % · Tipos: 18/31 (degenerada) · Entre campos (con regla entre campos): 3/12 (degenerada)
+L5 modelo sin proceso · Iteración: 2 · Recall: 0,573 · Precisión: 0,0065 · FP limpias: 100 % · FP control: 100 % · Instancias: 18/31 (degenerada) · Entre campos (con regla entre campos): 3/12 (degenerada)
 
-L5 modelo sin proceso · Iteración: 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Tipos: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
+L5 modelo sin proceso · Iteración: 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Instancias: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
 
 Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de falsos positivos cotas superiores hasta que se adjudiquen las fichas.
 
@@ -1834,21 +1846,21 @@ P4 bis · Predicción (resumen): L4 cubre más que L5 por más de una · Iteraci
 
 P13 · Predicción (resumen): B8 sigue sin cubrirse; el censo devuelve n_emb >= n_hijosv · Iteración 1: no aplica · Iteración 2: devuelta al 1,23 %; B8 acreditada por atribución · Iteración 3: devuelta al 1,23 %; B8 fuera · Definitivo: corroborada en sustancia
 
-P14 · Predicción (resumen): con umbral por celda, P5 y P6 vuelven a cumplirse · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: 0,776 y 0,0 % · Definitivo: corroborada
+P14 · Predicción (resumen): con umbral por celda, P5 y P6 vuelven a cumplirse · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: 0,776 y 0,0 %; de las dos familias, devuelta la que se propuso · Definitivo: corroborada
 
-P15 · Predicción (resumen): el umbral por celda no pierde B29, B30 ni B31 · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B30 y B31 siguen; B29 no fue propuesta · Definitivo: refutada en B29, y no por el umbral: el modelo a temperatura 0 no repitió la propuesta al cambiar la entrada
+P15 · Predicción (resumen): el umbral por celda no pierde B29, B30 ni B31 · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B30 y B31 siguen; B29 propuesta solo en la dirección inversa · Definitivo: refutada en B29, y no por el umbral: el modelo a temperatura 0 propuso el par en la dirección que no detecta la instancia
 
 P16 · Predicción (resumen): al menos una regla aceptada cita el manual, y B30 con cita del productor · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: 20 reglas citan R; B30 con R30 · Definitivo: corroborada
 
 P17 · Predicción (resumen): L5 con el manual no cubre entre campos con precisión mayor que 0,5 · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B8 con precisión 0,5006, a costa del 7,7 % del control · Definitivo: refutada en la letra por seis diezmilésimas; en la sustancia, la regla que L5 conserva es la que el censo devuelve
 
-P18 · Predicción (resumen): las seis instancias sin documento siguen sin cubrirse · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B26 cubierta citando R32; B9 por atribución · Definitivo: refutada en B26 y B9: el manual declara B26 donde el cotejo previo no lo encontró; B9 es cota superior
+P18 · Predicción (resumen): las seis instancias sin documento siguen sin cubrirse · Iteración 1: no aplica · Iteración 2: no aplica · Iteración 3: B26 cubierta citando R32; B9 por atribución · Definitivo: refutada en B26 y B9: la var. 32 define «no asegurado» y de ahí se sigue la regla, donde el cotejo previo no miró; B9 es cota superior
 
 Recuento. De las dieciocho predicciones y la P4 bis, catorce quedan corroboradas en su iteración definitiva (P1, P2, P3, P4, P4 bis, P5, P6, P7, P8, P10, P11, P13, P14, P16) y cinco refutadas (P9, P12, P15, P17, P18). P5 y P6 se refutaron en la iteración 2 y se recuperaron en la 3 por la causa prevista en la Enmienda 5; P7 se refutó en la iteración 1 y se corroboró en las dos siguientes. Las cinco refutadas se reportan en el informe con su explicación, y ninguna de ellas toca la hipótesis central: P4 se corroboró en las tres iteraciones y el margen creció en cada una.
 
 Lo que las refutadas enseñan, en una línea cada una. P9: el conflicto DDI frente a manual se queda en los documentos. P12 y P17: la cobertura sin precisión al lado no es una medida, y la tabla las lleva juntas desde entonces. P15: la variabilidad del modelo con entrada distinta alcanza a una instancia por iteración, y por eso la cifra de L4 es la de un contrato y no la de un proceso convergente. P18: el cotejo humano del manual se quedó corto en una variable (var. 32), y el modelo la encontró; la predicción estaba mal escrita, no la fuente.
 
-Desviaciones del diseño, declaradas aquí. Tres cosas que este preregistro fijó no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto. (1) Réplicas. El §6 fijó tres réplicas por línea con mediana y rango, y el apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 no son réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin intervalo. (2) Ledger. El §5 fijó el ledger 09c89895; las tres iteraciones corrieron sobre 4ee089ab…565a, porque entre la primera corrida y la iteración 1 cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3) Criterio estricto. La medición completa bajo el criterio estricto de acierto (5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su lugar y B9 se reporta por atribución. Las tres quedan como trabajo futuro con su propia enmienda si se retoman.
+Desviaciones del diseño, declaradas aquí. Tres cosas que este preregistro fijó no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto. (1) Réplicas. El §6 fijó tres réplicas por línea con mediana y rango, y el apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 no son réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin intervalo. (2) Ledger. El §5 fijó el ledger 09c89895; las tres iteraciones corrieron sobre 4ee089ab…565a, porque entre la primera corrida y la iteración 1 cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3) Criterio estricto. La medición completa bajo el criterio estricto de acierto (5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su lugar y B9 se reporta por atribución. (4) Tope de salida del proponente. L4 corrió con 8.000 tokens de salida frente a los 16.000 de L5, y en las iteraciones 2 y 3 la respuesta de la llamada individual terminó cortada a media propuesta sin que nada lo comprobara: L4 se midió con menos propuestas de las que el modelo escribió, y sus cifras en esas iteraciones son cota inferior. El tope se igualó al de L5 y el proponente rechaza ahora una respuesta que el modelo no terminó. Las cuatro quedan como trabajo futuro con su propia enmienda si se retoman; la corrida corregida de la iteración 3, con la misma entrada y la misma huella, es la primera.
 
 Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción), y la adjudicación de las fichas que convierte las cotas en estimaciones.
 

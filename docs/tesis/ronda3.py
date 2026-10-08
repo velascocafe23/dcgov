@@ -341,14 +341,17 @@ CONTROLES = (
     "Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las "
     "instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera "
     "esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El "
-    "perfilador de DQX cubrió A1 y A2 y no cubrió A3 ni A4; la generación asistida por estadísticas no "
-    "cubrió A2, A3 ni A4. Por la regla que este mismo trabajo escribió, ese control no pasó, y las cifras "
-    "que siguen deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio "
-    "y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos "
-    "presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el "
-    "conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos "
-    "registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia "
-    "de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar."
+    "perfilador de DQX y la generación asistida por estadísticas cubrieron A1 y A2 y no A3 ni A4; el "
+    "contrato estructural y el contrato de dcgov cubrieron A1, A2 y A3; el modelo sin el proceso cubrió A2 "
+    "y A3 y no A1, el nulo en campo obligatorio, lo que condiciona su lectura; y ninguna línea cubrió A4. "
+    "Por la regla que este mismo trabajo escribió, el control no pasó completo en ninguna línea, y las "
+    "cifras deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y "
+    "no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes "
+    "en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo "
+    "que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la "
+    "repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de "
+    "dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar, y las tres líneas "
+    "que la cubren lo hacen con una regla de dominio y no de tipo."
 )
 
 
@@ -502,7 +505,7 @@ ANEXO_INTRO = (
     "El documento invoca el preregistro como garantía de que las predicciones se fijaron antes de medir. "
     "Esa garantía no vale si el lector no puede comprobarla, de modo que el preregistro se reproduce aquí "
     "íntegro. Su versión viva, con la fecha y la huella de cada enmienda, está en el repositorio del "
-    "trabajo bajo `docs/preregistro.md`."
+    "trabajo bajo «docs/preregistro.md»."
 )
 
 
@@ -553,6 +556,19 @@ def anexos():
         if bruto.strip().startswith("|"):
             for fila in _filas_de_tabla(bruto):
                 piezas.append(lista(fila))
+            continue
+        # Una lista de viñetas: un item por parrafo. Aplanarla con un espacio
+        # dejaba « - » en mitad de la prosa, que es el guion con espacios que el
+        # documento prohibe como parentesis.
+        if bruto.strip().startswith("- "):
+            item = []
+            for l in bruto.strip().splitlines():
+                if l.startswith("- ") and item:
+                    piezas.append(lista(re.sub(r"[`*]", "", " ".join(item))))
+                    item = []
+                item.append(l[2:].strip() if l.startswith("- ") else l.strip())
+            if item:
+                piezas.append(lista(re.sub(r"[`*]", "", " ".join(item))))
             continue
         linea = re.sub(r"\s+", " ", bruto.strip())
         if not linea or linea.startswith("---"):

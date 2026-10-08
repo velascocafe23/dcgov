@@ -371,7 +371,7 @@ control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
 
 ### Las tres iteraciones en una tabla
 
-| Línea | Iteración | Recall | Precisión | FP limpias | FP control | Tipos | Entre campos (con regla entre campos) |
+| Línea | Iteración | Recall | Precisión | FP limpias | FP control | Instancias | Entre campos (con regla entre campos) |
 |---|---|---|---|---|---|---|---|
 | L1 perfilador | única | 0,355 | 0,564 | 0,92 % | 0 % | 11/31 | 0/12 |
 | L2 DQX asistido | única, tope 16.000 | 0,129 | 0,990 | 0,01 % | 0,15 % | 4/31 | 0/12 |
@@ -423,11 +423,11 @@ deciden en la iteración 2 y P14 a P18 en la 3.
 | P12 | L5 con dialecto sigue sin cubrir entre campos | no aplica | 3/12 por reglas que marcan el 100 % de las filas | no aplica | **refutada en la letra**, no en la sustancia: la cobertura es un artefacto de marcarlo todo, y P17 recoge la lección |
 | P4 bis | L4 cubre más que L5 por más de una | no aplica | 20 frente a 18 (y frente a 14) | 24 frente a 17 | **corroborada** |
 | P13 | B8 sigue sin cubrirse; el censo devuelve `n_emb >= n_hijosv` | no aplica | devuelta al 1,23 %; B8 acreditada por atribución | devuelta al 1,23 %; B8 fuera | **corroborada en sustancia** |
-| P14 | con umbral por celda, P5 y P6 vuelven a cumplirse | no aplica | no aplica | 0,776 y 0,0 % | **corroborada** |
-| P15 | el umbral por celda no pierde B29, B30 ni B31 | no aplica | no aplica | B30 y B31 siguen; B29 no fue propuesta | **refutada en B29**, y no por el umbral: el modelo a temperatura 0 no repitió la propuesta al cambiar la entrada |
+| P14 | con umbral por celda, P5 y P6 vuelven a cumplirse | no aplica | no aplica | 0,776 y 0,0 %; de las dos familias, devuelta la que se propuso | **corroborada** |
+| P15 | el umbral por celda no pierde B29, B30 ni B31 | no aplica | no aplica | B30 y B31 siguen; B29 propuesta solo en la dirección inversa | **refutada en B29**, y no por el umbral: el modelo a temperatura 0 propuso el par en la dirección que no detecta la instancia |
 | P16 | al menos una regla aceptada cita el manual, y B30 con cita del productor | no aplica | no aplica | 20 reglas citan `R`; B30 con `R30` | **corroborada** |
 | P17 | L5 con el manual no cubre entre campos con precisión mayor que 0,5 | no aplica | no aplica | B8 con precisión 0,5006, a costa del 7,7 % del control | **refutada en la letra** por seis diezmilésimas; en la sustancia, la regla que L5 conserva es la que el censo devuelve |
-| P18 | las seis instancias sin documento siguen sin cubrirse | no aplica | no aplica | B26 cubierta citando `R32`; B9 por atribución | **refutada en B26 y B9**: el manual declara B26 donde el cotejo previo no lo encontró; B9 es cota superior |
+| P18 | las seis instancias sin documento siguen sin cubrirse | no aplica | no aplica | B26 cubierta citando `R32`; B9 por atribución | **refutada en B26 y B9**: la var. 32 define «no asegurado» y de ahí se sigue la regla, donde el cotejo previo no miró; B9 es cota superior |
 
 **Recuento.** De las dieciocho predicciones y la P4 bis, catorce quedan corroboradas
 en su iteración definitiva (P1, P2, P3, P4, P4 bis, P5, P6, P7, P8, P10, P11, P13,
@@ -457,8 +457,14 @@ cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre
 nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3)
 *Criterio estricto.* La medición completa bajo el criterio estricto de acierto
 (5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su
-lugar y B9 se reporta por atribución. Las tres quedan como trabajo futuro con su
-propia enmienda si se retoman.
+lugar y B9 se reporta por atribución. (4) *Tope de salida del proponente.* L4 corrió con 8.000 tokens de salida frente a
+los 16.000 de L5, y en las iteraciones 2 y 3 la respuesta de la llamada individual
+terminó cortada a media propuesta sin que nada lo comprobara: L4 se midió con
+menos propuestas de las que el modelo escribió, y sus cifras en esas iteraciones
+son cota inferior. El tope se igualó al de L5 y el proponente rechaza ahora una
+respuesta que el modelo no terminó. Las cuatro quedan como trabajo futuro con su
+propia enmienda si se retoman; la corrida corregida de la iteración 3, con la misma
+entrada y la misma huella, es la primera.
 
 **Lo que queda abierto** pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8
 (partos múltiples, sin `mul_parto` en ninguna propuesta), B2, B6, B27 y B28 (sin
