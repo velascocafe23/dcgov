@@ -20,17 +20,69 @@ from .extraccion import COLUMNAS_RESULTADO_DQX, Extraccion, detecciones_dqx, det
 ID = "row_id"
 
 
+def _expresion_vacia(check: dict) -> bool:
+    impl = check.get("check") or {}
+    if impl.get("function") != "sql_expression":
+        return False
+    return not str((impl.get("arguments") or {}).get("expression") or "").strip()
+
+
+def aplicables(ws: Any, df: Any, checks: list[dict]) -> tuple[list[dict], list[str]]:
+    """Las reglas que el motor acepta, y el motivo de cada una que no.
+
+    El modelo de L2 y de L5 puede devolver una regla que DQX admite como
+    metadato y Spark no sabe compilar: la segunda corrida de L5 de la sesion 8
+    trajo una `sql_expression` vacia y `PARSE_EMPTY_STATEMENT` tumbo las dos
+    lineas a la vez, con las reglas ya generadas. Lo que se hace aqui es lo
+    mismo que haria quien use esa linea base en serio: retirar lo que no compila
+    y seguir. Se retira con su motivo, que va a las notas de la corrida, porque
+    una linea base que esconde sus reglas rotas parece mejor de lo que es.
+
+    Primero se filtra lo que se sabe roto sin preguntarle a Spark; si aun asi el
+    lote entero falla, se prueba regla a regla sobre un `limit(1)`, que es lo
+    bastante barato para cien reglas y lo bastante real para que Spark compile.
+    """
+    from databricks.labs.dqx.engine import DQEngine
+
+    motor = DQEngine(ws)
+    buenas, malas = [], []
+    for c in checks:
+        if _expresion_vacia(c):
+            malas.append(f"{c.get('name') or '(sin nombre)'}: sql_expression vacia")
+        else:
+            buenas.append(c)
+    try:
+        motor.apply_checks_by_metadata(df.limit(1), buenas).collect()
+        return buenas, malas
+    except Exception:  # noqa: BLE001 - el lote falla: se busca cual
+        pass
+    aceptadas = []
+    muestra = df.limit(1)
+    for c in buenas:
+        try:
+            motor.apply_checks_by_metadata(muestra, [c]).collect()
+            aceptadas.append(c)
+        except Exception as exc:  # noqa: BLE001
+            malas.append(f"{c.get('name') or '(sin nombre)'}: {type(exc).__name__}: {str(exc)[:160]}")
+    return aceptadas, malas
+
+
 def aplicar_dqx(ws: Any, df: Any, checks: list[dict]) -> Extraccion:
     """Aplica reglas en formato metadata y extrae los pares (fila, columna)."""
     from databricks.labs.dqx.engine import DQEngine
 
+    checks, inaplicables = aplicables(ws, df, checks)
+    if not checks:
+        return Extraccion(inaplicables=inaplicables)
     salida = DQEngine(ws).apply_checks_by_metadata(df, checks)
     columnas = [c for c in COLUMNAS_RESULTADO_DQX if c in salida.columns]
     if not columnas:
-        return Extraccion()
+        return Extraccion(inaplicables=inaplicables)
     condicion = " OR ".join(f"size({c}) > 0" for c in columnas)
     filas = salida.select(ID, *columnas).where(condicion).toLocalIterator()
-    return detecciones_dqx(r.asDict(recursive=True) for r in filas)
+    extraccion = detecciones_dqx(r.asDict(recursive=True) for r in filas)
+    extraccion.inaplicables = inaplicables
+    return extraccion
 
 
 MAX_TOKENS_SALIDA = 16000

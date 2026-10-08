@@ -23,6 +23,13 @@ class Extraccion:
     omitidas: int = 0
     """Reglas que DQX no pudo evaluar (skipped=True): se reportan, no se cuentan."""
     por_regla: dict = field(default_factory=dict)
+    inaplicables: list = field(default_factory=list)
+    """Reglas que el motor rechazo al compilarlas, con su motivo.
+
+    Una regla que el modelo propone y Spark no sabe leer -una `sql_expression`
+    vacia, por ejemplo- no es una deteccion ni una omision: es una regla que no
+    existe. Se retira antes de aplicar el resto, para que una sola regla rota no
+    tumbe la linea entera, y se cuenta aqui para que la linea no la esconda."""
 
 
 def _como_lista(valor) -> list:

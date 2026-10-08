@@ -149,7 +149,13 @@ for linea, ext in extracciones.items():
     r.per_type.to_csv(f"{SALIDA}/por_instancia_{linea}.csv", index=False)
     with open(f"{SALIDA}/detecciones_{linea}.csv", "w") as f:
         f.write("row_id,column\n" + "".join(f"{a},{b}\n" for a, b in ext.detecciones))
-    notas[f"{linea}_extraccion"] = {"sin_columnas": ext.sin_columnas, "omitidas": ext.omitidas}
+    notas[f"{linea}_extraccion"] = {
+        "sin_columnas": ext.sin_columnas,
+        "omitidas": ext.omitidas,
+        "inaplicables": ext.inaplicables,
+    }
+    if ext.inaplicables:
+        print(f"{linea}: {len(ext.inaplicables)} reglas que el motor no compila, retiradas y anotadas")
 
 tabla = comparison_table(resultados)
 tabla.to_csv(f"{SALIDA}/comparativa.csv", index=False)
