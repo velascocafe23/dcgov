@@ -36,21 +36,21 @@
     "aridad_maxima": 1
   },
   {
-    "instancias_cubiertas": 0,
+    "instancias_cubiertas": 16,
     "multicampo": 0,
     "con_relacion_entre_columnas": 0,
-    "con_regla_de_una_columna": 0,
+    "con_regla_de_una_columna": 16,
     "con_regla_por_columna": 0,
     "sin_juzgar": 0,
-    "proporcion_con_relacion": null,
+    "proporcion_con_relacion": 0.0,
     "multicampo_con_relacion_entre_columnas": 0,
     "multicampo_sin_juzgar": 0,
     "proporcion_multicampo_con_relacion": null,
     "linea": "L3",
-    "reglas": 1,
+    "reglas": 94,
     "reglas_multicampo": 0,
-    "reglas_por_columna": 1,
+    "reglas_por_columna": 0,
     "reglas_con_aridad_desconocida": 0,
-    "aridad_maxima": 39
+    "aridad_maxima": 1
   }
 ]
