@@ -60,9 +60,9 @@ El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), qu
 | OE1 · Caracterizar el estado del arte | **completo** | Estado del arte con seis líneas de trabajo y la brecha (4.2), taxonomía (4.1.9), síntesis de fases 1–2 (7.1.1) |
 | OE2 · Diseñar la arquitectura y el lenguaje de contratos | **completo** | Lenguaje ODCS con perfil de procedencia (ADR-004), arquitectura C4 y componentes (ADR-005), capítulo 6 |
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
-| OE4 · Evaluar con experimento controlado | avanzado | Diseño experimental (5.1), verdad-terreno, L1–L3 medidas, preregistro escrito, L4 y L5 listas para correr · falta ejecutarlas y el segundo caso |
+| OE4 · Evaluar con experimento controlado | **completo en un caso** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`) · falta el segundo caso de estudio |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_4.docx`](docs/tesis/) · 148 páginas, 40 figuras, una sola orientación vertical.
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_5.docx`](docs/tesis/) · 142 páginas, 40 figuras con su lectura debajo, una sola orientación vertical, todas las compuertas en verde.
 
 ## El lenguaje de contratos
 
@@ -87,10 +87,10 @@ contexto base ──> el proponente escribe ──> censo contra datos ──> r
 
 - **El contexto base** es la documentación de la fuente y el esquema de la tabla. Nada más: ni la taxonomía, ni el ledger, ni el corpus corrompido. Lo que recibe el modelo queda guardado con su huella SHA-256.
 - **El filtro de forma descarta, no enmienda.** Sin cita del documento, con localizadores inventados o con una expresión que no es una condición sobre la fila, la propuesta se cae con su motivo.
-- **El censo es la compuerta.** Ejecuta cada propuesta sobre el corpus limpio con la misma semántica de tres valores que DQX usa en Spark, y devuelve a revisión la que los datos refutan.
+- **El censo es la compuerta.** Ejecuta cada propuesta sobre el corpus limpio con semántica de tres valores (cumple, incumple, no evaluable), con un umbral del 1 % por celda (una regla de dos columnas se devuelve al 0,5 %), y devuelve a revisión la que los datos refutan.
 - **La revisión decide**, y la decisión se escribe en el contrato junto a la regla. Lo rechazado queda en el acta de la corrida.
 
-La línea base **L4** es el contrato que produce este recorrido. **L5** es el mismo modelo con el mismo documento sin recorrerlo: las dos comparten el enunciado del problema palabra por palabra, y una prueba lo verifica.
+La línea base **L4** es el contrato que produce este recorrido. **L5** es el mismo modelo con los mismos documentos sin recorrerlo: las dos comparten el encabezado de instrucción palabra por palabra, y una prueba lo verifica. L4 recibe además, desde la segunda iteración, una segunda llamada que pide reglas entre variables; es parte del proceso, L5 no la recibe, y el informe lo declara como confusor.
 
 ## Operación
 
@@ -175,17 +175,19 @@ Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_s
 
 ## Resultados
 
-Primera corrida limpia sobre EEVV Nacimientos 2023: 50.001 registros, 31 instancias evaluadas, ledger `09c89895`. Detalle en [`docs/resultados/sesion4/`](docs/resultados/sesion4/).
+Cinco líneas sobre el mismo corpus congelado de EEVV Nacimientos 2023: 50.001 registros (50.101 con los duplicados inyectados), 31 instancias evaluadas, 12 de ellas entre campos, ledger `4ee089ab`. L4 y L5 se midieron en tres iteraciones preinscritas (Enmiendas 4 y 5 del preregistro); la tabla lleva la tercera, y las tres están en [`docs/resultados/sesion8/`](docs/resultados/sesion8/), [`sesion9/`](docs/resultados/sesion9/) y [`sesion10/`](docs/resultados/sesion10/).
 
-| Línea | Instancias cubiertas | Recall | Precisión | FP filas limpias | FP trampas |
-|---|---|---|---|---|---|
-| L1 | 11/31 | 35,5 % | 56,4 % | 0,92 % | 0 |
-| L2 | 3/31 | 9,7 % | 100 % | 0 | 0 |
-| L3 *(versión anterior)* | 0/31 | 0 | — | 0 | 0 |
+| Línea | Instancias cubiertas | Entre campos | Recall | Precisión | FP filas limpias | FP control |
+|---|---|---|---|---|---|---|
+| L1 perfilador | 11/31 | 0/12 | 0,355 | 0,564 | 0,92 % | 0 % |
+| L2 generación asistida | 4/31 | 0/12 | 0,129 | 0,990 | 0,01 % | 0,15 % |
+| L3 metadatos del DDI | 16/31 | 0/12 | 0,516 | 1,0 | 0 % | 0 % |
+| **L4 dcgov** | **24/31** | **6/12** | 0,763 | 0,776 | 0,04 % | **0 %** |
+| L5 mismo modelo, sin proceso | 17/31 | 1/12 | 0,549 | 0,501 | 1,38 % | 7,7 % |
 
-Ninguna de las tres cubre una relación entre campos: **0 de las 12 instancias que relacionan dos o más campos**. L4 y L5 están pendientes, y son las que ponen a prueba la contribución propia.
+Ninguna de las tres líneas que no leen la documentación cubre una relación entre campos. El contrato de dcgov cubre seis de doce (cinco con una regla sobre sus propias columnas, B9 por atribución); el mismo modelo con los mismos documentos y sin el proceso cubre una, B8, conservando la regla que el censo devuelve, y le cuesta el 7,7 % de los casos legítimos. La predicción central (P4, L4 cubre más que L5) se corroboró en las tres iteraciones, de una instancia de margen a siete; catorce predicciones corroboradas y cinco refutadas, con su explicación en el [veredicto definitivo](docs/preregistro.md). Las precisiones son cotas inferiores hasta adjudicar las fichas de `sesion10/adjudicacion/`.
 
-Estas cifras corresponden a la **L3 anterior a la enmienda del 2 de octubre de 2026**, que compilaba cero reglas. La L3 vigente toma los metadatos estructurales del DDI y compila 94; volver a medir las tres líneas sobre el mismo corpus congelado es lo primero que queda por hacer, y hasta entonces esta tabla se lee con esa salvedad.
+Lo que las iteraciones enseñaron está en el informe con el mismo peso que la cifra: la iteración 2 perdió la precisión por un umbral del censo por fila cuando el presupuesto es por celda, y la revisión de la V1.5 encontró que el proponente de L4 corrió con la mitad del tope de salida de L5 y cortó respuestas en las iteraciones 2 y 3 (corregido; L4 en esas iteraciones es cota inferior).
 
 Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/resultados/catalogo/`](docs/resultados/catalogo/), con su índice. Ninguna lleva cifras escritas a mano: todas se construyen desde lo que dejaron las corridas, de modo que repetir el experimento repite las figuras.
 
@@ -193,11 +195,11 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 542 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
+| Entorno reproducible y CI | listo · 790 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
-| Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de trampas |
-| Líneas base | L1–L3 medidas · L4 y L5 implementadas, pendientes de correr |
+| Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de control de 12 familias (ADR-008) |
+| Líneas base | las cinco medidas · L4 y L5 en tres iteraciones preinscritas (`docs/resultados/sesion8`, `sesion9`, `sesion10`) |
 | Lenguaje de contratos | listo · ODCS v3.1.0 con perfil de procedencia 1.0 (ADR-004) |
 | Compilación contrato → verificaciones | delegada al generador nativo de DQX (ADR-003), con enriquecimiento de procedencia |
 | Arquitectura | diseñada · C4, cuarentena por fuente, Unity Catalog con linaje, Airflow (ADR-005) |
@@ -209,74 +211,29 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Comité de revisión | ocho rondas cerradas · la última, con seis profesores externos (`revision/actas/ronda-08.md`) |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
-| Informe | V1.4 · aprobado por los tres revisores, con el criterio de evaluación aún en 2 |
-| Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · **pendiente de volver a medir** |
-| Precisión ajustada | **pendiente** · adjudicación manual de una muestra de las detecciones inválidas |
-| Segundo caso de estudio (USAFacts) | pendiente |
+| Informe | V1.5 · cinco líneas en tres iteraciones, tres pasadas de QA (jurado, plataforma, redacción) aplicadas, compuertas en verde |
+| Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · medida: 16/31 |
+| Precisión ajustada | **pendiente** · fichas muestreadas en `docs/resultados/sesion10/adjudicacion/` (115 de L1, 1 de L2, 31 de L4, 150 de L5), por llenar |
+| Segundo caso de estudio | pendiente · EEVV Defunciones 2023 como candidato inmediato; USAFacts y otras fuentes en el estudio de adopción |
 
 ## Qué falta
 
-El informe V1.4 lo aprueban los tres revisores del comité, y el jurado lo deja en
-**4,0 sobre 5 con un solo criterio bloqueante**: la evaluación. Con una frase que
-ordena el trabajo que queda: *«el bloqueo que queda no necesita medir L4 ni L5»*.
+La medición está hecha y el informe V1.5 pasa sus compuertas y tres pasadas de QA. Lo que queda, en orden:
 
-La **[ronda 8](revision/actas/ronda-08.md)** —seis profesores de ciencia de datos sin
-vínculo con el trabajo, tres proponiendo mejoras y tres calificando— es más dura: la
-califica en **3,0 / 5** por comunicación y **3,2 / 5** por valor práctico, y **ninguno de
-los seis recomienda sustentar hoy**. Lo que encontraron, en una línea: el anexo A promete
-reproducir el preregistro íntegro y entregaba sus predicciones y sus parámetros como
-encabezados vacíos, porque el guion de construcción descartaba toda tabla de markdown.
-Corregido, con una compuerta nueva —`docs/tesis/higiene.py`— que hace fallar la
-construcción si el documento lleva `[Completar]`, `[PENDIENTE]`, un párrafo entre
-corchetes o un apartado sin contenido. **Sobre la V1.4 entregada encuentra once defectos.**
-El documento hay que volver a construirlo, y la compuerta lo rechazará hasta que la portada
-tenga los datos del director.
-
-**Lo que cierra el bloqueo**, y no depende de correr nada en Databricks:
-
-1. **Volver a medir L1–L3.** L3 ya está rehecha: toma los metadatos estructurales que
-   el DDI declara —tipo, ancho, rango válido y lista de códigos— y el generador nativo
-   compila de ahí **94 reglas** donde la versión anterior compilaba **0**
-   ([ADR-003, enmienda](docs/adr/ADR-003-compilacion-nativa-y-lineas-base.md), y la
-   [enmienda 1 del preregistro](docs/preregistro.md), fechada antes de medir). Falta
-   correr `make lineas-base` y actualizar con esas cifras los apartados 5.1 y 7 del
-   informe, en una sola pasada.
-2. **Adjudicar a mano** una muestra de las detecciones que la función de evaluación
-   cuenta como inválidas, y reportar la precisión ajustada. Es la otra mitad del
-   criterio 5.
-3. **Ampliar el bloque de control**, que hoy tiene 900 casos, 40 de los cuales
-   quedaron sin protección por un defecto del instrumento ya corregido.
-
-**Lo que cierra el documento**, y es decisión del autor y de su director:
-
-4. **Una lectura en voz alta de principio a fin.** Es lo que encuentra las frases que
-   no cierran, y en seis rondas han aparecido tres.
-5. **Portada con director** y **la decisión del título**. El jurado recomienda
-   cambiarlo, porque promete observabilidad activa sobre un artefacto que entrega un
-   tablero de cuarentena y la acotación vive en la página sesenta. Si el título del
-   anteproyecto aprobado es el actual, cambiarlo tiene trámite con su propio plazo.
-6. **Ensayo de sustentación**, con la [presentación](docs/presentacion/) delante.
-7. **Reescribir el apartado 4.1** en la voz del 7.3 y a la mitad de largo. Es el único
-   capítulo donde la asistencia de IA se nota —once apartados consecutivos cerrando con el
-   mismo gancho, cinco bloques «El aporte… Su límite…» en serie— y es también donde viven
-   la hipótesis retirada que sigue enunciada en presente y cuatro páginas de aparato
-   matemático que el apartado 6.5 declara fuera de alcance.
+1. **Adjudicar las fichas** de `docs/resultados/sesion10/adjudicacion/` y correr `make adjudicar-calcular CORRIDA=docs/resultados/sesion10`: convierte las cotas de precisión en estimaciones con intervalo.
+2. **El paquete de recálculo** (`make exportar-recalculo`, una vez, en la máquina que tiene los microdatos): hace verificables las cifras por quien no tenga la fuente.
+3. **La corrida corregida de la iteración 3** con el tope de salida igualado al de L5 (misma entrada, misma huella), reportada al lado de la cortada.
+4. **El segundo caso de estudio**, con su propio preregistro: EEVV Defunciones 2023 primero (mismo manual, misma forma de documentación), y después una fuente de otro productor.
+5. **La lectura en voz alta** de principio a fin y el **ensayo de sustentación** con la [presentación](docs/presentacion/).
 
 **Lo que queda fuera de la entrega**, declarado como tal y no omitido:
 
-- **Medir L4 y L5**, que son las que ponen a prueba la contribución propia. Están
-  implementadas y preregistradas; falta producir el contrato y correrlas.
-- **El segundo caso de estudio** (USAFacts), que tendrá su propio preregistro.
 - **El catálogo DIVIPOLA**, sin el cual B1, K16 y K18 quedan fuera del experimento.
 - **El costo humano de especificar un contrato**, con protocolo cronometrado y
-  personas ajenas al proyecto. Es la variable que más le importa a quien tenga que
-  decidir si adopta esto, y la que este trabajo dejó fuera.
+  personas ajenas al proyecto; el esfuerzo mecánico (tiempo, entrada, descartes) sí está reportado.
+- **Las réplicas** con semillas distintas que el preregistro fijó y no se corrieron: las cifras son puntuales y sin intervalo.
 - **La capa de gobierno**: propietarios, permisos diferenciados sobre Silver y sobre
   la cuarentena, y una ruta de publicación del contrato que exija revisión.
-
-## El comité de revisión
-
-Antes de que el trabajo llegue al jurado lo leen cinco revisores, cada uno desde el sitio por el que más fácil se rompe: la plataforma, el método, la lectura del jurado, el estado de la práctica en la industria y la autoría del texto. Los briefs están en [`revision/comite/`](revision/comite/) y las actas de las seis rondas en [`revision/actas/`](revision/actas/), con la disposición de cada hallazgo: qué se aceptó, qué se discutió y con qué prueba quedó cerrado. Las rondas 2, 4, 5 y 6 encontraron, cada una, defectos que habían introducido las correcciones de la ronda anterior, y es la parte del registro que más dice del ciclo.
 
 `make referencias` ejecuta sobre el informe construido la misma clase de compuerta que el artefacto aplica a las reglas del contrato: toda cita con entrada, toda entrada citada, una sola secuencia alfabética, letras consecutivas por autor y año, y ningún marcador de pendiente. Existe porque la ronda 5 encontró en la bibliografía del informe el mismo modo de fallo que el trabajo denuncia —una cita bien formada y falsa— y la ronda 6 encontró el segundo.
 
