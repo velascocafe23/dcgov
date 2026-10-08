@@ -17,9 +17,9 @@ El orden, y por qué:
 | 7 | lenguaje | ODCS más perfil de procedencia, con una regla real |
 | 8 | censo | La compuerta, y lo que no alcanza |
 | 9 | experimento | L1–L5 y el diseño |
-| 10 | matriz | **El argumento visual: el bloque de la derecha vacío en las tres filas** |
-| 11 | cifras | La tabla, con la salvedad de L3 encima |
-| 12 | no medido | La contribución propia no está medida. **De pie, despacio y sin matizar.** |
+| 10 | matriz | **El argumento visual: el bloque de la derecha vacío en las tres filas que no leen el documento, y lleno en la cuarta** |
+| 11 | cifras | Las cinco líneas, con la precisión y el control al lado de la cobertura |
+| 12 | medido | Lo que se midió (24 frente a 17, 6 frente a 1) y lo que no, con la misma voz. **De pie, despacio y sin matizar.** |
 | 13 | revisión | Ocho rondas, y las dos últimas contra el instrumento |
 | 14 | reproducir | Qué tiene que salir igual y qué no puede |
 | 15 | tablero | La versión del contrato como dimensión central |
@@ -32,5 +32,5 @@ cada diapositiva invita**. Salen de las ocho rondas de revisión, en particular 
 diez preguntas más duras de la sustentación.
 
 Ninguna cifra de la presentación está escrita a mano: todas salen de
-[`docs/resultados/`](../resultados/), y la que corresponde a una versión anterior del
-código lo dice en la misma diapositiva.
+[`docs/resultados/sesion10/`](../resultados/sesion10/) (iteración 3) y la matriz de la
+diapositiva 10 se regenera desde `por_instancia_L*.csv`.
