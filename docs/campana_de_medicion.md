@@ -328,6 +328,37 @@ como enmienda declarada para una corrida posterior, con su propia huella.
 de L1), P6 (no más del 1 % del bloque de control) y P7 (el censo devuelve a
 revisión al menos una propuesta).
 
+**Resultado de L4 (corrida `20261008T022828Z`, 35 reglas del contrato).** Recall
+0,4839, precisión 1,0, 0 % de falsos positivos sobre filas limpias y 0 % sobre el
+bloque de control, 15/31, 1.600 detecciones. Cubre **una** de las doce instancias
+entre campos: B29 (`otro_sit` sin `sit_parto` = otro), que ninguna de las otras
+cuatro líneas cubre. No cubre B23 ni B24 (mínimos de `n_hijosv` y `n_emb`), que
+L5 sí cubre: las reglas que las sostenían murieron en la compuerta de `CAST`.
+
+**Veredicto de las predicciones, con la sesión 8 completa.**
+
+| | Enunciado | Veredicto | Cifra |
+|---|---|---|---|
+| P1 | L1, L2, L3 no cubren ninguna instancia multicampo | corroborada | 0/12, 0/12, 0/12 |
+| P2 | L1 cubre dominios solo donde el observado coincide, no alta cardinalidad | corroborada | por instancia, sin cambio frente a la sesión 4 |
+| P3 | L4 cubre al menos una instancia multicampo | **corroborada** | 1/12 (B29) |
+| P4 | L4 cubre más instancias que L5 | **corroborada, por una** | 15 frente a 14 |
+| P5 | precisión de L4 no menor que la de L1 | corroborada | 1,0 frente a 0,564 |
+| P6 | L4 no señala más del 1 % del bloque de control | corroborada | 0,0 % |
+| P7 | el censo devuelve a revisión al menos una propuesta | **refutada** | 0 de 35 |
+| P8 | L3 enmendada cubre un campo y ninguna multicampo | corroborada | 16/31, 0/12 |
+| P9 | el fichero contiene `n_hijosv` ≥ 20 | refutada | 0 de 515.549 |
+
+**Cómo leer P4, sin inflarla.** La diferencia es una instancia, y es justo la
+instancia entre campos. L4 cubre menos que L3 (15 frente a 16) y pierde dos
+instancias de un campo que L5 sí cubre, porque sus reglas cayeron en la compuerta
+de `CAST`. Lo que la sesión 8 sostiene es exactamente esto: de cinco maneras de
+producir reglas, la única que encontró un error de relación entre campos fue la
+que leyó el documento con el proceso, y la compuerta de forma le costó dos más
+(B8 entre ellas) por una instrucción que no nombra `TRY_CAST`. El aporte es
+real, es pequeño sobre esta fuente, y lo que lo limitó está identificado y es
+corregible en una corrida posterior declarada como enmienda.
+
 **Si P4 se refuta**, el trabajo reporta un resultado negativo y discute qué parte
 del proceso no aportó. Está preinscrito y no es un fracaso: es el resultado.
 
