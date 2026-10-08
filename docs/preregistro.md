@@ -354,3 +354,96 @@ menos una (var. 30) que el DDI solo insinúa.
 sus huellas; la medición preinscrita sigue siendo la sesión 8 y las otras dos son
 iteraciones declaradas. Esta es la última iteración del experimento sobre esta
 fuente: lo que quede abierto después pasa a trabajo futuro.
+
+---
+
+## Veredicto definitivo · 2026-10-08 · P1 a P18 con las tres iteraciones
+
+Se escribe después de cerrar la sesión 10, que la Enmienda 5 declara última sobre
+esta fuente. Las predicciones no se reescriben; lo que sigue es su contraste. La
+medición preinscrita es la sesión 8 (huella de entrada `1cc9e724…8304`); las
+sesiones 9 (huella del conjunto `d7eb1fc4…d22f`) y 10 (huella del conjunto
+`96b04e4d…0489`) son iteraciones declaradas en las Enmiendas 4 y 5, corridas sobre
+el mismo ledger (`4ee089ab…565a`, 50.001 registros, 31 instancias, 900 casos de
+control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
+
+### Las tres iteraciones en una tabla
+
+| Línea | Iteración | Recall | Precisión | FP limpias | FP control | Tipos | Entre campos (con regla entre campos) |
+|---|---|---|---|---|---|---|---|
+| L1 perfilador | única (sesión 8) | 0,355 | 0,564 | 0 % | 0 % | 11/31 | 0/12 |
+| L2 DQX asistido | única (sesión 8, tope 16.000) | 0,129 | 0,990 | 0 % | 0 % | 4/31 | 0/12 |
+| L3 DDI estructural | única (sesión 8, enmendada) | 0,516 | 1,0 | 0 % | 0 % | 16/31 | 0/12 |
+| L4 dcgov | 1 · sesión 8 (preinscrita) | 0,484 | 1,0 | 0 % | 0 % | 15/31 | 1/12 (1) |
+| L4 dcgov | 2 · sesión 9 (Enmienda 4) | 0,660 | 0,559 | 1,67 % | 6,9 % | 20/31 | 4/12 (3) |
+| **L4 dcgov** | **3 · sesión 10 (Enmienda 5)** | **0,763** | **0,776** | **0,04 %** | **0,0 %** | **24/31** | **6/12 (5)** |
+| L5 modelo sin proceso | 1 · sesión 8 | 0,452 | 1,0 | 0 % | 0 % | 14/31 | 0/12 |
+| L5 modelo sin proceso | 2 · sesión 9 | 0,573 | 0,0065 | 100 % | 100 % | 18/31 (degenerada) | 3/12 (degenerada) |
+| L5 modelo sin proceso | 3 · sesión 10 (mismos documentos) | 0,549 | 0,501 | 1,38 % | 7,7 % | 17/31 | 1/12 (1) |
+
+Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona
+sus propias columnas; la diferencia con la cifra entera son instancias acreditadas
+por atribución, que la aridad marca como cota superior (B8 en la sesión 9, B9 en la
+sesión 10). La L5 de la sesión 9 marcó el 100 % de las filas limpias y su cobertura
+no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de
+falsos positivos cotas superiores hasta que se adjudiquen las fichas.
+
+Lo que cambió entre iteraciones y por qué: de la 1 a la 2, el dialecto declarado y
+la pasada de pares (Enmienda 4) devolvieron a L4 las propuestas que la compuerta de
+forma había descartado y le abrieron tres relaciones entre campos, a costa de dos
+familias de reglas que el censo por fila dejó pasar bajo el 1 %; de la 2 a la 3, el
+umbral por celda devolvió esas dos familias y la precisión, y el manual del RUAF-ND
+sostuvo con cita del productor dos relaciones más (B26 por `R32`, B30 por `R30`).
+Lo que no cambió en ninguna: modelo, temperatura, aceptación mecánica, ledger,
+instancias, bloque de control y función de evaluación.
+
+### P1 a P18, una por una
+
+El veredicto definitivo de cada predicción es el de la iteración que le
+corresponde: P1, P2, P8 y P9 se deciden con L1–L3 o con el corpus; P3 a P7 se
+preinscribieron para la sesión 8 y se vuelven a contrastar en cada iteración, y la
+columna «definitivo» lleva lo que queda en pie tras la tercera; P10 a P13 se
+deciden en la sesión 9 y P14 a P18 en la 10.
+
+| # | Predicción (resumen) | Sesión 8 | Sesión 9 | Sesión 10 | Definitivo |
+|---|---|---|---|---|---|
+| P1 | L1, L2, L3 no cubren ninguna instancia multicampo | 0/12, 0/12, 0/12 | sin cambio | sin cambio | **corroborada** |
+| P2 | L1 cubre dominios solo donde el observado coincide, no alta cardinalidad | por instancia, idéntica a la sesión 4 | sin cambio | sin cambio | **corroborada** |
+| P3 | L4 cubre al menos una instancia entre campos | 1/12 (B29) | 4/12 | 6/12 | **corroborada** |
+| P4 | L4 cubre más instancias que L5 (central) | 15 > 14, por una | 20 > 18 (L5 degenerada; 20 > 14 frente a la L5 sana) | 24 > 17 | **corroborada**, y el margen creció de una a siete instancias |
+| P5 | precisión de L4 no menor que la de L1 | 1,0 ≥ 0,564 | **refutada** 0,559 < 0,564 | 0,776 ≥ 0,564 | **corroborada**; refutada solo en la iteración 2, por el umbral por fila |
+| P6 | L4 no señala más del 1 % del control | 0,0 % | **refutada** 6,9 % | 0,0 % | **corroborada**; refutada solo en la iteración 2, misma causa que P5 |
+| P7 | el censo devuelve al menos una propuesta | **refutada** 0 de 35 | 4 devueltas | 7 devueltas | **corroborada** desde la iteración 2; en la 1 la compuerta que ejerció función fue la de forma |
+| P8 | L3 enmendada cubre un campo y ninguna multicampo | 16/31, 0/12 | sin cambio | sin cambio | **corroborada** |
+| P9 | el fichero contiene `n_hijosv` ≥ 20 | 0 de 515.549 | no aplica | no aplica | **refutada**: el conflicto entre los dos documentos no alcanza al dato |
+| P10 | con dialecto, menos de cinco descartes y L4 cubre B23 y B24 | no aplica | 4 descartes; B23 y B24 cubiertas | sin cambio | **corroborada** |
+| P11 | la pasada de pares añade al menos una entre campos además de B29 | no aplica | 4/12 (3 con regla entre campos) | 6/12 | **corroborada** |
+| P12 | L5 con dialecto sigue sin cubrir entre campos | no aplica | 3/12 por reglas que marcan el 100 % de las filas | no aplica | **refutada en la letra**, no en la sustancia: la cobertura es un artefacto de marcarlo todo, y P17 recoge la lección |
+| P4 bis | L4 cubre más que L5 por más de una | no aplica | 20 frente a 18 (y frente a 14) | 24 frente a 17 | **corroborada** |
+| P13 | B8 sigue sin cubrirse; el censo devuelve `n_emb >= n_hijosv` | no aplica | devuelta al 1,23 %; B8 acreditada por atribución | devuelta al 1,23 %; B8 fuera | **corroborada en sustancia** |
+| P14 | con umbral por celda, P5 y P6 vuelven a cumplirse | no aplica | no aplica | 0,776 y 0,0 % | **corroborada** |
+| P15 | el umbral por celda no pierde B29, B30 ni B31 | no aplica | no aplica | B30 y B31 siguen; B29 no fue propuesta | **refutada en B29**, y no por el umbral: el modelo a temperatura 0 no repitió la propuesta al cambiar la entrada |
+| P16 | al menos una regla aceptada cita el manual, y B30 con cita del productor | no aplica | no aplica | 20 reglas citan `R`; B30 con `R30` | **corroborada** |
+| P17 | L5 con el manual no cubre entre campos con precisión mayor que 0,5 | no aplica | no aplica | B8 con precisión 0,5006, a costa del 7,7 % del control | **refutada en la letra** por seis diezmilésimas; en la sustancia, la regla que L5 conserva es la que el censo devuelve |
+| P18 | las seis instancias sin documento siguen sin cubrirse | no aplica | no aplica | B26 cubierta citando `R32`; B9 por atribución | **refutada en B26 y B9**: el manual declara B26 donde el cotejo previo no lo encontró; B9 es cota superior |
+
+**Recuento.** De las dieciocho predicciones y la P4 bis, catorce quedan corroboradas
+en su iteración definitiva (P1, P2, P3, P4, P4 bis, P5, P6, P7, P8, P10, P11, P13,
+P14, P16) y cinco refutadas (P9, P12, P15, P17, P18). P5 y P6 se refutaron en la
+iteración 2 y se recuperaron en la 3 por la causa prevista en la Enmienda 5; P7 se
+refutó en la iteración 1 y se corroboró en las dos siguientes. Las cinco refutadas
+se reportan en el informe con su explicación, y ninguna de ellas toca la hipótesis
+central: P4 se corroboró en las tres iteraciones y el margen creció en cada una.
+
+**Lo que las refutadas enseñan, en una línea cada una.** P9: el conflicto DDI
+frente a manual se queda en los documentos. P12 y P17: la cobertura sin precisión
+al lado no es una medida, y la tabla las lleva juntas desde entonces. P15: la
+variabilidad del modelo con entrada distinta alcanza a una instancia por iteración,
+y por eso la cifra de L4 es la de un contrato y no la de un proceso convergente.
+P18: el cotejo humano del manual se quedó corto en una variable (var. 32), y el
+modelo la encontró; la predicción estaba mal escrita, no la fuente.
+
+**Lo que queda abierto** pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8
+(partos múltiples, sin `mul_parto` en ninguna propuesta), B2, B6, B27 y B28 (sin
+sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción),
+y la adjudicación de las fichas que convierte las cotas en estimaciones.
