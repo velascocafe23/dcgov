@@ -223,6 +223,19 @@ los metadatos estructurales sino la ausencia de reglas que evaluar. La L3 enmend
 compila 94 reglas y no se ha medido, y hasta que se mida la tercera línea base no
 tiene cifra que sostenga una comparación.
 
+**Lo que salió el 7 de octubre de 2026, y lo que cambia.** `make reproduce-eevv`
+sobre el `.sav` con la suma esperada produjo un ledger de 6.150 anotaciones con
+suma `4ee089ab…565a`, distinta de la `09c89895…8239` de la sesión 4. No es un
+defecto: entre las dos corridas cambiaron `src/dcgov/injection/preparacion.py` y
+la taxonomía (971 líneas, commits del 2 y 3 de octubre), y el ledger sale de
+ellas. La consecuencia es la que `REPRODUCIR.md` §3 deja escrita: dos corridas
+con sumas de ledger distintas no son la misma medición repetida. Por tanto la
+sesión 8 **no reproduce** la sesión 4: la sustituye. L1 ya no tiene cifras
+anteriores que igualar; lo que se comprueba en su lugar es que L1 y L3 sean
+deterministas sobre el ledger nuevo (dos corridas, mismas cifras), y la sesión 4
+pasa al informe como la medición anterior, sobre otra verdad-terreno, y no como
+término de comparación fila a fila.
+
 **Qué tiene que salir.** L1 y L3 son deterministas: si L1 no reproduce sus cifras
 anteriores, hay un defecto y hay que buscarlo antes de seguir. L2 tolera ±0,05.
 L3 **va a cambiar**, y eso es lo esperado.
