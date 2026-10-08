@@ -212,7 +212,9 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
             for loc in localizadores:
                 if _es_de_fuente_adicional(loc, adicionales):
                     if not _localizador_en_adicional(loc, adicionales, ddi):
-                        errores.append(f"[{rid}] el localizador {loc!r} no existe en el documento adicional citado")
+                        errores.append(
+                            f"[{rid}] el localizador {loc!r} no existe en el documento adicional citado"
+                        )
                 elif loc not in variables_ddi:
                     errores.append(f"[{rid}] el localizador {loc!r} no existe en el fichero citado")
 
@@ -296,7 +298,11 @@ def enriquecer(reglas: list[dict], contrato: dict) -> list[dict]:
 
 
 def _es_de_fuente_adicional(localizador: str, adicionales: list) -> bool:
-    return any(str(localizador).upper().startswith(str(ad.get("prefijo", "")).upper()) for ad in adicionales if ad.get("prefijo"))
+    return any(
+        str(localizador).upper().startswith(str(ad.get("prefijo", "")).upper())
+        for ad in adicionales
+        if ad.get("prefijo")
+    )
 
 
 def _localizador_en_adicional(localizador: str, adicionales: list, ddi) -> bool:
@@ -313,7 +319,9 @@ def _localizador_en_adicional(localizador: str, adicionales: list, ddi) -> bool:
         ruta = Path(ddi).parent / str(ad.get("documento", ""))
         if not ruta.exists():
             return True
-        return bool(re.search(rf"^## {re.escape(str(localizador))}\b", ruta.read_text(encoding="utf8"), flags=re.M))
+        return bool(
+            re.search(rf"^## {re.escape(str(localizador))}\b", ruta.read_text(encoding="utf8"), flags=re.M)
+        )
     return False
 
 

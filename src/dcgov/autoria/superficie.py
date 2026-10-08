@@ -32,9 +32,17 @@ def _como_yaml(p) -> str:
     import yaml
 
     return yaml.safe_dump(
-        [{"descripcion": p.descripcion, "dimension": p.dimension, "columnas": list(p.columnas),
-          "citas": list(p.citas), "expresion": p.expresion}],
-        sort_keys=False, allow_unicode=True,
+        [
+            {
+                "descripcion": p.descripcion,
+                "dimension": p.dimension,
+                "columnas": list(p.columnas),
+                "citas": list(p.citas),
+                "expresion": p.expresion,
+            }
+        ],
+        sort_keys=False,
+        allow_unicode=True,
     )
 
 
@@ -80,7 +88,9 @@ class Superficie:
             localizadores = {v.id for v in variables_ddi(ddi, self.contexto.fichero)}
         # Los localizadores de los documentos adicionales (Enmienda 5) se suman
         # siempre: vienen del documento, no de quien llama.
-        localizadores = set(localizadores) | {loc for d in self.contexto.adicionales for loc in d.localizadores}
+        localizadores = set(localizadores) | {
+            loc for d in self.contexto.adicionales for loc in d.localizadores
+        }
         self._localizadores = set(localizadores)
         self.respuesta, segundos, modelo = ejecutar(self.proponente, self.contexto, self.corrida.modelo)
         self.corrida.modelo, self.corrida.segundos = modelo, segundos
@@ -118,7 +128,11 @@ class Superficie:
         self.corrida.registrar("pares", texto, segundos, len(nuevas))
         return self
 
-    MOTIVOS_DE_FORMA = ("convierte tipos sin TRY_CAST", "no es una condición sobre la fila", "no se puede ejecutar")
+    MOTIVOS_DE_FORMA = (
+        "convierte tipos sin TRY_CAST",
+        "no es una condición sobre la fila",
+        "no se puede ejecutar",
+    )
     """Los descartes que la autocritica puede devolver al modelo: los de forma
     de la expresion. Una cita inventada, un localizador inexistente o una
     columna no declarada no se devuelven: reescribirlos seria enmendar la
@@ -133,7 +147,9 @@ class Superficie:
         descartadas = [
             (_como_yaml(p), p.descarte)
             for p in self.propuestas
-            if p.descarte and any(m in p.descarte for m in self.MOTIVOS_DE_FORMA) and getattr(p, "paso", "") != "reescrita"
+            if p.descarte
+            and any(m in p.descarte for m in self.MOTIVOS_DE_FORMA)
+            and getattr(p, "paso", "") != "reescrita"
         ]
         self.respuestas = getattr(self, "respuestas", {})
         if not descartadas:

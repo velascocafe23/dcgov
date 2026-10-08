@@ -65,7 +65,9 @@ fichero a fichero, recorriendo subcarpetas."""
 
 ENTRADAS = {
     "docs/fuentes/COL-DANE-EEVV-2023.xml": "la documentacion instrumental de la fuente (DDI)",
-    "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": "el contrato de demostracion del lenguaje (tres reglas)",
+    "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml": (
+        "el contrato de demostracion del lenguaje (tres reglas)"
+    ),
     "docs/resultados/sesion10/autoria/contrato_l4.yaml": (
         "el contrato de L4 que se midio en la iteracion 3 (55 reglas), producido por la superficie de autoria"
     ),

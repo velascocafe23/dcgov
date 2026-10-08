@@ -524,7 +524,9 @@ def cuadricula(celdas, filas, columnas, titulo, subtitulo="", ancho=ANCHO, pie=P
     return lienzo(ancho, alto, "".join(s), titulo, pie)
 
 
-def envolver_celda(contenido: str, limite: float, tam: float = 12, peso: int = 400, max_lineas: int = 3) -> list[str]:
+def envolver_celda(
+    contenido: str, limite: float, tam: float = 12, peso: int = 400, max_lineas: int = 3
+) -> list[str]:
     """El texto partido en lineas que caben en `limite`; la ultima se recorta si
     hacen falta mas de `max_lineas`. Antes la celda se cortaba a una linea con
     puntos suspensivos y en las tablas de texto (el bloque de control, el banco
@@ -550,7 +552,17 @@ def envolver_celda(contenido: str, limite: float, tam: float = 12, peso: int = 4
     return [recortar(ln, limite, tam, peso) for ln in lineas] or [""]
 
 
-def tabla(cabeceras, filas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, anchos=None, estados=None, max_lineas=3):
+def tabla(
+    cabeceras,
+    filas,
+    titulo,
+    subtitulo="",
+    ancho=ANCHO,
+    pie=PIE_CORRIDA,
+    anchos=None,
+    estados=None,
+    max_lineas=3,
+):
     """Tabla con cabecera. `filas`: listas de celdas; `estados`: estado por fila, opcional.
 
     Las celdas se envuelven hasta en `max_lineas` lineas y la fila crece con ellas."""

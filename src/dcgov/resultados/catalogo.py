@@ -191,8 +191,7 @@ def a06_campos_mas_implicados(registro) -> str:
 
 def a07_bloque_de_control(registro) -> str:
     filas = [
-        [c.id.split("_")[0], _sin_nan(c.nombre), _sin_nan(c.descripcion)]
-        for c in registro.casos_legitimos
+        [c.id.split("_")[0], _sin_nan(c.nombre), _sin_nan(c.descripcion)] for c in registro.casos_legitimos
     ]
     return g.tabla(
         ["Caso", "Qué es", "Por qué es legítimo y no un error"],
@@ -281,6 +280,7 @@ def b06_tabla_comparativa(comparativa, iteraciones=None, corregidas=None) -> str
     la que pertenecen, para que las tres iteraciones se lean juntas y la
     primera, la preinscrita, no quede fuera de la figura.
     """
+
     def fila(etiqueta, f):
         precision = _pct(f["Precision"]) if f["Precision"] == f["Precision"] else "—"
         return [
@@ -574,7 +574,8 @@ def c05_banco_adversario(banco) -> str:
         "El banco adversario de la compuerta, caso por caso",
         "Dos propuestas legítimas que deben pasar y catorce inadmisibles que no. Las dos primeras familias "
         "-cita inventada y sustento incompleto- atravesaban la compuerta antes de la revisión de código "
-        "de la séptima ronda de revisión, y este banco existe para que no vuelvan a hacerlo sin que la suite lo note.",
+        "de la séptima ronda de revisión, y este banco existe para que no vuelvan a hacerlo "
+        "sin que la suite lo note.",
         anchos=[0.22, 0.17, 0.17, 0.44],
         estados=estados,
     )
@@ -937,11 +938,16 @@ def construir(destino, registro, datos: dict) -> list[Path]:
     )
     if datos.get("comparativa") is not None:
         salidas.append(perfil_de_lineas(datos["comparativa"], destino, "b05_perfil_de_lineas"))
-        escribir("b06_tabla_comparativa", b06_tabla_comparativa(datos["comparativa"], datos.get("iteraciones"), datos.get("corregidas")))
+        escribir(
+            "b06_tabla_comparativa",
+            b06_tabla_comparativa(datos["comparativa"], datos.get("iteraciones"), datos.get("corregidas")),
+        )
         escribir("b08_detecciones_por_linea", b08_detecciones_por_linea(datos["comparativa"]))
         escribir("b12_precision_y_falsos_positivos", b12_precision_y_falsos_positivos(datos["comparativa"]))
     if datos.get("adjudicacion") is not None:
-        escribir("b13_precision_ajustada", b13_precision_ajustada(datos["adjudicacion"], datos.get("acuerdo")))
+        escribir(
+            "b13_precision_ajustada", b13_precision_ajustada(datos["adjudicacion"], datos.get("acuerdo"))
+        )
     escribir("b07_recall_por_instancia", b07_recall_por_instancia(datos["por_linea"], lineas[0]))
     escribir("b09_relaciones_entre_campos", b09_relaciones_entre_campos(matriz, lineas))
     escribir("b10_brecha_multicampo", b10_brecha_multicampo(matriz, lineas))

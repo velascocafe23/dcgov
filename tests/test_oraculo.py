@@ -185,10 +185,13 @@ def test_las_citas_del_oraculo_aparecen_literalmente_en_los_pdf():
         "Este dato solo se registra si en la variable número de hijos nacidos vivos es mayor a 1",
     ):
         assert _normalizar(cita) in ruaf, cita
-    assert _normalizar(
-        "El validador permite hacer cruces de valores lógicos relacionando variables como peso, "
-        "talla del recién nacido, con tiempo de gestación, que tienen unos rangos válidos"
-    ) in metod
+    assert (
+        _normalizar(
+            "El validador permite hacer cruces de valores lógicos relacionando variables como peso, "
+            "talla del recién nacido, con tiempo de gestación, que tienen unos rangos válidos"
+        )
+        in metod
+    )
 
 
 # --- P9: el comparador que decide el conflicto -----------------------------

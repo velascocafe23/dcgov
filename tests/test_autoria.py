@@ -438,7 +438,7 @@ PARES = """
 """
 
 VACUA = BUENA.replace(
-    '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
+    "\"NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')\"",
     "\"tipo_parto != '2' OR tipo_parto = '2'\"",
 )
 
@@ -486,17 +486,21 @@ def test_la_pasada_de_pares_incorpora_y_registra_su_huella(contexto, corpus):
     assert "huella_conjunto" in s.corrida.resumen()
 
 
-def test_la_autocritica_devuelve_solo_los_descartes_de_forma_y_la_compuerta_vuelve_a_decidir(contexto, corpus):
+def test_la_autocritica_devuelve_solo_los_descartes_de_forma_y_la_compuerta_vuelve_a_decidir(
+    contexto, corpus
+):
     """El modelo ve su regla y el motivo sintáctico, nada más; y lo reescrito
     pasa por la misma compuerta."""
     con_cast = BUENA.replace(
-        '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
-        '"CAST(tipo_parto AS INT) <> 2 OR aten_par <> \'5\' OR sit_parto <> \'2\'"',
+        "\"NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')\"",
+        "\"CAST(tipo_parto AS INT) <> 2 OR aten_par <> '5' OR sit_parto <> '2'\"",
     )
-    inventada = BUENA.replace("Sitio de la Parto: 2 = Domicilio", "el manual prohibe partos en casa con partera")
+    inventada = BUENA.replace(
+        "Sitio de la Parto: 2 = Domicilio", "el manual prohibe partos en casa con partera"
+    )
     reescrita = BUENA.replace(
-        '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
-        '"TRY_CAST(tipo_parto AS INT) <> 2 OR aten_par <> \'5\' OR sit_parto <> \'2\'"',
+        "\"NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')\"",
+        "\"TRY_CAST(tipo_parto AS INT) <> 2 OR aten_par <> '5' OR sit_parto <> '2'\"",
     )
     prop = ProponenteFijo(con_cast + inventada, reescrita)
     s = Superficie(contexto, prop, aplicador_duckdb(corpus), muestra="prueba")
@@ -505,7 +509,9 @@ def test_la_autocritica_devuelve_solo_los_descartes_de_forma_y_la_compuerta_vuel
     pasos = [(p.paso, p.viable) for p in s.propuestas]
     assert pasos == [("individual", False), ("individual", False), ("reescrita", True)]
     pedido = prop.recibidos[-1]
-    assert "TRY_CAST" in pedido and "CAST(tipo_parto" in pedido, "la descartada por forma vuelve con su motivo"
+    assert "TRY_CAST" in pedido and "CAST(tipo_parto" in pedido, (
+        "la descartada por forma vuelve con su motivo"
+    )
     assert "partos en casa con partera" not in pedido, "la cita inventada NO se devuelve al modelo"
     assert "censo" not in pedido.lower().split("reescribe")[-1]
 
@@ -516,12 +522,16 @@ def test_sin_descartes_de_forma_la_autocritica_no_llama_al_modelo(contexto, corp
     s.proponer(localizadores=LOCALIZADORES).reescribir_descartadas()
     assert len(prop.recibidos) == 1
     assert s.corrida.resumen()["llamadas"][-1] == {
-        "paso": "reescritura", "huella_entrada": s.corrida.resumen()["llamadas"][-1]["huella_entrada"],
-        "caracteres_entrada": 0, "segundos": 0.0, "propuestas": 0,
+        "paso": "reescritura",
+        "huella_entrada": s.corrida.resumen()["llamadas"][-1]["huella_entrada"],
+        "caracteres_entrada": 0,
+        "segundos": 0.0,
+        "propuestas": 0,
     }
 
 
 # -- Enmienda 5: el umbral es por celda ------------------------------------------
+
 
 def test_el_umbral_del_censo_se_reparte_entre_las_columnas_de_la_regla():
     from types import SimpleNamespace
@@ -541,15 +551,20 @@ def test_una_regla_de_dos_columnas_con_0_7_por_ciento_vuelve_a_revision(contexto
     from dcgov.autoria import aplicador_duckdb
 
     n = 1000
-    datos = pd.DataFrame({
-        "tipo_parto": ["1"] * n, "aten_par": ["1"] * n, "sit_parto": ["1"] * n,
-        "n_hijosv": ["2"] * n, "n_emb": ["2"] * 993 + ["1"] * 7,   # 7 de 1000 = 0,7 %
-        "mul_parto": ["1"] * n, "mes": ["1"] * n, "sexo": ["1"] * n,
-    })
-    dos = BUENA.replace(
-        "columnas: [tipo_parto, aten_par, sit_parto]", "columnas: [n_hijosv, n_emb]"
-    ).replace(
-        '"NOT (tipo_parto = \'2\' AND aten_par = \'5\' AND sit_parto = \'2\')"',
+    datos = pd.DataFrame(
+        {
+            "tipo_parto": ["1"] * n,
+            "aten_par": ["1"] * n,
+            "sit_parto": ["1"] * n,
+            "n_hijosv": ["2"] * n,
+            "n_emb": ["2"] * 993 + ["1"] * 7,  # 7 de 1000 = 0,7 %
+            "mul_parto": ["1"] * n,
+            "mes": ["1"] * n,
+            "sexo": ["1"] * n,
+        }
+    )
+    dos = BUENA.replace("columnas: [tipo_parto, aten_par, sit_parto]", "columnas: [n_hijosv, n_emb]").replace(
+        "\"NOT (tipo_parto = '2' AND aten_par = '5' AND sit_parto = '2')\"",
         '"TRY_CAST(n_emb AS INT) >= TRY_CAST(n_hijosv AS INT)"',
     )
     s = Superficie(contexto, ProponenteFijo(dos), aplicador_duckdb(datos), muestra="prueba")
@@ -593,13 +608,19 @@ def test_el_manual_viaja_tras_el_ddi_con_sus_localizadores(contexto_con_manual, 
 
 
 def test_una_cita_del_manual_se_coteja_contra_el_manual_y_no_contra_el_ddi(contexto_con_manual, corpus):
-    s = Superficie(contexto_con_manual, ProponenteFijo(CON_MANUAL), aplicador_duckdb(corpus), muestra="prueba")
+    s = Superficie(
+        contexto_con_manual, ProponenteFijo(CON_MANUAL), aplicador_duckdb(corpus), muestra="prueba"
+    )
     s.proponer(localizadores=LOCALIZADORES).censar()
     p = s.propuestas[0]
     assert p.viable, p.descarte
     # La misma cita con localizador del DDI es una procedencia falsa: la frase no esta en el DDI.
-    s2 = Superficie(contexto_con_manual, ProponenteFijo(CON_MANUAL.replace("localizador: R30", "localizador: V1809")),
-                    aplicador_duckdb(corpus), muestra="prueba")
+    s2 = Superficie(
+        contexto_con_manual,
+        ProponenteFijo(CON_MANUAL.replace("localizador: R30", "localizador: V1809")),
+        aplicador_duckdb(corpus),
+        muestra="prueba",
+    )
     s2.proponer(localizadores=LOCALIZADORES)
     assert not s2.propuestas[0].viable and "no aparece en el documento" in s2.propuestas[0].descarte
 
@@ -607,12 +628,18 @@ def test_una_cita_del_manual_se_coteja_contra_el_manual_y_no_contra_el_ddi(conte
 def test_el_contrato_con_manual_declara_la_fuente_y_valida(contexto_con_manual, corpus):
     from dcgov.contrato import validar
 
-    s = Superficie(contexto_con_manual, ProponenteFijo(CON_MANUAL), aplicador_duckdb(corpus), muestra="prueba")
+    s = Superficie(
+        contexto_con_manual, ProponenteFijo(CON_MANUAL), aplicador_duckdb(corpus), muestra="prueba"
+    )
     s.proponer(localizadores=LOCALIZADORES).censar().revisar_automatico(
-        revisor="prueba", justificacion="protocolo de evaluacion, acepta lo que el censo avala", modo="evaluacion"
+        revisor="prueba",
+        justificacion="protocolo de evaluacion, acepta lo que el censo avala",
+        modo="evaluacion",
     )
     contrato = s.publicar(tabla="t", identificador="urn-t", nombre="t")
-    fuentes = next(cp["value"] for cp in contrato["customProperties"] if cp["property"] == "dcgovFuentesAdicionales")
+    fuentes = next(
+        cp["value"] for cp in contrato["customProperties"] if cp["property"] == "dcgovFuentesAdicionales"
+    )
     assert fuentes[0]["documento"] == "MINSALUD-RUAF-ND.nacimientos.txt" and fuentes[0]["prefijo"] == "R"
     regla = contrato["schema"][0]["quality"][0]
     urls = [d["url"] for d in regla["authoritativeDefinitions"]]

@@ -37,9 +37,19 @@ def correr() -> tuple[Path, Path]:
     junit = SALIDA / "junit.xml"
     cobertura = SALIDA / "cobertura.json"
     orden = [
-        sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rs",
-        "--junitxml", str(junit),
-        "--cov=dcgov", "--cov-report", f"json:{cobertura}", "--cov-report=",
+        sys.executable,
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-rs",
+        "--junitxml",
+        str(junit),
+        "--cov=dcgov",
+        "--cov-report",
+        f"json:{cobertura}",
+        "--cov-report=",
     ]
     print(" ".join(orden))
     subprocess.run(orden, cwd=RAIZ, check=False)
@@ -52,7 +62,9 @@ def leer(junit: Path, cobertura: Path) -> dict:
     raiz = ET.parse(junit).getroot()
     casos = list(raiz.iter("testcase"))
     filas = []
-    por_fichero: dict[str, dict] = defaultdict(lambda: {"pruebas": 0, "omitidas": 0, "fallidas": 0, "segundos": 0.0})
+    por_fichero: dict[str, dict] = defaultdict(
+        lambda: {"pruebas": 0, "omitidas": 0, "fallidas": 0, "segundos": 0.0}
+    )
     motivos_omision: Counter[str] = Counter()
     for c in casos:
         fichero = Path(c.get("file") or c.get("classname", "").replace(".", "/") + ".py").stem
@@ -67,7 +79,14 @@ def leer(junit: Path, cobertura: Path) -> dict:
             resultado = "omitida"
             motivos_omision[(c.find("skipped").get("message") or "").strip()[:120]] += 1
         segundos = float(c.get("time") or 0)
-        filas.append({"fichero": fichero, "prueba": c.get("name"), "resultado": resultado, "segundos": round(segundos, 3)})
+        filas.append(
+            {
+                "fichero": fichero,
+                "prueba": c.get("name"),
+                "resultado": resultado,
+                "segundos": round(segundos, 3),
+            }
+        )
         f = por_fichero[fichero]
         f["pruebas"] += 1
         f["omitidas"] += resultado == "omitida"
@@ -77,7 +96,9 @@ def leer(junit: Path, cobertura: Path) -> dict:
     ficheros = [
         {
             "fichero": nombre,
-            "familia": FAMILIAS_DE_PRUEBAS.get(nombre, nombre.replace("test_", "").replace("_", " ").capitalize()),
+            "familia": FAMILIAS_DE_PRUEBAS.get(
+                nombre, nombre.replace("test_", "").replace("_", " ").capitalize()
+            ),
             **{k: (round(v, 1) if isinstance(v, float) else v) for k, v in datos.items()},
         }
         for nombre, datos in sorted(por_fichero.items())
@@ -121,7 +142,9 @@ def main() -> int:
         w = csv.DictWriter(f, fieldnames=["fichero", "prueba", "resultado", "segundos"])
         w.writeheader()
         w.writerows(filas)
-    (SALIDA / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    (SALIDA / "resumen.json").write_text(
+        json.dumps(resumen, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
+    )
     if cobertura.exists():
         cobertura.unlink()  # lo que vale esta en resumen.json; el json entero pesa y cambia con cada linea
     print(

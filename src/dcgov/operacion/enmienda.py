@@ -295,7 +295,8 @@ def remediar(
         f"WHERE {clave} IN ({claves}) AND dcgov_estado = 'pendiente'{por_regla}"
     )
     return spark.sql(
-        f"SELECT count(*) AS n FROM {tabla} WHERE {clave} IN ({claves}) AND dcgov_estado = '{estado}'{por_regla}"
+        f"SELECT count(*) AS n FROM {tabla} WHERE {clave} IN ({claves}) "
+        f"AND dcgov_estado = '{estado}'{por_regla}"
     ).first()["n"]
 
 

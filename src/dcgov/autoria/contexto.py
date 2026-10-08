@@ -127,7 +127,10 @@ def manual_ruaf(ruta_txt: str | Path, ruta_pdf: str | Path | None = None) -> Doc
     huella = hashlib.sha256(pdf.read_bytes()).hexdigest() if pdf.exists() else huella_texto(texto)
     return DocumentoAdicional(
         nombre=ruta_txt.name,
-        titulo="Manual de usuarios del modulo de nacimientos y defunciones RUAF-ND, V3.0 (Ministerio de Salud y Proteccion Social)",
+        titulo=(
+            "Manual de usuarios del modulo de nacimientos y defunciones RUAF-ND, V3.0 "
+            "(Ministerio de Salud y Proteccion Social)"
+        ),
         texto=texto,
         huella=huella,
         prefijo="R",
@@ -172,8 +175,7 @@ class ContextoBase:
         for d in self.adicionales:
             partes.append(
                 f"\n\n==== DOCUMENTO ADICIONAL: {d.titulo} ====\n"
-                f"Sus localizadores empiezan por {d.prefijo}. Cita este documento con ellos.\n\n"
-                + d.texto
+                f"Sus localizadores empiezan por {d.prefijo}. Cita este documento con ellos.\n\n" + d.texto
             )
         return "".join(partes)
 
@@ -293,7 +295,12 @@ class Corrida:
             "fichero": self.contexto.fichero,
             "huella_documento": self.contexto.huella_documento,
             "documentos_adicionales": [
-                {"documento": d.nombre, "huella": d.huella, "prefijo": d.prefijo, "localizadores": len(d.localizadores)}
+                {
+                    "documento": d.nombre,
+                    "huella": d.huella,
+                    "prefijo": d.prefijo,
+                    "localizadores": len(d.localizadores),
+                }
                 for d in self.contexto.adicionales
             ],
             "huella_entrada": self.contexto.huella_entrada,

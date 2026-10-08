@@ -171,7 +171,7 @@ def test_un_bloque_que_crece_no_pierde_el_ultimo_parrafo():
 
 def test_el_parrafo_anadido_hereda_el_estilo_del_vecino():
     """El estilo no se adivina: el parrafo de al lado lo tiene."""
-    vineta = "<w:pPr><w:pStyle w:val=\"ListParagraph\"/><w:numPr><w:numId w:val=\"1\"/></w:numPr></w:pPr>"
+    vineta = '<w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr>'
     xml = cuerpo(p(vineta, run("P1 · prediccion")), p(run("cierre")))
     nuevo, cuenta = ronda6.aplicar(xml, md("P1 · prediccion", "P2 · prediccion", "cierre"))
     assert cuenta["anadidos"] == 1
@@ -181,7 +181,7 @@ def test_el_parrafo_anadido_hereda_el_estilo_del_vecino():
 
 def test_el_parrafo_anadido_no_hereda_el_fin_de_seccion():
     """Duplicar un `sectPr` parte el documento en dos secciones donde habia una."""
-    fin = "<w:pPr><w:sectPr><w:pgSz w:orient=\"landscape\"/></w:sectPr></w:pPr>"
+    fin = '<w:pPr><w:sectPr><w:pgSz w:orient="landscape"/></w:sectPr></w:pPr>'
     xml = cuerpo(p(fin, run("fin de bloque")))
     nuevo, cuenta = ronda6.aplicar(xml, md("fin de bloque", "parrafo nuevo"))
     assert cuenta["anadidos"] == 1
@@ -285,12 +285,12 @@ def test_un_asterisco_sin_pareja_se_queda_como_esta():
 
 # --- los vetos -------------------------------------------------------------
 
-CAMPO = p("<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r>", run("1. Introduccion\t7"))
+CAMPO = p('<w:r><w:fldChar w:fldCharType="begin"/></w:r>', run("1. Introduccion\t7"))
 DIBUJO = p("<w:r><w:drawing><wp:inline/></w:drawing></w:r>")
-SECCION = p("<w:pPr><w:sectPr><w:pgSz w:orient=\"landscape\"/></w:sectPr></w:pPr>", run("fin"))
-MARCADOR = p("<w:bookmarkStart w:id=\"3\" w:name=\"_Toc1\"/>", run("4.1 Marco conceptual"))
-NOTA = p(run("con nota"), "<w:r><w:footnoteReference w:id=\"4\"/></w:r>")
-COMENTARIO = p("<w:commentRangeStart w:id=\"1\"/>", run("comentado"))
+SECCION = p('<w:pPr><w:sectPr><w:pgSz w:orient="landscape"/></w:sectPr></w:pPr>', run("fin"))
+MARCADOR = p('<w:bookmarkStart w:id="3" w:name="_Toc1"/>', run("4.1 Marco conceptual"))
+NOTA = p(run("con nota"), '<w:r><w:footnoteReference w:id="4"/></w:r>')
+COMENTARIO = p('<w:commentRangeStart w:id="1"/>', run("comentado"))
 
 
 @pytest.mark.parametrize(
@@ -448,11 +448,11 @@ def test_todo_lo_que_sale_de_aplicar_es_xml_valido():
     mira la anidacion. Aqui se analiza el arbol.
     """
     casos = [
-        (cuerpo(p(run("uno")), p(run("dos"))), md("cero", "uno", "dos")),          # alta al principio
-        (cuerpo(p(run("uno")), p(run("dos"))), md("uno", "medio", "dos")),         # alta en medio
-        (cuerpo(p(run("uno")), p(run("dos"))), md("uno", "dos", "final")),         # alta al final
-        (cuerpo(p(run("uno")), p(run("dos")), p(run("tres"))), md("uno")),         # dos bajas
-        (cuerpo(p(run("uno"))), md("uno **fuerte** y *suave*")),                   # enfasis
+        (cuerpo(p(run("uno")), p(run("dos"))), md("cero", "uno", "dos")),  # alta al principio
+        (cuerpo(p(run("uno")), p(run("dos"))), md("uno", "medio", "dos")),  # alta en medio
+        (cuerpo(p(run("uno")), p(run("dos"))), md("uno", "dos", "final")),  # alta al final
+        (cuerpo(p(run("uno")), p(run("dos")), p(run("tres"))), md("uno")),  # dos bajas
+        (cuerpo(p(run("uno"))), md("uno **fuerte** y *suave*")),  # enfasis
         (cuerpo(SECCION, p(run("tras la seccion"))), md("fin", "nuevo", "tras la seccion")),
     ]
     for xml, parrafos in casos:
@@ -466,9 +466,9 @@ def test_no_pone_un_alta_dentro_del_campo_del_indice():
     Un parrafo colado ahi dentro lo descarta Word al refrescar el campo, y el
     editor no sabria por que su correccion no aparece.
     """
-    abre = p("<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r>", run("TOC"))
+    abre = p('<w:r><w:fldChar w:fldCharType="begin"/></w:r>', run("TOC"))
     medio = p(run("1. Introduccion\t7"))
-    cierra = p("<w:r><w:fldChar w:fldCharType=\"end\"/></w:r>", run("fin"))
+    cierra = p('<w:r><w:fldChar w:fldCharType="end"/></w:r>', run("fin"))
     xml = cuerpo(abre, medio, cierra, p(run("cuerpo")))
     nuevo, cuenta = ronda6.aplicar(xml, md("TOC", "1. Introduccion\t7", "colado", "fin", "cuerpo"))
     assert cuenta["anadidos"] == 0
@@ -480,8 +480,11 @@ def test_no_pone_un_alta_dentro_del_campo_del_indice():
 
 def test_el_alta_tras_el_campo_cerrado_si_entra():
     """El veto es al interior del campo, no a todo lo que venga despues."""
-    cierra = p("<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r>",
-               "<w:r><w:fldChar w:fldCharType=\"end\"/></w:r>", run("indice"))
+    cierra = p(
+        '<w:r><w:fldChar w:fldCharType="begin"/></w:r>',
+        '<w:r><w:fldChar w:fldCharType="end"/></w:r>',
+        run("indice"),
+    )
     xml = cuerpo(cierra, p(run("cuerpo")))
     nuevo, cuenta = ronda6.aplicar(xml, md("indice", "nuevo", "cuerpo"))
     assert cuenta["anadidos"] == 1
@@ -490,7 +493,8 @@ def test_el_alta_tras_el_campo_cerrado_si_entra():
 
 
 @pytest.mark.parametrize(
-    "texto", ["la afirmacion ***central*** del trabajo", "**a *b* c**"],
+    "texto",
+    ["la afirmacion ***central*** del trabajo", "**a *b* c**"],
     ids=["triple", "anidado"],
 )
 def test_se_niega_al_enfasis_que_no_sabe_traducir(texto):
@@ -514,7 +518,7 @@ def test_una_marca_ajena_no_levanta_el_veto_de_los_otros_formatos():
     Con tres formatos y un `**` puesto en otro sitio, el parrafo perdia el
     subindice y la cursiva, se contaba como corregido y no dejaba residuo.
     """
-    sub = "<w:rPr><w:vertAlign w:val=\"subscript\"/></w:rPr>"
+    sub = '<w:rPr><w:vertAlign w:val="subscript"/></w:rPr>'
     xml = cuerpo(p(run("H"), run("2", sub), run("O es agua", CURSIVA)))
     nuevo, cuenta = ronda6.aplicar(xml, md("**H** 2 O es agua"))
     assert cuenta["cambiados"] == 0
@@ -638,7 +642,8 @@ def test_el_tabulador_y_el_salto_de_linea_si_pasan(vivo):
 
 
 @pytest.mark.parametrize(
-    "texto", ["a * b *c* d", "x *y* z * w", "el **fuerte** y un * suelto"],
+    "texto",
+    ["a * b *c* d", "x *y* z * w", "el **fuerte** y un * suelto"],
     ids=["antes", "despues", "con-negrita"],
 )
 def test_se_niega_al_asterisco_impar_junto_a_un_enfasis(texto):
@@ -667,8 +672,12 @@ def test_la_negrita_apagada_no_es_el_mismo_adorno_que_la_encendida():
     nuevo, cuenta = ronda6.aplicar(xml, md("fuerte y flojo, corregido"))
     assert cuenta["cambiados"] == 0 and cuenta["sin_aplicar"] == 1
     assert 'w:val="false"' in nuevo
-    for etiqueta, esperado in (('<w:b/>', True), ('<w:b w:val="false"/>', False),
-                               ('<w:i w:val="0"/>', False), ('<w:b w:val="true"/>', True)):
+    for etiqueta, esperado in (
+        ("<w:b/>", True),
+        ('<w:b w:val="false"/>', False),
+        ('<w:i w:val="0"/>', False),
+        ('<w:b w:val="true"/>', True),
+    ):
         assert ronda6._encendido(etiqueta) is esperado, etiqueta
 
 

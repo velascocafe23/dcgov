@@ -1,6 +1,5 @@
-
-
 # --- las reglas que el motor no sabe compilar --------------------------------
+
 
 def test_una_sql_expression_vacia_se_reconoce_sin_spark():
     """La segunda corrida de L5 de la sesión 8 trajo una `sql_expression` vacía y
@@ -8,10 +7,16 @@ def test_una_sql_expression_vacia_se_reconoce_sin_spark():
     de preguntarle a Spark."""
     from dcgov.lineas_base.spark import _expresion_vacia
 
-    assert _expresion_vacia({"name": "x", "check": {"function": "sql_expression", "arguments": {"expression": ""}}})
-    assert _expresion_vacia({"name": "x", "check": {"function": "sql_expression", "arguments": {"expression": "   "}}})
+    assert _expresion_vacia(
+        {"name": "x", "check": {"function": "sql_expression", "arguments": {"expression": ""}}}
+    )
+    assert _expresion_vacia(
+        {"name": "x", "check": {"function": "sql_expression", "arguments": {"expression": "   "}}}
+    )
     assert _expresion_vacia({"name": "x", "check": {"function": "sql_expression", "arguments": {}}})
-    assert not _expresion_vacia({"check": {"function": "sql_expression", "arguments": {"expression": "a > 0"}}})
+    assert not _expresion_vacia(
+        {"check": {"function": "sql_expression", "arguments": {"expression": "a > 0"}}}
+    )
     assert not _expresion_vacia({"check": {"function": "is_not_null", "arguments": {"column": "a"}}})
 
 
@@ -45,10 +50,14 @@ def test_el_proponente_rechaza_un_cliente_que_corta_a_los_60_s():
 
     from dcgov.autoria.proponente import ProponenteLLM
 
-    impaciente = SimpleNamespace(_api_client=SimpleNamespace(_api_client=SimpleNamespace(_http_timeout_seconds=60)))
+    impaciente = SimpleNamespace(
+        _api_client=SimpleNamespace(_api_client=SimpleNamespace(_http_timeout_seconds=60))
+    )
     with pytest.raises(ValueError, match="cliente_paciente"):
         ProponenteLLM(impaciente, "m")
-    paciente = SimpleNamespace(_api_client=SimpleNamespace(_api_client=SimpleNamespace(_http_timeout_seconds=900)))
+    paciente = SimpleNamespace(
+        _api_client=SimpleNamespace(_api_client=SimpleNamespace(_http_timeout_seconds=900))
+    )
     ProponenteLLM(paciente, "m")
-    opaco = SimpleNamespace()   # un doble de pruebas sin cliente HTTP: no se puede juzgar y se admite
+    opaco = SimpleNamespace()  # un doble de pruebas sin cliente HTTP: no se puede juzgar y se admite
     ProponenteLLM(opaco, "m")

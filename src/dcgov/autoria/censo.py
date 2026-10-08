@@ -41,6 +41,7 @@ def umbral_efectivo(propuesta, umbral: float = UMBRAL) -> float:
     columnas = max(1, len(getattr(propuesta, "columnas", None) or []))
     return round(umbral / columnas, 6)
 
+
 COBERTURA_MINIMA = 0.5
 """Proporcion minima del corpus sobre la que la regla tiene que decidir algo.
 

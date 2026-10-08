@@ -222,7 +222,9 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
         )
     if documento:
         inventadas = [
-            c["texto"] for c in p.citas if not _cita_en_documento(c["texto"], _documento_de(c["localizador"], documento))
+            c["texto"]
+            for c in p.citas
+            if not _cita_en_documento(c["texto"], _documento_de(c["localizador"], documento))
         ]
         if inventadas:
             return f"cita que no aparece en el documento: {inventadas[0][:80]!r}"
@@ -280,10 +282,12 @@ def _leer_yaml(respuesta: str):
     # supiera por que.
     candidatos = []
     if "```" in bloque:
-        candidatos += re.findall(r"```(?:ya?ml)?[ \t]*\n(.*?)```", bloque, flags=re.S) or [bloque.replace("```", "")]
+        candidatos += re.findall(r"```(?:ya?ml)?[ \t]*\n(.*?)```", bloque, flags=re.S) or [
+            bloque.replace("```", "")
+        ]
     m = _ARRANQUE_YAML.search(bloque)
     if m and m.start() > 0:
-        candidatos.append(bloque[m.start():])
+        candidatos.append(bloque[m.start() :])
     candidatos.append(bloque)
 
     ultimo: Exception | None = None

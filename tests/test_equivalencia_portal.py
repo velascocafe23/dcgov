@@ -40,7 +40,9 @@ from dcgov.autoria.propuesta import (  # noqa: E402
     _normalizar,
 )
 
-pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="sin node para correr el nucleo del portal")
+pytestmark = pytest.mark.skipif(
+    shutil.which("node") is None, reason="sin node para correr el nucleo del portal"
+)
 
 
 def js(llamadas: list[dict]) -> list:
@@ -54,7 +56,9 @@ def js(llamadas: list[dict]) -> list:
         if (c.f === "columnasUsadas") return n.columnasUsadas(c.a, c.b).sort();
         if (c.f === "validar") return n.validar(c.a, c.b, c.c, c.d);
         if (c.f === "evaluar") {{ const v = n.evaluar(c.a, c.b); return v === undefined ? "ilegible" : v; }}
-        if (c.f === "censar") {{ const r = n.censar(c.a, c.b, c.c); return [r.veredicto, r.evaluables, r.violaciones]; }}
+        if (c.f === "censar") {{
+          const r = n.censar(c.a, c.b, c.c); return [r.veredicto, r.evaluables, r.violaciones];
+        }}
         if (c.f === "censoEntero") return n.censar(c.a, c.b, c.c, c.d);
         if (c.f === "veredictoDeCenso") return n.veredictoDeCenso(c.a);
         if (c.f === "huella") return n.huella(c.a);
@@ -65,7 +69,9 @@ def js(llamadas: list[dict]) -> list:
     """
     r = subprocess.run(
         ["node", "-e", guion, json.dumps(llamadas)],
-        capture_output=True, text=True, cwd=RAIZ,
+        capture_output=True,
+        text=True,
+        cwd=RAIZ,
     )
     if r.returncode != 0:
         raise AssertionError(f"el nucleo del portal reventó:\n{r.stderr[:1500]}")
@@ -105,17 +111,17 @@ DOCUMENTO = (
 )
 
 CITAS = [
-    "Debe ser mayor o igual 1 y menor a 20",            # literal
-    "debe ser mayor o igual 1 y menor a 20",            # distinta caja
-    "Debe ser mayor o igual 1 y menor a 20.",           # con punto final
-    "DEBE SER MAYOR O IGUAL 1 Y MENOR A 20",            # mayúsculas
-    "Numero de hijos nacidos vivos",                    # sin tilde
-    "número de hijos nacidos vivos: debe ser mayor o igual 1",   # dos fragmentos, los dos ciertos
-    "número de hijos nacidos vivos: debe ser menor a 7",         # un fragmento falso
-    "Debe ser mayor o igual 1 y menor a 25",            # cifra cambiada: NO es la misma cita
-    "permite ingresar valores entre 1 y 24",            # otra variable, cierta
-    "el manual dice que la paridad no tiene límite",    # inventada
-    "y 1",                                              # fragmento corto: no sostiene nada
+    "Debe ser mayor o igual 1 y menor a 20",  # literal
+    "debe ser mayor o igual 1 y menor a 20",  # distinta caja
+    "Debe ser mayor o igual 1 y menor a 20.",  # con punto final
+    "DEBE SER MAYOR O IGUAL 1 Y MENOR A 20",  # mayúsculas
+    "Numero de hijos nacidos vivos",  # sin tilde
+    "número de hijos nacidos vivos: debe ser mayor o igual 1",  # dos fragmentos, los dos ciertos
+    "número de hijos nacidos vivos: debe ser menor a 7",  # un fragmento falso
+    "Debe ser mayor o igual 1 y menor a 25",  # cifra cambiada: NO es la misma cita
+    "permite ingresar valores entre 1 y 24",  # otra variable, cierta
+    "el manual dice que la paridad no tiene límite",  # inventada
+    "y 1",  # fragmento corto: no sostiene nada
     "entre los 10 y los 54 años",
 ]
 
@@ -141,7 +147,7 @@ EXPRESIONES = [
     "n_hijosv <= n_emb",
     "N_HIJOSV <= N_EMB",
     "sexo in ('1','2')",
-    "sexo = 'n_emb'",                       # el nombre dentro de un literal no cuenta
+    "sexo = 'n_emb'",  # el nombre dentro de un literal no cuenta
     "edad_madre >= 10 and edad_madre <= 54",
     "peso_nac is not null",
     "n_hijosv > 1 and n_emb is not null",
@@ -156,6 +162,7 @@ def test_las_columnas_usadas_coinciden():
 
 
 # --- el filtro de forma completo -------------------------------------------
+
 
 def propuesta(**cambios):
     base = {
@@ -186,24 +193,51 @@ CASOS = [
     # de modo que la prueba comparaba un rechazo contra un veredicto que nunca
     # se emitió. El caso corregido encontró de verdad el defecto: el núcleo del
     # navegador leía un campo que el artefacto no tiene.
-    ("localizador inexistente", propuesta(citas=[
-        {"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"},
-        {"localizador": "V99", "texto": "permite ingresar valores entre 1 y 24"},
-    ])),
+    (
+        "localizador inexistente",
+        propuesta(
+            citas=[
+                {"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"},
+                {"localizador": "V99", "texto": "permite ingresar valores entre 1 y 24"},
+            ]
+        ),
+    ),
     ("cita sin texto", propuesta(citas=[{"localizador": "V29", "texto": "corto"}])),
-    ("cita inventada", propuesta(citas=[
-        {"localizador": "V29", "texto": "la paridad no tiene ningún límite declarado"},
-        {"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"},
-    ])),
-    ("columna sin declarar en la expresión", propuesta(
-        expresion="n_hijosv <= n_emb and edad_madre > 0")),
+    (
+        "cita inventada",
+        propuesta(
+            citas=[
+                {"localizador": "V29", "texto": "la paridad no tiene ningún límite declarado"},
+                {"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"},
+            ]
+        ),
+    ),
+    ("columna sin declarar en la expresión", propuesta(expresion="n_hijosv <= n_emb and edad_madre > 0")),
     # Enmienda 4: la tautología de la sesión 8 y una disyunción legítima.
-    ("vacua: X o no X", propuesta(expresion="n_hijosv != '1' OR n_hijosv = '1'", columnas=["n_hijosv"],
-                                  citas=[{"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"}])),
-    ("vacua: nulo o no nulo", propuesta(expresion="(n_emb IS NULL) OR (n_emb IS NOT NULL)", columnas=["n_emb"],
-                                        citas=[{"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"}])),
-    ("no vacua: dos literales distintos", propuesta(expresion="n_hijosv = '1' OR n_hijosv = '2'", columnas=["n_hijosv"],
-                                                    citas=[{"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"}])),
+    (
+        "vacua: X o no X",
+        propuesta(
+            expresion="n_hijosv != '1' OR n_hijosv = '1'",
+            columnas=["n_hijosv"],
+            citas=[{"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"}],
+        ),
+    ),
+    (
+        "vacua: nulo o no nulo",
+        propuesta(
+            expresion="(n_emb IS NULL) OR (n_emb IS NOT NULL)",
+            columnas=["n_emb"],
+            citas=[{"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"}],
+        ),
+    ),
+    (
+        "no vacua: dos literales distintos",
+        propuesta(
+            expresion="n_hijosv = '1' OR n_hijosv = '2'",
+            columnas=["n_hijosv"],
+            citas=[{"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"}],
+        ),
+    ),
 ]
 
 
@@ -219,15 +253,17 @@ def test_el_filtro_de_forma_coincide_caso_por_caso():
     esperado = []
     for _, p in CASOS:
         obj = Propuesta(
-            expresion=p["expresion"], descripcion=p["descripcion"], dimension=p["dimension"],
-            columnas=list(p["columnas"]), citas=list(p["citas"]),
+            expresion=p["expresion"],
+            descripcion=p["descripcion"],
+            dimension=p["dimension"],
+            columnas=list(p["columnas"]),
+            citas=list(p["citas"]),
         )
         esperado.append(_validar(obj, cols, locs, DOCUMENTO))
 
-    obtenido = js([
-        {"f": "validar", "a": p, "b": COLUMNAS, "c": sorted(locs), "d": DOCUMENTO}
-        for _, p in CASOS
-    ])
+    obtenido = js(
+        [{"f": "validar", "a": p, "b": COLUMNAS, "c": sorted(locs), "d": DOCUMENTO} for _, p in CASOS]
+    )
     for (nombre, _), a, b in zip(CASOS, esperado, obtenido):
         assert (a is None) == (b is None), f"«{nombre}»: python={a!r} js={b!r}"
         if a is not None:
@@ -237,10 +273,12 @@ def test_el_filtro_de_forma_coincide_caso_por_caso():
 
 def test_la_propuesta_buena_pasa_y_la_inventada_no():
     """El par que resume para qué está todo esto."""
-    buena, inventada = js([
-        {"f": "validar", "a": CASOS[0][1], "b": COLUMNAS, "c": ["V24", "V29", "V31"], "d": DOCUMENTO},
-        {"f": "validar", "a": CASOS[9][1], "b": COLUMNAS, "c": ["V24", "V29", "V31"], "d": DOCUMENTO},
-    ])
+    buena, inventada = js(
+        [
+            {"f": "validar", "a": CASOS[0][1], "b": COLUMNAS, "c": ["V24", "V29", "V31"], "d": DOCUMENTO},
+            {"f": "validar", "a": CASOS[9][1], "b": COLUMNAS, "c": ["V24", "V29", "V31"], "d": DOCUMENTO},
+        ]
+    )
     assert buena is None
     assert inventada and "no aparece en el documento" in inventada
 
@@ -250,8 +288,8 @@ def test_la_propuesta_buena_pasa_y_la_inventada_no():
 FILAS = [
     {"n_hijosv": "1", "n_emb": "1", "edad_madre": "25"},
     {"n_hijosv": "2", "n_emb": "3", "edad_madre": "31"},
-    {"n_hijosv": "4", "n_emb": "2", "edad_madre": "28"},   # viola n_hijosv <= n_emb
-    {"n_hijosv": "", "n_emb": "2", "edad_madre": "19"},    # no evaluable
+    {"n_hijosv": "4", "n_emb": "2", "edad_madre": "28"},  # viola n_hijosv <= n_emb
+    {"n_hijosv": "", "n_emb": "2", "edad_madre": "19"},  # no evaluable
 ]
 
 
@@ -262,9 +300,9 @@ def test_el_censo_cuenta_lo_que_los_datos_refutan():
     ninguno de los dos valores que el esquema del perfil admite. El contrato
     salía con un veredicto que `dcgov validar-contrato` no reconoce.
     """
-    veredicto, evaluables, violaciones = js([
-        {"f": "censar", "a": {"expresion": "n_hijosv <= n_emb"}, "b": FILAS, "c": 0.01}
-    ])[0]
+    veredicto, evaluables, violaciones = js(
+        [{"f": "censar", "a": {"expresion": "n_hijosv <= n_emb"}, "b": FILAS, "c": 0.01}]
+    )[0]
     assert (evaluables, violaciones) == (3, 1)
     assert veredicto == "revisar", "una de cada tres supera con mucho el umbral del 1 %"
 
@@ -272,19 +310,27 @@ def test_el_censo_cuenta_lo_que_los_datos_refutan():
 def test_una_expresion_que_no_se_sabe_leer_no_se_da_por_cumplida():
     """Dar por buena una regla que no se pudo comprobar es el defecto que el
     censo existe para impedir."""
-    veredicto, _, violaciones = js([
-        {"f": "censar", "a": {"expresion": "regexp_like(sexo, '^[0-9]$') over (partition by x)"},
-         "b": FILAS, "c": 0.01}
-    ])[0]
+    veredicto, _, violaciones = js(
+        [
+            {
+                "f": "censar",
+                "a": {"expresion": "regexp_like(sexo, '^[0-9]$') over (partition by x)"},
+                "b": FILAS,
+                "c": 0.01,
+            }
+        ]
+    )[0]
     assert veredicto == "ilegible" and violaciones == 0
 
 
 def test_la_nulidad_no_cuenta_como_incumplimiento():
     """Semántica de tres valores, como la que DQX aplica a una expresión."""
-    resultados = js([
-        {"f": "evaluar", "a": "n_hijosv <= n_emb", "b": FILAS[3]},
-        {"f": "evaluar", "a": "n_hijosv is null", "b": FILAS[3]},
-    ])
+    resultados = js(
+        [
+            {"f": "evaluar", "a": "n_hijosv <= n_emb", "b": FILAS[3]},
+            {"f": "evaluar", "a": "n_hijosv is null", "b": FILAS[3]},
+        ]
+    )
     assert resultados[0] is None, "con un operando nulo la expresión no es ni cierta ni falsa"
     assert resultados[1] is True
 
@@ -301,8 +347,13 @@ CENSOS = [
     {"evaluables": 499, "violacionesNativas": 0, "coberturaEvaluable": 0.499, "umbral": 0.01},
     {"evaluables": 500, "violacionesNativas": 0, "coberturaEvaluable": 0.5, "umbral": 0.01},
     # con un mínimo declarado distinto del que trae por omisión
-    {"evaluables": 300, "violacionesNativas": 0, "coberturaEvaluable": 0.3,
-     "coberturaMinima": 0.25, "umbral": 0.01},
+    {
+        "evaluables": 300,
+        "violacionesNativas": 0,
+        "coberturaEvaluable": 0.3,
+        "coberturaMinima": 0.25,
+        "umbral": 0.01,
+    },
     # y sin umbral declarado, para comprobar que las dos usan el mismo por omisión
     {"evaluables": 1000, "violacionesNativas": 20, "coberturaEvaluable": 1.0},
 ]
@@ -343,6 +394,7 @@ def test_la_huella_es_la_que_el_validador_recalcula():
 
 # --- la prueba de aceptación: el contrato del portal pasa la compuerta ------
 
+
 def test_el_contrato_que_produce_el_portal_valida_contra_el_perfil():
     """Lo que de verdad importa de todo este fichero.
 
@@ -362,41 +414,66 @@ def test_el_contrato_que_produce_el_portal_valida_contra_el_perfil():
         "fichero": "manual_portal.pdf",
         "huella": hashlib.sha256(DOCUMENTO.encode("utf8")).hexdigest(),
     }
-    censo = js([{
-        "f": "censoEntero",
-        "a": {"expresion": "n_hijosv <= n_emb"},
-        "b": FILAS, "c": 0.5, "d": 0.5,
-    }])[0]
-    reglas = [{
-        "descripcion": "Los hijos nacidos vivos no pueden superar el número de embarazos.",
-        "dimension": "consistency",
-        "columnas": ["n_hijosv", "n_emb"],
-        "expresion": "n_hijosv <= n_emb",
-        "citas": [
-            {"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"},
-            {"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"},
-        ],
-        "censo": censo,
-    }, {
-        "descripcion": "La edad de la madre está en el rango que el manual declara.",
-        "dimension": "conformity",
-        "columnas": ["edad_madre"],
-        "expresion": "edad_madre >= 10 and edad_madre <= 54",
-        "citas": [{"localizador": "V24", "texto": "en un rango de edad entre los 10 y los 54 años"}],
-        "censo": js([{
-            "f": "censoEntero",
-            "a": {"expresion": "edad_madre >= 10 and edad_madre <= 54"},
-            "b": FILAS, "c": 0.01, "d": 0.5,
-        }])[0],
-    }]
+    censo = js(
+        [
+            {
+                "f": "censoEntero",
+                "a": {"expresion": "n_hijosv <= n_emb"},
+                "b": FILAS,
+                "c": 0.5,
+                "d": 0.5,
+            }
+        ]
+    )[0]
+    reglas = [
+        {
+            "descripcion": "Los hijos nacidos vivos no pueden superar el número de embarazos.",
+            "dimension": "consistency",
+            "columnas": ["n_hijosv", "n_emb"],
+            "expresion": "n_hijosv <= n_emb",
+            "citas": [
+                {"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"},
+                {"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"},
+            ],
+            "censo": censo,
+        },
+        {
+            "descripcion": "La edad de la madre está en el rango que el manual declara.",
+            "dimension": "conformity",
+            "columnas": ["edad_madre"],
+            "expresion": "edad_madre >= 10 and edad_madre <= 54",
+            "citas": [{"localizador": "V24", "texto": "en un rango de edad entre los 10 y los 54 años"}],
+            "censo": js(
+                [
+                    {
+                        "f": "censoEntero",
+                        "a": {"expresion": "edad_madre >= 10 and edad_madre <= 54"},
+                        "b": FILAS,
+                        "c": 0.01,
+                        "d": 0.5,
+                    }
+                ]
+            )[0],
+        },
+    ]
 
-    contrato = js([{
-        "f": "contrato", "a": fuente, "b": perfil, "c": reglas, "d": doc,
-        "e": "Sebastián Velasco Ardila",
-    }])[0]
+    contrato = js(
+        [
+            {
+                "f": "contrato",
+                "a": fuente,
+                "b": perfil,
+                "c": reglas,
+                "d": doc,
+                "e": "Sebastián Velasco Ardila",
+            }
+        ]
+    )[0]
 
     defectos = validar_contrato(contrato)
-    assert defectos == [], "el contrato del portal no pasa la compuerta del artefacto:\n  " + "\n  ".join(defectos)
+    assert defectos == [], "el contrato del portal no pasa la compuerta del artefacto:\n  " + "\n  ".join(
+        defectos
+    )
 
     # Y que la regla de dos columnas quede en la tabla y la de una en su columna,
     # que es la distincion que separa este trabajo de un perfilador de datos.
@@ -421,30 +498,48 @@ def test_una_regla_que_el_censo_devuelve_a_revision_no_valida_como_aceptada():
     fuente = {"nombre": "nacimientos_portal", "tabla": "nacimientos_portal", "clave": "row_id"}
     perfil = [{"nombre": c, "tipo": "string", "nulos": 0} for c in COLUMNAS]
     doc = {
-        "nombre": "manual_portal.pdf", "fichero": "manual_portal.pdf",
+        "nombre": "manual_portal.pdf",
+        "fichero": "manual_portal.pdf",
         "huella": hashlib.sha256(DOCUMENTO.encode("utf8")).hexdigest(),
     }
     # Un tercio de los registros evaluables la violan: muy por encima del 1 %.
-    censo = js([{
-        "f": "censoEntero", "a": {"expresion": "n_hijosv <= n_emb"},
-        "b": FILAS, "c": 0.01, "d": 0.5,
-    }])[0]
+    censo = js(
+        [
+            {
+                "f": "censoEntero",
+                "a": {"expresion": "n_hijosv <= n_emb"},
+                "b": FILAS,
+                "c": 0.01,
+                "d": 0.5,
+            }
+        ]
+    )[0]
     assert censo["veredicto"] == "revisar", "el censo tenía que devolverla a revisión"
 
-    contrato = js([{
-        "f": "contrato", "a": fuente, "b": perfil,
-        "c": [{
-            "descripcion": "Los hijos nacidos vivos no pueden superar el número de embarazos.",
-            "dimension": "consistency", "columnas": ["n_hijosv", "n_emb"],
-            "expresion": "n_hijosv <= n_emb",
-            "citas": [
-                {"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"},
-                {"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"},
-            ],
-            "censo": censo,
-        }],
-        "d": doc, "e": "quien usa el portal",
-    }])[0]
+    contrato = js(
+        [
+            {
+                "f": "contrato",
+                "a": fuente,
+                "b": perfil,
+                "c": [
+                    {
+                        "descripcion": "Los hijos nacidos vivos no pueden superar el número de embarazos.",
+                        "dimension": "consistency",
+                        "columnas": ["n_hijosv", "n_emb"],
+                        "expresion": "n_hijosv <= n_emb",
+                        "citas": [
+                            {"localizador": "V29", "texto": "Debe ser mayor o igual 1 y menor a 20"},
+                            {"localizador": "V31", "texto": "permite ingresar valores entre 1 y 24"},
+                        ],
+                        "censo": censo,
+                    }
+                ],
+                "d": doc,
+                "e": "quien usa el portal",
+            }
+        ]
+    )[0]
 
     defectos = validar_contrato(contrato)
     assert any("censo que la devuelve a revision" in d for d in defectos), defectos

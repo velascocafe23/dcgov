@@ -42,24 +42,37 @@ def textos(xml):
 
 PORTADA = doc(
     "Datos del Estudiante",
-    "Nombre", "Sebastián Velasco Ardila",
-    "Correo electrónico", "sebastian.velasco@upb.edu.co",
-    "Cédula", "1094926216",
-    "ID UPB", "420967",
+    "Nombre",
+    "Sebastián Velasco Ardila",
+    "Correo electrónico",
+    "sebastian.velasco@upb.edu.co",
+    "Cédula",
+    "1094926216",
+    "ID UPB",
+    "420967",
     "Datos del Director",
-    "Nombre", "[Completar]",
-    "Correo electrónico", "[Completar]",
-    "Formación máxima del director", "[Completar]",
-    "Cédula", "[Completar]",
-    "ID UPB", "[Completar]",
-    "Facultad/Institución/Empresa", "Universidad Pontificia Bolivariana",
+    "Nombre",
+    "[Completar]",
+    "Correo electrónico",
+    "[Completar]",
+    "Formación máxima del director",
+    "[Completar]",
+    "Cédula",
+    "[Completar]",
+    "ID UPB",
+    "[Completar]",
+    "Facultad/Institución/Empresa",
+    "Universidad Pontificia Bolivariana",
     "Medellín, 2026.09.18",
 )
 
 LLENO = {
     "director": {
-        "nombre": "Ada Lovelace", "correo": "ada@upb.edu.co",
-        "formacion": "Doctora en Ciencias", "cedula": "999", "id_upb": "111",
+        "nombre": "Ada Lovelace",
+        "correo": "ada@upb.edu.co",
+        "formacion": "Doctora en Ciencias",
+        "cedula": "999",
+        "id_upb": "111",
     },
     "fecha": "Medellín, 2026.12.01",
 }
@@ -71,11 +84,16 @@ def test_cada_dato_cae_bajo_su_etiqueta():
     i = ts.index("Datos del Director")
     assert ts[i : i + 11] == [
         "Datos del Director",
-        "Nombre", "Ada Lovelace",
-        "Correo electrónico", "ada@upb.edu.co",
-        "Formación máxima del director", "Doctora en Ciencias",
-        "Cédula", "999",
-        "ID UPB", "111",
+        "Nombre",
+        "Ada Lovelace",
+        "Correo electrónico",
+        "ada@upb.edu.co",
+        "Formación máxima del director",
+        "Doctora en Ciencias",
+        "Cédula",
+        "999",
+        "ID UPB",
+        "111",
     ]
     assert faltan == [] and len(puestos) == 5
 

@@ -81,8 +81,10 @@ def informar(etiqueta: str, serie: pd.Series) -> int:
         print("  reparto:", ", ".join(f"{v}={c:,}" for v, c in reparto.items()))
     faltantes = int((serie == FALTANTE).sum())
     ilegibles = int(pd.to_numeric(serie.where(serie != FALTANTE), errors="coerce").isna().sum()) - faltantes
-    print(f"  excluidos del conteo: {faltantes:,} con el codigo {FALTANTE}"
-          f" (sin informacion), {max(ilegibles, 0):,} ilegibles")
+    print(
+        f"  excluidos del conteo: {faltantes:,} con el codigo {FALTANTE}"
+        f" (sin informacion), {max(ilegibles, 0):,} ilegibles"
+    )
     return n
 
 

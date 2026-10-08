@@ -34,8 +34,8 @@ def p(texto="", estilo=None, salto=False, seccion=False, figura=False):
     if estilo:
         ppr += f'<w:pStyle w:val="{estilo}"/>'
     if seccion:
-        ppr += "<w:sectPr><w:pgSz w:w=\"12240\"/></w:sectPr>"
-    cuerpo = f'<w:pPr>{ppr}</w:pPr>' if ppr else ""
+        ppr += '<w:sectPr><w:pgSz w:w="12240"/></w:sectPr>'
+    cuerpo = f"<w:pPr>{ppr}</w:pPr>" if ppr else ""
     if salto:
         cuerpo += '<w:r><w:br w:type="page"/></w:r>'
     if figura:

@@ -45,23 +45,93 @@ RAIZ = Path(__file__).resolve().parents[2]
 # alli, porque la cifra que las decide no esta en esta corrida sola sino en las
 # tres iteraciones. (estado, codigo, enunciado, veredicto y cifra)
 PREDICCIONES = [
-    ("si", "P3", "L4 cubre al menos una instancia entre campos", "Corroborada: 1, 4 y 6 de 12 (4 en la corrida corregida)"),
-    ("si", "P4", "L4 cubre más instancias que L5 (la central)", "Sostenida en las tres: 15>14, 20>18, 24>17 (21>17 corregida)"),
-    ("si", "P5", "La precisión de L4 no es menor que la de L1", "Corroborada: 0,76 a 0,78 ≥ 0,564 (refutada en la it. 2)"),
-    ("si", "P6", "L4 no señala más del 1 % del bloque de control", "Corroborada: 0,0 % y 0,18 % (refutada en la it. 2: 6,9 %)"),
-    ("si", "P7", "El censo devuelve a revisión al menos una propuesta", "Corroborada: 4 y 7 devueltas (en la it. 1, 0)"),
+    (
+        "si",
+        "P3",
+        "L4 cubre al menos una instancia entre campos",
+        "Corroborada: 1, 4 y 6 de 12 (4 en la corrida corregida)",
+    ),
+    (
+        "si",
+        "P4",
+        "L4 cubre más instancias que L5 (la central)",
+        "Sostenida en las tres: 15>14, 20>18, 24>17 (21>17 corregida)",
+    ),
+    (
+        "si",
+        "P5",
+        "La precisión de L4 no es menor que la de L1",
+        "Corroborada: 0,76 a 0,78 ≥ 0,564 (refutada en la it. 2)",
+    ),
+    (
+        "si",
+        "P6",
+        "L4 no señala más del 1 % del bloque de control",
+        "Corroborada: 0,0 % y 0,18 % (refutada en la it. 2: 6,9 %)",
+    ),
+    (
+        "si",
+        "P7",
+        "El censo devuelve a revisión al menos una propuesta",
+        "Corroborada: 4 y 7 devueltas (en la it. 1, 0)",
+    ),
     ("si", "P8", "L3 enmendada cubre un campo y ninguna multicampo", "Corroborada: 16/31 y 0/12"),
     ("no", "P9", "El fichero contiene n_hijosv ≥ 20", "Refutada: 0 de 515.549 registros"),
-    ("si", "P10", "Con dialecto, menos de cinco descartes; B23 y B24 cubiertas", "Corroborada: 4 descartes; B23 y B24 cubiertas"),
-    ("si", "P11", "La pasada de pares añade una entre campos además de B29", "Corroborada: 4/12 en la iteración 2"),
-    ("no", "P12", "L5 con dialecto sigue sin cubrir entre campos", "Refutada en la letra: 3/12 marcando el 100 %"),
+    (
+        "si",
+        "P10",
+        "Con dialecto, menos de cinco descartes; B23 y B24 cubiertas",
+        "Corroborada: 4 descartes; B23 y B24 cubiertas",
+    ),
+    (
+        "si",
+        "P11",
+        "La pasada de pares añade una entre campos además de B29",
+        "Corroborada: 4/12 en la iteración 2",
+    ),
+    (
+        "no",
+        "P12",
+        "L5 con dialecto sigue sin cubrir entre campos",
+        "Refutada en la letra: 3/12 marcando el 100 %",
+    ),
     ("si", "P4 bis", "L4 cubre más que L5 por más de una", "Corroborada: 20 frente a 18; 24 frente a 17"),
-    ("si", "P13", "B8 sigue fuera; el censo devuelve n_emb ≥ n_hijosv", "Corroborada en sustancia: devuelta al 1,23 %"),
-    ("si", "P14", "Con umbral por celda, P5 y P6 vuelven a cumplirse", "Corroborada: 0,76 a 0,78 y hasta 0,18 %; devuelta la familia propuesta"),
-    ("no", "P15", "El umbral por celda no pierde B29, B30 ni B31", "Refutada en B29: propuesta solo en la dirección inversa"),
-    ("si", "P16", "Una regla aceptada cita el manual; B30 con cita del productor", "Corroborada: 20 reglas citan R; B30 con R30"),
-    ("no", "P17", "L5 con el manual no cubre entre campos con precisión > 0,5", "Refutada por 0,0006: B8 a 0,5006, 7,7 % control"),
-    ("no", "P18", "Las seis instancias sin documento siguen sin cubrirse", "Refutada en B26 (R32) y B9 (por atribución)"),
+    (
+        "si",
+        "P13",
+        "B8 sigue fuera; el censo devuelve n_emb ≥ n_hijosv",
+        "Corroborada en sustancia: devuelta al 1,23 %",
+    ),
+    (
+        "si",
+        "P14",
+        "Con umbral por celda, P5 y P6 vuelven a cumplirse",
+        "Corroborada: 0,76 a 0,78 y hasta 0,18 %; devuelta la familia propuesta",
+    ),
+    (
+        "no",
+        "P15",
+        "El umbral por celda no pierde B29, B30 ni B31",
+        "Refutada en B29: propuesta solo en la dirección inversa",
+    ),
+    (
+        "si",
+        "P16",
+        "Una regla aceptada cita el manual; B30 con cita del productor",
+        "Corroborada: 20 reglas citan R; B30 con R30",
+    ),
+    (
+        "no",
+        "P17",
+        "L5 con el manual no cubre entre campos con precisión > 0,5",
+        "Refutada por 0,0006: B8 a 0,5006, 7,7 % control",
+    ),
+    (
+        "no",
+        "P18",
+        "Las seis instancias sin documento siguen sin cubrirse",
+        "Refutada en B26 (R32) y B9 (por atribución)",
+    ),
 ]
 
 OBJETIVOS = [
@@ -96,7 +166,11 @@ ARTEFACTOS = [
     ["Registro de la taxonomía", "Las formas, las instancias y sus dos facetas", f"v{REGISTRO.version}"],
     ["DDI del instrumento", "El documento del DANE del que sale toda cita V", "huella 1ac7802f…"],
     ["Manual del RUAF-ND", "El segundo documento del productor, con las citas R", "huella f46f476e…"],
-    ["Contrato de L4", "Los dos contratos de la tercera iteración, 55 y 62 reglas", "huella de entrada 307846b4…"],
+    [
+        "Contrato de L4",
+        "Los dos contratos de la tercera iteración, 55 y 62 reglas",
+        "huella de entrada 307846b4…",
+    ],
     ["Preregistro", "Hipótesis, predicciones, cinco enmiendas y veredicto", "docs/preregistro.md"],
     ["Decisiones de diseño", "Las ocho ADR que fijan por qué el artefacto es así", "ADR-000 … ADR-008"],
 ]
@@ -224,7 +298,7 @@ def pruebas_por_modulo() -> dict[str, int]:
 
 def predicciones(matriz, lineas) -> list[tuple[str, str, str, str]]:
     """P1 y P2 se comprueban contra la matriz; las demas vienen del veredicto del preregistro."""
-    sin_documento = [l for l in ("L1", "L2", "L3") if l in lineas]
+    sin_documento = [linea for linea in ("L1", "L2", "L3") if linea in lineas]
     multicampo = matriz[matriz["multicampo"]]
     cubiertas = int(multicampo[sin_documento].any(axis=1).sum())
     p1 = (

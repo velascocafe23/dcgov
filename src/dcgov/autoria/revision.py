@@ -157,7 +157,12 @@ def publicar(
                     {
                         "property": "dcgovFuentesAdicionales",
                         "value": [
-                            {"documento": d.nombre, "huella": d.huella, "prefijo": d.prefijo, "titulo": d.titulo}
+                            {
+                                "documento": d.nombre,
+                                "huella": d.huella,
+                                "prefijo": d.prefijo,
+                                "titulo": d.titulo,
+                            }
                             for d in contexto.adicionales
                         ],
                     }
