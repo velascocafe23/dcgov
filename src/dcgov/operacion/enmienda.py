@@ -28,7 +28,13 @@ import datetime as dt
 from dataclasses import dataclass
 from typing import Any
 
-from pyspark.errors import AnalysisException
+try:  # el paquete se importa sin Spark (la mesa de gobierno, el CLI sobre CSV)
+    from pyspark.errors import AnalysisException
+except ImportError:  # pragma: no cover - solo sin pyspark
+
+    class AnalysisException(Exception):  # type: ignore[no-redef]
+        """Marcador: sin pyspark no hay sesion que la levante."""
+
 
 from ..autoria.censo import COBERTURA_MINIMA, UMBRAL, aplicador_spark
 from ..contrato.perfil import _es_de_dcgov, _prop, _reglas, veredicto_de_censo

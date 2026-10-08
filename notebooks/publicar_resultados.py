@@ -83,6 +83,11 @@ for tabla, filas in escritas.items():
 
 sql = open(os.path.abspath("../observabilidad/resultados.sql")).read()
 sql = sql.replace("${catalogo}", CATALOGO).replace("${esquema}", ESQUEMA)
+# Los comentarios salen antes de partir por «;»: dos de ellos llevan punto y coma
+# en la prosa, y el trozo que quedaba despues («esta vista es la que lo
+# muestra…») llegaba a spark.sql como sentencia. Lo encontro la corrida del 8 de
+# octubre de 2026 en el espacio de trabajo.
+sql = "\n".join(linea for linea in sql.splitlines() if not linea.strip().startswith("--"))
 
 
 def tiene_sentencia(trozo: str) -> bool:

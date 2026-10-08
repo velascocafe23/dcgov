@@ -2,6 +2,8 @@
 
 import importlib
 
+import pytest
+
 from dcgov.lineas_base.extraccion import contrato_desde_esquema, detecciones_dqx, detecciones_gx
 
 
@@ -212,14 +214,16 @@ def test_ninguna_regla_de_l3_puede_mirar_dos_columnas():
     from unittest.mock import MagicMock
 
     import yaml
-    from databricks.labs.dqx.datacontract.contract_rules_generator import DataContractRulesGenerator
+
+    # El generador nativo de DQX solo esta en el job de Spark de la integracion continua.
+    dqx = pytest.importorskip("databricks.labs.dqx.datacontract.contract_rules_generator")
+    DataContractRulesGenerator = dqx.DataContractRulesGenerator
 
     from dcgov.fuentes import variables_ddi
     from dcgov.lineas_base.extraccion import contrato_desde_ddi
 
     ddi = pathlib.Path("docs/fuentes/COL-DANE-EEVV-2023.xml")
     if not ddi.exists():  # pragma: no cover - el DDI va versionado, pero por si acaso
-        import pytest
 
         pytest.skip("falta el DDI versionado")
 
