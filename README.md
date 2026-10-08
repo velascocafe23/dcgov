@@ -175,19 +175,19 @@ Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_s
 
 ## Resultados
 
-Cinco líneas sobre el mismo corpus congelado de EEVV Nacimientos 2023: 50.001 registros (50.101 con los duplicados inyectados), 31 instancias evaluadas, 12 de ellas entre campos, ledger `4ee089ab`. L4 y L5 se midieron en tres iteraciones preinscritas (Enmiendas 4 y 5 del preregistro); la tabla lleva la tercera, y las tres están en [`docs/resultados/sesion8/`](docs/resultados/sesion8/), [`sesion9/`](docs/resultados/sesion9/) y [`sesion10/`](docs/resultados/sesion10/).
+Cinco líneas sobre el mismo corpus congelado de EEVV Nacimientos 2023: 50.001 registros (50.101 con los duplicados inyectados), 31 instancias evaluadas, 12 de ellas entre campos, ledger `4ee089ab`. L4 y L5 se midieron en tres iteraciones preinscritas (Enmiendas 4 y 5 del preregistro); la tabla lleva la tercera como rango de sus dos corridas con la misma entrada ([`sesion10`](docs/resultados/sesion10/), cortada por un tope de salida, y [`sesion10c`](docs/resultados/sesion10c/), corregida); las anteriores están en [`sesion8/`](docs/resultados/sesion8/) y [`sesion9/`](docs/resultados/sesion9/).
 
 | Línea | Instancias cubiertas | Entre campos | Recall | Precisión | FP filas limpias | FP control |
 |---|---|---|---|---|---|---|
 | L1 perfilador | 11/31 | 0/12 | 0,355 | 0,564 | 0,92 % | 0 % |
 | L2 generación asistida | 4/31 | 0/12 | 0,129 | 0,990 | 0,01 % | 0,15 % |
 | L3 metadatos del DDI | 16/31 | 0/12 | 0,516 | 1,0 | 0 % | 0 % |
-| **L4 dcgov** | **24/31** | **6/12** | 0,763 | 0,776 | 0,04 % | **0 %** |
+| **L4 dcgov** (iteración 3, dos corridas) | **21 a 24/31** | **4 a 6/12** | 0,69 a 0,76 | 0,76 a 0,78 | 0,04 a 0,07 % | **0 a 0,18 %** |
 | L5 mismo modelo, sin proceso | 17/31 | 1/12 | 0,549 | 0,501 | 1,38 % | 7,7 % |
 
-Ninguna de las tres líneas que no leen la documentación cubre una relación entre campos. El contrato de dcgov cubre seis de doce (cinco con una regla sobre sus propias columnas, B9 por atribución); el mismo modelo con los mismos documentos y sin el proceso cubre una, B8, conservando la regla que el censo devuelve, y le cuesta el 7,7 % de los casos legítimos. La predicción central (P4, L4 cubre más que L5) se corroboró en las tres iteraciones, de una instancia de margen a siete; catorce predicciones corroboradas y cinco refutadas, con su explicación en el [veredicto definitivo](docs/preregistro.md). Las precisiones son cotas inferiores hasta adjudicar las fichas de `sesion10/adjudicacion/`.
+Ninguna de las tres líneas que no leen la documentación cubre una relación entre campos. El contrato de dcgov cubre de cuatro a seis de doce según la corrida (en la alta, cinco con una regla sobre sus propias columnas y B9 por atribución); el mismo modelo con los mismos documentos y sin el proceso cubre una, B8, conservando la regla que el censo devuelve, y le cuesta el 7,7 % de los casos legítimos. La predicción central (P4, L4 cubre más que L5) se sostuvo en las tres iteraciones y en la corrida corregida, con márgenes de una, dos, siete y cuatro instancias que no son comparables entre sí; catorce predicciones corroboradas y cinco refutadas, con su explicación en el [veredicto definitivo](docs/preregistro.md). Las precisiones son cotas inferiores hasta adjudicar las fichas de `sesion10/adjudicacion/`.
 
-Lo que las iteraciones enseñaron está en el informe con el mismo peso que la cifra: la iteración 2 perdió la precisión por un umbral del censo por fila cuando el presupuesto es por celda, y la revisión de la V1.5 encontró que el proponente de L4 corrió con la mitad del tope de salida de L5 y cortó respuestas en las iteraciones 2 y 3 (corregido; L4 en esas iteraciones es cota inferior).
+Lo que las iteraciones enseñaron está en el informe con el mismo peso que la cifra: la iteración 2 perdió la precisión por un umbral del censo por fila cuando el presupuesto es por celda, y la revisión de la V1.5 encontró que el proponente de L4 corrió con la mitad del tope de salida de L5 y cortó respuestas en las iteraciones 2 y 3. Corregido y vuelto a correr: lo que el tope cortaba eran propuestas con citas inventadas que la compuerta rechaza, y la diferencia entre las dos corridas (24 frente a 21) es varianza del modelo, que a temperatura cero no es determinista.
 
 Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/resultados/catalogo/`](docs/resultados/catalogo/), con su índice. Ninguna lleva cifras escritas a mano: todas se construyen desde lo que dejaron las corridas, de modo que repetir el experimento repite las figuras.
 
@@ -222,7 +222,7 @@ La medición está hecha y el informe V1.5 pasa sus compuertas y tres pasadas de
 
 1. **Adjudicar las fichas** de `docs/resultados/sesion10/adjudicacion/` y correr `make adjudicar-calcular CORRIDA=docs/resultados/sesion10`: convierte las cotas de precisión en estimaciones con intervalo.
 2. **El paquete de recálculo** (`make exportar-recalculo`, una vez, en la máquina que tiene los microdatos): hace verificables las cifras por quien no tenga la fuente.
-3. **La corrida corregida de la iteración 3** con el tope de salida igualado al de L5 (misma entrada, misma huella), reportada al lado de la cortada.
+3. **Réplicas de la iteración 3** con la misma entrada, para dar a la cifra un rango con más de dos puntos.
 4. **El segundo caso de estudio**, con su propio preregistro: EEVV Defunciones 2023 primero (mismo manual, misma forma de documentación), y después una fuente de otro productor.
 5. **La lectura en voz alta** de principio a fin y el **ensayo de sustentación** con la [presentación](docs/presentacion/).
 

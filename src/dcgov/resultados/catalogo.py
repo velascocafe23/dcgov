@@ -267,7 +267,7 @@ def b01_cifras_del_experimento(matriz, lineas, notas) -> str:
     )
 
 
-def b06_tabla_comparativa(comparativa, iteraciones=None) -> str:
+def b06_tabla_comparativa(comparativa, iteraciones=None, corregidas=None) -> str:
     """La comparativa de la corrida y, si las hay, las iteraciones anteriores de L4 y L5.
 
     `iteraciones`: lista de (etiqueta, fila de comparativa) con las mediciones
@@ -297,14 +297,18 @@ def b06_tabla_comparativa(comparativa, iteraciones=None) -> str:
             filas.append(fila(f"{linea} {etiqueta}", previa))
         etiqueta = "iteración 3" if linea in previas else ""
         filas.append(fila(f"{linea} {etiqueta}".strip(), f))
+        for etiqueta, l2, extra in corregidas or []:
+            if l2 == linea:
+                filas.append(fila(f"{linea} {etiqueta}", extra))
     return g.tabla(
         ["Línea", "Cobertura", "Precisión", "FP filas limpias", "FP control", "Instancias", "Detecciones"],
         filas,
         "Las líneas base, medidas sobre el mismo corpus y con la misma función",
         "Cobertura: de los registros corrompidos, cuántos vio. Precisión: de lo que marcó, cuánto estaba "
         "corrompido de verdad. FP control: cuántos de los casos legítimos acusó. L4 y L5 llevan sus tres "
-        "iteraciones; la primera es la preinscrita y la tercera la que se publica.",
-        anchos=[0.17, 0.13, 0.12, 0.17, 0.13, 0.14, 0.14],
+        "iteraciones; la primera es la preinscrita, y la tercera de L4 se reporta como rango de dos "
+        "corridas con la misma entrada: la cortada por el tope de salida y la corregida.",
+        anchos=[0.21, 0.12, 0.12, 0.16, 0.12, 0.13, 0.14],
     )
 
 
@@ -866,7 +870,7 @@ def construir(destino, registro, datos: dict) -> list[Path]:
     )
     if datos.get("comparativa") is not None:
         salidas.append(perfil_de_lineas(datos["comparativa"], destino, "b05_perfil_de_lineas"))
-        escribir("b06_tabla_comparativa", b06_tabla_comparativa(datos["comparativa"], datos.get("iteraciones")))
+        escribir("b06_tabla_comparativa", b06_tabla_comparativa(datos["comparativa"], datos.get("iteraciones"), datos.get("corregidas")))
         escribir("b08_detecciones_por_linea", b08_detecciones_por_linea(datos["comparativa"]))
         escribir("b12_precision_y_falsos_positivos", b12_precision_y_falsos_positivos(datos["comparativa"]))
     escribir("b07_recall_por_instancia", b07_recall_por_instancia(datos["por_linea"], lineas[0]))
