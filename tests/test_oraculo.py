@@ -138,22 +138,57 @@ def test_el_contraste_no_afirma_coincidencias_que_el_ddi_no_sostiene(ddi):
     assert len(codigos(ddi["n_hijosv"])) == 23
 
 
-def test_el_contraste_declara_que_los_documentos_no_estan_versionados():
-    """Mientras falten, el documento tiene que decirlo donde se lea.
+def test_los_dos_documentos_del_oraculo_estan_versionados_con_su_huella():
+    """Hasta el 7 de octubre de 2026 esta prueba fallaba a proposito cuando un PDF
+    aparecia sin que las citas se hubieran cotejado. Ahora exige lo contrario: que
+    los dos esten, con la huella que el inventario declara, y que el contraste ya
+    no diga «pendiente»."""
+    import hashlib
 
-    Es la diferencia entre una fuente registrada y una transcripción: el proyecto
-    ya publicó dos citas inventadas, y la compuerta de procedencia existe por eso.
-    """
-    texto = CONTRASTE.read_text(encoding="utf8")
-    assert "pendiente de verificación carácter por carácter" in texto
-    assert "no están en esta carpeta" in texto
     carpeta = DDI.parent
-    for pdf in ("MINSALUD-RUAF-ND.pdf", "DANE-EEVV-Metodologia.pdf"):
-        if (carpeta / pdf).exists():
-            pytest.fail(
-                f"{pdf} ya esta versionado: verifique las citas y retire el estado "
-                "de «pendiente» del documento de contraste."
-            )
+    huellas = {
+        "MINSALUD-RUAF-ND.pdf": "f46f476e2d9e1173db24e4666344b9f7ca07933de7ea9ff20718720a49709f40",
+        "DANE-EEVV-Metodologia.pdf": "d7693b75e3464169a61848e191854dd9e695f2f3e580a62f1be9b8b1e2fa8edb",
+    }
+    for pdf, huella in huellas.items():
+        ruta = carpeta / pdf
+        assert ruta.exists(), f"{pdf} no esta versionado"
+        assert hashlib.sha256(ruta.read_bytes()).hexdigest() == huella, f"{pdf} no es el fichero cotejado"
+    texto = CONTRASTE.read_text(encoding="utf8")
+    assert "pendiente de verificación carácter por carácter" not in texto
+    assert "no están en esta carpeta" not in texto
+
+
+def test_las_citas_del_oraculo_aparecen_literalmente_en_los_pdf():
+    """El cotejo A2 de la campaña, como prueba y no como recuerdo."""
+    import shutil
+    import subprocess
+
+    if shutil.which("pdftotext") is None:
+        pytest.skip("sin pdftotext")
+    from dcgov.autoria.propuesta import _normalizar
+
+    def texto_de(pdf):
+        return _normalizar(
+            subprocess.run(["pdftotext", str(DDI.parent / pdf), "-"], capture_output=True, text=True).stdout
+        )
+
+    ruaf, metod = texto_de("MINSALUD-RUAF-ND.pdf"), texto_de("DANE-EEVV-Metodologia.pdf")
+    for cita in (
+        "Permite ingresar valores numéricos entre 0 y 25",
+        "el resultado de la sumatoria de los criterios en un rango de 1 a 10",
+        "en un rango de edad entre los 10 y los 54 años",
+        "Permite registrar el dato en un rango entre la semana 20 y la 43",
+        "Permite ingresar valores entre 1 y 24",
+        "Este campo permite ingresar valores numéricos mayor o igual a 12",
+        "Debe ser mayor o igual 1 y menor a 20",
+        "Este dato solo se registra si en la variable número de hijos nacidos vivos es mayor a 1",
+    ):
+        assert _normalizar(cita) in ruaf, cita
+    assert _normalizar(
+        "El validador permite hacer cruces de valores lógicos relacionando variables como peso, "
+        "talla del recién nacido, con tiempo de gestación, que tienen unos rangos válidos"
+    ) in metod
 
 
 # --- P9: el comparador que decide el conflicto -----------------------------

@@ -13,9 +13,8 @@ cumplimiento o su incumplimiento no es atribuible a quien construyó el artefact
 
 Lo que sigue es el contraste de los tres documentos, variable por variable. El
 lado del DDI se deriva del fichero versionado en esta carpeta y se comprueba en
-`tests/test_oraculo.py`; el lado de los otros dos se transcribe de la fuente y
-**está pendiente de verificación carácter por carácter** contra el PDF, por la
-razón que dice la sección de estado.
+`tests/test_oraculo.py`; el lado de los otros dos se cotejó carácter por carácter
+contra los PDF versionados el 7 de octubre de 2026, como dice la sección de estado.
 
 ## Los documentos
 
@@ -118,33 +117,33 @@ procedencia existe para impedir, y el episodio B8 (una regla con procedencia
 válida que los datos refutaron)  ya costó la lección de que una cita no hace cierta
 una regla.
 
-## 5 · Estado, y por qué esto todavía no es una fuente registrada
+## 5 · Estado: documentos versionados y citas cotejadas
 
-Nada de la sección 1 a la 4 está registrado en la taxonomía, y no puede estarlo
-todavía, por una razón de procedencia y no de redacción: **los dos documentos
-nuevos no están en esta carpeta.** El contenedor donde se trabajó no alcanza
-`minsalud.gov.co` ni `bibliotecadoctecnica.dane.gov.co`, de modo que las citas de
-D2 y D3 se transcribieron de la fuente en línea y no se han comprobado contra un
-fichero versionado.
+Los dos documentos están en esta carpeta desde el 7 de octubre de 2026, con las
+huellas que el inventario de [`README.md`](README.md) registra, y las nueve citas de
+las secciones 1 a 4 se cotejaron ese mismo día **carácter por carácter** contra el
+texto extraído de cada PDF (`pdftotext`, orden de lectura sin disposición), con la
+misma normalización que usa la compuerta de procedencia (`_cita_en_documento`:
+minúsculas, sin acentos ni puntuación, tolerancia de formato y ninguna de
+contenido). Las nueve aparecen literalmente: `numconsul` var. 13, `apgar1` var. 16,
+`edad_madre` var. 24, `t_ges` var. 12, `n_emb` var. 31, `edad_padre` var. 34,
+`n_hijosv` var. 29 y `fecha_nacm` var. 30 en el manual del RUAF-ND V3.0, y el cruce
+de peso y talla con gestación en §2.3.8.1 de la metodología.
 
-La convención de esta carpeta es explícita sobre lo que eso significa: sin el
-documento versionado, la afirmación de procedencia no es verificable por un
-tercero. Y el proyecto ya tiene la compuerta que lo comprueba (`_cita_en_documento` coteja cada cita contra el texto del documento con
-tolerancia de formato y ninguna de contenido),  de modo que lo que falta es el
-fichero, no el instrumento.
+Dos cosas que el cotejo añadió y conviene anotar. La primera: el texto del manual
+es una tabla de tres columnas (variable, descripción, validación), y una extracción
+con disposición de página (`-layout`) entrelaza las columnas y parte las frases;
+el cotejo se hace sobre el orden de lectura, y así debe hacerlo también quien
+entregue el manual a un modelo. La segunda: la var. 30 añade, tras la frase citada,
+«el formato es aaaa-mm-dd», que es el formato de **captura** de la fecha del hijo
+anterior; el formato del fichero publicado no lo declara ningún documento y se
+comprueba sobre el dato.
 
-Para cerrarlo hacen falta tres cosas, en este orden:
-
-1. **Descargar los dos documentos** a esta carpeta:
- - `MINSALUD-RUAF-ND.pdf` ← <https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/manual-usuario-ruafnd.pdf>
- - `DANE-EEVV-Metodologia.pdf` ← <https://bibliotecadoctecnica.dane.gov.co/static/documentos/DCD/EEVV/EEVV_Metodolog%C3%ADa.pdf>
-2. **Verificar las citas** de las secciones 1 a 4 contra el texto extraído, y
- corregir los localizadores de página, que aquí se omiten a propósito: dos
- lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
- `peso_nac`, y el número de variable (impreso en el documento) es el localizador
- estable.
-3. **Registrar** en la taxonomía las fuentes de la sección 2 y 4 y las dos
- instancias nuevas, cada una por el camino normal: propuesta, censo, revisión.
+Lo que queda para que esto sea fuente registrada es el paso 3 de la campaña
+(bloque B4): registrar en la taxonomía las fuentes de las secciones 2 y 4 y las dos
+instancias nuevas, cada una por el camino normal: propuesta, censo, revisión. Y,
+por la Enmienda 4, entregar el manual al modelo como segundo documento con
+localizadores propios, cuando esa fase se preinscriba.
 
 ## 6 · La independencia que esto da, y la que no
 

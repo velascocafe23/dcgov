@@ -45,12 +45,17 @@ Advertencias sobre el documento, verificadas al parsearlo:
   `cod_dpto`. El documento remite a DIVIPOLA sin incluirlo, lo que confirma que
   la validación del par territorial requiere un catálogo externo.
 
-### Pendientes de versionar · el oráculo independiente
+### El oráculo independiente · versionado el 7 de octubre de 2026
 
 Dos documentos que la **Enmienda 3** del preregistro incorpora como fuente de
-procedencia y que **todavía no están en esta carpeta**. El contraste de los tres
-documentos, variable por variable, está en
-[`oraculo_independiente.md`](oraculo_independiente.md), con su estado declarado.
+procedencia. El contraste de los tres documentos, variable por variable, está en
+[`oraculo_independiente.md`](oraculo_independiente.md); sus nueve citas se
+cotejaron contra estos ficheros el día que se versionaron.
+
+| Fichero | SHA-256 | Fecha de consulta |
+|---|---|---|
+| `MINSALUD-RUAF-ND.pdf` | `f46f476e2d9e1173db24e4666344b9f7ca07933de7ea9ff20718720a49709f40` | 2026-10-07 |
+| `DANE-EEVV-Metodologia.pdf` | `d7693b75e3464169a61848e191854dd9e695f2f3e580a62f1be9b8b1e2fa8edb` | 2026-10-07 |
 
 | Fichero esperado | Documento | Origen |
 |---|---|---|
@@ -63,11 +68,9 @@ el DDI no declara)  y el único cruce entre campos que un documento del producto
 enuncia literalmente. La metodología declara en §2.3.8.1 el cruce de peso y talla
 con el tiempo de gestación, que es la fuente que a `B4` le faltaba.
 
-**Mientras falten, sus citas no están verificadas.** La compuerta de procedencia
-coteja cada cita contra el texto del documento, de modo que lo que falta es el
-fichero y no el instrumento; `tests/test_oraculo.py` fija entretanto el lado del
-DDI, que es el único de los tres versionado, y avisa si alguno de los dos PDF
-aparece sin que las citas se hayan verificado.
+Las citas están verificadas contra el texto extraído de cada PDF con la misma
+normalización que la compuerta de procedencia; `tests/test_oraculo.py` fija el
+lado del DDI y comprueba que los dos ficheros están aquí con la huella declarada.
 
 Localizador: **el número de variable**, impreso en el documento, y no la página.
 Dos lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
