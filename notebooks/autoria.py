@@ -77,7 +77,7 @@ print(f"corpus      {limpio.count():,} filas")
 
 # COMMAND ----------
 
-ws = WorkspaceClient()
+ws = ProponenteLLM.cliente_paciente()  # espera lo que tarda el modelo; WorkspaceClient() corta a los 60 s
 superficie = Superficie(
     contexto=contexto,
     proponente=ProponenteLLM(ws, MODELO),

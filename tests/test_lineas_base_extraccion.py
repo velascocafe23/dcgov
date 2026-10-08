@@ -34,16 +34,21 @@ def test_juntar_une_las_detecciones_sin_repetir_pares():
     assert t.por_regla == {"r1": 3, "r2": 1}
 
 
-def test_el_proponente_sube_el_tiempo_de_espera_del_cliente():
-    """La primera autoría de la sesión 8 murió por el read timeout de 60 s del SDK
-    con el modelo todavía escribiendo."""
+def test_el_proponente_rechaza_un_cliente_que_corta_a_los_60_s():
+    """La primera autoría de la sesión 8 murió por el read timeout del SDK; la
+    segunda también, porque subir el valor en la configuración de un cliente ya
+    construido no llega al cliente HTTP. El proponente lo comprueba donde el SDK
+    lo guarda de verdad y se niega a arrancar con un cliente impaciente."""
     from types import SimpleNamespace
+
+    import pytest
 
     from dcgov.autoria.proponente import ProponenteLLM
 
-    cliente = SimpleNamespace(config=SimpleNamespace(http_timeout_seconds=60))
-    ProponenteLLM(cliente, "m")
-    assert cliente.config.http_timeout_seconds == ProponenteLLM.TIEMPO_LIMITE
-    cliente = SimpleNamespace(config=SimpleNamespace(http_timeout_seconds=3600))
-    ProponenteLLM(cliente, "m")
-    assert cliente.config.http_timeout_seconds == 3600, "un tiempo mayor no se recorta"
+    impaciente = SimpleNamespace(_api_client=SimpleNamespace(_api_client=SimpleNamespace(_http_timeout_seconds=60)))
+    with pytest.raises(ValueError, match="cliente_paciente"):
+        ProponenteLLM(impaciente, "m")
+    paciente = SimpleNamespace(_api_client=SimpleNamespace(_api_client=SimpleNamespace(_http_timeout_seconds=900)))
+    ProponenteLLM(paciente, "m")
+    opaco = SimpleNamespace()   # un doble de pruebas sin cliente HTTP: no se puede juzgar y se admite
+    ProponenteLLM(opaco, "m")

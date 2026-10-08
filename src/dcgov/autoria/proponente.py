@@ -39,6 +39,18 @@ class ProponenteFijo:
         return self.respuesta
 
 
+def _espera_de(cliente) -> float | None:
+    """Segundos que el cliente HTTP del SDK espera una respuesta, o None si no se ve."""
+    try:
+        return float(cliente._api_client._api_client._http_timeout_seconds)
+    except AttributeError:
+        pass
+    try:
+        return float(cliente._api_client._http_timeout_seconds)
+    except AttributeError:
+        return None
+
+
 class ProponenteLLM:
     """Modelo de lenguaje servido por la API de modelos fundacionales de Databricks.
 
@@ -62,9 +74,30 @@ class ProponenteLLM:
         self.modelo = modelo
         self.temperatura = temperatura
         self.max_tokens = max_tokens
-        config = getattr(cliente, "config", None)
-        if config is not None and (getattr(config, "http_timeout_seconds", 0) or 0) < self.TIEMPO_LIMITE:
-            config.http_timeout_seconds = self.TIEMPO_LIMITE
+        # El tiempo de espera NO se puede subir sobre un cliente ya construido: el
+        # SDK lo copia de la configuracion al crear el cliente HTTP, y tocar la
+        # configuracion despues no llega a ninguna parte. La segunda corrida de
+        # autoria de la sesion 8 lo demostro: con esta clase subiendo el valor en
+        # la configuracion, el SDK siguio cortando a los 60 s. El cliente hay que
+        # construirlo con el tiempo puesto, y eso lo hace `cliente_paciente`.
+        espera = _espera_de(cliente)
+        if espera is not None and espera < self.TIEMPO_LIMITE:
+            raise ValueError(
+                f"el cliente de Databricks espera {espera:.0f} s por una respuesta y el proponente "
+                f"necesita {self.TIEMPO_LIMITE:.0f}: construyalo con ProponenteLLM.cliente_paciente()"
+            )
+
+    @classmethod
+    def cliente_paciente(cls, **config):
+        """Un WorkspaceClient que espera lo que tarda el modelo en responder.
+
+        Sin argumentos, resuelve la autenticacion como siempre (dentro de un
+        cuaderno de Databricks, sola). Los argumentos van a `Config`."""
+        from databricks.sdk import WorkspaceClient
+        from databricks.sdk.config import Config
+
+        config.setdefault("http_timeout_seconds", cls.TIEMPO_LIMITE)
+        return WorkspaceClient(config=Config(**config))
 
     @property
     def nombre(self) -> str:
