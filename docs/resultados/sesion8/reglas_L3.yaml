@@ -1,0 +1,1409 @@
+- check:
+    function: is_not_null
+    arguments:
+      column: row_id
+  name: row_id_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: row_id
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: is_unique
+    arguments:
+      columns:
+      - row_id
+  name: row_id_not_unique
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: row_id
+    dimension: uniqueness
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: cod_dpto
+  name: cod_dpto_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: cod_dpto
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: cod_dpto
+      regex: ^(11|13|15|17|18|19|20|23|25|27|41|44|47|5|50|52|54|63|66|68|70|73|76|8|81|85|86|88|91|94|95|97|99)$
+  name: cod_dpto_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: cod_dpto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(cod_dpto) <= 2
+      columns:
+      - cod_dpto
+  name: cod_dpto_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: cod_dpto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: cod_munic
+  name: cod_munic_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: cod_munic
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(cod_munic) <= 3
+      columns:
+      - cod_munic
+  name: cod_munic_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: cod_munic
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: areanac
+  name: areanac_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: areanac
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: areanac
+      regex: ^(1|2|3|9)$
+  name: areanac_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: areanac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(areanac) <= 1
+      columns:
+      - areanac
+  name: areanac_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: areanac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: sit_parto
+  name: sit_parto_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: sit_parto
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: sit_parto
+      regex: ^(1|2|3|9)$
+  name: sit_parto_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: sit_parto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(sit_parto) <= 1
+      columns:
+      - sit_parto
+  name: sit_parto_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: sit_parto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: sexo
+  name: sexo_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: sexo
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: sexo
+      regex: ^(1|2|3)$
+  name: sexo_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: sexo
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(sexo) <= 1
+      columns:
+      - sexo
+  name: sexo_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: sexo
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: peso_nac
+  name: peso_nac_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: peso_nac
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: peso_nac
+      regex: ^(1|2|3|4|5|6|7|8|9)$
+  name: peso_nac_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: peso_nac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(peso_nac) <= 1
+      columns:
+      - peso_nac
+  name: peso_nac_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: peso_nac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: talla_nac
+  name: talla_nac_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: talla_nac
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: talla_nac
+      regex: ^(1|2|3|4|5|6|9)$
+  name: talla_nac_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: talla_nac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(talla_nac) <= 1
+      columns:
+      - talla_nac
+  name: talla_nac_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: talla_nac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: ano
+  name: ano_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ano
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: ano
+      regex: ^(2023)$
+  name: ano_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ano
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(ano) <= 4
+      columns:
+      - ano
+  name: ano_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ano
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: mes
+  name: mes_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: mes
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: mes
+      regex: ^(1|10|11|12|2|3|4|5|6|7|8|9)$
+  name: mes_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: mes
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(mes) <= 2
+      columns:
+      - mes
+  name: mes_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: mes
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: aten_par
+  name: aten_par_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: aten_par
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: aten_par
+      regex: ^(1|2|3|4|5|6|9)$
+  name: aten_par_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: aten_par
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(aten_par) <= 1
+      columns:
+      - aten_par
+  name: aten_par_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: aten_par
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: t_ges
+  name: t_ges_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: t_ges
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: t_ges
+      regex: ^(1|2|3|4|5|6|9)$
+  name: t_ges_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: t_ges
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(t_ges) <= 1
+      columns:
+      - t_ges
+  name: t_ges_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: t_ges
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: t_ges_agru_cie
+  name: t_ges_agru_cie_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: t_ges_agru_cie
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: t_ges_agru_cie
+      regex: ^(1|2|3|4|5|6|9)$
+  name: t_ges_agru_cie_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: t_ges_agru_cie
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(t_ges_agru_cie) <= 1
+      columns:
+      - t_ges_agru_cie
+  name: t_ges_agru_cie_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: t_ges_agru_cie
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: numconsul
+  name: numconsul_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: numconsul
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: numconsul
+      regex: ^(0|1|10|11|12|13|14|15|16|17|18|19|2|20|21|22|23|24|25|3|4|5|6|7|8|9|99)$
+  name: numconsul_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: numconsul
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(numconsul) <= 2
+      columns:
+      - numconsul
+  name: numconsul_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: numconsul
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: tipo_parto
+  name: tipo_parto_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: tipo_parto
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: tipo_parto
+      regex: ^(1|2|3|4|9)$
+  name: tipo_parto_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: tipo_parto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(tipo_parto) <= 1
+      columns:
+      - tipo_parto
+  name: tipo_parto_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: tipo_parto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: mul_parto
+  name: mul_parto_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: mul_parto
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: mul_parto
+      regex: ^(1|2|3|4|9)$
+  name: mul_parto_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: mul_parto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(mul_parto) <= 1
+      columns:
+      - mul_parto
+  name: mul_parto_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: mul_parto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: apgar1
+  name: apgar1_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: apgar1
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: apgar1
+      regex: ^(1|10|2|3|4|5|6|7|8|9|99)$
+  name: apgar1_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: apgar1
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(apgar1) <= 2
+      columns:
+      - apgar1
+  name: apgar1_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: apgar1
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: apgar2
+  name: apgar2_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: apgar2
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: apgar2
+      regex: ^(1|10|2|3|4|5|6|7|8|9|99)$
+  name: apgar2_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: apgar2
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(apgar2) <= 2
+      columns:
+      - apgar2
+  name: apgar2_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: apgar2
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: idhemoclas
+  name: idhemoclas_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idhemoclas
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: idhemoclas
+      regex: ^(1|2|3|4|9)$
+  name: idhemoclas_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idhemoclas
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(idhemoclas) <= 1
+      columns:
+      - idhemoclas
+  name: idhemoclas_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idhemoclas
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: idfactorrh
+  name: idfactorrh_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idfactorrh
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: idfactorrh
+      regex: ^(1|2|9)$
+  name: idfactorrh_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idfactorrh
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(idfactorrh) <= 1
+      columns:
+      - idfactorrh
+  name: idfactorrh_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idfactorrh
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: idpertet
+  name: idpertet_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idpertet
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: idpertet
+      regex: ^(1|2|3|4|5|6|9)$
+  name: idpertet_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idpertet
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(idpertet) <= 1
+      columns:
+      - idpertet
+  name: idpertet_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: idpertet
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: edad_madre
+  name: edad_madre_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: edad_madre
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: edad_madre
+      regex: ^(1|2|3|4|5|6|7|8|9|99)$
+  name: edad_madre_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: edad_madre
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(edad_madre) <= 2
+      columns:
+      - edad_madre
+  name: edad_madre_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: edad_madre
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: est_civm
+  name: est_civm_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: est_civm
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: est_civm
+      regex: ^(1|2|3|4|5|6|9)$
+  name: est_civm_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: est_civm
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(est_civm) <= 1
+      columns:
+      - est_civm
+  name: est_civm_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: est_civm
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: niv_edum
+  name: niv_edum_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: niv_edum
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: niv_edum
+      regex: ^(1|10|11|12|13|2|3|4|5|6|7|8|9|99)$
+  name: niv_edum_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: niv_edum
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(niv_edum) <= 2
+      columns:
+      - niv_edum
+  name: niv_edum_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: niv_edum
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: ultcurmad
+  name: ultcurmad_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ultcurmad
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: ultcurmad
+      regex: ^([0-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])$
+  name: ultcurmad_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ultcurmad
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(ultcurmad) <= 2
+      columns:
+      - ultcurmad
+  name: ultcurmad_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ultcurmad
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: n_hijosv
+  name: n_hijosv_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: n_hijosv
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: n_hijosv
+      regex: ^(1|2|3|4|5|6|7|8|9|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])$
+  name: n_hijosv_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: n_hijosv
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(n_hijosv) <= 2
+      columns:
+      - n_hijosv
+  name: n_hijosv_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: n_hijosv
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: n_emb
+  name: n_emb_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: n_emb
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: n_emb
+      regex: ^(1|2|3|4|5|6|7|8|9|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])$
+  name: n_emb_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: n_emb
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(n_emb) <= 2
+      columns:
+      - n_emb
+  name: n_emb_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: n_emb
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: seg_social
+  name: seg_social_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: seg_social
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: seg_social
+      regex: ^(1|2|3|4|5|9)$
+  name: seg_social_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: seg_social
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(seg_social) <= 1
+      columns:
+      - seg_social
+  name: seg_social_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: seg_social
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: edad_padre
+  name: edad_padre_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: edad_padre
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: edad_padre
+      regex: ^(13|14|15|16|17|18|19|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9]|1[0-9][0-9]|2[0-9][0-9]|3[0-9][0-9]|4[0-9][0-9]|5[0-9][0-9]|6[0-9][0-9]|7[0-9][0-9]|8[0-9][0-9]|9[0-9][0-9])$
+  name: edad_padre_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: edad_padre
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(edad_padre) <= 3
+      columns:
+      - edad_padre
+  name: edad_padre_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: edad_padre
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: niv_edup
+  name: niv_edup_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: niv_edup
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: niv_edup
+      regex: ^(1|10|11|12|13|2|3|4|5|6|7|8|9|99)$
+  name: niv_edup_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: niv_edup
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(niv_edup) <= 2
+      columns:
+      - niv_edup
+  name: niv_edup_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: niv_edup
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: ultcurpad
+  name: ultcurpad_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ultcurpad
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: ultcurpad
+      regex: ^([0-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])$
+  name: ultcurpad_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ultcurpad
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(ultcurpad) <= 2
+      columns:
+      - ultcurpad
+  name: ultcurpad_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: ultcurpad
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: tipoformulario
+  name: tipoformulario_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: tipoformulario
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: tipoformulario
+      regex: ^(1|2|3)$
+  name: tipoformulario_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: tipoformulario
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(tipoformulario) <= 1
+      columns:
+      - tipoformulario
+  name: tipoformulario_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    field: tipoformulario
+    dimension: validity
+    rule_type: predefined

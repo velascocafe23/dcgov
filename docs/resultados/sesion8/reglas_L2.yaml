@@ -1,0 +1,43 @@
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: sexo
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: ano
+- criticality: error
+  check:
+    function: is_equal_to
+    arguments:
+      column: ano
+      value: 2023
+- criticality: error
+  check:
+    function: is_in_range
+    arguments:
+      column: mes
+      min_limit: 1
+      max_limit: 12
+- criticality: warn
+  check:
+    function: is_not_null
+    arguments:
+      column: peso_nac
+- criticality: warn
+  check:
+    function: is_not_null
+    arguments:
+      column: talla_nac
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: cod_dpto
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: cod_munic
