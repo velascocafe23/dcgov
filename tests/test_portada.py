@@ -132,10 +132,15 @@ def test_conserva_el_formato_de_la_celda():
     assert "<w:b/>" in nuevo, "la tipografia de la plantilla no se pierde al rellenar"
 
 
-def test_el_yaml_del_repositorio_viene_vacio_a_proposito():
-    """Si viniera con un nombre de ejemplo, acabaria impreso."""
+def test_el_yaml_del_repositorio_trae_los_cinco_datos_del_director():
+    """Hasta el 7 de octubre de 2026 esta prueba exigia que viniera vacio, para
+    que un nombre de ejemplo no acabara impreso. Ese dia el autor confirmo los
+    cinco datos, y ahora se exige que esten todos: un hueco volveria a dejar un
+    [Completar] en la portada."""
     import yaml
 
     ruta = Path(__file__).resolve().parents[1] / "docs/tesis/portada.yaml"
     datos = yaml.safe_load(ruta.read_text(encoding="utf8"))
-    assert all(not str(v).strip() for v in datos["director"].values())
+    assert set(datos["director"]) == {"nombre", "correo", "formacion", "cedula", "id_upb"}
+    assert all(str(v).strip() for v in datos["director"].values())
+    assert datos["director"]["correo"].endswith("@upb.edu.co")
