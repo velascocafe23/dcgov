@@ -11,10 +11,33 @@ proceso produjo sobre cada una sin intervencion. Las cifras salen de
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 CARPETA = RAIZ / "docs" / "resultados" / "adopcion"
+
+
+def motivos_de(f: dict) -> dict:
+    """Los motivos de descarte agregados por familia, leidos del acta.
+
+    La compuerta nombra la propuesta repetida ("repite la expresión de la
+    propuesta 53"); para el cuadro cuenta la familia, no el numero.
+    """
+    acta = CARPETA / f["fuente"] / "acta.json"
+    if not acta.exists():
+        return dict(f.get("motivos_de_descarte", {}))
+    cuenta: dict[str, int] = {}
+    for p in json.loads(acta.read_text(encoding="utf8")).get("propuestas", []):
+        d = p.get("descarte")
+        if not d or d == "None":
+            continue
+        clave = re.sub(r"de la propuesta \d+$", "de otra propuesta", str(d).split(":")[0])
+        clave = re.sub(
+            r"relaciona \d+ columnas y cita \d+ variables", "relaciona más columnas que variables cita", clave
+        )
+        cuenta[clave] = cuenta.get(clave, 0) + 1
+    return cuenta
 
 
 def main() -> int:
@@ -42,19 +65,17 @@ def main() -> int:
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for f in filas:
+        filas_txt = f"{f['filas']:,}".replace(",", ".")
         lineas.append(
-            f"| {f['titulo']} | {f.get('sector', '')} | {f['licencia']} | {f['filas']:,} | {f['columnas']} | "
+            f"| {f['titulo']} | {f.get('sector', '')} | {f['licencia']} | {filas_txt} | {f['columnas']} | "
             f"{f.get('campos_documentados', '')} | {f['propuestas']} | {f['descartadas_por_forma']} | "
             f"{f['devueltas_por_el_censo']} | {f['aceptadas']} | {f['aceptadas_entre_campos']} | "
-            f"{f['columnas_gobernadas']} | {'sí' if f['contrato_valida'] else 'no'} |".replace(",", ".")
+            f"{f['columnas_gobernadas']} | {'sí' if f['contrato_valida'] else 'no'} |"
         )
     lineas += ["", "Motivos de descarte por fuente:", ""]
     for f in filas:
         motivos = (
-            ", ".join(
-                f"{k} ({v})"
-                for k, v in sorted(f.get("motivos_de_descarte", {}).items(), key=lambda kv: -kv[1])
-            )
+            ", ".join(f"{k} ({v})" for k, v in sorted(motivos_de(f).items(), key=lambda kv: -kv[1]))
             or "ninguno"
         )
         lineas.append(

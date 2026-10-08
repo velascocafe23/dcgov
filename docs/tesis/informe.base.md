@@ -350,6 +350,8 @@ Figura 39. Verificación de accesibilidad de la paleta de las figuras.
 
 Figura 40. Artefactos congelados y su huella.
 
+Figura 41. Estudio de adopción: el proceso sobre tres fuentes ajenas.
+
 
 
 
@@ -1258,7 +1260,7 @@ La primera medición sobre el caso de EEVV Nacimientos 2023 se realizó sobre 50
 
 Figuras de los resultados y de la evaluación
 
-Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las cinco últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras y la trazabilidad de los artefactos congelados. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 40 documentan el rigor del procedimiento.
+Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las seis últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras, la trazabilidad de los artefactos congelados y el estudio de adopción sobre tres fuentes ajenas. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 41 documentan el rigor del procedimiento.
 
 Figura 24. El experimento en cuatro cifras.
 
@@ -1395,6 +1397,14 @@ Figura 40. Artefactos congelados y su huella.
 Fuente: elaboración propia.
 
 Los artefactos congelados con su huella: corpus, taxonomía, los dos documentos del productor, el contrato, el preregistro y las decisiones de diseño. Un resultado que no se puede volver a producir no es un resultado.
+
+Figura 41. Estudio de adopción: el proceso sobre tres fuentes ajenas.
+
+
+
+Fuente: elaboración propia.
+
+Tres fuentes de dos países y dos sectores, documentadas de tres maneras distintas (descripciones de un portal Socrata, un diccionario en hoja de cálculo, un diccionario en PDF). En las tres el proceso corrió de principio a fin y produjo un contrato válido con reglas entre campos; lo que la compuerta descartó cambia con la fuente y dice más del modelo que del proceso.
 
 Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El perfilador de DQX y la generación asistida por estadísticas cubrieron A1 y A2 y no A3 ni A4; el contrato estructural y el contrato de dcgov cubrieron A1, A2 y A3; el modelo sin el proceso cubrió A2 y A3 y no A1, el nulo en campo obligatorio, lo que condiciona su lectura; y ninguna línea cubrió A4. Por la regla que este mismo trabajo escribió, el control no pasó completo en ninguna línea, y las cifras deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar, y las tres líneas que la cubren lo hacen con una regla de dominio y no de tipo.
 

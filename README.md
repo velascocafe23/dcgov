@@ -207,14 +207,15 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
 | Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, y el tablero AI/BI que las junta |
 | Reproducibilidad por terceros | listo · manifiesto, paquete de recálculo (806 cifras recalculadas sin los microdatos), contenedor y plantilla de adopción (`REPRODUCIR.md`) |
-| Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas, verificadas con `make encaje` |
+| Catálogo de figuras del informe | listo · 38 figuras construidas desde las corridas, verificadas con `make encaje` |
 | Comité de revisión | nueve rondas cerradas · la última, el panel de validez sobre la V1.5 (`revision/actas/ronda-09.md`): sustentar con correcciones, aplicadas |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.5 · cinco líneas en tres iteraciones, tres pasadas de QA (jurado, plataforma, redacción) aplicadas, compuertas en verde |
 | Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · medida: 16/31 |
 | Precisión ajustada | **pendiente** · fichas muestreadas en `docs/resultados/sesion10/adjudicacion/` (115 de L1, 1 de L2, 31 de L4, 150 de L5), por llenar |
-| Segundo caso de estudio | pendiente · EEVV Defunciones 2023 como candidato inmediato; USAFacts y otras fuentes en el estudio de adopción |
+| Estudio de adopción | listo · el proceso completo sobre tres fuentes públicas ajenas (SECOP II, Inside Airbnb Bogotá, NYC TLC): 139 reglas aceptadas, 46 entre campos, tres contratos válidos (`docs/resultados/adopcion/README.md`); el taller del portal recibe los mismos ficheros |
+| Segundo caso de estudio | pendiente · EEVV Defunciones 2023 como candidato inmediato; las tres fuentes del estudio de adopción tienen contrato pero no taxonomía ni corpus corrompido |
 
 ## Qué falta
 

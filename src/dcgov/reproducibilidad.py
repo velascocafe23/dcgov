@@ -79,6 +79,18 @@ ENTRADAS = {
         "las filas que ya violaban una instancia en los datos oficiales y por eso no "
         "cuentan ni como acierto ni como error"
     ),
+    # El estudio de adopcion: el documento con localizadores que recibio el modelo
+    # por cada fuente ajena. Es la entrada de esas corridas; lo que produjeron
+    # (acta, contrato, resumen) vive al lado en docs/resultados/adopcion/.
+    "docs/resultados/adopcion/secop_ii/documento.txt": (
+        "el diccionario de SECOP II con un localizador por campo, tal como lo recibio el modelo"
+    ),
+    "docs/resultados/adopcion/airbnb_bogota/documento.txt": (
+        "el diccionario de Inside Airbnb Bogota con un localizador por campo, tal como lo recibio el modelo"
+    ),
+    "docs/resultados/adopcion/nyc_tlc_yellow/documento.txt": (
+        "el diccionario de los taxis amarillos de NYC con un localizador por campo, como lo recibio el modelo"
+    ),
 }
 """Lo que hay que tener identico antes de comparar un resultado. No incluye el
 `.sav`: no se versiona, y su suma se verifica en `make prepare-eevv`.

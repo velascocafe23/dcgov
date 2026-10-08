@@ -293,6 +293,12 @@ def main() -> None:
             "(python experiments/demo/run_pipeline.py)"
         )
 
+    adopcion = sorted(Path("docs/resultados/adopcion").glob("*/resumen.json"))
+    if adopcion:
+        datos["adopcion"] = [json.loads(r.read_text(encoding="utf-8")) for r in adopcion]
+    else:
+        print("aviso: sin estudio de adopcion; se omite E06 (make adopcion FUENTE=...)")
+
     banco = Path("docs/resultados/compuerta/banco_adversario.csv")
     if banco.exists():
         datos["banco"] = pd.read_csv(banco)

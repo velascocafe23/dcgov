@@ -774,6 +774,35 @@ def e02_estado_de_los_objetivos(objetivos) -> str:
     )
 
 
+def e06_estudio_de_adopcion(fuentes) -> str:
+    """El proceso sobre fuentes ajenas, una fila por fuente (los resumen.json del estudio)."""
+    filas = []
+    for f in sorted(fuentes, key=lambda f: f["titulo"]):
+        filas.append(
+            [
+                f["titulo"],
+                f"{f['filas']:,} · {f['columnas']}".replace(",", "."),
+                str(f["propuestas"]),
+                str(f["descartadas_por_forma"]),
+                str(f["devueltas_por_el_censo"]),
+                f"{f['aceptadas']} ({f['aceptadas_entre_campos']})",
+                f"{f['columnas_gobernadas']} de {f['columnas']}",
+            ]
+        )
+    return g.tabla(
+        ["Fuente", "Filas · columnas", "Propuestas", "Descartadas", "Devueltas", "Aceptadas", "Columnas"],
+        filas,
+        "El proceso completo sobre tres fuentes que no son EEVV",
+        "Un fichero público y su diccionario de datos, sin escribir código: el modelo propone, la "
+        "compuerta de forma descarta, el censo devuelve y entra lo que el censo avala. Aceptadas: "
+        "entre paréntesis, las que relacionan dos o más campos. Columnas: las gobernadas por el "
+        "contrato sobre las de la fuente. Los tres contratos validan contra ODCS v3.1.0 y el perfil.",
+        anchos=[0.31, 0.14, 0.11, 0.11, 0.10, 0.11, 0.12],
+        estados=["cubierta"] * len(filas),
+        pie=PIE_PROPIA,
+    )
+
+
 def e03_pruebas_automaticas(por_modulo) -> str:
     filas = [(modulo, n) for modulo, n in sorted(por_modulo.items(), key=lambda kv: -kv[1])]
     return g.barras(
@@ -908,6 +937,8 @@ def construir(destino, registro, datos: dict) -> list[Path]:
         escribir("e03_pruebas_automaticas", e03_pruebas_automaticas(datos["pruebas"]))
     escribir("e04_verificacion_de_la_paleta", e04_verificacion_de_la_paleta())
     escribir("e05_trazabilidad", e05_trazabilidad(datos["artefactos"]))
+    if datos.get("adopcion"):
+        escribir("e06_estudio_de_adopcion", e06_estudio_de_adopcion(datos["adopcion"]))
 
     indice = [{"figura": p.stem, "archivo": p.name} for p in salidas]
     (destino / "indice.json").write_text(json.dumps(indice, indent=2, ensure_ascii=False), encoding="utf-8")

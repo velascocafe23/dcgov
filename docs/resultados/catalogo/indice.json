@@ -136,15 +136,15 @@
     "archivo": "e02_estado_de_los_objetivos.png"
   },
   {
-    "figura": "e03_pruebas_automaticas",
-    "archivo": "e03_pruebas_automaticas.png"
-  },
-  {
     "figura": "e04_verificacion_de_la_paleta",
     "archivo": "e04_verificacion_de_la_paleta.png"
   },
   {
     "figura": "e05_trazabilidad",
     "archivo": "e05_trazabilidad.png"
+  },
+  {
+    "figura": "e06_estudio_de_adopcion",
+    "archivo": "e06_estudio_de_adopcion.png"
   }
 ]

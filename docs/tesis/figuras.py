@@ -88,10 +88,11 @@ BLOQUES = [
         "7",  # va en el capitulo 7, tras los resultados medidos
         "Figuras de los resultados y de la evaluación",
         "Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las "
-        "cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las cinco últimas "
+        "cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las seis últimas "
         "documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes "
         "de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la "
-        "verificación de la paleta de las figuras y la trazabilidad de los artefactos congelados.",
+        "verificación de la paleta de las figuras, la trazabilidad de los artefactos congelados y el estudio "
+        "de adopción sobre tres fuentes ajenas.",
         [
             ("b01_cifras_del_experimento", "El experimento en cuatro cifras.", FUENTE_CORRIDA),
             ("b02_cobertura_por_instancia", "Cobertura por instancia y línea base, agrupada por las dos facetas.", FUENTE_CORRIDA),
@@ -110,6 +111,7 @@ BLOQUES = [
             ("e03_pruebas_automaticas", "Pruebas automáticas que sostienen el artefacto, por módulo.", FUENTE_PROPIA),
             ("e04_verificacion_de_la_paleta", "Verificación de accesibilidad de la paleta de las figuras.", FUENTE_PROPIA),
             ("e05_trazabilidad", "Artefactos congelados y su huella.", FUENTE_PROPIA),
+            ("e06_estudio_de_adopcion", "Estudio de adopción: el proceso sobre tres fuentes ajenas.", FUENTE_PROPIA),
         ],
    ),
 ]
@@ -151,6 +153,7 @@ LECTURAS = {
     "b10_brecha_multicampo": "La brecha entre las instancias de un solo campo, cubiertas casi todas por alguna línea, y las que relacionan campos, cubiertas poco más de la mitad y solo por las líneas que leen el documento.",
     "b11_reparto_de_instancias": "Qué proporción de cada procedencia queda cubierta por alguna línea. Lo que sigue descubierto son el duplicado exacto, que esta fuente no instrumenta, y las relaciones entre campos sin sustento en ningún documento del productor.",
     "b12_precision_y_falsos_positivos": "Precisión y falsos positivos de cada línea, sobre las filas limpias y sobre el bloque de control. Es la figura que impide leer la cobertura sola: L5 compra su única relación entre campos con el 7,7 % del control.",
+    "e06_estudio_de_adopcion": "Tres fuentes de dos países y dos sectores, documentadas de tres maneras distintas (descripciones de un portal Socrata, un diccionario en hoja de cálculo, un diccionario en PDF). En las tres el proceso corrió de principio a fin y produjo un contrato válido con reglas entre campos; lo que la compuerta descartó cambia con la fuente y dice más del modelo que del proceso.",
     "e01_predicciones_del_preregistro": "Las dieciocho predicciones con su veredicto. Las cinco refutadas van con su cifra, y ninguna toca la central: P4 se corroboró en las tres iteraciones.",
     "e02_estado_de_los_objetivos": "Los cuatro objetivos específicos y el artefacto versionado que cierra cada uno. El cuarto queda parcial por su alcance: un caso de estudio de los dos que compromete.",
     "e03_pruebas_automaticas": "Las pruebas de la suite por módulo. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.",
