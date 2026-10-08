@@ -12,6 +12,16 @@ from .enmienda import (  # noqa: F401
     recensar,
     remediar,
 )
+from .gobierno import (  # noqa: F401
+    COLUMNAS_DECISION,
+    MOTIVOS,
+    Decision,
+    DecisionInvalida,
+    aplicar_a_csv,
+    aplicar_a_tabla,
+    leer_decisiones,
+    reglas_a_revision,
+)
 from .pipeline import (  # noqa: F401
     CLAVE_ETIQUETA,
     COLUMNAS_INCUMPLIMIENTO,

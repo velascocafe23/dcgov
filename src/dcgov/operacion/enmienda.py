@@ -267,8 +267,13 @@ def remediar(
     estado: str,
     quien: str,
     nota: str = "",
+    regla: str | None = None,
 ) -> int:
     """Marca filas de la cuarentena como atendidas, y deja constancia de quien.
+
+    Con `regla`, solo los incumplimientos de esa regla en esas filas: una fila
+    con dos reglas incumplidas puede estar bien para una y mal para la otra, y la
+    mesa de gobierno decide por (fila, regla).
 
     No las borra. Una fila desviada que se remedia sigue siendo evidencia de que
     la fuente tuvo ese problema, y borrarla perderia la serie que el tablero usa
@@ -283,13 +288,14 @@ def remediar(
     claves = ", ".join("'" + _literal(f) + "'" for f in filas)
     if not claves:
         return 0
+    por_regla = f" AND dcgov_regla = '{_literal(regla)}'" if regla else ""
     spark.sql(
-        f"UPDATE {tabla} SET dcgov_estado = '{estado}', dcgov_remediado_por = '{quien}', "
-        f"dcgov_remediado_en = current_timestamp(), dcgov_nota_remediacion = '{nota}' "
-        f"WHERE {clave} IN ({claves}) AND dcgov_estado = 'pendiente'"
+        f"UPDATE {tabla} SET dcgov_estado = '{estado}', dcgov_remediado_por = '{_literal(quien)}', "
+        f"dcgov_remediado_en = current_timestamp(), dcgov_nota_remediacion = '{_literal(nota)}' "
+        f"WHERE {clave} IN ({claves}) AND dcgov_estado = 'pendiente'{por_regla}"
     )
     return spark.sql(
-        f"SELECT count(*) AS n FROM {tabla} WHERE {clave} IN ({claves}) AND dcgov_estado = '{estado}'"
+        f"SELECT count(*) AS n FROM {tabla} WHERE {clave} IN ({claves}) AND dcgov_estado = '{estado}'{por_regla}"
     ).first()["n"]
 
 

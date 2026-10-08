@@ -309,6 +309,57 @@ def _cmd_censar(args: argparse.Namespace) -> int:
     return 0 if not pendientes else 1
 
 
+def _cmd_remediar(args: argparse.Namespace) -> int:
+    """Aplica las decisiones de la mesa de gobierno sobre la cuarentena."""
+    from .operacion import (
+        DecisionInvalida,
+        aplicar_a_csv,
+        aplicar_a_tabla,
+        leer_decisiones,
+        reglas_a_revision,
+    )
+
+    try:
+        decisiones = leer_decisiones(args.decisiones)
+    except DecisionInvalida as e:
+        print(f"decisiones rechazadas: {e}", file=sys.stderr)
+        return 2
+    if not decisiones:
+        print("el fichero no trae decisiones")
+        return 1
+    if args.cuarentena:
+        salida = args.salida or str(
+            Path(args.cuarentena).with_name(Path(args.cuarentena).stem + "_decidida.csv")
+        )
+        aplicadas = aplicar_a_csv(args.cuarentena, decisiones, salida)
+        print(f"-> {salida}")
+    else:
+        from pyspark.sql import SparkSession
+
+        spark = SparkSession.builder.getOrCreate()
+        aplicadas = aplicar_a_tabla(spark, args.tabla, decisiones)
+    total = sum(aplicadas.values())
+    print(
+        f"{len(decisiones)} decisiones, {total} incumplimientos marcados: "
+        + ", ".join(f"{k} {v}" for k, v in sorted(aplicadas.items()))
+    )
+    if total < len(decisiones):
+        print(
+            f"  {len(decisiones) - total} decisiones no encontraron un incumplimiento pendiente "
+            "(ya decidido, o clave que no esta)"
+        )
+    revision = reglas_a_revision(decisiones)
+    if revision:
+        print("\nReglas que vuelven a revision del contrato (el dato era legitimo):")
+        for regla, n in revision.items():
+            print(f"  {regla}: {n} fila(s)")
+        if args.reglas:
+            with open(args.reglas, "w", encoding="utf8") as f:
+                f.write("regla,filas_que_lo_piden\n" + "".join(f"{r},{n}\n" for r, n in revision.items()))
+            print(f"-> {args.reglas}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="dcgov", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -379,6 +430,22 @@ def main(argv: list[str] | None = None) -> int:
     p_censo.add_argument("--umbral", type=float, default=0.01)
     p_censo.add_argument("--salida", default=None)
     p_censo.set_defaults(func=_cmd_censar)
+
+    p_rem = sub.add_parser(
+        "remediar",
+        help="aplicar las decisiones de la mesa de gobierno (docs/portal/gobierno.html) sobre la cuarentena",
+    )
+    p_rem.add_argument("--decisiones", required=True, help="CSV que descarga la mesa de gobierno")
+    destino = p_rem.add_mutually_exclusive_group(required=True)
+    destino.add_argument(
+        "--tabla", help="tabla de cuarentena (catalogo.esquema.fuente_cuarentena), con Spark"
+    )
+    destino.add_argument("--cuarentena", help="o la cuarentena exportada a CSV, sin Spark")
+    p_rem.add_argument(
+        "--salida", default=None, help="con --cuarentena: CSV resultante (por defecto <nombre>_decidida.csv)"
+    )
+    p_rem.add_argument("--reglas", default=None, help="CSV con las reglas que vuelven a revision")
+    p_rem.set_defaults(func=_cmd_remediar)
 
     args = parser.parse_args(argv)
     return args.func(args)

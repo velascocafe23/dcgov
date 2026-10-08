@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de gobierno</title>
+<style>
+/* La hermana de adjudicar.html, para la operación y no para el experimento:
+   la cuarentena exportada entra, alguien decide fila a fila si el dato está mal
+   o si la que está mal es la regla, y sale un CSV de decisiones que
+   `dcgov remediar` aplica dejando quién y cuándo. Corre desde el fichero, sin
+   servidor y sin red; lo único que guarda el navegador es el borrador. */
+:root {
+  --papel: #eceef2; --superficie: #f7f8fa; --tinta: #141a24; --tinta-media: #4a5566;
+  --tinta-tenue: #7b8699; --borde: #d3d8e1; --acento: #2b4b9b; --acento-suave: #dde4f5;
+  --refuta: #9a6212; --refuta-suave: #f6ead3; --conforme: #1f6b5c; --conforme-suave: #dcefe9;
+  --marca: #fff3b0;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --cuerpo: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #0e1218; --superficie: #161c25; --tinta: #e6eaf1; --tinta-media: #a3adbd;
+    --tinta-tenue: #76808f; --borde: #2a3340; --acento: #8fa9ea; --acento-suave: #1d2840;
+    --refuta: #d9a85a; --refuta-suave: #32280f; --conforme: #5cbda9; --conforme-suave: #0f2f28;
+    --marca: #4a3f0a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #0e1218; --superficie: #161c25; --tinta: #e6eaf1; --tinta-media: #a3adbd;
+  --tinta-tenue: #76808f; --borde: #2a3340; --acento: #8fa9ea; --acento-suave: #1d2840;
+  --refuta: #d9a85a; --refuta-suave: #32280f; --conforme: #5cbda9; --conforme-suave: #0f2f28;
+  --marca: #4a3f0a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 0.9375rem/1.5 var(--cuerpo); }
+.marco { max-width: 76rem; margin: 0 auto; padding: 16px; display: grid; gap: 1rem; }
+h1 { font-size: 1.25rem; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-tenue); margin: 0; font-family: var(--mono); font-weight: 500; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.8125rem; }
+.glosa { color: var(--tinta-media); font-size: 0.875rem; max-width: 72ch; }
+.caja { background: var(--superficie); border: 1px solid var(--borde); border-radius: 3px; padding: 0.9rem 1rem; display: grid; gap: 0.6rem; min-width: 0; }
+.barra { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+button, select, input[type="file"], input[type="text"] { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.05em; color: var(--tinta-media); background: var(--papel); border: 1px solid var(--borde); padding: 0.55rem 0.75rem; border-radius: 2px; }
+button, select { text-transform: uppercase; cursor: pointer; }
+button:hover:not(:disabled) { color: var(--acento); border-color: var(--acento); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.principal { color: var(--papel); background: var(--acento); border-color: var(--acento); }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+input[type="file"], input[type="text"] { text-transform: none; letter-spacing: 0; }
+input[type="text"] { min-width: 14rem; color: var(--tinta); }
+.progreso { height: 6px; background: var(--borde); border-radius: 3px; overflow: hidden; }
+.progreso > i { display: block; height: 100%; background: var(--acento); width: 0; transition: width 0.2s; }
+.cuenta { display: flex; gap: 1rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.75rem; color: var(--tinta-media); }
+.cuenta b { color: var(--tinta); font-weight: 600; }
+.dos { display: grid; grid-template-columns: 19rem 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 52rem) { .dos { grid-template-columns: 1fr; } }
+.reglas { display: grid; gap: 2px; }
+.reglas button { display: grid; gap: 0.2rem; text-align: left; text-transform: none; letter-spacing: 0; font: 400 0.8125rem/1.35 var(--cuerpo); padding: 0.6rem 0.7rem; }
+.reglas button b { font-family: var(--mono); font-size: 0.8125rem; }
+.reglas button small { color: var(--tinta-tenue); font-family: var(--mono); font-size: 0.6875rem; }
+.reglas button.elegida { border-color: var(--acento); background: var(--acento-suave); color: var(--tinta); }
+.caso { display: grid; gap: 0.9rem; }
+.cabeza { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem 1.2rem; }
+.cabeza div { display: grid; gap: 0.15rem; min-width: 0; }
+.cabeza .v { font-family: var(--mono); font-size: 0.875rem; word-break: break-word; }
+.cabeza .v.grande { font-size: 1.05rem; font-weight: 600; }
+.pista { border-left: 3px solid var(--acento); background: var(--acento-suave); padding: 0.6rem 0.8rem; font-size: 0.875rem; display: grid; gap: 0.25rem; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+.fila { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 2px; background: var(--borde); border: 1px solid var(--borde); }
+.fila > div { background: var(--papel); padding: 0.35rem 0.5rem; display: grid; gap: 0.1rem; min-width: 0; }
+.fila .k { font-family: var(--mono); font-size: 0.6875rem; color: var(--tinta-tenue); word-break: break-all; }
+.fila .w { font-family: var(--mono); font-size: 0.8125rem; word-break: break-all; }
+.fila > div.marcada { background: var(--marca); outline: 2px solid var(--refuta); outline-offset: -2px; }
+.fila > div.vacia .w { color: var(--tinta-tenue); font-style: italic; }
+.decisiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.5rem; }
+.decisiones button { display: grid; gap: 0.25rem; text-align: left; padding: 0.7rem 0.8rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem/1.35 var(--cuerpo); }
+.decisiones button b { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.decisiones button kbd { font-family: var(--mono); font-size: 0.6875rem; color: var(--tinta-tenue); border: 1px solid var(--borde); padding: 0 0.3rem; border-radius: 2px; }
+.decisiones button.elegido { border-color: var(--acento); background: var(--acento-suave); color: var(--tinta); }
+.decisiones button.remediada b { color: var(--conforme); } .decisiones button.descartada b { color: var(--refuta); }
+textarea { width: 100%; font: 400 0.875rem/1.45 var(--cuerpo); color: var(--tinta); background: var(--papel); border: 1px solid var(--borde); border-radius: 2px; padding: 0.5rem 0.6rem; resize: vertical; }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.nav .grupo { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.aviso { font-size: 0.875rem; color: var(--tinta-media); min-height: 1.3em; }
+.aviso.bien { color: var(--conforme); } .aviso.mal { color: var(--refuta); }
+.lista { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.875rem; color: var(--tinta-media); }
+.lista b { color: var(--tinta); font-weight: 600; }
+details { border: 1px solid var(--borde); border-radius: 2px; background: var(--papel); }
+details > summary { cursor: pointer; padding: 0.5rem 0.75rem; font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-media); }
+details > div { padding: 0 0.75rem 0.75rem; display: grid; gap: 0.4rem; }
+.etiqueta { display: inline-block; font: 500 0.625rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.4rem; border: 1px solid var(--borde); border-radius: 2px; color: var(--tinta-media); }
+.etiqueta.remediada { border-color: var(--conforme); color: var(--conforme); background: var(--conforme-suave); }
+.etiqueta.descartada { border-color: var(--refuta); color: var(--refuta); background: var(--refuta-suave); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="marco">
+  <div>
+    <h1>Mesa de gobierno · ¿este dato está bien o no?</h1>
+    <p class="glosa">Abra la cuarentena exportada de una fuente (<code>cuarentena.csv</code>: las filas desviadas con el esquema de la fuente y las columnas <code>dcgov_*</code>). Cada fila trae la regla que incumplió, sus columnas, dónde lo dice el documento y el mensaje del motor. Decida fila a fila, o por regla entera, y descargue las decisiones: <code>dcgov remediar --decisiones decisiones.csv --tabla &lt;fuente&gt;_cuarentena</code> las escribe en la tabla con quién y cuándo, y lista las reglas que vuelven a revisión del contrato. Nada sale de este navegador.</p>
+  </div>
+
+  <div class="caja">
+    <div class="barra">
+      <input type="file" id="fichero" accept=".csv,text/csv">
+      <label class="glosa">Quién decide <input type="text" id="quien" placeholder="nombre o cuenta del responsable"></label>
+      <select id="filtro">
+        <option value="pendientes">Pendientes</option>
+        <option value="todos">Todos</option>
+        <option value="decididos">Decididos</option>
+      </select>
+      <button type="button" id="descargar" disabled>Descargar decisiones.csv</button>
+      <button type="button" id="olvidar" disabled>Borrar el borrador</button>
+    </div>
+    <div class="progreso"><i id="barra"></i></div>
+    <div class="cuenta" id="cuenta"></div>
+    <p class="aviso" id="aviso"></p>
+  </div>
+
+  <details id="guia" open>
+    <summary>Cómo decidir, y qué pasa con cada decisión</summary>
+    <div>
+      <ol class="lista">
+        <li><b>Mire primero las columnas marcadas</b> (amarillo): son las que la regla relaciona. El localizador lleva al párrafo del documento que sustenta la regla; si el valor contradice ese párrafo, el dato está mal.</li>
+        <li><b>Dato erróneo</b> → se corrige en la fuente y la fila se reprocesa. <b>Reprocesar</b> → el incumplimiento fue de la carga (formato, conversión), no del dato. Las dos dejan la fila <b>remediada</b>.</li>
+        <li><b>Dato legítimo, la regla falla</b> → la fila es correcta y la regla no contempla ese caso: la fila queda <b>descartada</b> de la cuarentena y la regla <b>vuelve a revisión del contrato</b>; <code>dcgov remediar</code> las lista. Es la decisión que más vale, porque es la que mejora el contrato.</li>
+        <li><b>No aplica</b> y <b>duplicado</b> también descartan, sin devolver la regla a revisión.</li>
+        <li>Si todas las filas de una regla son el mismo caso, decida una, escriba la nota y use <b>aplicar a todas las pendientes de esta regla</b>.</li>
+      </ol>
+      <p class="glosa">Teclas: <code>1</code>–<code>5</code> decisión, <code>←</code> <code>→</code> moverse, <code>Ctrl+Enter</code> siguiente pendiente.</p>
+    </div>
+  </details>
+
+  <div class="dos" id="mesa" hidden>
+    <div class="caja">
+      <h2>Reglas incumplidas</h2>
+      <div class="reglas" id="reglas"></div>
+    </div>
+
+    <div class="caja caso">
+      <div class="nav">
+        <div class="grupo">
+          <button type="button" id="anterior">← anterior</button>
+          <button type="button" id="siguiente">siguiente →</button>
+          <span class="mono" id="posicion"></span>
+        </div>
+        <button type="button" id="todas" title="La decisión y la nota de esta fila, a todas las pendientes de la misma regla">Aplicar a todas las pendientes de esta regla</button>
+      </div>
+      <div class="cabeza" id="cabeza"></div>
+      <div class="pista" id="pista"></div>
+      <div>
+        <h2>La fila, con las columnas de la regla marcadas</h2>
+        <div class="fila" id="fila"></div>
+      </div>
+      <div>
+        <h2>Decisión</h2>
+        <div class="decisiones" id="decisiones"></div>
+      </div>
+      <div>
+        <h2>Nota (qué se vio, y qué se hizo)</h2>
+        <textarea id="nota" rows="2" placeholder="Partos múltiples: n_hijosv > mul_parto es legítimo cuando mul_parto = 1 codifica «simple» y n_hijosv cuenta nacidos vivos anteriores…"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const MOTIVOS = [
+    ["dato_erroneo", "remediada", "Dato erróneo", "Se corrige en la fuente y la fila se reprocesa."],
+    ["reprocesar", "remediada", "Reprocesar la fila", "El incumplimiento fue de la carga, no del dato."],
+    ["regla_a_revision", "descartada", "Dato legítimo · la regla falla", "La fila es correcta; la regla vuelve a revisión del contrato."],
+    ["no_aplica", "descartada", "No aplica a esta fila", "Caso que el documento admite y la regla no contempla."],
+    ["duplicado", "descartada", "Duplicado", "Ya atendida por otra decisión, o duplicado de carga."],
+  ];
+  const E = { nombre: "", cabecera: [], filas: [], clave: "row_id", regla: null, orden: [], i: 0 };
+
+  function parsear(texto) {
+    const filas = []; let fila = [], campo = "", comillas = false;
+    for (let i = 0; i < texto.length; i++) {
+      const c = texto[i];
+      if (comillas) {
+        if (c === '"') { if (texto[i + 1] === '"') { campo += '"'; i++; } else comillas = false; }
+        else campo += c;
+      } else if (c === '"') comillas = true;
+      else if (c === ",") { fila.push(campo); campo = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && texto[i + 1] === "\n") i++;
+        fila.push(campo); filas.push(fila); fila = []; campo = "";
+      } else campo += c;
+    }
+    if (campo.length || fila.length) { fila.push(campo); filas.push(fila); }
+    return filas.filter((f) => f.length > 1 || (f.length === 1 && f[0] !== ""));
+  }
+  const citar = (v) => (/[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function aviso(t, clase) { const a = $("#aviso"); a.textContent = t; a.className = "aviso " + (clase || ""); }
+  const llaveBorrador = () => "gobierno:" + E.nombre;
+  function guardar() {
+    try {
+      const d = {}; E.filas.forEach((f, k) => { if (f.motivo) d[k] = [f.motivo, f.nota, f.decidido_en]; });
+      localStorage.setItem(llaveBorrador(), JSON.stringify({ quien: $("#quien").value, d }));
+    } catch (e) {}
+  }
+  function recuperar() {
+    try {
+      const b = JSON.parse(localStorage.getItem(llaveBorrador()) || "null");
+      if (!b) return 0;
+      if (b.quien && !$("#quien").value) $("#quien").value = b.quien;
+      let n = 0;
+      for (const [k, v] of Object.entries(b.d || {})) { const f = E.filas[+k]; if (f) { [f.motivo, f.nota, f.decidido_en] = v; n++; } }
+      return n;
+    } catch (e) { return 0; }
+  }
+
+  function estadoDe(motivo) { const m = MOTIVOS.find((x) => x[0] === motivo); return m ? m[1] : ""; }
+  function pendientesDe(regla) { return E.filas.filter((f) => f.dcgov_regla === regla && !f.motivo).length; }
+  function reglas() {
+    const r = new Map();
+    for (const f of E.filas) {
+      const k = f.dcgov_regla;
+      if (!r.has(k)) r.set(k, { regla: k, localizadores: f.dcgov_localizadores, columnas: f.dcgov_columnas, total: 0, pendientes: 0 });
+      const x = r.get(k); x.total++; if (!f.motivo) x.pendientes++;
+    }
+    return [...r.values()].sort((a, b) => b.pendientes - a.pendientes || a.regla.localeCompare(b.regla));
+  }
+  function pintarReglas() {
+    const caja = $("#reglas"); caja.innerHTML = "";
+    for (const r of reglas()) {
+      const b = document.createElement("button"); b.type = "button";
+      b.className = r.regla === E.regla ? "elegida" : "";
+      b.innerHTML = `<b>${esc(r.regla)}</b><span>${esc(r.columnas.replace(/,/g, ", "))}</span><small>${esc(r.localizadores.replace(/,/g, ", "))} · ${r.pendientes} pendientes de ${r.total}</small>`;
+      b.addEventListener("click", () => { E.regla = r.regla; E.i = 0; refiltrar(); });
+      caja.appendChild(b);
+    }
+  }
+  function refiltrar() {
+    const modo = $("#filtro").value;
+    E.orden = E.filas.map((f, k) => k).filter((k) => {
+      const f = E.filas[k];
+      if (E.regla && f.dcgov_regla !== E.regla) return false;
+      if (modo === "pendientes") return !f.motivo;
+      if (modo === "decididos") return !!f.motivo;
+      return true;
+    });
+    if (!E.orden.length && modo === "pendientes" && E.regla) {
+      // Esta regla quedo sin pendientes: se pasa a la siguiente que los tenga,
+      // para que decidir por regla entera no deje la mesa en blanco.
+      const siguiente = reglas().find((r) => r.pendientes > 0);
+      if (siguiente) { E.regla = siguiente.regla; E.i = 0; refiltrar(); return; }
+    }
+    if (E.i >= E.orden.length) E.i = Math.max(0, E.orden.length - 1);
+    pintarReglas(); cuenta(); pintar();
+  }
+  function cuenta() {
+    const total = E.filas.length, decididas = E.filas.filter((f) => f.motivo).length;
+    const porEstado = { remediada: 0, descartada: 0 };
+    for (const f of E.filas) if (f.motivo) porEstado[estadoDe(f.motivo)]++;
+    const revision = new Set(E.filas.filter((f) => f.motivo === "regla_a_revision").map((f) => f.dcgov_regla));
+    $("#cuenta").innerHTML = `<span><b>${total}</b> incumplimientos</span><span><b>${decididas}</b> decididos</span><span><b>${porEstado.remediada}</b> remediadas</span><span><b>${porEstado.descartada}</b> descartadas</span><span><b>${revision.size}</b> reglas a revisión${revision.size ? ": " + esc([...revision].join(", ")) : ""}</span>`;
+    $("#barra").style.width = (total ? (100 * decididas) / total : 0) + "%";
+    $("#descargar").disabled = decididas === 0;
+    $("#olvidar").disabled = decididas === 0;
+  }
+  function actual() { return E.orden.length ? E.filas[E.orden[E.i]] : null; }
+  function pintar() {
+    const f = actual();
+    $("#mesa").hidden = !E.filas.length;
+    if (!f) { $("#posicion").textContent = E.filas.length ? "nada que mostrar con este filtro" : ""; $("#cabeza").innerHTML = ""; $("#pista").innerHTML = ""; $("#fila").innerHTML = ""; $("#decisiones").innerHTML = ""; return; }
+    $("#posicion").textContent = `${E.i + 1} de ${E.orden.length}` + (E.regla ? ` · ${E.regla}` : "");
+    const estado = f.motivo ? estadoDe(f.motivo) : (f.dcgov_estado || "pendiente");
+    $("#cabeza").innerHTML = `
+      <div><h2>${esc(E.clave)}</h2><span class="v grande">${esc(f[E.clave])}</span></div>
+      <div><h2>Regla</h2><span class="v">${esc(f.dcgov_regla)} <span class="etiqueta">${esc(f.dcgov_criticidad || "")}</span></span></div>
+      <div><h2>Columnas</h2><span class="v">${esc((f.dcgov_columnas || "").replace(/,/g, ", "))}</span></div>
+      <div><h2>Dónde lo dice el documento</h2><span class="v">${esc((f.dcgov_localizadores || "").replace(/,/g, ", "))}</span></div>
+      <div><h2>Contrato</h2><span class="v">${esc(f.dcgov_contrato || "")} · v${esc(f.dcgov_version_contrato || "")}</span></div>
+      <div><h2>Estado</h2><span class="v"><span class="etiqueta ${esc(estado)}">${esc(estado)}</span></span></div>`;
+    $("#pista").innerHTML = `<b>Lo que dijo el motor</b><pre>${esc(f.dcgov_mensaje || "")}</pre>`;
+    const cols = new Set((f.dcgov_columnas || "").split(",").map((s) => s.trim()).filter(Boolean));
+    const caja = $("#fila"); caja.innerHTML = "";
+    for (const k of E.cabecera) {
+      if (k.startsWith("dcgov_")) continue;
+      const v = f[k] ?? "", vacia = v === "";
+      const d = document.createElement("div");
+      d.className = (cols.has(k) ? "marcada" : "") + (vacia ? " vacia" : "");
+      d.innerHTML = `<span class="k">${esc(k)}</span><span class="w">${vacia ? "vacío" : esc(v)}</span>`;
+      caja.appendChild(d);
+    }
+    const dec = $("#decisiones"); dec.innerHTML = "";
+    MOTIVOS.forEach(([motivo, est, titulo, glosa], n) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.className = est + (f.motivo === motivo ? " elegido" : "");
+      b.innerHTML = `<span><kbd>${n + 1}</kbd> <b>${esc(est)}</b></span><span>${esc(titulo)}</span><span class="glosa">${esc(glosa)}</span>`;
+      b.addEventListener("click", () => decidir(motivo));
+      dec.appendChild(b);
+    });
+    $("#nota").value = f.nota || "";
+  }
+  function quien() {
+    const q = $("#quien").value.trim();
+    if (!q) { aviso("Escriba quién decide antes de decidir: la decisión queda firmada.", "mal"); $("#quien").focus(); }
+    return q;
+  }
+  function decidir(motivo) {
+    const f = actual(); if (!f || !quien()) return;
+    f.motivo = motivo; f.nota = $("#nota").value.trim(); f.decidido_en = new Date().toISOString();
+    guardar(); aviso("");
+    const modo = $("#filtro").value;
+    if (modo === "pendientes") refiltrar(); else { cuenta(); pintarReglas(); pintar(); }
+  }
+  function aTodas() {
+    const f = actual(); if (!f || !f.motivo) { aviso("Decida primero esta fila; esa decisión y su nota se aplican a las demás.", "mal"); return; }
+    if (!quien()) return;
+    let n = 0;
+    for (const g of E.filas) if (g.dcgov_regla === f.dcgov_regla && !g.motivo) { g.motivo = f.motivo; g.nota = f.nota; g.decidido_en = new Date().toISOString(); n++; }
+    guardar(); aviso(`${n} filas más de ${f.dcgov_regla} con la misma decisión.`, "bien"); refiltrar();
+  }
+  function mover(d) { if (!E.orden.length) return; E.i = (E.i + d + E.orden.length) % E.orden.length; pintar(); }
+  function siguientePendiente() {
+    for (let k = 1; k <= E.orden.length; k++) { const j = (E.i + k) % E.orden.length; if (!E.filas[E.orden[j]].motivo) { E.i = j; pintar(); return; } }
+    aviso("No quedan pendientes en esta regla con este filtro.", "bien");
+  }
+  function descargar() {
+    const q = quien(); if (!q) return;
+    const cab = ["clave_columna", "clave", "regla", "estado", "motivo", "quien", "nota", "decidido_en"];
+    const lineas = [cab.join(",")];
+    for (const f of E.filas) if (f.motivo) lineas.push([E.clave, f[E.clave], f.dcgov_regla, estadoDe(f.motivo), f.motivo, q, f.nota || "", f.decidido_en || ""].map((v) => citar(String(v))).join(","));
+    const blob = new Blob([lineas.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "decisiones.csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    aviso(`${lineas.length - 1} decisiones descargadas. Aplíquelas con dcgov remediar.`, "bien");
+  }
+  function cargar(nombre, texto) {
+    const filas = parsear(texto);
+    if (filas.length < 2) { aviso("El fichero no trae filas.", "mal"); return; }
+    const cabecera = filas[0].map((c) => c.trim());
+    for (const c of ["dcgov_regla", "dcgov_columnas", "dcgov_mensaje"]) if (!cabecera.includes(c)) { aviso(`No parece una cuarentena de dcgov: falta la columna ${c}.`, "mal"); return; }
+    E.nombre = nombre; E.cabecera = cabecera;
+    E.clave = cabecera.includes("row_id") ? "row_id" : cabecera[0];
+    E.filas = filas.slice(1).map((r) => { const o = {}; cabecera.forEach((c, k) => { o[c] = r[k] ?? ""; }); o.motivo = ""; o.nota = ""; return o; });
+    const yaDecididas = E.filas.filter((f) => f.dcgov_estado && f.dcgov_estado !== "pendiente").length;
+    const borrador = recuperar();
+    E.regla = reglas()[0]?.regla || null; E.i = 0;
+    refiltrar();
+    aviso(`${E.filas.length} incumplimientos en ${reglas().length} reglas, clave ${E.clave}` + (yaDecididas ? `; ${yaDecididas} ya venían decididos en la tabla` : "") + (borrador ? `; ${borrador} decisiones recuperadas del borrador` : "") + ".", "bien");
+    $("#olvidar").disabled = borrador === 0;
+  }
+
+  $("#fichero").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; f.text().then((t) => cargar(f.name, t)); });
+  $("#filtro").addEventListener("change", () => { E.i = 0; refiltrar(); });
+  $("#anterior").addEventListener("click", () => mover(-1));
+  $("#siguiente").addEventListener("click", () => mover(1));
+  $("#todas").addEventListener("click", aTodas);
+  $("#descargar").addEventListener("click", descargar);
+  $("#quien").addEventListener("change", guardar);
+  $("#nota").addEventListener("input", () => { const f = actual(); if (f) { f.nota = $("#nota").value; if (f.motivo) guardar(); } });
+  $("#olvidar").addEventListener("click", () => {
+    try { localStorage.removeItem(llaveBorrador()); } catch (e) {}
+    for (const f of E.filas) { f.motivo = ""; f.nota = ""; f.decidido_en = ""; }
+    refiltrar(); aviso("Borrador borrado.", "bien");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!E.filas.length) return;
+    const enTexto = e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT");
+    if (e.key === "Enter" && e.ctrlKey) { e.preventDefault(); siguientePendiente(); return; }
+    if (enTexto) return;
+    if (e.key >= "1" && e.key <= "5") { decidir(MOTIVOS[+e.key - 1][0]); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") mover(-1);
+    else if (e.key === "ArrowRight") mover(1);
+  });
+})();
+</script>
+</body>
+</html>

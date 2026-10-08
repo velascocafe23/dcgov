@@ -50,6 +50,19 @@ if not elegidas:
 completas = [d for d in elegidas if os.path.exists(f"{RAIZ}/{d}/comparativa.csv")]
 for d in sorted(set(elegidas) - set(completas)):
     print(f"se salta {d}: no tiene comparativa.csv")
+# Las corridas anteriores a la sesion 8 dejaron una comparativa con menos
+# columnas (sin las tasas de falsos positivos); publicarlas junto a las nuevas
+# detenia el job entero. Se saltan con nota, y se puede elegir con `corridas`.
+def _esquema_actual(d):
+    with open(f"{RAIZ}/{d}/comparativa.csv", encoding="utf8") as f:
+        cabecera = f.readline().strip().split(",")
+    return "FP (filas limpias)" in cabecera and "FP sobre trampas" in cabecera
+antiguas = [d for d in completas if not _esquema_actual(d)]
+for d in antiguas:
+    print(f"se salta {d}: comparativa.csv con el esquema anterior a la sesion 8")
+completas = [d for d in completas if d not in antiguas]
+if not completas:
+    raise SystemExit("ninguna corrida con el esquema actual; suba docs/resultados/sesion10 al volumen")
 print(f"publicando {len(completas)} corridas: {', '.join(completas)}")
 
 campos = campos_por_instancia(cargar_registro(dbutils.widgets.get("registro")))

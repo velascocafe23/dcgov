@@ -102,8 +102,8 @@ El paso de Bronze a Silver ([ADR-005](docs/adr/ADR-005-arquitectura-de-operacion
 - propiedades y etiquetas en Unity Catalog, y linaje a nivel de columna por leer y escribir **por nombre de tabla, nunca por ruta**;
 - un DAG de Airflow por fuente ([`orquestacion/`](orquestacion/)) que detiene la carga si el contrato no es válido;
 - **el recenso**, que vuelve a correr el censo contra la carga entrante en vez del corpus original y devuelve qué reglas dejaron de describir la fuente. La tasa se mide sobre las filas que no incumplen ninguna otra regla y la cobertura sobre la carga entera: es lo que separa «la fuente cambió» de «el lote vino sucio»;
-- **la remediación**, que mueve el estado de una fila en cuarentena dejando constancia de quién y cuándo, y la devuelve a la carga siguiente por reproceso. Una cuarentena que no se vacía no es una cola de trabajo: es una tabla que nadie abre a los dos meses;
-- un tablero de nueve vistas ([`observabilidad/`](observabilidad/)) que responde, entre otras, la pregunta del ciclo de vida: la versión nueva del contrato, ¿detectó más o solo molestó más?
+- **la remediación**, que mueve el estado de una fila en cuarentena dejando constancia de quién y cuándo, y la devuelve a la carga siguiente por reproceso. Una cuarentena que no se vacía no es una cola de trabajo: es una tabla que nadie abre a los dos meses. Quien decide lo hace en la **mesa de gobierno** ([`docs/portal/gobierno.html`](docs/portal/gobierno.html), [`docs/gobierno.md`](docs/gobierno.md)): ¿este dato está bien o no?, fila a fila o por regla, y `dcgov remediar` aplica lo decidido y lista las reglas que vuelven a revisión del contrato;
+- un tablero de nueve vistas ([`observabilidad/`](observabilidad/)) que responde, entre otras, la pregunta del ciclo de vida: la versión nueva del contrato, ¿detectó más o solo molestó más? Para quien no tiene el espacio de trabajo, la misma lectura en una página autocontenida con sus capturas ([`docs/tablero/`](docs/tablero/)).
 
 ## Estructura
 
@@ -127,7 +127,7 @@ experiments/
   demo/             Demo autocontenida.
   eevv_2023/        Preparación, reglas candidatas, plan de inyección y contrato de ejemplo.
 orquestacion/       DAG de Airflow por fuente.
-observabilidad/     Vistas SQL y el tablero AI/BI de Databricks, generado y publicable.
+observabilidad/     Vistas SQL y el tablero AI/BI de Databricks, generado y publicable; y el mismo tablero como página autocontenida.
 notebooks/
   autoria.py        Produce el contrato de L4 con la superficie de autoría.
   pipeline_bronze_silver.py   Validación, enrutamiento y métricas en Databricks.
@@ -161,6 +161,7 @@ make lineas-base        # despliega el bundle y ejecuta las líneas base en serv
 make recoger SALIDA=…   # trae del volumen los resultados de esa corrida
 make publicar-resultados          # los pasa a tablas Delta y crea las vistas
 make tablero-publicar WAREHOUSE=… # crea o actualiza el tablero AI/BI de dos páginas
+make tablero-estatico             # el mismo tablero en docs/tablero/index.html, sin espacio de trabajo
 ```
 
 Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_sva` y el volumen, `az_dbk_sva.dcgov.eevv`.
@@ -205,7 +206,8 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Arquitectura | diseñada · C4, cuarentena por fuente, Unity Catalog con linaje, Airflow (ADR-005) |
 | Superficie de autoría | listo · contexto, filtro de forma, censo y revisión (ADR-006) |
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
-| Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, y el tablero AI/BI que las junta |
+| Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, el tablero AI/BI que las junta y su versión autocontenida con capturas (`docs/tablero/`) |
+| Mesa de gobierno | listo · `docs/portal/gobierno.html` decide sobre la cuarentena fila a fila o por regla; `dcgov remediar` aplica lo decidido y lista las reglas que vuelven a revisión |
 | Reproducibilidad por terceros | listo · manifiesto, paquete de recálculo (806 cifras recalculadas sin los microdatos), contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 38 figuras construidas desde las corridas, verificadas con `make encaje` |
 | Comité de revisión | diez rondas cerradas · la última, el panel de validez sobre la V1.6 (`revision/actas/ronda-10.md`): sustentar, 4,0 sobre 5, correcciones aplicadas |

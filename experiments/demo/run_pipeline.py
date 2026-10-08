@@ -191,6 +191,10 @@ def main() -> None:
         incumplimientos = cuarentena.select(
             "row_id", "dcgov_regla", "dcgov_columnas", "dcgov_localizadores", "dcgov_mensaje"
         ).toPandas()
+        # La cuarentena entera, con el esquema de la fuente y sus columnas de
+        # procedencia y estado: es lo que la mesa de gobierno
+        # (docs/portal/gobierno.html) carga para decidir fila a fila.
+        cuarentena_exportada = cuarentena.limit(200).toPandas()
         # Sobre cuantas filas no decide nada cada regla: las no convertibles del
         # plan tienen que aparecer aqui y no en la cuarentena ni en Silver sin rastro.
         ciegas = no_evaluables_por_regla(bronce, reglas)
@@ -246,6 +250,7 @@ def main() -> None:
     )
     detalle.to_csv(salida / "incumplimientos_por_regla.csv", index=False)
     incumplimientos.head(200).to_csv(salida / "muestra_cuarentena.csv", index=False)
+    cuarentena_exportada.to_csv(salida / "cuarentena.csv", index=False)
     ledger.to_csv(salida / "ledger.csv", index=False)
 
     veredicto = "exacto" if verificacion["exacto"] else "DISCREPANCIA"

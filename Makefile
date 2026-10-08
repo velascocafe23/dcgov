@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -227,6 +227,9 @@ publicar-resultados: desplegar ## Escribir los resultados de las corridas en tab
 
 tablero-resultados: ## Generar el .lvdash.json del tablero para CATALOGO.ESQUEMA
 	$(BIN)/python observabilidad/generar_tablero.py --catalogo $(CATALOGO) --esquema $(ESQUEMA)
+
+tablero-estatico: install ## El tablero como una pagina autocontenida desde docs/resultados (docs/tablero/index.html)
+	$(BIN)/python observabilidad/tablero_estatico.py
 
 tablero-publicar: tablero-resultados ## Crear o actualizar el tablero en el espacio de trabajo (WAREHOUSE=<id>)
 	@test -n "$(WAREHOUSE)" || ( echo "uso: make tablero-publicar WAREHOUSE=<id del almacen SQL>"; \

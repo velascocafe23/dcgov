@@ -188,12 +188,14 @@ print(f"ejecucion {ejecucion.id} sobre {BRONZE} version {version_bronze}")
 # UNA sola aplicacion del contrato por carga. La version anterior aplicaba aqui y
 # otra vez dentro de `separar`, de modo que cada carga se validaba dos veces y las
 # metricas se calculaban sobre una pasada distinta de la que produjo las dos
-# salidas (ronda 6). `reparto.marcadas` es esa unica pasada, y se cachea porque la
-# leen las metricas, las reglas ciegas y el recenso.
+# salidas (ronda 6). `reparto.marcadas` es esa unica pasada; la leen las
+# metricas, las reglas ciegas y el recenso. No se cachea: el computo serverless
+# no admite PERSIST (la corrida del 8 de octubre de 2026 se cayo ahi), y la
+# consistencia entre lecturas la da que sea la misma pasada, no el cache.
 motor = DQEngine(workspace_client=ws, spark=spark)
 reparto = separar(bronze, ejecucion, motor=motor, reglas=reglas)
 conformes, cuarentena = reparto
-resultado = reparto.marcadas.cache()
+resultado = reparto.marcadas
 
 resumen = metricas(resultado, conformes, cuarentena, ejecucion)
 print(f"entrada {resumen['filas_entrada']:,} · Silver {resumen['filas_conformes']:,} · "
