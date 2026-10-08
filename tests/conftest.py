@@ -77,3 +77,7 @@ def spark_local(nombre: str):
                 "el entorno trae databricks-connect, que no abre Spark local: corra `make spark-local`"
             )
         raise
+    except Exception as e:  # pyspark.errors.PySparkRuntimeError, sin Java en la maquina
+        if "JAVA_GATEWAY_EXITED" in str(e):
+            pytest.skip("Spark local necesita Java (JAVA_GATEWAY_EXITED): instale openjdk-17-jre-headless")
+        raise

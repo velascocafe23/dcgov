@@ -1,0 +1,225 @@
+{
+  "apiVersion": "v3.1.0",
+  "kind": "DataContract",
+  "id": "urn:dcgov:portal:secop_muestra",
+  "name": "secop_muestra",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": {
+    "purpose": "Contrato de calidad para secop_muestra, con procedencia documental."
+  },
+  "customProperties": [
+    {
+      "property": "dcgovPerfil",
+      "value": "procedencia/1.0"
+    },
+    {
+      "property": "dcgovFuente",
+      "value": {
+        "documento": "documento.txt",
+        "fichero": "documento.txt",
+        "huella": "5de35b4dc8d7a80c337649042fc64e4fbde2463ed9e9fa2f77bcdec145089e73"
+      }
+    }
+  ],
+  "schema": [
+    {
+      "name": "secop_muestra",
+      "physicalType": "table",
+      "description": "Datos entregados por quien usa el portal. Reglas producidas en el taller de secop_muestra, con procedencia documental.",
+      "quality": [
+        {
+          "id": "dcgov-R002",
+          "type": "custom",
+          "engine": "dqx",
+          "description": "El valor pagado no supera el valor del contrato",
+          "dimension": "consistency",
+          "authoritativeDefinitions": [
+            {
+              "type": "sourceDocumentation",
+              "url": "documento.txt#C5",
+              "description": "No puede superar el valor del contrato."
+            },
+            {
+              "type": "sourceDocumentation",
+              "url": "documento.txt#C4",
+              "description": "Valor total del contrato en pesos colombianos."
+            }
+          ],
+          "customProperties": [
+            {
+              "property": "dcgovLocalizadores",
+              "value": [
+                "C5",
+                "C4"
+              ]
+            },
+            {
+              "property": "dcgovCenso",
+              "value": {
+                "muestra": "5000 filas de secop_muestra.csv",
+                "filas": 5000,
+                "evaluables": 5000,
+                "noEvaluables": 0,
+                "coberturaEvaluable": 1,
+                "coberturaMinima": 0.5,
+                "violacionesNativas": 10,
+                "tasa": 0.002,
+                "umbral": 0.005,
+                "veredicto": "aceptada",
+                "motivo": ""
+              }
+            },
+            {
+              "property": "dcgovRevision",
+              "value": {
+                "decision": "aceptada",
+                "revisor": "quien usa el portal",
+                "fecha": "2026-10-08",
+                "justificacion": "aceptada en el taller del portal tras pasar la compuerta de citas y el censo sobre los datos entregados"
+              }
+            },
+            {
+              "property": "dcgovAutoria",
+              "value": {
+                "origen": "manual"
+              }
+            }
+          ],
+          "implementation": {
+            "name": "dcgov_r002",
+            "criticality": "error",
+            "check": {
+              "function": "sql_expression",
+              "arguments": {
+                "expression": "valor_pagado <= valor_del_contrato",
+                "columns": [
+                  "valor_pagado",
+                  "valor_del_contrato"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "row_id",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        },
+        {
+          "name": "id_contrato",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        },
+        {
+          "name": "entidad",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        },
+        {
+          "name": "estado_contrato",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false,
+          "quality": [
+            {
+              "id": "dcgov-R001",
+              "type": "custom",
+              "engine": "dqx",
+              "description": "El estado del contrato toma uno de los valores declarados",
+              "dimension": "conformity",
+              "authoritativeDefinitions": [
+                {
+                  "type": "sourceDocumentation",
+                  "url": "documento.txt#C3",
+                  "description": "Valores: Firmado, En ejecución, Liquidado, Cerrado, Modificado."
+                }
+              ],
+              "customProperties": [
+                {
+                  "property": "dcgovLocalizadores",
+                  "value": [
+                    "C3"
+                  ]
+                },
+                {
+                  "property": "dcgovCenso",
+                  "value": {
+                    "muestra": "5000 filas de secop_muestra.csv",
+                    "filas": 5000,
+                    "evaluables": 5000,
+                    "noEvaluables": 0,
+                    "coberturaEvaluable": 1,
+                    "coberturaMinima": 0.5,
+                    "violacionesNativas": 25,
+                    "tasa": 0.005,
+                    "umbral": 0.01,
+                    "veredicto": "aceptada",
+                    "motivo": ""
+                  }
+                },
+                {
+                  "property": "dcgovRevision",
+                  "value": {
+                    "decision": "aceptada",
+                    "revisor": "quien usa el portal",
+                    "fecha": "2026-10-08",
+                    "justificacion": "aceptada en el taller del portal tras pasar la compuerta de citas y el censo sobre los datos entregados"
+                  }
+                },
+                {
+                  "property": "dcgovAutoria",
+                  "value": {
+                    "origen": "manual"
+                  }
+                }
+              ],
+              "implementation": {
+                "name": "dcgov_r001",
+                "criticality": "error",
+                "check": {
+                  "function": "sql_expression",
+                  "arguments": {
+                    "expression": "estado_contrato IN ('Firmado','En ejecución','Liquidado','Cerrado','Modificado')",
+                    "columns": [
+                      "estado_contrato"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "valor_del_contrato",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        },
+        {
+          "name": "valor_pagado",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        },
+        {
+          "name": "fecha_de_firma",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        },
+        {
+          "name": "liquidacion",
+          "logicalType": "string",
+          "physicalType": "STRING",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

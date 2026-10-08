@@ -111,6 +111,8 @@
   function localizadoresCandidatos(texto) {
     const vistos = new Map();
     const patrones = [
+      // El documento que deja `experiments/adopcion/preparar.py`: un apartado por campo, «## C<n> · campo».
+      /^\s*#{1,6}\s*(C)(\d{1,3})\b/gm,
       /\bVariable\s+(\d{1,3})\b/gi,
       /\b([VP])\s?-?(\d{1,3})\b/g,
       /^\s*(\d{1,2}(?:\.\d{1,2}){0,2})\s+[A-ZÁÉÍÓÚÑ]/gm,

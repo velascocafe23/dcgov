@@ -1,0 +1,29 @@
+DICCIONARIO DE DATOS de SECOP II · contratos (muestra de prueba) (Colombia Compra Eficiente; licencia CC BY-SA 4.0). Fuente del diccionario: https://www.datos.gov.co/api/views/jbjy-vk9h.json. Un campo por apartado; el localizador de cada campo es C seguido de su número, y la cita debe copiar literalmente la frase del apartado.
+
+## C1 · id_contrato
+Tipo: text
+Descripción: Identificador único del contrato en el SECOP II.
+
+## C2 · entidad
+Tipo: text
+Descripción: Nombre de la entidad estatal contratante.
+
+## C3 · estado_contrato
+Tipo: text
+Descripción: Estado del contrato. Valores: Firmado, En ejecución, Liquidado, Cerrado, Modificado.
+
+## C4 · valor_del_contrato
+Tipo: number
+Descripción: Valor total del contrato en pesos colombianos.
+
+## C5 · valor_pagado
+Tipo: number
+Descripción: Valor pagado hasta la fecha. No puede superar el valor del contrato.
+
+## C6 · fecha_de_firma
+Tipo: calendar_date
+Descripción: Fecha de firma del contrato, en formato AAAA-MM-DD.
+
+## C7 · liquidacion
+Tipo: text
+Descripción: Indica si el contrato fue liquidado. Si el estado es Liquidado, este campo es Si.

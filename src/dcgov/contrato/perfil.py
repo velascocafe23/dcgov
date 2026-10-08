@@ -162,9 +162,7 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
             errores.append(
                 "dcgovFuente.huella no coincide con el documento entregado: el contrato cita otra version"
             )
-        from ..fuentes import variables_ddi as leer
-
-        variables_ddi = {v.id for v in leer(ddi, fuente.get("fichero", ""))}
+        variables_ddi = _localizadores_del_documento(ddi, fuente.get("fichero", ""))
 
     perfil = Draft201909Validator(_esquema("perfil-procedencia-1.0.json"))
     vistos: set = set()
@@ -221,6 +219,26 @@ def validar(contrato: dict, ddi: str | Path | None = None) -> list[str]:
     if n_reglas == 0:
         errores.append("el contrato no tiene reglas ejecutables (type custom, engine dqx)")
     return errores
+
+
+def _localizadores_del_documento(ruta: str | Path, fichero: str) -> set[str]:
+    """Los localizadores que el documento entregado puede sostener.
+
+    Un DDI los declara como identificadores de variable. Un documento en texto
+    (un diccionario de datos, un manual: la via de adopcion y lo que el portal
+    produce) no declara nada, asi que un localizador existe en el si aparece
+    como palabra entera; lo que la cita dice se cotejo en la compuerta de
+    autoria, y aqui solo se comprueba que el ancla no sea inventada.
+    """
+    crudo = Path(ruta).read_bytes()
+    if crudo.lstrip().startswith(b"<"):
+        from ..fuentes import variables_ddi as leer
+
+        return {v.id for v in leer(ruta, fichero)}
+    texto = crudo.decode("utf-8", errors="replace")
+    anclas = re.compile(r"(?<![\w.])[A-Za-z]{1,3}\d{1,4}(?:\.\d{1,3})*(?![\w])")
+    apartados = re.compile(r"^\s*#{1,6}\s*(\S+)", flags=re.M)
+    return {m.group(0) for m in anclas.finditer(texto)} | {m.group(1) for m in apartados.finditer(texto)}
 
 
 def reglas_dqx(contrato: dict) -> list[dict]:

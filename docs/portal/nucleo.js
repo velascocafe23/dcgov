@@ -33,7 +33,7 @@
     const plano = String(texto == null ? "" : texto)
       .toLowerCase()
       .normalize("NFKD")
-      .replace(/[̀-ͯ]/g, "");
+      .replace(/[\u0300-\u036f]/g, "");
     // \w de Python con str es Unicode: letras, dígitos y _ de cualquier alfabeto.
     return plano.replace(/[^\p{L}\p{N}_\s]/gu, " ").split(/\s+/).filter(Boolean).join(" ");
   }

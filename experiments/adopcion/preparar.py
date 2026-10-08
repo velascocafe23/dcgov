@@ -5,8 +5,9 @@
 
 Deja en `data/adopcion/<fuente>/`:
 
-- `muestra.parquet`: hasta N filas de la fuente, todas las columnas como texto,
-  con `row_id` posicional si la fuente no declara clave de fila;
+- `muestra.parquet` (y `muestra.csv`, para el taller del portal): hasta N filas
+  de la fuente, todas las columnas como texto, con `row_id` posicional si la
+  fuente no declara clave de fila;
 - `documento.txt`: la documentacion de la fuente como texto con un localizador
   por campo (`## C<n> · <campo>`), que es lo que la superficie de autoria exige:
   un sitio estable al que una cita pueda apuntar y contra el que se coteje
@@ -203,6 +204,8 @@ def main(argv: list[str]) -> int:
     clave = decl.get("clave_de_fila", "row_id")
     frame = _como_texto(frame, clave)
     frame.to_parquet(destino / "muestra.parquet", index=False)
+    # La misma muestra en CSV, para arrastrarla al taller del portal junto con documento.txt.
+    frame.to_csv(destino / "muestra.csv", index=False)
     fuente_doc = origen.get("metadatos") or origen.get("diccionario") or origen.get("pdf")
     documento = _documento(decl, campos, fuente_doc)
     (destino / "documento.txt").write_text(documento, encoding="utf8")

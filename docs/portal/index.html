@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>dcgov</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -432,7 +433,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
               <button data-copiar="git clone https://github.com/velascocafe23/dcgov &amp;&amp; cd dcgov &amp;&amp; make install &amp;&amp; .venv/bin/dcgov validar-contrato contrato.json">Copiar</button>
             </div>
           </div>
-          <p class="glosa">Esa orden es la compuerta de verdad, la del artefacto: valida el contrato contra el esquema ODCS v3.1.0 y contra el perfil, vuelve a calcular el veredicto de cada censo a partir de sus conteos y rechaza el contrato si algo no cuadra. La huella del documento la coteja además contra el fichero cuando éste es un DDI (<code>--ddi</code>), como en el experimento; con un texto cualquiera queda en el contrato como prueba de qué versión se citó. El taller está escrito para que lo que sale de aquí pase esa orden, y una prueba del repositorio lo comprueba; si alguna vez no la pasara, el que tiene razón es el artefacto.</p>
+          <p class="glosa">Esa orden es la compuerta de verdad, la del artefacto: valida el contrato contra el esquema ODCS v3.1.0 y contra el perfil, vuelve a calcular el veredicto de cada censo a partir de sus conteos y rechaza el contrato si algo no cuadra. Con <code>--ddi &lt;fichero&gt;</code> coteja además la huella del documento y la existencia de cada localizador contra el fichero entregado, sea el DDI del experimento o el texto que usted subió aquí: una regla no cita «el manual», cita esta versión del manual. El taller está escrito para que lo que sale de aquí pase esa orden, y una prueba del repositorio lo comprueba; si alguna vez no la pasara, el que tiene razón es el artefacto.</p>
         </div>
       </li>
     </ol>
@@ -653,6 +654,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
       <li><strong>No tome los dominios de los valores de la muestra.</strong> Esa regla dice «lo que hubo en enero» y no «lo que el proceso admite».</li>
       <li><strong>La cuarentena tiene que poder vaciarse.</strong> Si la clave de fila no identifica nada, no hay remediación posible: es una tabla que nadie abre a los dos meses.</li>
     </ul>
+    <p>Para una fuente pública con diccionario de datos no hace falta ni la plantilla: <code>experiments/adopcion/</code> descarga el fichero y su documentación (un portal Socrata como datos.gov.co o NYC Open Data, un CSV con diccionario en CSV, un parquet con diccionario en PDF), deja el documento con un apartado por campo (<code>## C1 · campo</code>) y corre la superficie de autoría completa, con el mismo modelo y el mismo censo en Spark ANSI del experimento. Los mismos dos ficheros que deja (<code>muestra.csv</code> y <code>documento.txt</code>) se pueden arrastrar al taller de arriba, y el contrato que el taller arma pasa <code>dcgov validar-contrato --ddi documento.txt</code>; una prueba del repositorio lo comprueba con una muestra de la forma de SECOP II.</p>
   </div>
 </section>
 

@@ -42,7 +42,9 @@ una compilación que solo abre sesiones remotas. Si el entorno lo trae (porque s
 instaló para trabajar contra el espacio de Databricks), las pruebas que necesitan
 Spark local se omiten diciéndolo en vez de fallar, y `make reproducir` termina en
 verde sin ejercerlas. Para correrlas de verdad: `make spark-local`, que quita
-`databricks-connect` y reinstala `pyspark`.
+`databricks-connect` y reinstala `pyspark`. Spark local necesita además un
+Java 17 en la máquina (`sudo apt install -y openjdk-17-jre-headless` en Ubuntu
+o WSL); sin Java las mismas pruebas se omiten diciéndolo.
 
 Con contenedor, si lo que se quiere es descartar el entorno como explicación:
 
