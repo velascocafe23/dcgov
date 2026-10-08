@@ -300,6 +300,29 @@ En L4 la revisión **se limita a aceptar lo que el censo avala**. Aceptación
 mecánica: cualquier criterio que el autor aplique a mano en este punto reabre la
 circularidad por otra puerta.
 
+**Resultado de la autoría (7 de octubre de 2026, modelo
+`databricks-claude-sonnet-4-5`, 32.635 caracteres de entrada, huella
+`1cc9e724…8304`, 74,8 s).** 44 propuestas. La compuerta de forma descartó 9:
+siete por convertir tipos con `CAST` desnudo (bajo el modo ANSI un valor no
+convertible tumba la carga) y dos por sintaxis que Spark no admite (el operador
+`~` de expresión regular, que es de PostgreSQL). Las 35 restantes pasaron el censo
+con **cero violaciones nativas** sobre las 50.001 filas limpias, y entraron al
+contrato por aceptación mecánica. **P7 queda refutada: el censo no devolvió
+ninguna propuesta a revisión.** Es un resultado y no una avería: sobre este
+corpus, todo lo que el modelo propuso y el documento sostenía lo cumplen los
+datos oficiales; la compuerta que sí ejerció función fue la de forma.
+
+De las 44, cinco relacionan dos o más columnas. Tres entraron al contrato
+(`sit_parto`/`otro_sit` dos veces, `cod_dpto`/`codptore`) y dos murieron en la
+compuerta de `CAST`: la que exige `n_emb >= n_hijosv`, que es exactamente la
+instancia B8, y la que ordena `apgar2 >= apgar1`. Hay que decirlo entero: la
+instrucción que recibe el modelo no nombra el dialecto SQL ni `TRY_CAST`, y la
+compuerta lo exige. Veinte por ciento de las propuestas, y dos de las cinco entre
+campos, se perdieron por eso. Cambiar la instrucción ahora y volver a correr
+sería ajustar el instrumento después de ver el resultado, y la huella de entrada
+está preinscrita; se reporta tal cual, y la corrección de la instrucción queda
+como enmienda declarada para una corrida posterior, con su propia huella.
+
 **Qué decide.** P3 (L4 cubre al menos una instancia de relación entre campos), P4
 —la central— (L4 cubre más instancias que L5), P5 (precisión de L4 no menor que la
 de L1), P6 (no más del 1 % del bloque de control) y P7 (el censo devuelve a
