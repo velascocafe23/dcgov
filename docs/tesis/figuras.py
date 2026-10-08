@@ -27,7 +27,7 @@ RELS = pathlib.Path("un/word/_rels/document.xml.rels")
 CAT = pathlib.Path("/home/claude/dcgov/docs/resultados/catalogo/informe")
 MEDIA = pathlib.Path("un/word/media")
 
-ANCHO_CM, ALTO_MAX_CM = 14.5, 19.0
+ANCHO_CM, ALTO_MAX_CM = 14.5, 17.0
 """La caja de una figura en la pagina vertical, en centimetros.
 
 Sale de la pagina y no de un gusto: 21,59 cm de ancho menos los margenes de 4 y 3
@@ -119,6 +119,50 @@ BLOQUES = [
    ),
 ]
 
+
+# Lo que hay que ver en cada figura, en una o dos frases. Va debajo de la nota de
+# fuente. Sin esto, una figura es un adorno entre dos parrafos; con esto, el
+# lector sabe que buscar antes de pasar la pagina.
+LECTURAS = {
+    "a01_inventario_de_formas": "Las quince formas van ordenadas por número de instancias. Una sola, el valor fuera del dominio declarado por el instrumento, reúne catorce de las treinta y seis; once formas tienen una instancia cada una, y entre ellas están casi todas las que relacionan campos.",
+    "a02_instancias_por_procedencia": "Veintinueve de las treinta y seis instancias necesitan la definición de la variable en prosa, y solo cuatro salen de la distribución observada. Esa proporción es la que fija qué puede alcanzar un perfilador y qué no, antes de medir nada.",
+    "a03_instancias_por_alcance": "Dieciséis instancias relacionan campos de la misma fila, una relaciona filas y una se contrasta con un catálogo, frente a dieciocho de un solo campo. La mitad de lo que la taxonomía declara no se puede expresar columna por columna.",
+    "a04_matriz_de_cierre": "Cada celda del plano cruza una procedencia con un alcance, y cada una lleva su estado: poblada, declarada vacía con justificación o imposible por construcción. No hay celdas sin declarar, que es lo que hace a la taxonomía cerrada y no una lista.",
+    "a05_instancias_por_numero_de_campos": "Catorce instancias relacionan exactamente dos campos y tres relacionan tres. Las reglas que las cubren tienen que tener esa aridad, y la aridad es la cota que el capítulo 7 usa para no acreditar de más.",
+    "a06_campos_mas_implicados": "El régimen de seguridad social, el tipo de administradora y el número de hijos nacidos vivos aparecen en cuatro instancias cada uno; treinta de las treinta y nueve variables aparecen en al menos una. Un campo que aparece en varias es un campo que una regla aislada no basta para gobernar.",
+    "a07_bloque_de_control": "Las doce configuraciones legítimas pero poco frecuentes que forman el bloque de control, con la razón por la que cada una es válida. Una regla que las acuse falla en lo que más cuesta: no destruir información válida.",
+    "a08_alcance_del_perfilador": "Lo que un perfilador puede alcanzar por construcción frente a lo que exige leer la documentación. Es la predicción que el capítulo 7 contrasta, y se escribió antes de correr ninguna línea.",
+    "c01_embudo_de_autoria": "Las cuatro etapas del proceso sobre la corrida de demostración, con dos propuestas sobre un corpus sintético: la compuerta de forma descarta lo que no tiene procedencia verificable o no compila, el censo devuelve lo que los datos refutan y la revisión acepta el resto. Cada etapa descarta y ninguna corrige. Las cifras de la corrida real están en el capítulo 7.",
+    "c02_censo_de_propuestas": "Cada propuesta de la demostración con su tasa de violaciones nativas sobre el corpus limpio frente al umbral del 1 %. La que lo supera no entra al contrato: una regla que ya falla en demasiados registros describe mal el dominio, y es la misma situación de la regla n_emb ≥ n_hijosv en la corrida real.",
+    "c03_caso_del_hallazgo": "La regla tal como la escribió el proponente la violan 116 registros oficiales de la muestra de demostración, ninguno corrompido; la reformulada con la multiplicidad del parto, ninguno. Las dos citan el documento y las dos son plausibles: la diferencia la vieron los datos y no la cita.",
+    "c04_compuerta_por_familia": "Las ocho familias de propuesta inadmisible que la compuerta rechaza antes de ejecutar nada, con los casos del banco adversario que las prueban: expresión no admisible, procedencia falsa, ausente o incompleta, regla mal formada o no ejecutable, y alcance oculto o inválido.",
+    "c05_banco_adversario": "Los dieciséis casos del banco adversario, dos admisibles y catorce que deben rechazarse, con el motivo exacto que la compuerta devolvió. El banco existe para que la compuerta se pruebe contra propuestas construidas para engañarla, y no solo contra las que el modelo produce.",
+    "c06_cola_de_revision": "Lo que recibe el responsable de gobierno de datos en la demostración: cada propuesta con sus localizadores, sus violaciones y su tasa, y el veredicto del censo al lado, para decidir con la cifra a la vista y no con la cita sola.",
+    "d01_metricas_de_ejecucion": "Una ejecución real del paso de Bronze a Silver con el contrato de ejemplo: de 50.000 filas que entraron por Bronze, 49.485 siguieron a Silver y 515 fueron a la cuarentena de la fuente, cada una con su regla. Nada se descarta en silencio.",
+    "d02_reparto_de_la_carga": "Los dos caminos de la carga: la criticidad de la regla decide si una fila se desvía o pasa con advertencia. Las filas sobre las que una regla no decide nada, porque la expresión da nulo, pasan a Silver y se cuentan aparte.",
+    "d03_incumplimientos_por_regla": "Los incumplimientos de cada una de las tres reglas del contrato de ejemplo, con los localizadores del documento que las sustentan en la misma fila que el conteo. Es la consulta que alimenta el tablero y la que convierte un pico en un párrafo al que ir.",
+    "d04_verificacion_del_enrutamiento": "El enrutamiento verificado contra el ledger: 555 incumplimientos anotados y 555 en la cuarentena, con cero no detectados y cero desviados sin estar en el ledger. Lo que se verifica no es la calidad de las reglas sino la del motor que las aplica.",
+    "d05_procedencia_en_la_cuarentena": "Lo que lleva consigo una fila desviada: la regla incumplida, sus columnas, sus localizadores en el documento y el mensaje del motor. La procedencia viaja en los metadatos que DQX propaga a cada fila marcada, y quien recibe la fila puede ir al párrafo que explica por qué sin salir de la tabla.",
+    "d06_columnas_gobernadas": "El contrato de ejemplo gobierna siete de las treinta y nueve columnas del esquema. Una columna sin regla no es un error, pero el catálogo la etiqueta igual, para que la ausencia sea visible y deliberada y no un olvido.",
+    "b01_cifras_del_experimento": "El corpus, las instancias medidas, cuántas relacionan campos y cuántas de esas alcanza alguna línea. La última cifra es la del resultado central: siete de doce, seis por el contrato de dcgov y una por el modelo sin proceso a costa del bloque de control.",
+    "b02_cobertura_por_instancia": "Cada fila es una instancia y cada columna una línea; una celda llena es una instancia cubierta. Las tres primeras columnas se vacían exactamente donde empiezan las instancias entre campos; la cuarta no, y la quinta solo en B8, a costa de los casos legítimos.",
+    "b03_cobertura_por_procedencia": "La cobertura de cada línea según el artefacto del que debe salir la regla. Las instancias de la distribución observada las cubren casi todas las líneas; las que exigen la definición en prosa separan a las que leen el documento de las que no.",
+    "b04_cobertura_por_alcance": "La cobertura según cuántos campos mira la regla. En las de un campo las cinco líneas compiten; en las de varios, tres líneas están en cero y la diferencia entre L4 y L5 es la del proceso.",
+    "b05_perfil_de_lineas": "Cobertura y precisión de cada línea, una debajo de la otra. L3 tiene precisión perfecta y cobertura media; L4 tiene la cobertura más alta con una precisión que la adjudicación puede subir; L5 paga su cobertura con la mitad de la precisión.",
+    "b06_tabla_comparativa": "Las cinco líneas con sus cifras, y L4 y L5 con sus tres iteraciones. Léase con la precisión y los falsos positivos al lado de la cobertura: la segunda iteración de L5 cubre más que la primera y no vale nada.",
+    "b07_recall_por_instancia": "Lo que el perfilador detecta en cada instancia, una por una. Donde llega, llega entero; donde no llega, es cero, y la frontera coincide con la que la taxonomía trazó.",
+    "b08_detecciones_por_linea": "El número de detecciones de cada línea. Una cifra alta no es buena por sí sola: la L5 de la segunda iteración emitió trescientas noventa mil y marcó todas las filas limpias.",
+    "b09_relaciones_entre_campos": "Las doce instancias que relacionan dos o más campos, una por una y por línea. Las tres primeras columnas no tienen una sola celda cubierta; L4 cubre seis, de las que B9 está acreditada por atribución y así se reporta en el texto; L5 cubre B8 a costa del bloque de control.",
+    "b10_brecha_multicampo": "La brecha entre las instancias de un solo campo, cubiertas casi todas por alguna línea, y las que relacionan campos, cubiertas poco más de la mitad y solo por las líneas que leen el documento.",
+    "b11_reparto_de_instancias": "Qué proporción de cada procedencia queda cubierta por alguna línea. Lo que sigue descubierto son el duplicado exacto, que esta fuente no instrumenta, y las relaciones entre campos sin sustento en ningún documento del productor.",
+    "b12_precision_y_falsos_positivos": "Precisión y falsos positivos de cada línea, sobre las filas limpias y sobre el bloque de control. Es la figura que impide leer la cobertura sola: L5 compra su única relación entre campos con el 7,7 % del control.",
+    "e01_predicciones_del_preregistro": "Las dieciocho predicciones con su veredicto. Las cinco refutadas van con su cifra, y ninguna toca la central: P4 se corroboró en las tres iteraciones.",
+    "e02_estado_de_los_objetivos": "Los cuatro objetivos específicos y el artefacto versionado que cierra cada uno. El cuarto queda parcial por su alcance: un caso de estudio de los dos que compromete.",
+    "e03_pruebas_automaticas": "Las pruebas de la suite por módulo. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.",
+    "e04_verificacion_de_la_paleta": "La paleta de las figuras medida en OKLab contra los umbrales de separación para visión normal y para las tres deficiencias de color comunes. La tercera columna es la paleta que esta verificación retiró.",
+    "e05_trazabilidad": "Los artefactos congelados con su huella: corpus, taxonomía, los dos documentos del productor, el contrato, el preregistro y las decisiones de diseño. Un resultado que no se puede volver a producir no es un resultado.",
+}
+
 # Donde entra cada bloque: el parrafo tras el cual se inserta.
 ANCLAS = {
     "4": "La contribución de este trabajo no es ese proceso, que converge",
@@ -134,11 +178,11 @@ def txt(p):
     return "".join(re.findall(r"<w:t[^>]*>([^<]*)", p))
 
 
-def parrafo(texto, estilo="Normal", tam=22, italica=False, negrita=False, centrado=False, sangria=False, after=120):
+def parrafo(texto, estilo="Normal", tam=22, italica=False, negrita=False, centrado=False, sangria=False, after=120, keep=False):
     jc = "center" if centrado else "both"
     ind = '<w:ind w:firstLine="720"/>' if sangria else '<w:ind w:left="0" w:right="0" w:firstLine="0"/>'
     return (
-        f'<w:p><w:pPr><w:pStyle w:val="{estilo}"/>'
+        f'<w:p><w:pPr><w:pStyle w:val="{estilo}"/>{"<w:keepNext/>" if keep else ""}'
         f'<w:spacing w:lineRule="auto" w:line="360" w:before="0" w:after="{after}"/>'
         f'{ind}<w:jc w:val="{jc}"/><w:rPr/></w:pPr>'
         f'<w:r><w:rPr><w:rFonts w:cs="Arial" w:ascii="Arial" w:hAnsi="Arial"/>'
@@ -176,7 +220,7 @@ def _id_dibujo(nombre):
 
 def imagen(rid, cx, cy, nombre):
     return (
-        '<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="0" w:after="60"/>'
+        '<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext/><w:spacing w:before="0" w:after="60"/>'
         '<w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="center"/><w:rPr/></w:pPr>'
         '<w:r><w:rPr/><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
         f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{_id_dibujo(nombre)}" name="{esc(nombre)}" '
@@ -271,11 +315,16 @@ for clave, titulo, lead, figuras in BLOQUES:
         lista_figuras.append(texto_pie)
         # El salto va antes del pie y no despues de la nota de fuente: asi la
         # figura, su pie y su fuente viajan juntos y nunca se parten.
+        # Sin salto de pagina: el pie y la imagen llevan keepNext, de modo que la
+        # figura, su pie y su fuente viajan juntos y nunca se parten, y dos figuras
+        # cortas comparten pagina en vez de dejar media hoja en blanco cada una
+        # (defecto de la V1.4, paginas 45 a 49 y 81 a 88). Debajo de cada figura va
+        # una lectura: lo que el lector tiene que ver en ella.
         piezas += [
-            salto(),
-            parrafo(texto_pie, tam=20, centrado=True, after=60),
+            parrafo(texto_pie, tam=20, centrado=True, after=60, keep=True),
             imagen(rid, cx, cy, texto_pie),
-            parrafo(fuente, tam=20, italica=True, after=0),
+            parrafo(fuente, tam=20, italica=True, after=60),
+            parrafo(LECTURAS[archivo], sangria=True, after=240),
         ]
         siguiente += 1
     inserciones[clave] = "".join(piezas)

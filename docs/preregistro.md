@@ -410,7 +410,7 @@ deciden en la iteración 2 y P14 a P18 en la 10.
 | # | Predicción (resumen) | Iteración 1 | Iteración 2 | Iteración 3 | Definitivo |
 |---|---|---|---|---|---|
 | P1 | L1, L2, L3 no cubren ninguna instancia multicampo | 0/12, 0/12, 0/12 | sin cambio | sin cambio | **corroborada** |
-| P2 | L1 cubre dominios solo donde el observado coincide, no alta cardinalidad | por instancia, idéntica a la sesión 4 | sin cambio | sin cambio | **corroborada** |
+| P2 | L1 cubre dominios solo donde el observado coincide, no alta cardinalidad | por instancia, idéntica a la primera corrida | sin cambio | sin cambio | **corroborada** |
 | P3 | L4 cubre al menos una instancia entre campos | 1/12 (B29) | 4/12 | 6/12 | **corroborada** |
 | P4 | L4 cubre más instancias que L5 (central) | 15 > 14, por una | 20 > 18 (L5 degenerada; 20 > 14 frente a la L5 sana) | 24 > 17 | **corroborada**, y el margen creció de una a siete instancias |
 | P5 | precisión de L4 no menor que la de L1 | 1,0 ≥ 0,564 | **refutada** 0,559 < 0,564 | 0,776 ≥ 0,564 | **corroborada**; refutada solo en la iteración 2, por el umbral por fila |

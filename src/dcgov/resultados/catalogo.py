@@ -396,10 +396,11 @@ def b10_brecha_multicampo(matriz, lineas) -> str:
             [
                 f"{_pct(r['multicampo_cubiertas'] / r['instancias_multicampo'])} cubiertas por alguna línea.",
                 "",
-                "Ninguna de las tres líneas alcanza una",
-                "sola. No es una cuestión de grado: es",
-                "el límite del perfilado por columna,",
-                "y es el hueco que el artefacto ocupa.",
+                "Ninguna de las tres líneas sin documento",
+                "alcanza una sola: es el límite del",
+                "perfilado por columna. Seis las cubre",
+                "el contrato de dcgov; L5 una, a costa",
+                "del bloque de control.",
             ],
         ),
         "La brecha, en una sola comparación",
@@ -419,8 +420,8 @@ def b11_reparto_de_instancias(matriz, lineas) -> str:
         filas,
         ["Cubierta por alguna línea", "Sin cubrir"],
         "Qué proporción de cada procedencia queda cubierta",
-        "Las dos únicas procedencias con alguna cobertura son las que un perfilador puede alcanzar: "
-        "la distribución observada y la parte de la definición de variable que coincide con ella.",
+        "Lo que queda sin cubrir es el duplicado exacto, que esta fuente no instrumenta, y las "
+        "relaciones entre campos que ningún documento del productor sustenta.",
         x0=330,
     )
 

@@ -269,17 +269,23 @@ paso("N-08 · la frase de contribucion, rehecha entera", contribucion)
 # sobreafirmacion de verdad: la del resumen, que atribuia a una medicion sobre un
 # corpus la fuerza de una demostracion.
 def demuestra():
-    sustituir_texto(
-        "El resultado disponible no demuestra todavía que el proceso aporte: demuestra que el hueco "
-        "existe,",
-        "El resultado disponible no demuestra todavía que el proceso aporte: muestra que el hueco existe,",
-   )
-    sustituir_texto(
-        "The available result does not yet demonstrate that the process contributes: it demonstrates "
-        "that the gap exists,",
-        "The available result does not yet demonstrate that the process contributes: it shows that the "
-        "gap exists,",
-   )
+    # El resumen se reescribio entero cuando se midieron L4 y L5 (V1.5) y el
+    # parrafo que esto corregia ya no existe; se deja por si vuelve.
+    for viejo, nuevo in (
+        (
+            "El resultado disponible no demuestra todavía que el proceso aporte: demuestra que el hueco "
+            "existe,",
+            "El resultado disponible no demuestra todavía que el proceso aporte: muestra que el hueco existe,",
+        ),
+        (
+            "The available result does not yet demonstrate that the process contributes: it demonstrates "
+            "that the gap exists,",
+            "The available result does not yet demonstrate that the process contributes: it shows that the "
+            "gap exists,",
+        ),
+    ):
+        if viejo in x:
+            sustituir_texto(viejo, nuevo)
     sustituir_texto(
         "el caso de los seiscientos quince registros demuestra lo contrario",
         "el caso de los seiscientos quince registros lo refuta",

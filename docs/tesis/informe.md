@@ -368,15 +368,11 @@ RESUMEN
 
 
 
-Las herramientas que derivan automáticamente sus reglas de calidad a partir de los datos las formulan columna por columna: que un valor no esté vacío, que pertenezca a un dominio, que tenga el tipo declarado. Expresar una regla que relacione varias columnas es posible en todas ellas; proponerla es otra cosa. Existen ya trabajos que la generan con modelos de lenguaje, y rinden mal donde más importa: el mejor resultado publicado sobre contradicciones entre columnas está en torno a un F1 de 0,4. Y ninguno deriva la regla del documento del instrumento ni verifica que la cita que la sustenta exista. Ese modo de derivar reglas deja fuera una clase entera de fallos (los que solo existen en la relación entre varias variables) y los deja fuera por construcción, no por descuido: una herramienta que induce sus reglas de la distribución observada no puede detectar que un parto por cesárea fue atendido por una partera en un domicilio, porque cada uno de los tres valores es, por separado, perfectamente válido. La información que lo convierte en un fallo no está en los datos: está en la documentación del instrumento que los produjo.
+Las herramientas que derivan sus reglas de calidad de los datos las formulan columna por columna. Ninguna deriva una regla del documento del instrumento ni verifica que la cita que la sustenta exista. Eso deja fuera, por construcción, los fallos que solo existen en la relación entre variables, cuya definición no está en los datos sino en la documentación del instrumento.
 
-Este trabajo diseña y evalúa dcgov, un marco de contratos de datos con procedencia documental para la frontera entre las capas Bronze y Silver de una arquitectura de medallón en Databricks. Su tesis es que la documentación de la fuente es un artefacto ejecutable y no solo un anexo: de ella se pueden derivar reglas que relacionan variables, cada una obligada a citar el párrafo que la sustenta, y esa cita puede acompañar a la regla hasta la fila que se desvía a cuarentena. El trabajo sigue la metodología de Design Science Research y se construye sobre un caso de estudio real, los microdatos de Estadísticas Vitales de nacimientos de Colombia de 2023.
+Este trabajo diseña y evalúa dcgov, un marco de contratos de datos con procedencia documental para la frontera entre las capas Bronze y Silver de una arquitectura de medallón en Databricks. Su tesis es que la documentación de la fuente es un artefacto ejecutable: de ella se derivan reglas que relacionan variables, cada una con la cita que la sustenta, y la cita llega hasta la fila desviada a cuarentena. Sigue la metodología de Design Science Research sobre los microdatos de Estadísticas Vitales de nacimientos de Colombia de 2023. Sus piezas son una taxonomía facetada de las formas de fallo, un lenguaje de contratos que es un perfil de ODCS v3.1.0, una superficie de autoría en la que un modelo propone reglas, una compuerta verifica la procedencia y un censo contra el corpus limpio refuta las falsas, y una capa de operación sobre DQX y Spark.
 
-El artefacto tiene cuatro piezas. Una taxonomía facetada de las formas de fallo del dominio, organizada por el artefacto del que debe salir la regla y por cuántos campos mira, con quince formas y treinta y seis instancias y sin celdas del plano sin declarar. Un lenguaje de contratos, perfil del estándar abierto ODCS v3.1.0, en el que cada regla ejecutable lleva su cita documental, su contraste con datos reales y la decisión humana que la aceptó. Una superficie de autoría en la que un modelo de lenguaje propone reglas a partir del documento, una compuerta de forma verifica que la procedencia sea real y un censo contra el corpus limpio refuta las que el dominio contradice. Y una capa de operación que aplica el contrato con DQX sobre Spark, enruta las filas conformes a Silver y las no conformes a una cuarentena que conserva, en la misma fila, la regla incumplida y el localizador de su documento.
-
-La evaluación compara cinco líneas sobre el mismo corpus corrompido y con la misma función de medida, y las cinco están medidas. El perfilador de la biblioteca cubre once de treinta y una instancias, la generación asistida por un modelo a partir de estadísticas cuatro y el contrato de metadatos estructurales dieciséis; ninguna de las tres alcanza una sola de las doce que relacionan dos o más campos, que es la predicción que la taxonomía deriva de su faceta de procedencia. El contrato producido por el proceso cubre veinticuatro, seis de ellas entre campos, con una precisión de 0,776 y sin señalar ningún caso legítimo del bloque de control; el mismo modelo con los mismos documentos y sin el proceso cubre diecisiete, una de ellas entre campos, y la consigue conservando una regla que acusa el 7,7 % de los casos legítimos. El capítulo 7 reporta las tres iteraciones de esa medición, la preinscrita y las dos enmendadas, y las cinco predicciones que no se cumplieron.
-
-El resultado sostiene, sobre un caso, que el hueco existe y que el proceso lo cierra en parte: la predicción central se corroboró en las tres iteraciones y el margen creció en cada una, y lo que separó a la primera de la tercera fue en su mayoría el instrumento y no el modelo. El trabajo entrega además un instrumento de medida reproducible (corpus con huella, inyección determinista, oráculo versionado y en parte independiente del autor, y preregistro con enmiendas fechadas) que permitió que la pregunta se respondiera con evidencia y no con argumento, y que dos defectos del propio instrumento se encontraran en el acta y se corrigieran antes de volver a medir.
+La evaluación compara cinco líneas sobre el mismo corpus corrompido, en un experimento preinscrito. Ninguna de las tres líneas que no leen la documentación alcanza una sola de las doce instancias que relacionan dos o más campos. El contrato producido por el proceso cubre veinticuatro de treinta y una, seis entre campos, con precisión de 0,776 y sin señalar ningún caso legítimo de control; el mismo modelo con los mismos documentos y sin el proceso cubre diecisiete, una entre campos, y la consigue conservando una regla que acusa el 7,7 % de los casos legítimos. La predicción central se corroboró en las tres iteraciones y cinco de las dieciocho predicciones se refutaron; todas se reportan con su explicación.
 
 Palabras clave: contratos de datos, calidad de datos, gobierno de datos, procedencia, arquitectura de medallón, Databricks, Design Science Research, Estadísticas Vitales.
 
@@ -388,15 +384,11 @@ ABSTRACT
 
 
 
-Tools that automatically derive their quality rules from the data state them one column at a time: that a value is not null, that it belongs to a domain, that it has the declared type. Expressing a rule that relates several columns is possible in all of them; proposing one is another matter. Work that generates such rules with language models already exists, and it performs poorly exactly where it matters most: the best published result on cross-column contradictions sits around an F1 of 0.4. And none of it derives the rule from the instrument's documentation, nor verifies that the citation supporting it exists. This way of deriving rules leaves out an entire class of failures (those that exist only in the relationship between several variables) and it leaves them out by construction rather than by oversight. A tool that induces its rules from the observed distribution cannot detect that a caesarean birth was attended by a midwife at home, because each of the three values is, on its own, perfectly valid. The information that turns the combination into a failure is not in the data: it is in the documentation of the instrument that produced it.
+Tools that derive their quality rules from the data state them one column at a time. None derives a rule from the instrument's documentation or verifies that the supporting citation exists. That leaves out, by construction, the failures that exist only in the relationship between variables, whose definition is not in the data but in the instrument's documentation.
 
-This work designs and evaluates dcgov, a data contract framework with documentary provenance for the boundary between the Bronze and Silver layers of a medallion architecture on Databricks. Its thesis is that source documentation is an executable artifact and not merely an annex: rules relating several variables can be derived from it, each one required to cite the passage that supports it, and that citation can travel with the rule all the way to the row diverted to quarantine. The work follows the Design Science Research methodology and is built on a real case study, the 2023 Colombian Vital Statistics microdata on live births.
+This work designs and evaluates dcgov, a data contract framework with documentary provenance for the boundary between the Bronze and Silver layers of a medallion architecture on Databricks. Its thesis is that source documentation is an executable artifact: rules relating variables are derived from it, each with the citation that supports it, and the citation reaches the row diverted to quarantine. It follows Design Science Research on the 2023 Colombian Vital Statistics microdata on live births. Its parts are a faceted taxonomy of failure forms, a contract language that is a profile of ODCS v3.1.0, an authoring surface in which a model proposes rules, a gate verifies provenance and a census against the clean corpus refutes the false ones, and an operations layer on DQX and Spark.
 
-The artifact has four parts. A faceted taxonomy of the domain's failure forms, organised by which artifact the rule must come from and by how many fields it looks at, with fifteen forms and thirty-six instances and no undeclared cell in the plane. A contract language, a profile of the open ODCS v3.1.0 standard, in which every executable rule carries its documentary citation, its contrast against real data and the human decision that accepted it. An authoring surface in which a language model proposes rules from the document, a form gate verifies that the provenance is genuine, and a census against the clean corpus refutes those the domain contradicts. And an operations layer that applies the contract with DQX on Spark, routing conforming rows to Silver and non-conforming ones to a quarantine that preserves, in the same row, the violated rule and the locator of its source document.
-
-The evaluation compares five baselines over the same corrupted corpus using the same measurement function, and all five have been measured. The library's profiler covers eleven of thirty-one instances, model-assisted generation from profile statistics covers four, and the contract built from the DDI's structural metadata covers sixteen; none of the three reaches a single one of the twelve instances that relate two or more fields, which is the prediction the taxonomy derives from its provenance facet. The contract produced by the process covers twenty-four, six of them cross-field, with a precision of 0.776 and without flagging any legitimate case in the control block; the same model with the same documents and without the process covers seventeen, one of them cross-field, and reaches it only by keeping a rule that flags 7.7 % of the legitimate cases. Chapter 7 reports the three iterations of that measurement, the preregistered one and the two amended ones, and the five predictions that did not hold.
-
-The result supports, on one case, that the gap exists and that the process closes part of it: the central prediction held in all three iterations and the margin grew in each, and most of what separated the first iteration from the third was the instrument rather than the model. The work further delivers a reproducible measurement instrument (a fingerprinted corpus, deterministic fault injection, a versioned oracle partly independent of the author, and a preregistration with dated amendments) that allowed the question to be answered with evidence rather than argument, and two defects of the instrument itself to be found in the record and corrected before measuring again.
+The evaluation compares five baselines over the same corrupted corpus, in a preregistered experiment. None of the three baselines that do not read the documentation reaches a single one of the twelve instances relating two or more fields. The contract produced by the process covers twenty-four of thirty-one, six cross-field, with a precision of 0.776 and without flagging any legitimate case in the control block; the same model with the same documents and without the process covers seventeen, one cross-field, and reaches it only by keeping a rule that flags 7.7 % of the legitimate cases. The central prediction held in all three iterations and five of the eighteen predictions were refuted; all are reported with their explanation.
 
 Keywords: data contracts, data quality, data governance, provenance, medallion architecture, Databricks, Design Science Research, Vital Statistics.
 
@@ -744,15 +736,13 @@ Figuras de la caracterización del problema
 
 Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La última de ellas registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta. La Figura 4 inventaria las formas y la Figura 7 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 11 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
 
-
-
 Figura 4. Formas de fallo del dominio y número de instancias de cada una.
 
 
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+Las quince formas van ordenadas por número de instancias. Una sola, el valor fuera del dominio declarado por el instrumento, reúne catorce de las treinta y seis; once formas tienen una instancia cada una, y entre ellas están casi todas las que relacionan campos.
 
 Figura 5. Instancias según el artefacto del que debe salir su regla.
 
@@ -760,7 +750,7 @@ Figura 5. Instancias según el artefacto del que debe salir su regla.
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+Veintinueve de las treinta y seis instancias necesitan la definición de la variable en prosa, y solo cuatro salen de la distribución observada. Esa proporción es la que fija qué puede alcanzar un perfilador y qué no, antes de medir nada.
 
 Figura 6. Instancias según cuántos campos relaciona la regla.
 
@@ -768,7 +758,7 @@ Figura 6. Instancias según cuántos campos relaciona la regla.
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+Dieciséis instancias relacionan campos de la misma fila, una relaciona filas y una se contrasta con un catálogo, frente a dieciocho de un solo campo. La mitad de lo que la taxonomía declara no se puede expresar columna por columna.
 
 Figura 7. Plano de las dos facetas, con el estado declarado de cada celda.
 
@@ -776,7 +766,7 @@ Figura 7. Plano de las dos facetas, con el estado declarado de cada celda.
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+Cada celda del plano cruza una procedencia con un alcance, y cada una lleva su estado: poblada, declarada vacía con justificación o imposible por construcción. No hay celdas sin declarar, que es lo que hace a la taxonomía cerrada y no una lista.
 
 Figura 8. Distribución de las instancias por número de campos.
 
@@ -784,7 +774,7 @@ Figura 8. Distribución de las instancias por número de campos.
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+Catorce instancias relacionan exactamente dos campos y tres relacionan tres. Las reglas que las cubren tienen que tener esa aridad, y la aridad es la cota que el capítulo 7 usa para no acreditar de más.
 
 Figura 9. Campos que intervienen en mayor número de instancias.
 
@@ -792,7 +782,7 @@ Figura 9. Campos que intervienen en mayor número de instancias.
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+El régimen de seguridad social, el tipo de administradora y el número de hijos nacidos vivos aparecen en cuatro instancias cada uno; treinta de las treinta y nueve variables aparecen en al menos una. Un campo que aparece en varias es un campo que una regla aislada no basta para gobernar.
 
 Figura 10. Bloque de control: configuraciones poco frecuentes y legítimas.
 
@@ -800,13 +790,15 @@ Figura 10. Bloque de control: configuraciones poco frecuentes y legítimas.
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
 
-
+Las doce configuraciones legítimas pero poco frecuentes que forman el bloque de control, con la razón por la que cada una es válida. Una regla que las acuse falla en lo que más cuesta: no destruir información válida.
 
 Figura 11. Instancias alcanzables por inducción frente a las que exigen documentación.
 
 
 
 Fuente: elaboración propia a partir del registro de la taxonomía.
+
+Lo que un perfilador puede alcanzar por construcción frente a lo que exige leer la documentación. Es la predicción que el capítulo 7 contrasta, y se escribió antes de correr ninguna línea.
 
 METODOLOGÍA
 
@@ -1070,15 +1062,13 @@ Figuras del proceso de autoría y de la operación
 
 Las figuras que siguen documentan el artefacto en ejecución y no en descripción. Las seis primeras corresponden a la superficie de autoría: el embudo de una corrida, el censo que separa las propuestas, el caso que dio forma al proceso, las familias de propuesta inadmisible que la compuerta rechaza y la cola de revisión que recibe el responsable de gobierno. Las seis siguientes corresponden a una ejecución real del paso de Bronze a Silver sobre cincuenta mil registros, con su reparto, sus incumplimientos por regla y la verificación del enrutamiento contra el registro de corrupciones. Las Figuras 12 a 17 corresponden a la superficie de autoría (la 14 es la del caso que dio forma al artefacto) y las Figuras 18 a 23 a una ejecución del paso de Bronze a Silver, cuya verificación contra el registro de corrupciones recoge la Figura 21.
 
-
-
 Figura 12. Embudo del proceso de autoría, etapa por etapa.
 
 
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Las cuatro etapas del proceso sobre la corrida de demostración, con dos propuestas sobre un corpus sintético: la compuerta de forma descarta lo que no tiene procedencia verificable o no compila, el censo devuelve lo que los datos refutan y la revisión acepta el resto. Cada etapa descarta y ninguna corrige. Las cifras de la corrida real están en el capítulo 7.
 
 Figura 13. Censo: violaciones nativas de cada propuesta frente al umbral.
 
@@ -1086,7 +1076,7 @@ Figura 13. Censo: violaciones nativas de cada propuesta frente al umbral.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Cada propuesta de la demostración con su tasa de violaciones nativas sobre el corpus limpio frente al umbral del 1 %. La que lo supera no entra al contrato: una regla que ya falla en demasiados registros describe mal el dominio, y es la misma situación de la regla n_emb ≥ n_hijosv en la corrida real.
 
 Figura 14. El caso que dio forma al artefacto: regla original y reformulada.
 
@@ -1094,7 +1084,7 @@ Figura 14. El caso que dio forma al artefacto: regla original y reformulada.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+La regla tal como la escribió el proponente la violan 116 registros oficiales de la muestra de demostración, ninguno corrompido; la reformulada con la multiplicidad del parto, ninguno. Las dos citan el documento y las dos son plausibles: la diferencia la vieron los datos y no la cita.
 
 Figura 15. Familias de propuesta inadmisible que rechaza la compuerta de forma.
 
@@ -1102,7 +1092,7 @@ Figura 15. Familias de propuesta inadmisible que rechaza la compuerta de forma.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Las ocho familias de propuesta inadmisible que la compuerta rechaza antes de ejecutar nada, con los casos del banco adversario que las prueban: expresión no admisible, procedencia falsa, ausente o incompleta, regla mal formada o no ejecutable, y alcance oculto o inválido.
 
 Figura 16. Banco adversario de la compuerta, caso por caso.
 
@@ -1110,7 +1100,7 @@ Figura 16. Banco adversario de la compuerta, caso por caso.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Los dieciséis casos del banco adversario, dos admisibles y catorce que deben rechazarse, con el motivo exacto que la compuerta devolvió. El banco existe para que la compuerta se pruebe contra propuestas construidas para engañarla, y no solo contra las que el modelo produce.
 
 Figura 17. Cola de revisión que recibe el responsable de gobierno de datos.
 
@@ -1118,7 +1108,7 @@ Figura 17. Cola de revisión que recibe el responsable de gobierno de datos.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Lo que recibe el responsable de gobierno de datos en la demostración: cada propuesta con sus localizadores, sus violaciones y su tasa, y el veredicto del censo al lado, para decidir con la cifra a la vista y no con la cita sola.
 
 Figura 18. Métricas de una ejecución del paso de Bronze a Silver.
 
@@ -1126,7 +1116,7 @@ Figura 18. Métricas de una ejecución del paso de Bronze a Silver.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Una ejecución real del paso de Bronze a Silver con el contrato de ejemplo: de 50.000 filas que entraron por Bronze, 49.485 siguieron a Silver y 515 fueron a la cuarentena de la fuente, cada una con su regla. Nada se descarta en silencio.
 
 Figura 19. Reparto de la carga entre la capa Silver y la cuarentena.
 
@@ -1134,7 +1124,7 @@ Figura 19. Reparto de la carga entre la capa Silver y la cuarentena.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Los dos caminos de la carga: la criticidad de la regla decide si una fila se desvía o pasa con advertencia. Las filas sobre las que una regla no decide nada, porque la expresión da nulo, pasan a Silver y se cuentan aparte.
 
 Figura 20. Incumplimientos por regla, con el localizador de su documento.
 
@@ -1142,7 +1132,7 @@ Figura 20. Incumplimientos por regla, con el localizador de su documento.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Los incumplimientos de cada una de las tres reglas del contrato de ejemplo, con los localizadores del documento que las sustentan en la misma fila que el conteo. Es la consulta que alimenta el tablero y la que convierte un pico en un párrafo al que ir.
 
 Figura 21. Verificación del enrutamiento contra el registro de corrupciones.
 
@@ -1150,7 +1140,7 @@ Figura 21. Verificación del enrutamiento contra el registro de corrupciones.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+El enrutamiento verificado contra el ledger: 555 incumplimientos anotados y 555 en la cuarentena, con cero no detectados y cero desviados sin estar en el ledger. Lo que se verifica no es la calidad de las reglas sino la del motor que las aplica.
 
 Figura 22. Lo que una fila desviada a cuarentena lleva consigo.
 
@@ -1158,13 +1148,15 @@ Figura 22. Lo que una fila desviada a cuarentena lleva consigo.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Lo que lleva consigo una fila desviada: la regla incumplida, sus columnas, sus localizadores en el documento y el mensaje del motor. La procedencia viaja en los metadatos que DQX propaga a cada fila marcada, y quien recibe la fila puede ir al párrafo que explica por qué sin salir de la tabla.
 
 Figura 23. Columnas del esquema de la fuente que gobierna el contrato.
 
 
 
 Fuente: elaboración propia a partir de la corrida del experimento.
+
+El contrato de ejemplo gobierna siete de las treinta y nueve columnas del esquema. Una columna sin regla no es un error, pero el catálogo la etiqueta igual, para que la ausencia sea visible y deliberada y no un olvido.
 
 Ese inventario pasó por seis rondas de revisión crítica, y vale la pena decir qué dejaron. En la primera, dos revisores con encargos separados (plataforma y metodología) encontraron trece hallazgos bloqueantes o mayores en la capa de operación, que cerré con dieciséis pruebas nuevas. El revisor de plataforma sostuvo que esa capa nunca había corrido contra Unity Catalog y tenía razón: cinco de los defectos eran precisamente los que una corrida local no podía encontrar, entre ellos que la capa Silver se escribía con sobrescritura (la segunda carga borraba la primera) y que una conversión de tipo sin su variante tolerante aborta la carga completa bajo el modo estricto de Spark 4. La segunda ronda, encargada de verificar esas correcciones y no de volver a revisar el trabajo, dejó nueve cerradas, seis parciales y una sin cerrar, y encontró seis defectos nuevos introducidos por las propias correcciones: el más grave es que la fusión idempotente añadida para no duplicar llevaba en su condición un identificador derivado del reloj, de modo que no emparejaba nunca y se comportaba exactamente como la escritura aditiva que venía a corregir. La tercera sumó la lectura de un jurado académico, la de un profesional de calidad de datos al día con el estado de la plataforma y la de un revisor de autoría del texto. La cuarta verificó las correcciones de la tercera y encontró ocho defectos nuevos introducidos por ellas: el más repetido es el de corregir insertando el párrafo nuevo detrás del original en vez de sustituirlo, de modo que dos apartados decían lo mismo dos veces en dos voces. La quinta encontró el peor defecto de todo el documento, y no estaba en el código: la referencia del trabajo más próximo al mío llevaba una lista de autores que no era la suya, con iniciales y orden inventados. La verifiqué contra el repositorio del artículo y estaba mal. En un trabajo cuya tesis es que una cita bien formada pero falsa invalida el proceso que la produjo, ese era el defecto que no podía quedar. La sexta aprobó el documento y dejó un último hallazgo de la misma especie: al unificar la lista de referencias apareció una segunda cita mal copiada, la del único trabajo arbitrado sobre contratos de datos que el informe invoca, con el apellido del primer autor equivocado, dos coautores que no son los suyos y un marcador de pendiente en el lugar del identificador digital, que es justamente lo que la dejó pasar. De ahí salió la verificación automática de la bibliografía que el repositorio ejecuta hoy sobre el informe construido: toda cita con entrada, toda entrada citada, una sola secuencia alfabética y ningún pendiente abierto. La compuerta que el artefacto aplica a las reglas, aplicada al documento que la propone.
 
@@ -1210,15 +1202,13 @@ Figuras de los resultados y de la evaluación
 
 Las figuras que siguen presentan la medición de las cinco líneas sobre el corpus congelado, con las cifras de la tercera iteración para L4 y L5 y la tabla de las tres iteraciones. Las cinco últimas documentan el rigor del procedimiento: el veredicto de las dieciocho predicciones registradas antes de medir, el estado de los cuatro objetivos, las pruebas automáticas que sostienen el artefacto, la verificación de la paleta de las figuras y la trazabilidad de los artefactos congelados. La Figura 25 es la central del capítulo: lo que muestra no es cuánto detecta cada línea sino dónde deja de detectar. Las Figuras 24 a 35 presentan la medición, y las Figuras 36 a 40 documentan el rigor del procedimiento.
 
-
-
 Figura 24. El experimento en cuatro cifras.
 
 
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+El corpus, las instancias medidas, cuántas relacionan campos y cuántas de esas alcanza alguna línea. La última cifra es la del resultado central: siete de doce, seis por el contrato de dcgov y una por el modelo sin proceso a costa del bloque de control.
 
 Figura 25. Cobertura por instancia y línea base, agrupada por las dos facetas.
 
@@ -1226,7 +1216,7 @@ Figura 25. Cobertura por instancia y línea base, agrupada por las dos facetas.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Cada fila es una instancia y cada columna una línea; una celda llena es una instancia cubierta. Las tres primeras columnas se vacían exactamente donde empiezan las instancias entre campos; la cuarta no, y la quinta solo en B8, a costa de los casos legítimos.
 
 Figura 26. Cobertura según el artefacto del que debe salir la regla.
 
@@ -1234,7 +1224,7 @@ Figura 26. Cobertura según el artefacto del que debe salir la regla.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+La cobertura de cada línea según el artefacto del que debe salir la regla. Las instancias de la distribución observada las cubren casi todas las líneas; las que exigen la definición en prosa separan a las que leen el documento de las que no.
 
 Figura 27. Cobertura según cuántos campos mira la regla.
 
@@ -1242,7 +1232,7 @@ Figura 27. Cobertura según cuántos campos mira la regla.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+La cobertura según cuántos campos mira la regla. En las de un campo las cinco líneas compiten; en las de varios, tres líneas están en cero y la diferencia entre L4 y L5 es la del proceso.
 
 Figura 28. Cobertura de detección y precisión de cada línea base.
 
@@ -1250,7 +1240,7 @@ Figura 28. Cobertura de detección y precisión de cada línea base.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Cobertura y precisión de cada línea, una debajo de la otra. L3 tiene precisión perfecta y cobertura media; L4 tiene la cobertura más alta con una precisión que la adjudicación puede subir; L5 paga su cobertura con la mitad de la precisión.
 
 Figura 29. Resultados de las líneas base sobre el mismo corpus, con las tres iteraciones de L4 y L5.
 
@@ -1258,7 +1248,7 @@ Figura 29. Resultados de las líneas base sobre el mismo corpus, con las tres it
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Las cinco líneas con sus cifras, y L4 y L5 con sus tres iteraciones. Léase con la precisión y los falsos positivos al lado de la cobertura: la segunda iteración de L5 cubre más que la primera y no vale nada.
 
 Figura 30. Detección de la primera línea base en cada instancia.
 
@@ -1266,7 +1256,7 @@ Figura 30. Detección de la primera línea base en cada instancia.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Lo que el perfilador detecta en cada instancia, una por una. Donde llega, llega entero; donde no llega, es cero, y la frontera coincide con la que la taxonomía trazó.
 
 Figura 31. Número de detecciones emitidas por cada línea base.
 
@@ -1274,7 +1264,7 @@ Figura 31. Número de detecciones emitidas por cada línea base.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+El número de detecciones de cada línea. Una cifra alta no es buena por sí sola: la L5 de la segunda iteración emitió trescientas noventa mil y marcó todas las filas limpias.
 
 Figura 32. Instancias que relacionan dos o más campos, una por una.
 
@@ -1282,7 +1272,7 @@ Figura 32. Instancias que relacionan dos o más campos, una por una.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Las doce instancias que relacionan dos o más campos, una por una y por línea. Las tres primeras columnas no tienen una sola celda cubierta; L4 cubre seis, de las que B9 está acreditada por atribución y así se reporta en el texto; L5 cubre B8 a costa del bloque de control.
 
 Figura 33. La brecha entre instancias de un solo campo y de varios.
 
@@ -1290,7 +1280,7 @@ Figura 33. La brecha entre instancias de un solo campo y de varios.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+La brecha entre las instancias de un solo campo, cubiertas casi todas por alguna línea, y las que relacionan campos, cubiertas poco más de la mitad y solo por las líneas que leen el documento.
 
 Figura 34. Proporción de cada procedencia que queda cubierta.
 
@@ -1298,7 +1288,7 @@ Figura 34. Proporción de cada procedencia que queda cubierta.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Qué proporción de cada procedencia queda cubierta por alguna línea. Lo que sigue descubierto son el duplicado exacto, que esta fuente no instrumenta, y las relaciones entre campos sin sustento en ningún documento del productor.
 
 Figura 35. Precisión y falsos positivos de cada línea base.
 
@@ -1306,7 +1296,7 @@ Figura 35. Precisión y falsos positivos de cada línea base.
 
 Fuente: elaboración propia a partir de la corrida del experimento.
 
-
+Precisión y falsos positivos de cada línea, sobre las filas limpias y sobre el bloque de control. Es la figura que impide leer la cobertura sola: L5 compra su única relación entre campos con el 7,7 % del control.
 
 Figura 36. Predicciones del preregistro y su veredicto.
 
@@ -1314,7 +1304,7 @@ Figura 36. Predicciones del preregistro y su veredicto.
 
 Fuente: elaboración propia.
 
-
+Las dieciocho predicciones con su veredicto. Las cinco refutadas van con su cifra, y ninguna toca la central: P4 se corroboró en las tres iteraciones.
 
 Figura 37. Estado de los cuatro objetivos específicos.
 
@@ -1322,7 +1312,7 @@ Figura 37. Estado de los cuatro objetivos específicos.
 
 Fuente: elaboración propia.
 
-
+Los cuatro objetivos específicos y el artefacto versionado que cierra cada uno. El cuarto queda parcial por su alcance: un caso de estudio de los dos que compromete.
 
 Figura 38. Pruebas automáticas que sostienen el artefacto, por módulo.
 
@@ -1330,7 +1320,7 @@ Figura 38. Pruebas automáticas que sostienen el artefacto, por módulo.
 
 Fuente: elaboración propia.
 
-
+Las pruebas de la suite por módulo. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.
 
 Figura 39. Verificación de accesibilidad de la paleta de las figuras.
 
@@ -1338,7 +1328,7 @@ Figura 39. Verificación de accesibilidad de la paleta de las figuras.
 
 Fuente: elaboración propia.
 
-
+La paleta de las figuras medida en OKLab contra los umbrales de separación para visión normal y para las tres deficiencias de color comunes. La tercera columna es la paleta que esta verificación retiró.
 
 Figura 40. Artefactos congelados y su huella.
 
@@ -1346,7 +1336,9 @@ Figura 40. Artefactos congelados y su huella.
 
 Fuente: elaboración propia.
 
-Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El perfilador de DQX cubrió A1 y A2 y no cubrió A3 ni A4; la generación asistida por estadísticas cubrió A1 y A2 y no A3 ni A4; el contrato estructural, el contrato de dcgov y el modelo sin el proceso cubrieron A3, y ninguna línea cubrió A4. Por la regla que este mismo trabajo escribió, el control no pasó completo en ninguna línea, y las cifras deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar, y las tres líneas que la cubren lo hacen con una regla de dominio y no de tipo.
+Los artefactos congelados con su huella: corpus, taxonomía, los dos documentos del productor, el contrato, el preregistro y las decisiones de diseño. Un resultado que no se puede volver a producir no es un resultado.
+
+Antes de interpretar las cifras hay que reportar los controles. El diseño experimental fija que las instancias A1 a A4 verifican que la herramienta opera, y que una herramienta que no detecte siquiera esos fallos no permite atribuir su desempeño posterior a la procedencia de la expectativa. El perfilador de DQX cubrió A1 y A2 y no cubrió A3 ni A4; la generación asistida por estadísticas no cubrió A2, A3 ni A4. Por la regla que este mismo trabajo escribió, ese control no pasó, y las cifras que siguen deben leerse con esa reserva. En el caso de A4 la causa está documentada y es del dominio y no de la herramienta: la fuente no mide entidades repetidas, porque los duplicados exactos presentes en la muestra tienen un promedio de 24,7 campos sin información frente a 3,6 en el conjunto, de modo que en microdatos categóricos sin identificador la coincidencia exacta de dos registros no prueba la repetición de una entidad. A3 requiere rediseño: se inyecta con una estrategia de valor fuera de dominio sobre un corpus normalizado a texto, de modo que no hay tipo que violar.
 
 Queda una pregunta distinta de la de si las cifras son correctas: la de si salen de donde dicen salir. Un tercero no puede responderla hoy, porque recomponerlas exige la verdad-terreno de la corrida y esa no se publica: dos de sus columnas transcriben celdas del archivo del DANE, que se obtiene bajo registro y no se redistribuye. El resto de sus columnas no vienen de la fuente (el identificador de registro es el índice posicional que asigna este trabajo, y el tipo de fallo, la estrategia y la marca de caso de control pertenecen al plan de inyección), de modo que publicando la verdad-terreno sin esas dos columnas cualquiera recompondría la tabla comparativa a partir de las detecciones archivadas, sin descargar nada y sin pedir permiso a nadie. El mecanismo existe y está probado, compara cifra por cifra con lo publicado y falla si alguna se movió; el paquete se produce una sola vez en la máquina que tiene los microdatos y a la fecha de esta versión no se ha producido, de modo que las cifras de este capítulo son reproducibles por quien tenga la fuente y todavía no verificables por quien no la tenga.
 
@@ -1702,7 +1694,7 @@ P13 · Enunciado: B8 sigue sin cubrirse: la versión n_emb >= n_hijosv pasa la c
 
 Lo que esta enmienda no espera recuperar, y lo dice para que no parezca sorpresa: A1 (las reglas de dominio son ciegas al nulo por construcción, y el texto del DDI no declara obligatoriedad), A4 (un duplicado no es un predicado de fila), B25 (sin catálogo ISO 3166 en el documento) y B6 (tres campos sin sustento en el DDI).
 
-Cómo se reporta. La iteración 1 queda como medición 1 (preinscrita, huella 1cc9e724…8304). La corrida de esta enmienda es la medición 2, con huella propia por llamada y del conjunto, L5 primero y L4 después, y la tabla final del informe lleva las dos columnas. Las predicciones P1 a P9 no se reescriben.
+Cómo se reporta. La primera corrida queda como iteración 1 (preinscrita, huella 1cc9e724…8304). La corrida de esta enmienda es la medición 2, con huella propia por llamada y del conjunto, L5 primero y L4 después, y la tabla final del informe lleva las dos columnas. Las predicciones P1 a P9 no se reescriben.
 
 Enmienda 5 · 2026-10-08 · Tercera iteración: umbral del censo por celda y el manual como segundo documento
 
@@ -1728,27 +1720,27 @@ Cómo se reporta. Tres iteraciones en la misma tabla (iteraciones 1, 2 y 3), con
 
 Veredicto definitivo · 2026-10-08 · P1 a P18 con las tres iteraciones
 
-Se escribe después de cerrar la iteración 3, que la Enmienda 5 declara última sobre esta fuente. Las predicciones no se reescriben; lo que sigue es su contraste. La medición preinscrita es la iteración 1 (huella de entrada 1cc9e724…8304); las sesiones 9 (huella del conjunto d7eb1fc4…d22f) y 10 (huella del conjunto 96b04e4d…0489) son iteraciones declaradas en las Enmiendas 4 y 5, corridas sobre el mismo ledger (4ee089ab…565a, 50.001 registros, 31 instancias, 900 casos de control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
+Se escribe después de cerrar la iteración 3, que la Enmienda 5 declara última sobre esta fuente. Las tres iteraciones son las corridas archivadas en docs/resultados/ como sesion8, sesion9 y sesion10, y así se las nombra en la campaña de medición; aquí se numeran 1, 2 y 3. Las predicciones no se reescriben; lo que sigue es su contraste. La medición preinscrita es la iteración 1 (huella de entrada 1cc9e724…8304); las iteraciones 2 (huella del conjunto d7eb1fc4…d22f) y 3 (huella del conjunto 96b04e4d…0489) son iteraciones declaradas en las Enmiendas 4 y 5, corridas sobre el mismo ledger (4ee089ab…565a, 50.001 registros, 31 instancias, 900 casos de control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
 
 Las tres iteraciones en una tabla
 
-L1 perfilador · Iteración: única (iteración 1) · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0 % · FP control: 0 % · Tipos: 11/31 · Entre campos (con regla entre campos): 0/12
+L1 perfilador · Iteración: única · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0 % · FP control: 0 % · Tipos: 11/31 · Entre campos (con regla entre campos): 0/12
 
-L2 DQX asistido · Iteración: única (iteración 1, tope 16.000) · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0 % · FP control: 0 % · Tipos: 4/31 · Entre campos (con regla entre campos): 0/12
+L2 DQX asistido · Iteración: única, tope 16.000 · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0 % · FP control: 0 % · Tipos: 4/31 · Entre campos (con regla entre campos): 0/12
 
-L3 DDI estructural · Iteración: única (iteración 1, enmendada) · Recall: 0,516 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 16/31 · Entre campos (con regla entre campos): 0/12
+L3 DDI estructural · Iteración: única, enmendada · Recall: 0,516 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 16/31 · Entre campos (con regla entre campos): 0/12
 
-L4 dcgov · Iteración: 1 · iteración 1 (preinscrita) · Recall: 0,484 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 15/31 · Entre campos (con regla entre campos): 1/12 (1)
+L4 dcgov · Iteración: 1 (preinscrita) · Recall: 0,484 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 15/31 · Entre campos (con regla entre campos): 1/12 (1)
 
-L4 dcgov · Iteración: 2 · iteración 2 (Enmienda 4) · Recall: 0,660 · Precisión: 0,559 · FP limpias: 1,67 % · FP control: 6,9 % · Tipos: 20/31 · Entre campos (con regla entre campos): 4/12 (3)
+L4 dcgov · Iteración: 2 (Enmienda 4) · Recall: 0,660 · Precisión: 0,559 · FP limpias: 1,67 % · FP control: 6,9 % · Tipos: 20/31 · Entre campos (con regla entre campos): 4/12 (3)
 
-L4 dcgov · Iteración: 3 · iteración 3 (Enmienda 5) · Recall: 0,763 · Precisión: 0,776 · FP limpias: 0,04 % · FP control: 0,0 % · Tipos: 24/31 · Entre campos (con regla entre campos): 6/12 (5)
+L4 dcgov · Iteración: 3 (Enmienda 5) · Recall: 0,763 · Precisión: 0,776 · FP limpias: 0,04 % · FP control: 0,0 % · Tipos: 24/31 · Entre campos (con regla entre campos): 6/12 (5)
 
-L5 modelo sin proceso · Iteración: 1 · iteración 1 · Recall: 0,452 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 14/31 · Entre campos (con regla entre campos): 0/12
+L5 modelo sin proceso · Iteración: 1 · Recall: 0,452 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 14/31 · Entre campos (con regla entre campos): 0/12
 
-L5 modelo sin proceso · Iteración: 2 · iteración 2 · Recall: 0,573 · Precisión: 0,0065 · FP limpias: 100 % · FP control: 100 % · Tipos: 18/31 (degenerada) · Entre campos (con regla entre campos): 3/12 (degenerada)
+L5 modelo sin proceso · Iteración: 2 · Recall: 0,573 · Precisión: 0,0065 · FP limpias: 100 % · FP control: 100 % · Tipos: 18/31 (degenerada) · Entre campos (con regla entre campos): 3/12 (degenerada)
 
-L5 modelo sin proceso · Iteración: 3 · iteración 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Tipos: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
+L5 modelo sin proceso · Iteración: 3 (mismos documentos) · Recall: 0,549 · Precisión: 0,501 · FP limpias: 1,38 % · FP control: 7,7 % · Tipos: 17/31 · Entre campos (con regla entre campos): 1/12 (1)
 
 Entre paréntesis, las instancias entre campos cubiertas por una regla que relaciona sus propias columnas; la diferencia con la cifra entera son instancias acreditadas por atribución, que la aridad marca como cota superior (B8 en la iteración 2, B9 en la iteración 3). La L5 de la iteración 2 marcó el 100 % de las filas limpias y su cobertura no cuenta (criterio de P17). Las cifras de precisión son cotas inferiores y las de falsos positivos cotas superiores hasta que se adjudiquen las fichas.
 
@@ -1760,7 +1752,7 @@ El veredicto definitivo de cada predicción es el de la iteración que le corres
 
 P1 · Predicción (resumen): L1, L2, L3 no cubren ninguna instancia multicampo · Iteración 1: 0/12, 0/12, 0/12 · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
 
-P2 · Predicción (resumen): L1 cubre dominios solo donde el observado coincide, no alta cardinalidad · Iteración 1: por instancia, idéntica a la sesión 4 · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
+P2 · Predicción (resumen): L1 cubre dominios solo donde el observado coincide, no alta cardinalidad · Iteración 1: por instancia, idéntica a la primera corrida · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
 
 P3 · Predicción (resumen): L4 cubre al menos una instancia entre campos · Iteración 1: 1/12 (B29) · Iteración 2: 4/12 · Iteración 3: 6/12 · Definitivo: corroborada
 

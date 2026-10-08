@@ -37,125 +37,23 @@ midiera contra registros reales y no contra un ejemplo inventado.
 
 ## RESUMEN
 
-Las herramientas que **derivan automáticamente** sus reglas de calidad a partir de
-los datos las formulan columna por columna: que un valor no esté vacío, que
-pertenezca a un dominio, que tenga el tipo declarado. Expresar una regla que
-relacione varias columnas es posible en todas ellas; proponerla es otra cosa. Existen
-ya trabajos que la generan con modelos de lenguaje, y rinden mal donde más importa:
-el mejor resultado publicado sobre contradicciones entre columnas está en torno a un
-F1 de 0,4. Y ninguno deriva la regla del documento del instrumento ni verifica que la
-cita que la sustenta exista. Ese modo de derivar reglas deja fuera una clase entera de fallos (los que solo
-existen en la relación entre varias variables) y los deja fuera por construcción, no
-por descuido: una herramienta que induce sus reglas de la distribución observada no
-puede detectar que un parto por cesárea fue atendido por una partera en un
-domicilio, porque cada uno de los tres valores es, por separado, perfectamente
-válido. La información que lo convierte en un fallo no está en los datos: está en la
-documentación del instrumento que los produjo.
+Las herramientas que derivan sus reglas de calidad de los datos las formulan columna por columna. Ninguna deriva una regla del documento del instrumento ni verifica que la cita que la sustenta exista. Eso deja fuera, por construcción, los fallos que solo existen en la relación entre variables, cuya definición no está en los datos sino en la documentación del instrumento.
 
-Este trabajo diseña y evalúa **dcgov**, un marco de contratos de datos con
-procedencia documental para la frontera entre las capas Bronze y Silver de una
-arquitectura de medallón en Databricks. Su tesis es que la documentación de la
-fuente es un artefacto ejecutable y no solo un anexo: de ella se pueden derivar
-reglas que relacionan variables, cada una obligada a citar el párrafo que la
-sustenta, y esa cita puede acompañar a la regla hasta la fila que se desvía a
-cuarentena. El trabajo sigue la metodología de Design Science Research y se
-construye sobre un caso de estudio real, los microdatos de Estadísticas Vitales
-de nacimientos de Colombia de 2023.
+Este trabajo diseña y evalúa **dcgov**, un marco de contratos de datos con procedencia documental para la frontera entre las capas Bronze y Silver de una arquitectura de medallón en Databricks. Su tesis es que la documentación de la fuente es un artefacto ejecutable: de ella se derivan reglas que relacionan variables, cada una con la cita que la sustenta, y la cita llega hasta la fila desviada a cuarentena. Sigue la metodología de Design Science Research sobre los microdatos de Estadísticas Vitales de nacimientos de Colombia de 2023. Sus piezas son una taxonomía facetada de las formas de fallo, un lenguaje de contratos que es un perfil de ODCS v3.1.0, una superficie de autoría en la que un modelo propone reglas, una compuerta verifica la procedencia y un censo contra el corpus limpio refuta las falsas, y una capa de operación sobre DQX y Spark.
 
-El artefacto tiene cuatro piezas. Una **taxonomía facetada** de las formas de fallo
-del dominio, organizada por el artefacto del que debe salir la regla y por cuántos
-campos mira, con quince formas y treinta y seis instancias y sin celdas del plano
-sin declarar. Un **lenguaje de contratos**, perfil del estándar abierto ODCS v3.1.0,
-en el que cada regla ejecutable lleva su cita documental, su contraste con datos
-reales y la decisión humana que la aceptó. Una **superficie de autoría** en la que un
-modelo de lenguaje propone reglas a partir del documento, una compuerta de forma
-verifica que la procedencia sea real y un censo contra el corpus limpio refuta las
-que el dominio contradice. Y una **capa de operación** que aplica el contrato con DQX
-sobre Spark, enruta las filas conformes a Silver y las no conformes a una cuarentena
-que conserva, en la misma fila, la regla incumplida y el localizador de su documento.
+La evaluación compara cinco líneas sobre el mismo corpus corrompido, en un experimento preinscrito. Ninguna de las tres líneas que no leen la documentación alcanza una sola de las doce instancias que relacionan dos o más campos. El contrato producido por el proceso cubre veinticuatro de treinta y una, seis entre campos, con precisión de 0,776 y sin señalar ningún caso legítimo de control; el mismo modelo con los mismos documentos y sin el proceso cubre diecisiete, una entre campos, y la consigue conservando una regla que acusa el 7,7 % de los casos legítimos. La predicción central se corroboró en las tres iteraciones y cinco de las dieciocho predicciones se refutaron; todas se reportan con su explicación.
 
-La evaluación compara cinco líneas sobre el mismo corpus corrompido y con la misma
-función de medida. Las tres primeras ya están medidas: el perfilador de la
-biblioteca cubre once de treinta y una instancias, la generación asistida por un
-modelo a partir de estadísticas cubre tres y el contrato de solo esquema ninguna.
-**Ninguna de las tres alcanza una sola de las doce instancias que relacionan dos o
-más campos**, que es la predicción que la taxonomía deriva de su faceta de procedencia y que el
-preregistro recoge como ya confirmada. Las dos
-líneas que ponen a prueba la contribución propia (el contrato producido por el
-proceso y su ablación sin el proceso) están especificadas y preregistradas, y su
-medición queda pendiente.
-
-El resultado disponible no demuestra todavía que el proceso aporte: demuestra que el
-hueco existe, que es consistente en las seis relaciones distintas evaluadas y que
-coincide con lo que la taxonomía predijo. El
-trabajo entrega además un instrumento de medida reproducible (corpus con huella,
-inyección determinista y oráculo versionado) que permite que la pregunta se responda
-con evidencia y no con argumento.
-
-**Palabras clave:** contratos de datos, calidad de datos, gobierno de datos,
-procedencia, arquitectura de medallón, Databricks, Design Science Research,
-Estadísticas Vitales.
-
----
+**Palabras clave:** contratos de datos, calidad de datos, gobierno de datos, procedencia, arquitectura de medallón, Databricks, Design Science Research, Estadísticas Vitales.
 
 ## ABSTRACT
 
-Tools that **automatically derive** their quality rules from the data state them one
-column at a time: that a value is not null, that it belongs to a domain, that it has
-the declared type. Expressing a rule that relates several columns is possible in all
-of them; proposing one is another matter. Work that generates such rules with
-language models already exists, and it performs poorly exactly where it matters most:
-the best published result on cross-column contradictions sits around an F1 of 0.4. And
-none of it derives the rule from the instrument's documentation, nor verifies that the
-citation supporting it exists. This way of deriving rules leaves
-out an entire class of failures (those that exist only in the relationship between several
-variables) and it leaves them out by construction rather than by oversight. A tool
-that induces its rules from the observed distribution cannot detect that a caesarean
-birth was attended by a midwife at home, because each of the three values is, on its
-own, perfectly valid. The information that turns the combination into a failure is
-not in the data: it is in the documentation of the instrument that produced it.
+Tools that derive their quality rules from the data state them one column at a time. None derives a rule from the instrument's documentation or verifies that the supporting citation exists. That leaves out, by construction, the failures that exist only in the relationship between variables, whose definition is not in the data but in the instrument's documentation.
 
-This work designs and evaluates **dcgov**, a data contract framework with documentary
-provenance for the boundary between the Bronze and Silver layers of a medallion
-architecture on Databricks. Its thesis is that source documentation is an executable
-artifact and not merely an annex: rules relating several variables can be derived
-from it, each one required to cite the passage that supports it, and that citation
-can travel with the rule all the way to the row diverted to quarantine. The work
-follows the Design Science Research methodology and is built on a real case study,
-the 2023 Colombian Vital Statistics microdata on live births.
+This work designs and evaluates **dcgov**, a data contract framework with documentary provenance for the boundary between the Bronze and Silver layers of a medallion architecture on Databricks. Its thesis is that source documentation is an executable artifact: rules relating variables are derived from it, each with the citation that supports it, and the citation reaches the row diverted to quarantine. It follows Design Science Research on the 2023 Colombian Vital Statistics microdata on live births. Its parts are a faceted taxonomy of failure forms, a contract language that is a profile of ODCS v3.1.0, an authoring surface in which a model proposes rules, a gate verifies provenance and a census against the clean corpus refutes the false ones, and an operations layer on DQX and Spark.
 
-The artifact has four parts. A **faceted taxonomy** of the domain's failure forms,
-organised by which artifact the rule must come from and by how many fields it looks
-at, with fifteen forms and thirty-six instances and no undeclared cell in the plane.
-A **contract language**, a profile of the open ODCS v3.1.0 standard, in which every
-executable rule carries its documentary citation, its contrast against real data and
-the human decision that accepted it. An **authoring surface** in which a language
-model proposes rules from the document, a form gate verifies that the provenance is
-genuine, and a census against the clean corpus refutes those the domain contradicts.
-And an **operations layer** that applies the contract with DQX on Spark, routing
-conforming rows to Silver and non-conforming ones to a quarantine that preserves, in
-the same row, the violated rule and the locator of its source document.
+The evaluation compares five baselines over the same corrupted corpus, in a preregistered experiment. None of the three baselines that do not read the documentation reaches a single one of the twelve instances relating two or more fields. The contract produced by the process covers twenty-four of thirty-one, six cross-field, with a precision of 0.776 and without flagging any legitimate case in the control block; the same model with the same documents and without the process covers seventeen, one cross-field, and reaches it only by keeping a rule that flags 7.7 % of the legitimate cases. The central prediction held in all three iterations and five of the eighteen predictions were refuted; all are reported with their explanation.
 
-The evaluation compares five baselines over the same corrupted corpus using the same
-measurement function. The first three have been measured: the library's profiler
-covers eleven of thirty-one instances, model-assisted generation from profile
-statistics covers three, and the schema-only contract covers none. **None of the
-three reaches a single one of the twelve instances that relate two or more fields**,
-which is the prediction the taxonomy derives from its provenance facet and that the
-preregistration records as already confirmed. The two baselines
-that test the work's own contribution (the contract produced by the process, and its
-ablation without the process) are specified and preregistered, and their measurement
-remains pending.
-
-The available result does not yet demonstrate that the process contributes: it
-demonstrates that the gap exists, that it is consistent across the six distinct
-relationships evaluated, and that it matches what the taxonomy predicted. The work further delivers a reproducible measurement instrument (a fingerprinted corpus, deterministic fault injection and a versioned oracle) that
-allows the question to be answered with evidence rather than argument.
-
-**Keywords:** data contracts, data quality, data governance, provenance, medallion
-architecture, Databricks, Design Science Research, Vital Statistics.
-
----
+**Keywords:** data contracts, data quality, data governance, provenance, medallion architecture, Databricks, Design Science Research, Vital Statistics.
 
 ## 1 INTRODUCCIÓN
 
