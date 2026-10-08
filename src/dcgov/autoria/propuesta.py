@@ -153,6 +153,55 @@ def _validar(p: Propuesta, columnas: set[str], localizadores: set[str], document
     return None
 
 
+_ARRANQUE_YAML = re.compile(r"^[ \t]*(?:(?:reglas|rules)[ \t]*:[ \t]*$|-[ \t]+\w+[ \t]*:)", re.M)
+
+
+def _leer_yaml(respuesta: str):
+    """El YAML que viene dentro de la respuesta, venga como venga.
+
+    El modelo suele envolverlo en una valla de codigo, y a veces lo precede de
+    una frase sin valla: «Aqui estan las reglas:» y debajo la lista. YAML lee esa
+    frase como un escalar y la primera clave de la lista como una continuacion,
+    y falla con «mapping values are not allowed here» en la linea 2. Asi murio
+    la primera autoria de la sesion 8 que llego a tener respuesta (8 de octubre
+    de 2026), con la propuesta entera ya escrita. No se enmienda la respuesta:
+    se busca donde empieza el YAML y se lee desde ahi, y lo que hay antes se
+    ignora, que es lo mismo que haria quien lo leyera.
+    """
+    bloque = respuesta.strip()
+    # En orden de confianza: la valla de codigo, el texto desde donde arranca
+    # el YAML, y por ultimo el bloque entero. El bloque entero va el ultimo y
+    # no el primero porque «Aqui estan las reglas:» seguido de la lista NO
+    # falla al leerse: YAML lo entiende como un diccionario con esa frase por
+    # clave y la lista por valor, y la propuesta saldria vacia sin que nadie
+    # supiera por que.
+    candidatos = []
+    if "```" in bloque:
+        candidatos += re.findall(r"```(?:ya?ml)?[ \t]*\n(.*?)```", bloque, flags=re.S) or [bloque.replace("```", "")]
+    m = _ARRANQUE_YAML.search(bloque)
+    if m and m.start() > 0:
+        candidatos.append(bloque[m.start():])
+    candidatos.append(bloque)
+
+    ultimo: Exception | None = None
+    primero_leido = None
+    for c in candidatos:
+        try:
+            crudo = yaml.safe_load(c)
+        except yaml.YAMLError as exc:
+            ultimo = exc
+            continue
+        if isinstance(crudo, dict) and (crudo.get("reglas") or crudo.get("rules")):
+            return crudo.get("reglas") or crudo.get("rules")
+        if isinstance(crudo, list):
+            return crudo
+        if primero_leido is None:
+            primero_leido = crudo
+    if primero_leido is not None:
+        return [primero_leido] if isinstance(primero_leido, dict) else primero_leido
+    raise ValueError(f"la respuesta no es YAML valido: {str(ultimo)[:200]}") from ultimo
+
+
 def parsear(respuesta: str, columnas, localizadores, documento: str = "") -> list[Propuesta]:
     """Propuestas que vienen en la respuesta del proponente.
 
@@ -166,16 +215,7 @@ def parsear(respuesta: str, columnas, localizadores, documento: str = "") -> lis
     fallo que dejaria sin sentido a todo el proceso.
     """
     columnas, localizadores = set(columnas), set(localizadores)
-    bloque = respuesta.strip()
-    if "```" in bloque:  # el modelo suele envolver el YAML en una valla de codigo
-        partes = re.findall(r"```(?:ya?ml)?\s*\n(.*?)```", bloque, flags=re.S)
-        bloque = partes[0] if partes else bloque.replace("```", "")
-    try:
-        crudo = yaml.safe_load(bloque)
-    except yaml.YAMLError as exc:
-        raise ValueError(f"la respuesta no es YAML valido: {str(exc)[:200]}") from exc
-    if isinstance(crudo, dict):
-        crudo = crudo.get("reglas") or crudo.get("rules") or [crudo]
+    crudo = _leer_yaml(respuesta)
     if not isinstance(crudo, list):
         raise ValueError("la respuesta no es una lista de reglas")
 

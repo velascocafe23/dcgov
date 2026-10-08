@@ -138,6 +138,13 @@ def test_el_yaml_envuelto_en_una_valla_de_codigo_se_entiende():
     assert parsear(f"Aqui van:\n```yaml\n{BUENA}```\n", COLUMNAS, LOCALIZADORES)[0].viable
 
 
+def test_una_frase_antes_del_yaml_sin_valla_no_lo_invalida():
+    """Así murió la primera autoría con respuesta de la sesión 8: una frase de
+    cortesía, y debajo la lista, sin valla de código."""
+    assert parsear(f"Aquí están las reglas propuestas:\n{BUENA}", COLUMNAS, LOCALIZADORES)[0].viable
+    assert parsear(f"Claro.\n\nreglas:\n{BUENA}", COLUMNAS, LOCALIZADORES)[0].viable
+
+
 def test_una_respuesta_que_no_es_yaml_falla_con_su_motivo():
     with pytest.raises(ValueError, match="no es YAML|no es una lista"):
         parsear("lo siento, no puedo ayudarte con eso", COLUMNAS, LOCALIZADORES)

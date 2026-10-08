@@ -89,7 +89,16 @@ superficie = Superficie(
 # el cuaderno corre desde `notebooks/` y una ruta relativa al repositorio no vale.
 from dcgov.fuentes import variables_ddi
 
-superficie.proponer(localizadores={v.id for v in variables_ddi(DDI, FICHERO)}).censar()
+# La respuesta cruda se guarda ANTES de leerla: si el analisis falla, lo que el
+# modelo dijo queda en el volumen y no solo en una traza. La primera autoria con
+# respuesta de la sesion 8 fallo al leer y no dejo la respuesta en ningun sitio.
+try:
+    superficie.proponer(localizadores={v.id for v in variables_ddi(DDI, FICHERO)})
+finally:
+    os.makedirs(SALIDA, exist_ok=True)
+    with open(f"{SALIDA}/respuesta_cruda.txt", "w") as f:
+        f.write(superficie.respuesta or "")
+superficie.censar()
 
 print(f"modelo      {superficie.corrida.modelo} · {superficie.corrida.segundos:.1f} s")
 print(f"propuestas  {len(superficie.propuestas)} · {superficie.conteo()}")
