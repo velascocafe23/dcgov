@@ -816,7 +816,7 @@ La contribución de este trabajo no es ese proceso, que converge con lo que ya s
 
 Figuras de la caracterización del problema
 
-Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La última de ellas registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta. La Figura 4 inventaria las formas y la Figura 7 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 11 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
+Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué parte del plano de las dos facetas queda poblada. La Figura 4 inventaria las formas y la Figura 7 muestra el plano de las dos facetas cerrado, sin celdas sin declarar; la Figura 11 registra lo que un perfilador puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.
 
 Figura 4. Formas de fallo del dominio y número de instancias de cada una.
 
@@ -1132,7 +1132,7 @@ A la fecha de esta versión del informe se encuentran implementados el lenguaje 
 
 Figuras del proceso de autoría y de la operación
 
-Las figuras que siguen documentan el artefacto en ejecución y no en descripción. Las seis primeras corresponden a la superficie de autoría: el embudo de una corrida, el censo que separa las propuestas, el caso que dio forma al proceso, las familias de propuesta inadmisible que la compuerta rechaza y la cola de revisión que recibe el responsable de gobierno. Las seis siguientes corresponden a una ejecución real del paso de Bronze a Silver sobre cincuenta mil registros, con su reparto, sus incumplimientos por regla y la verificación del enrutamiento contra el registro de corrupciones. Las Figuras 12 a 17 corresponden a la superficie de autoría (la 14 es la del caso que dio forma al artefacto) y las Figuras 18 a 23 a una ejecución del paso de Bronze a Silver, cuya verificación contra el registro de corrupciones recoge la Figura 21.
+Las figuras que siguen documentan el artefacto en ejecución y no en descripción: la superficie de autoría sobre la corrida de demostración y una ejecución real del paso de Bronze a Silver sobre cincuenta mil registros. Las Figuras 12 a 17 corresponden a la superficie de autoría (la 14 es la del caso que dio forma al artefacto) y las Figuras 18 a 23 a una ejecución del paso de Bronze a Silver, cuya verificación contra el registro de corrupciones recoge la Figura 21.
 
 Figura 12. Embudo del proceso de autoría, etapa por etapa.
 
@@ -1658,7 +1658,7 @@ Modelo · Valor: databricks-claude-sonnet-4-5 · Justificación: El mismo para L
 
 Temperatura · Valor: 0 · Justificación: Reduce la varianza entre réplicas
 
-Umbral de revisión del censo · Valor: 1 % · Justificación: Con él, B8 original (1,24 %) dispara y la reformulada (0,18 %) no
+Umbral de revisión del censo · Valor: 1 % · Justificación: Con él, B8 original (1,23 %) dispara y la reformulada (0,18 %) no
 
 Umbral de cobertura · Valor: 50 % de los registros de la instancia · Justificación: Evita atribuir cobertura a aciertos incidentales
 
@@ -1780,9 +1780,9 @@ Se escribe después de cerrar la iteración 3, que la Enmienda 5 declara última
 
 Las tres iteraciones en una tabla
 
-L1 perfilador · Iteración: única · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0 % · FP control: 0 % · Tipos: 11/31 · Entre campos (con regla entre campos): 0/12
+L1 perfilador · Iteración: única · Recall: 0,355 · Precisión: 0,564 · FP limpias: 0,92 % · FP control: 0 % · Tipos: 11/31 · Entre campos (con regla entre campos): 0/12
 
-L2 DQX asistido · Iteración: única, tope 16.000 · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0 % · FP control: 0 % · Tipos: 4/31 · Entre campos (con regla entre campos): 0/12
+L2 DQX asistido · Iteración: única, tope 16.000 · Recall: 0,129 · Precisión: 0,990 · FP limpias: 0,01 % · FP control: 0,15 % · Tipos: 4/31 · Entre campos (con regla entre campos): 0/12
 
 L3 DDI estructural · Iteración: única, enmendada · Recall: 0,516 · Precisión: 1,0 · FP limpias: 0 % · FP control: 0 % · Tipos: 16/31 · Entre campos (con regla entre campos): 0/12
 
@@ -1804,7 +1804,7 @@ Lo que cambió entre iteraciones y por qué: de la 1 a la 2, el dialecto declara
 
 P1 a P18, una por una
 
-El veredicto definitivo de cada predicción es el de la iteración que le corresponde: P1, P2, P8 y P9 se deciden con L1–L3 o con el corpus; P3 a P7 se preinscribieron para la iteración 1 y se vuelven a contrastar en cada iteración, y la columna «definitivo» lleva lo que queda en pie tras la tercera; P10 a P13 se deciden en la iteración 2 y P14 a P18 en la 10.
+El veredicto definitivo de cada predicción es el de la iteración que le corresponde: P1, P2, P8 y P9 se deciden con L1–L3 o con el corpus; P3 a P7 se preinscribieron para la iteración 1 y se vuelven a contrastar en cada iteración, y la columna «definitivo» lleva lo que queda en pie tras la tercera; P10 a P13 se deciden en la iteración 2 y P14 a P18 en la 3.
 
 P1 · Predicción (resumen): L1, L2, L3 no cubren ninguna instancia multicampo · Iteración 1: 0/12, 0/12, 0/12 · Iteración 2: sin cambio · Iteración 3: sin cambio · Definitivo: corroborada
 
@@ -1847,6 +1847,8 @@ P18 · Predicción (resumen): las seis instancias sin documento siguen sin cubri
 Recuento. De las dieciocho predicciones y la P4 bis, catorce quedan corroboradas en su iteración definitiva (P1, P2, P3, P4, P4 bis, P5, P6, P7, P8, P10, P11, P13, P14, P16) y cinco refutadas (P9, P12, P15, P17, P18). P5 y P6 se refutaron en la iteración 2 y se recuperaron en la 3 por la causa prevista en la Enmienda 5; P7 se refutó en la iteración 1 y se corroboró en las dos siguientes. Las cinco refutadas se reportan en el informe con su explicación, y ninguna de ellas toca la hipótesis central: P4 se corroboró en las tres iteraciones y el margen creció en cada una.
 
 Lo que las refutadas enseñan, en una línea cada una. P9: el conflicto DDI frente a manual se queda en los documentos. P12 y P17: la cobertura sin precisión al lado no es una medida, y la tabla las lleva juntas desde entonces. P15: la variabilidad del modelo con entrada distinta alcanza a una instancia por iteración, y por eso la cifra de L4 es la de un contrato y no la de un proceso convergente. P18: el cotejo humano del manual se quedó corto en una variable (var. 32), y el modelo la encontró; la predicción estaba mal escrita, no la fuente.
+
+Desviaciones del diseño, declaradas aquí. Tres cosas que este preregistro fijó no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto. (1) Réplicas. El §6 fijó tres réplicas por línea con mediana y rango, y el apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 no son réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin intervalo. (2) Ledger. El §5 fijó el ledger 09c89895; las tres iteraciones corrieron sobre 4ee089ab…565a, porque entre la primera corrida y la iteración 1 cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3) Criterio estricto. La medición completa bajo el criterio estricto de acierto (5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su lugar y B9 se reporta por atribución. Las tres quedan como trabajo futuro con su propia enmienda si se retoman.
 
 Lo que queda abierto pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8 (partos múltiples, sin mul_parto en ninguna propuesta), B2, B6, B27 y B28 (sin sustento en ningún documento del productor), A1, A4 y B25 (fuera por construcción), y la adjudicación de las fichas que convierte las cotas en estimaciones.
 

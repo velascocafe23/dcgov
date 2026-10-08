@@ -51,8 +51,7 @@ BLOQUES = [
         "Figuras de la caracterización del problema",
         "Las figuras que siguen describen la taxonomía facetada construida en este capítulo: qué formas de "
         "fallo tiene el dominio, de qué artefacto debe salir la regla de cada una, cuántos campos mira y qué "
-        "parte del plano de las dos facetas queda poblada. La última de ellas registra lo que un perfilador "
-        "puede alcanzar por construcción, que es la predicción que el capítulo 7 contrasta.",
+        "parte del plano de las dos facetas queda poblada.",
         [
             ("a01_inventario_de_formas", "Formas de fallo del dominio y número de instancias de cada una.", FUENTE_TAX),
             ("a02_instancias_por_procedencia", "Instancias según el artefacto del que debe salir su regla.", FUENTE_TAX),
@@ -67,13 +66,9 @@ BLOQUES = [
     (
         "6",  # cierra el capitulo 6, tras la descripcion del artefacto
         "Figuras del proceso de autoría y de la operación",
-        "Las figuras que siguen documentan el artefacto en ejecución y no en descripción. Las seis primeras "
-        "corresponden a la superficie de autoría: el embudo de una corrida, el censo que separa las "
-        "propuestas, el caso que dio forma al proceso, las familias de propuesta inadmisible que la compuerta "
-        "rechaza y la cola de revisión que recibe el responsable de gobierno. Las seis siguientes "
-        "corresponden a una ejecución real del paso de Bronze a Silver sobre cincuenta mil registros, con su "
-        "reparto, sus incumplimientos por regla y la verificación del enrutamiento contra el registro de "
-        "corrupciones.",
+        "Las figuras que siguen documentan el artefacto en ejecución y no en descripción: la superficie de "
+        "autoría sobre la corrida de demostración y una ejecución real del paso de Bronze a Silver sobre "
+        "cincuenta mil registros.",
         [
             ("c01_embudo_de_autoria", "Embudo del proceso de autoría, etapa por etapa.", FUENTE_CORRIDA),
             ("c02_censo_de_propuestas", "Censo: violaciones nativas de cada propuesta frente al umbral.", FUENTE_CORRIDA),

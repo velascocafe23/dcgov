@@ -74,7 +74,7 @@ Las dos primeras ya tienen evidencia de L1–L3 y se vuelven a medir con la L3 e
 |---|---|---|
 | Modelo | `databricks-claude-sonnet-4-5` | El mismo para L2, L4 y L5 |
 | Temperatura | 0 | Reduce la varianza entre réplicas |
-| Umbral de revisión del censo | 1 % | Con él, B8 original (1,24 %) dispara y la reformulada (0,18 %) no |
+| Umbral de revisión del censo | 1 % | Con él, B8 original (1,23 %) dispara y la reformulada (0,18 %) no |
 | Umbral de cobertura | 50 % de los registros de la instancia | Evita atribuir cobertura a aciertos incidentales |
 | Réplicas | 3 por línea, con semillas distintas | Se reporta la mediana y el rango |
 | Muestra | 50.001 registros, estratificada por departamento | Fijada antes de la primera medición |
@@ -373,8 +373,8 @@ control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
 
 | Línea | Iteración | Recall | Precisión | FP limpias | FP control | Tipos | Entre campos (con regla entre campos) |
 |---|---|---|---|---|---|---|---|
-| L1 perfilador | única | 0,355 | 0,564 | 0 % | 0 % | 11/31 | 0/12 |
-| L2 DQX asistido | única, tope 16.000 | 0,129 | 0,990 | 0 % | 0 % | 4/31 | 0/12 |
+| L1 perfilador | única | 0,355 | 0,564 | 0,92 % | 0 % | 11/31 | 0/12 |
+| L2 DQX asistido | única, tope 16.000 | 0,129 | 0,990 | 0,01 % | 0,15 % | 4/31 | 0/12 |
 | L3 DDI estructural | única, enmendada | 0,516 | 1,0 | 0 % | 0 % | 16/31 | 0/12 |
 | L4 dcgov | 1 (preinscrita) | 0,484 | 1,0 | 0 % | 0 % | 15/31 | 1/12 (1) |
 | L4 dcgov | 2 (Enmienda 4) | 0,660 | 0,559 | 1,67 % | 6,9 % | 20/31 | 4/12 (3) |
@@ -405,7 +405,7 @@ El veredicto definitivo de cada predicción es el de la iteración que le
 corresponde: P1, P2, P8 y P9 se deciden con L1–L3 o con el corpus; P3 a P7 se
 preinscribieron para la iteración 1 y se vuelven a contrastar en cada iteración, y la
 columna «definitivo» lleva lo que queda en pie tras la tercera; P10 a P13 se
-deciden en la iteración 2 y P14 a P18 en la 10.
+deciden en la iteración 2 y P14 a P18 en la 3.
 
 | # | Predicción (resumen) | Iteración 1 | Iteración 2 | Iteración 3 | Definitivo |
 |---|---|---|---|---|---|
@@ -444,6 +444,21 @@ variabilidad del modelo con entrada distinta alcanza a una instancia por iteraci
 y por eso la cifra de L4 es la de un contrato y no la de un proceso convergente.
 P18: el cotejo humano del manual se quedó corto en una variable (var. 32), y el
 modelo la encontró; la predicción estaba mal escrita, no la fuente.
+
+**Desviaciones del diseño, declaradas aquí.** Tres cosas que este preregistro fijó
+no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto.
+(1) *Réplicas.* El §6 fijó tres réplicas por línea con mediana y rango, y el
+apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada
+línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 no son
+réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin
+intervalo. (2) *Ledger.* El §5 fijó el ledger `09c89895`; las tres iteraciones
+corrieron sobre `4ee089ab…565a`, porque entre la primera corrida y la iteración 1
+cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el
+nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3)
+*Criterio estricto.* La medición completa bajo el criterio estricto de acierto
+(5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su
+lugar y B9 se reporta por atribución. Las tres quedan como trabajo futuro con su
+propia enmienda si se retoman.
 
 **Lo que queda abierto** pasa a trabajo futuro, como la Enmienda 5 deja dicho: B8
 (partos múltiples, sin `mul_parto` en ninguna propuesta), B2, B6, B27 y B28 (sin
