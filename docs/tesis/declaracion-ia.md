@@ -1,8 +1,8 @@
 # Declaración de uso de herramientas de inteligencia artificial
 
-Se inserta en el documento después de los agradecimientos. La forma exacta que
-exija la UPB —texto libre, formato institucional o anexo firmado— hay que
-confirmarla con el director antes de la entrega; el contenido es el que sigue.
+Se inserta en el documento después de los agradecimientos (`texto.py` lo hace).
+Si la UPB exige una forma distinta (formato institucional o anexo firmado), se
+confirma con el director antes del depósito; el contenido es el que sigue.
 
 ---
 
@@ -31,25 +31,26 @@ prosa académica. Revisé y aprobé cada párrafo. Las afirmaciones de hecho, la
 y las citas son de mi responsabilidad. La asistencia se prestó con modelos de la
 familia Claude, de Anthropic, entre septiembre y octubre de 2026.
 
-**Asistencia en la construcción del software.** El código del paquete `dcgov`, sus
+**Asistencia en la construcción del software.** El código del paquete dcgov, sus
 pruebas y los guiones de experimentación se escribieron con asistencia de un modelo
-de lenguaje en sesiones de trabajo dirigidas por mí. La coautoría consta en el
-historial de versiones del repositorio público, en las líneas de coautoría del
-historial de versiones.
+de lenguaje en sesiones de trabajo dirigidas por mí. La coautoría consta en las
+líneas de coautoría de cada confirmación del historial de versiones del repositorio
+público.
 
 **Modelos de lenguaje como componente del artefacto y como objeto de estudio.** Este
 uso no es asistencia a la escritura, y conviene no confundirlo con ella. El artefacto
 evaluado emplea un modelo de lenguaje como proponente de reglas dentro de su
-superficie de autoría, y tres de las cinco líneas base comparadas —L2, L4 y L5— usan
+superficie de autoría, y tres de las cinco líneas base comparadas, L2, L4 y L5, usan
 el mismo modelo y la misma temperatura, identificados con su versión exacta en el
 ANEXO A y fijados allí antes de medir, precisamente para que ninguna diferencia entre ellas
 pueda atribuirse al modelo. Es el objeto que el experimento mide, y está
 descrito en los apartados 5.1.6, 5.1.7 y 6.4.2.
 
 **Revisión interna asistida.** Antes de someter este documento, el informe y el
-repositorio se sometieron a seis rondas de revisión crítica ejecutadas por agentes
+repositorio se sometieron a diez rondas de revisión crítica ejecutadas por agentes
 de modelo de lenguaje con encargos independientes: plataforma, metodología, lectura
-de jurado, estado de la práctica en la industria y autoría del texto. Sus actas, con
+de jurado, estado de la práctica en la industria, autoría del texto y, en las dos
+últimas, un panel de validez que calificó contra la rúbrica del comité. Sus actas, con
 los hallazgos, lo aceptado, lo discutido y lo corregido, forman parte del
 repositorio. Esa revisión no sustituye a la del director ni a la del jurado: su
 función fue encontrar defectos antes de la entrega, y encontró más de cien, muchos
@@ -63,14 +64,21 @@ la bibliografía que esos dos defectos habrían hecho fallar.
 **Adjudicación asistida de las detecciones inválidas.** La precisión ajustada que
 el capítulo 7 reporta sale de adjudicar, caso por caso, 297 detecciones muestreadas
 de la última corrida contra la documentación de la fuente, con el protocolo del
-anexo correspondiente. Esa adjudicación la hicieron dos agentes de modelo de
-lenguaje independientes, con el DDI, el manual del instrumento, las reglas de cada
-corrida y un evaluador que ejecuta las reglas sobre cada fila; el segundo no vio los
-veredictos del primero. Coincidieron en 283 de 297 casos; los 14 desacuerdos, todos del
-mismo tipo, los resolví yo a favor de la lectura más estricta del manual, y cada
-veredicto lleva en la ficha la nota que lo sostiene. Las fichas, los veredictos del
-segundo adjudicador y la medida de acuerdo están versionados en el repositorio para
-que cualquiera pueda rehacer el juicio.
+anexo correspondiente. Esa adjudicación no la hicieron personas: la hicieron dos
+agentes de modelo de lenguaje (modelos de la familia Claude, de Anthropic, en
+octubre de 2026), cada uno con el DDI, el manual del instrumento, las reglas de cada
+corrida y un evaluador que ejecuta las reglas sobre cada fila; el segundo recibió un
+encargo independiente y no vio los veredictos del primero. Son de la misma familia
+que el modelo proponente de las líneas base L2, L4 y L5, y esa dependencia se
+declara como amenaza en el apartado 7.3. Coincidieron en 283 de 297 casos; los 14
+desacuerdos, todos sobre reglas de la quinta línea base y todos del mismo tipo, los
+resolví yo a favor de la lectura más estricta del manual, es decir, en contra de la
+línea comparadora, y el capítulo 7 reporta la cifra que resultaría con la lectura
+contraria. Cada veredicto lleva en la ficha la nota que lo sostiene; las fichas, los
+veredictos del segundo adjudicador, el encargo de cada uno y la medida de acuerdo
+están versionados en el repositorio para que cualquiera pueda rehacer el juicio. La
+adjudicación humana externa, por un lector ajeno al trabajo, sigue pendiente y así
+lo dice el capítulo 7.
 
 **Lo que la asistencia no hizo.** No produjo datos, no ejecutó mediciones y no
 decidió qué se mide ni cómo. La única salida de un modelo que entra como objeto de

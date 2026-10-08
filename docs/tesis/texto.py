@@ -94,7 +94,33 @@ def bloques(texto, clave_final=None):
     return salida
 
 
-reemplazar("Expresión de agradecimiento por parte del autor", bloques(AGRADECIMIENTOS))
+DECLARACION = seccion(
+    "/home/claude/dcgov/docs/tesis/declaracion-ia.md",
+    "## DECLARACIÓN DE USO DE HERRAMIENTAS DE INTELIGENCIA ARTIFICIAL",
+)
+
+
+def preliminar(titulo, texto):
+    """Un apartado preliminar sin numerar, como los agradecimientos: salto de
+    pagina, titulo centrado en negrita y el cuerpo. La ronda 10 del comite
+    encontro que el capitulo 7 remitia a esta declaracion y el documento no la
+    traia: existia en el repositorio y ningun guion la insertaba."""
+    centrado = '<w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/></w:rPr></w:pPr>'
+    salto = '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:br w:type="page"/></w:r></w:p>'
+    vacio = "<w:p>" + centrado + "</w:p>"
+    cabeza = (
+        "<w:p>" + centrado
+        + '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/></w:rPr>'
+        + f"<w:t>{esc(titulo)}</w:t></w:r></w:p>"
+    )
+    return [salto, vacio, cabeza, vacio] + bloques(texto)
+
+
+reemplazar(
+    "Expresión de agradecimiento por parte del autor",
+    bloques(AGRADECIMIENTOS)
+    + preliminar("DECLARACIÓN DE USO DE HERRAMIENTAS DE INTELIGENCIA ARTIFICIAL", DECLARACION),
+)
 reemplazar("[PENDIENTE — RESUMEN", bloques(RESUMEN, "Palabras clave:"))
 reemplazar("PALABRAS CLAVE: [PENDIENTE", [])
 reemplazar("[PENDIENTE — ABSTRACT", bloques(ABSTRACT, "Keywords:"))

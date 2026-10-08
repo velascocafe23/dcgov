@@ -366,8 +366,8 @@ aquí se numeran 1, 2 y 3. Las predicciones no se reescriben; lo que sigue es su
 medición preinscrita es la iteración 1 (huella de entrada `1cc9e724…8304`); las
 iteraciones 2 (huella del conjunto `d7eb1fc4…d22f`) y 3 (huella del conjunto
 `96b04e4d…0489`) son iteraciones declaradas en las Enmiendas 4 y 5, corridas sobre
-el mismo ledger (`4ee089ab…565a`, 50.001 registros, 31 instancias, 900 casos de
-control). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
+el mismo ledger (`4ee089ab…565a`, 50.001 registros, 31 instancias, 2.739 casos de
+control de doce familias, como registra la desviación 6). L1, L2 y L3 no dependen de las enmiendas y se midieron una vez.
 
 ### Las tres iteraciones en una tabla
 
@@ -449,7 +449,7 @@ y por eso la cifra de L4 es la de un contrato y no la de un proceso convergente.
 P18: el cotejo humano del manual se quedó corto en una variable (var. 32), y el
 modelo la encontró; la predicción estaba mal escrita, no la fuente.
 
-**Desviaciones del diseño, declaradas aquí.** Tres cosas que este preregistro fijó
+**Desviaciones del diseño, declaradas aquí.** Seis cosas que este preregistro fijó
 no se hicieron como estaban escritas, y se dicen antes del recuento de lo abierto.
 (1) *Réplicas.* El §6 fijó tres réplicas por línea con mediana y rango, y el
 apartado 5.1.8 del informe prometía intervalos bootstrap y pruebas pareadas; cada
@@ -457,11 +457,16 @@ línea se midió una sola vez por iteración, y las tres iteraciones de L4 y L5 
 réplicas porque cambian la entrada y el umbral. Las cifras son puntuales y sin
 intervalo. (2) *Ledger.* El §5 fijó el ledger `09c89895`; las tres iteraciones
 corrieron sobre `4ee089ab…565a`, porque entre la primera corrida y la iteración 1
-cambiaron la preparación del corpus y la taxonomía. L1 y L2 reprodujeron sobre el
-nuevo ledger, instancia por instancia, sus cifras de la corrida anterior. (3)
+cambiaron la preparación del corpus y la taxonomía. El perfilador (L1) reprodujo sobre el
+nuevo ledger, instancia por instancia, sus cifras de la corrida anterior; la
+generación asistida (L2) coincidió solo en la configuración con tope de 1.000
+tokens que después se descartó, de modo que la evidencia de equivalencia entre
+ledgers es L1, determinista, y el plan de inyección versionado. (3)
 *Criterio estricto.* La medición completa bajo el criterio estricto de acierto
-(5.1.2 del informe) no se ejecutó para L4 y L5; la aridad de las reglas ocupa su
-lugar y B9 se reporta por atribución. (4) *Tope de salida del proponente.* L4 corrió con 8.000 tokens de salida frente a
+(5.1.2 del informe) no se ejecutó para L4 y L5 al cerrar la iteración 3; se
+ejecutó el 8 de octubre de 2026 con la forma publicable del ledger, sobre las dos
+corridas, y no mueve la cobertura de ninguna línea (5.1.7). B9 se reporta por
+atribución. (4) *Tope de salida del proponente.* L4 corrió con 8.000 tokens de salida frente a
 los 16.000 de L5, y en las iteraciones 2 y 3 la respuesta de la llamada individual
 terminó cortada a media propuesta sin que nada lo comprobara: L4 se midió con
 menos propuestas de las que el modelo escribió, y sus cifras en esas iteraciones

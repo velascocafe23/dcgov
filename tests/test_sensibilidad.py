@@ -591,3 +591,35 @@ def test_con_la_premisa_cumplida_el_guion_zanja_y_escribe_la_cota(tmp_path, monk
     assert list(escrito["criterio_puede_mover_cifras"]) == [False], (
         "la columna que un lector mira del CSV es esta, y no la vigilaba ninguna prueba"
     )
+
+
+def test_sin_el_ledger_completo_mide_con_el_publicable_del_paquete_de_recalculo(tmp_path):
+    """La ronda 10 del comite encontro `make reproducir` en rojo en este guion,
+    pidiendo una verdad-terreno que no se redistribuye, cuando el paquete de
+    recalculo ya llevaba la forma publicable del mismo ledger. Con ella la
+    medicion completa bajo el criterio estricto se hace, y no mueve la
+    cobertura de ninguna linea."""
+    guion = _guion()
+    corrida = Path("docs/resultados/sesion10")
+    paquete = Path("docs/resultados/recalculo")
+    if not (corrida / "notas.json").exists() or not (paquete / "ledger_publicable.csv").exists():
+        pytest.skip("sin la corrida publicada o sin el paquete de recalculo")
+    salida = guion.main(
+        [
+            "--corrida",
+            str(corrida),
+            "--registro",
+            "dcgov.taxonomies.eevv_nacimientos_2023",
+            "--ledger",
+            str(tmp_path / "no_existe_ledger.csv"),
+            "--nativas",
+            str(tmp_path / "no_existe_nativas.csv"),
+            "--salida",
+            str(tmp_path / "s.csv"),
+        ]
+    )
+    assert salida == 0
+    resumen = pd.read_csv(tmp_path / "s.csv")
+    cubiertas = resumen[resumen["metrica"] == "Instancias cubiertas"]
+    assert (cubiertas["delta"] == 0).all(), "el criterio estricto no mueve la cobertura"
+    assert set(cubiertas["Herramienta"]) == {"L1", "L2", "L3", "L4", "L5"}

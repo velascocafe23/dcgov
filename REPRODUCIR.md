@@ -122,21 +122,25 @@ decide si una diferencia es un hallazgo o es ruido.
 | **L1** | perfilador de DQX sobre el corpus congelado | **sí** |
 | **L3** | metadatos estructurales del DDI | **sí** |
 | L2 | modelo de lenguaje con estadísticas de los datos | no, ±0,05 |
-| L4 | dcgov: modelo + DDI + manual + citas + censo + revisión | no: ±0,05 en recall y ±1 instancia cubierta |
-| L5 | mismo modelo y mismos documentos, sin el proceso | no: ±0,05 en recall y ±1 instancia cubierta |
+| L4 | dcgov: modelo + DDI + manual + citas + censo + revisión | no: ±0,07 en recall y ±3 instancias cubiertas (medido) |
+| L5 | mismo modelo y mismos documentos, sin el proceso | no: ±0,07 en recall y ±3 instancias cubiertas (tomado de L4) |
 
 L1 y L3 derivan de entradas versionadas por un camino sin azar: si a un tercero
 le sale otro número, hay un defecto, y hay que buscarlo. L2, L4 y L5 le piden
 reglas a un modelo de lenguaje, que no devuelve lo mismo dos veces ni con
 temperatura cero, y cuya versión cambia bajo el mismo nombre. Exigirles
 coincidencia exacta declararía irreproducible lo que funciona; no exigirles nada
-declararía reproducible cualquier cosa. Para L4 y L5 la tolerancia en instancias
-cubiertas es de una, porque el experimento mismo documentó que el proceso pierde o
-gana una instancia entre corridas sin cambiar modelo ni temperatura (B29 entre la
-iteración 2 y la 3); una repetición que se mueva más de eso es un hallazgo. Las
-corridas publicadas son una por línea, sin réplicas: en sentido estricto L4 y L5
-están documentadas (entrada con huella, tope de salida, modelo y fecha) y no son
-repetibles exactamente, y así se declara en el informe.
+declararía reproducible cualquier cosa. Para L4 la tolerancia está **medida**:
+la iteración 3 se corrió dos veces con la misma entrada (`sesion10` y
+`sesion10c`, misma huella) y las dos corridas difieren en tres instancias
+cubiertas (24 frente a 21: B21, B9, B26 y B32 en una, B29 en la otra) y 0,069 de
+recall, sin cambiar modelo ni temperatura. Esa es la única varianza estimada del
+experimento y es la tolerancia que se declara; una repetición que se mueva más de
+eso es un hallazgo. L5 se corrió una vez por iteración y hereda la tolerancia de
+L4 por falta de medida propia. En sentido estricto L4 y L5 están documentadas
+(entrada con huella, tope de salida, modelo y fecha) y no son repetibles
+exactamente, y así se declara en el informe, que reporta L4 como el rango de las
+dos corridas.
 
 La tolerancia de ±0,05 es **declarada y no medida**: con una sola corrida de L2
 no hay varianza estimada. Queda escrita para que se sepa contra qué se está
@@ -223,9 +227,10 @@ make tablero-resultados CATALOGO=mi_catalogo ESQUEMA=gobierno
 
 - **`make verificar-reproduccion` señala una entrada.** Compare la suma; es un
   fichero distinto, no un resultado distinto.
-- **`make recalcular` dice que falta el paquete de recálculo.** La corrida se
-  publicó sin él. Lo produce quien tenga los microdatos, con
-  `make exportar-recalculo`, y no se puede reconstruir desde el repositorio.
+- **`make recalcular` dice que falta el paquete de recálculo.** La corrida que
+  verifica no es `sesion10` ni `sesion10c`, que lo llevan. Lo produce quien tenga
+  los microdatos, con `make exportar-recalculo`, y no se puede reconstruir desde
+  el repositorio.
 - **`make recalcular` señala `ledger`.** El ledger exportado no sale de la
   corrida que se está verificando. Son dos mediciones distintas y ninguna cifra
   de abajo es comparable.
@@ -245,7 +250,9 @@ El anexo metodológico de reproducibilidad, redactado para la monografía, está
 [`docs/reproducibilidad.md`](docs/reproducibilidad.md). Este documento es el
 operativo: ahí se explica el régimen, aquí se ejecuta.
 
-Lo que falta por **producir** (el paquete de recálculo, la adjudicación de las
-fichas y la corrida corregida de la iteración 3) está en
-[`docs/campana_de_medicion.md`](docs/campana_de_medicion.md) y en el README. Este
-documento reproduce lo publicado; ese produce lo que falta.
+El paquete de recálculo, la adjudicación de las fichas y la corrida corregida de
+la iteración 3 están producidos y publicados (`docs/resultados/sesion10/recalculo`,
+`docs/resultados/sesion10/adjudicacion`, `docs/resultados/sesion10c`). Lo que queda
+por producir (la adjudicación humana externa, réplicas de L5 y una L5 con la
+pasada de pares) está en [`docs/campana_de_medicion.md`](docs/campana_de_medicion.md)
+y en el README. Este documento reproduce lo publicado; ese produce lo que falta.

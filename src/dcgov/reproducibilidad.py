@@ -48,8 +48,20 @@ en silencio -que es como una ruta mal escrita firmaba la nada- es que aqui estan
 nombradas: el manifiesto las lleva en `entradas_pendientes` y quien lo lea ve lo
 que falta en vez de ver cuatro entradas donde deberia haber seis."""
 
-DERIVADAS = ("docs/resultados/aridad", "docs/resultados/sensibilidad")
-"""Tablas que se derivan de artefactos versionados y se reproducen byte a byte."""
+DERIVADAS = (
+    "docs/resultados/aridad",
+    "docs/resultados/sensibilidad",
+    # Lo que la V1.6 anadio y la ronda 10 encontro sin firmar: las fichas
+    # adjudicadas con los veredictos del segundo adjudicador, la corrida
+    # corregida de la iteracion 3 y las salidas del estudio de adopcion. Git las
+    # cubre; el manifiesto es la garantia que el trabajo ofrece, y no las
+    # nombraba.
+    "docs/resultados/sesion10/adjudicacion",
+    "docs/resultados/sesion10c",
+    "docs/resultados/adopcion",
+)
+"""Tablas y carpetas que se derivan de artefactos versionados y se firman
+fichero a fichero, recorriendo subcarpetas."""
 
 ENTRADAS = {
     "docs/fuentes/COL-DANE-EEVV-2023.xml": "la documentacion instrumental de la fuente (DDI)",
@@ -281,11 +293,11 @@ def construir(
             # habia que nombrarlas aqui: sostienen la afirmacion central del
             # capitulo de resultados y nada las protegia.
             **{
-                f"{derivada}/{f.name}": huella(f)
+                f"{derivada}/{f.relative_to(base / derivada).as_posix()}": huella(f)
                 for derivada in DERIVADAS
                 if (base / derivada).is_dir()
-                for f in sorted((base / derivada).iterdir())
-                if f.is_file()
+                for f in sorted((base / derivada).rglob("*"))
+                if f.is_file() and "__pycache__" not in f.parts
             },
         },
         "resultados": cifras_de_corrida(base / corrida),

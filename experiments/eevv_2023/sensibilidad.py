@@ -109,6 +109,32 @@ def cotas_de(corrida: Path, campos) -> list:
     return salida
 
 
+PAQUETE_RECALCULO = Path("docs/resultados/recalculo")
+
+
+def huella_completa_de(ruta_ledger: str | Path) -> str | None:
+    """La huella del ledger completo que la exportacion publicable dejo en su meta."""
+    meta = Path(str(ruta_ledger) + ".meta.json")
+    if not meta.exists():
+        return None
+    return json.loads(meta.read_text(encoding="utf8")).get("checksum_ledger_completo")
+
+
+def ledger_publicable_de(corrida: Path) -> tuple[str, str] | None:
+    """El ledger publicable y las nativas del paquete de recalculo, si la
+    corrida se midio sobre ese mismo ledger; si no, None."""
+    ledger = PAQUETE_RECALCULO / "ledger_publicable.csv"
+    nativas = PAQUETE_RECALCULO / "nativas.csv"
+    if not (ledger.exists() and nativas.exists()):
+        return None
+    # Solo si la corrida declara su ledger y es exactamente el exportado: sin
+    # esa huella no hay forma de saber que la verdad-terreno es la suya.
+    esperado = notas_de(corrida).get("ledger_checksum")
+    if not esperado or huella_completa_de(ledger) != esperado:
+        return None
+    return str(ledger), str(nativas)
+
+
 def main(argv: list[str] | None = None) -> int:
     base = valores_de_config()
     parser = argparse.ArgumentParser(prog="sensibilidad", description=__doc__)
@@ -137,6 +163,19 @@ def main(argv: list[str] | None = None) -> int:
     # se reportan juntas: media explicacion obliga a correr el guion dos veces
     # para enterarse de la otra mitad.
     faltan = [Path(r) for r in (args.ledger, args.nativas) if r and not Path(r).exists()]
+    publicable = ledger_publicable_de(corrida) if faltan else None
+    if publicable:
+        # El ledger completo no esta (no se redistribuye), pero el paquete de
+        # recalculo lleva la forma publicable: las mismas filas, columnas e
+        # instancias sin los dos valores. `evaluate` no mira los valores, de
+        # modo que la medicion completa bajo el criterio estricto se puede hacer
+        # con el. La ronda 10 del comite encontro que `make reproducir` se
+        # cortaba aqui con la respuesta ya en el repositorio.
+        args.ledger, args.nativas = publicable
+        faltan = []
+        print("Ledger completo ausente: se usa la exportacion publicable del paquete de")
+        print(f"recalculo ({args.ledger}), cuya huella del ledger completo coincide con la de")
+        print("la corrida.\n")
     if faltan:
         # Sin ledger no hay medicion, pero si hay una COTA, y la cota puede
         # bastar. Los dos criterios solo pueden diferir en una instancia que
@@ -232,10 +271,11 @@ def main(argv: list[str] | None = None) -> int:
     # comparacion seria entre una verdad-terreno y las detecciones de otra: no
     # da error en ningun lado y publica cifras falsas. Se corta aqui.
     esperado = notas.get("ledger_checksum")
-    if esperado and esperado != ledger.checksum():
+    huella = huella_completa_de(args.ledger) if ledger.sin_microdato else ledger.checksum()
+    if esperado and esperado != huella:
         print(
             f"El ledger no es el de la corrida.\n  notas.json: {esperado}\n"
-            f"  {args.ledger}: {ledger.checksum()}\n\n"
+            f"  {args.ledger}: {huella}\n\n"
             "Las detecciones se midieron sobre el corpus que produjo ese ledger. Regenerar\n"
             f"con `{ORDEN_REGENERAR}` desde los mismos microdatos y semilla, o analizar la\n"
             "corrida que corresponda a este ledger.",
@@ -255,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {instancia} <- {columna}", file=sys.stderr)
 
     print(f"corrida: {corrida}  |  ledger: {args.ledger}  |  filas: {n_rows:,}")
-    print(f"checksum del ledger: {ledger.checksum()}")
+    print(f"checksum del ledger: {huella}")
     print(f"lineas: {', '.join(detecciones)}\n")
 
     sensibilidades = [

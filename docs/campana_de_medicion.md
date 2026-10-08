@@ -190,8 +190,8 @@ make manifiesto
 ```
 
 Este paso es el que convierte su corrida en una corrida que **otros** pueden
-recalcular, y hoy `make reproducir` sale en rojo justamente porque falta. Se corre
-una vez, en la máquina que tiene los microdatos.
+recalcular. Está hecho para `sesion10` y `sesion10c` desde el 8 de octubre de 2026;
+se corre una vez por corrida, en la máquina que tiene los microdatos.
 
 ---
 

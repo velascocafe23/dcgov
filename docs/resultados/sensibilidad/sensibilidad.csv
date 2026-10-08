@@ -1,0 +1,41 @@
+Herramienta,metrica,relajado,estricto,delta
+L1,Recall,0.35516129032258065,0.35516129032258065,0.0
+L1,Precision,0.563971340839304,0.563971340839304,0.0
+L1,FP (filas limpias),0.009246239720482339,0.009246239720482339,0.0
+L1,FP sobre trampas,0.0,0.0,0.0
+L1,Instancias cubiertas,11.0,11.0,0.0
+L1,Instancias evaluadas,31.0,31.0,0.0
+L1,Detecciones,1954.0,1954.0,0.0
+L1,Unidades de verdad-terreno,3100.0,3100.0,0.0
+L2,Recall,0.12903225806451613,0.12903225806451613,0.0
+L2,Precision,0.9900990099009901,0.9900990099009901,0.0
+L2,FP (filas limpias),8.521879926711832e-05,8.521879926711832e-05,0.0
+L2,FP sobre trampas,0.0014603870025556773,0.0014603870025556773,0.0
+L2,Instancias cubiertas,4.0,4.0,0.0
+L2,Instancias evaluadas,31.0,31.0,0.0
+L2,Detecciones,404.0,404.0,0.0
+L2,Unidades de verdad-terreno,3100.0,3100.0,0.0
+L3,Recall,0.5161290322580645,0.5161290322580645,0.0
+L3,Precision,1.0,1.0,0.0
+L3,FP (filas limpias),0.0,0.0,0.0
+L3,FP sobre trampas,0.0,0.0,0.0
+L3,Instancias cubiertas,16.0,16.0,0.0
+L3,Instancias evaluadas,31.0,31.0,0.0
+L3,Detecciones,1600.0,1600.0,0.0
+L3,Unidades de verdad-terreno,3100.0,3100.0,0.0
+L4,Recall,0.7632258064516129,0.7632258064516129,0.0
+L4,Precision,0.775830499607638,0.6327491498822914,0.14308134972534658
+L4,FP (filas limpias),0.0004260939963355916,0.0004260939963355916,0.0
+L4,FP sobre trampas,0.0,0.0,0.0
+L4,Instancias cubiertas,24.0,24.0,0.0
+L4,Instancias evaluadas,31.0,31.0,0.0
+L4,Detecciones,3823.0,3823.0,0.0
+L4,Unidades de verdad-terreno,3100.0,3100.0,0.0
+L5,Recall,0.5487096774193548,0.5487096774193548,0.0
+L5,Precision,0.5005555555555555,0.4727777777777778,0.027777777777777735
+L5,FP (filas limpias),0.013848054880906728,0.013848054880906728,0.0
+L5,FP sobre trampas,0.07667031763417305,0.07667031763417305,0.0
+L5,Instancias cubiertas,17.0,17.0,0.0
+L5,Instancias evaluadas,31.0,31.0,0.0
+L5,Detecciones,3600.0,3600.0,0.0
+L5,Unidades de verdad-terreno,3100.0,3100.0,0.0
