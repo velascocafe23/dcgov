@@ -1,0 +1,29 @@
+{
+  "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
+  "n_filas": 50101,
+  "perfilador": {
+    "sample_fraction": 1.0,
+    "limit": 50001,
+    "llm_primary_key_detection": false
+  },
+  "modelo_l2": "databricks/databricks-claude-sonnet-4-5",
+  "L5": {
+    "modelo": "databricks/databricks-claude-sonnet-4-5",
+    "huella_entrada": "3a54f76bad7e6462755d161766c134acccaf7a9e844f72721ecf4b3b94d57522",
+    "caracteres_entrada": 31011,
+    "segundos_generacion": 46.3,
+    "max_tokens_salida": 16000
+  },
+  "L2_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  },
+  "L5_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": [
+      "(sin nombre): en ejecucion, NumberFormatException: [CAST_INVALID_INPUT] The value 'N/D' of the type \"STRING\" cannot be cast to \"BIGINT\" because it is malformed. Correct the value as per the syntax, or change its"
+    ]
+  }
+}
