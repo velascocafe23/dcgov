@@ -1,5 +1,5 @@
 ```yaml
-- descripcion: Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la primera reseña
+- descripcion: Si hay reseñas (number_of_reviews > 0), debe existir fecha de primera reseña
   dimension: consistency
   columnas: [number_of_reviews, first_review]
   citas:
@@ -7,9 +7,9 @@
       texto: "The number of reviews the listing has"
     - localizador: C75
       texto: "The date of the first/oldest review"
-  expresion: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR first_review IS NOT NULL
+  expresion: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR (first_review IS NOT NULL AND first_review != '')
 
-- descripcion: Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la última reseña
+- descripcion: Si hay reseñas (number_of_reviews > 0), debe existir fecha de última reseña
   dimension: consistency
   columnas: [number_of_reviews, last_review]
   citas:
@@ -17,7 +17,17 @@
       texto: "The number of reviews the listing has"
     - localizador: C76
       texto: "The date of the last/newest review"
-  expresion: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR last_review IS NOT NULL
+  expresion: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR (last_review IS NOT NULL AND last_review != '')
+
+- descripcion: La fecha de primera reseña no puede ser posterior a la fecha de última reseña
+  dimension: consistency
+  columnas: [first_review, last_review]
+  citas:
+    - localizador: C75
+      texto: "The date of the first/oldest review"
+    - localizador: C76
+      texto: "The date of the last/newest review"
+  expresion: first_review IS NULL OR first_review = '' OR last_review IS NULL OR last_review = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_review, 'yyyy-MM-dd')
 
 - descripcion: Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de primera reseña
   dimension: consistency
@@ -39,17 +49,7 @@
       texto: "The date of the last/newest review"
   expresion: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) > 0 OR last_review IS NULL OR last_review = ''
 
-- descripcion: La fecha de la primera reseña no puede ser posterior a la fecha de la última reseña
-  dimension: consistency
-  columnas: [first_review, last_review]
-  citas:
-    - localizador: C75
-      texto: "The date of the first/oldest review"
-    - localizador: C76
-      texto: "The date of the last/newest review"
-  expresion: first_review IS NULL OR first_review = '' OR last_review IS NULL OR last_review = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_review, 'yyyy-MM-dd')
-
-- descripcion: El número de reseñas en los últimos 12 meses no puede superar el número total de reseñas
+- descripcion: Las reseñas de los últimos 12 meses no pueden superar el total de reseñas
   dimension: consistency
   columnas: [number_of_reviews_ltm, number_of_reviews]
   citas:
@@ -59,7 +59,7 @@
       texto: "The number of reviews the listing has"
   expresion: number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) <= TRY_CAST(number_of_reviews AS INT)
 
-- descripcion: El número de reseñas en los últimos 30 días no puede superar el número de reseñas en los últimos 12 meses
+- descripcion: Las reseñas de los últimos 30 días no pueden superar las de los últimos 12 meses
   dimension: consistency
   columnas: [number_of_reviews_l30d, number_of_reviews_ltm]
   citas:
@@ -69,7 +69,7 @@
       texto: "The number of reviews the listing has (in the last 12 months)"
   expresion: number_of_reviews_l30d IS NULL OR number_of_reviews_l30d = '' OR number_of_reviews_ltm IS NULL OR number_of_reviews_ltm = '' OR TRY_CAST(number_of_reviews_l30d AS INT) IS NULL OR TRY_CAST(number_of_reviews_ltm AS INT) IS NULL OR TRY_CAST(number_of_reviews_l30d AS INT) <= TRY_CAST(number_of_reviews_ltm AS INT)
 
-- descripcion: El número de reseñas en los últimos 30 días no puede superar el número total de reseñas
+- descripcion: Las reseñas de los últimos 30 días no pueden superar el total de reseñas
   dimension: consistency
   columnas: [number_of_reviews_l30d, number_of_reviews]
   citas:
@@ -98,6 +98,16 @@
     - localizador: C58
       texto: "the largest maximum_night value from the calender (looking 365 nights in the future)"
   expresion: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_maximum_nights AS INT)
+
+- descripcion: Las noches mínimas no pueden superar las noches máximas
+  dimension: consistency
+  columnas: [minimum_nights, maximum_nights]
+  citas:
+    - localizador: C53
+      texto: "minimum number of night stay for the listing (calendar rules may be different)"
+    - localizador: C54
+      texto: "maximum number of night stay for the listing (calendar rules may be different)"
+  expresion: minimum_nights IS NULL OR minimum_nights = '' OR maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)
 
 - descripcion: La disponibilidad a 30 días no puede superar los 30 días
   dimension: consistency
@@ -161,71 +171,21 @@
       texto: "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
   expresion: availability_90 IS NULL OR availability_90 = '' OR availability_365 IS NULL OR availability_365 = '' OR TRY_CAST(availability_90 AS INT) IS NULL OR TRY_CAST(availability_365 AS INT) IS NULL OR TRY_CAST(availability_90 AS INT) <= TRY_CAST(availability_365 AS INT)
 
-- descripcion: El número de listados de casas enteras del host no puede superar el total de listados calculados del host
-  dimension: consistency
-  columnas: [calculated_host_listings_count_entire_homes, calculated_host_listings_count]
-  citas:
-    - localizador: C87
-      texto: "The number of Entire home/apt listings the host has in the current scrape, in the city/region geography"
-    - localizador: C86
-      texto: "The number of listings the host has in the current scrape, in the city/region geography."
-  expresion: calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
-
-- descripcion: El número de listados de habitaciones privadas del host no puede superar el total de listados calculados del host
-  dimension: consistency
-  columnas: [calculated_host_listings_count_private_rooms, calculated_host_listings_count]
-  citas:
-    - localizador: C88
-      texto: "The number of Private room listings the host has in the current scrape, in the city/region geography"
-    - localizador: C86
-      texto: "The number of listings the host has in the current scrape, in the city/region geography."
-  expresion: calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
-
-- descripcion: El número de listados de habitaciones compartidas del host no puede superar el total de listados calculados del host
-  dimension: consistency
-  columnas: [calculated_host_listings_count_shared_rooms, calculated_host_listings_count]
-  citas:
-    - localizador: C89
-      texto: "The number of Shared room listings the host has in the current scrape, in the city/region geography"
-    - localizador: C86
-      texto: "The number of listings the host has in the current scrape, in the city/region geography."
-  expresion: calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
-
 - descripcion: La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados del host
   dimension: consistency
-  columnas: [calculated_host_listings_count_entire_homes, calculated_host_listings_count_private_rooms, calculated_host_listings_count_shared_rooms, calculated_host_listings_count]
+  columnas: [calculated_host_listings_count, calculated_host_listings_count_entire_homes, calculated_host_listings_count_private_rooms, calculated_host_listings_count_shared_rooms]
   citas:
+    - localizador: C86
+      texto: "The number of listings the host has in the current scrape, in the city/region geography."
     - localizador: C87
       texto: "The number of Entire home/apt listings the host has in the current scrape, in the city/region geography"
     - localizador: C88
       texto: "The number of Private room listings the host has in the current scrape, in the city/region geography"
     - localizador: C89
       texto: "The number of Shared room listings the host has in the current scrape, in the city/region geography"
-    - localizador: C86
-      texto: "The number of listings the host has in the current scrape, in the city/region geography."
   expresion: calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR (TRY_CAST(calculated_host_listings_count_entire_homes AS INT) + TRY_CAST(calculated_host_listings_count_private_rooms AS INT) + TRY_CAST(calculated_host_listings_count_shared_rooms AS INT)) <= TRY_CAST(calculated_host_listings_count AS INT)
 
-- descripcion: La fecha de última reseña no puede ser posterior a la fecha de último scraping
-  dimension: consistency
-  columnas: [last_review, last_scraped]
-  citas:
-    - localizador: C76
-      texto: "The date of the last/newest review"
-    - localizador: C4
-      texto: "UTC. The date and time this listing was \"scraped\"."
-  expresion: last_review IS NULL OR last_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
-
-- descripcion: La fecha de primera reseña no puede ser posterior a la fecha de último scraping
-  dimension: consistency
-  columnas: [first_review, last_scraped]
-  citas:
-    - localizador: C75
-      texto: "The date of the first/oldest review"
-    - localizador: C4
-      texto: "UTC. The date and time this listing was \"scraped\"."
-  expresion: first_review IS NULL OR first_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
-
-- descripcion: La fecha host_since no puede ser posterior a la fecha de último scraping
+- descripcion: La fecha de host_since no puede ser posterior a la fecha de scraping
   dimension: consistency
   columnas: [host_since, last_scraped]
   citas:
@@ -235,49 +195,43 @@
       texto: "UTC. The date and time this listing was \"scraped\"."
   expresion: host_since IS NULL OR host_since = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
 
-- descripcion: La fecha host_since no puede ser posterior a la fecha de primera reseña
+- descripcion: La fecha de primera reseña no puede ser anterior a la fecha de host_since
   dimension: consistency
-  columnas: [host_since, first_review]
+  columnas: [first_review, host_since]
   citas:
-    - localizador: C15
-      texto: "The date the host/user was created. For hosts that are Airbnb guests this could be the date they registered as a guest."
     - localizador: C75
       texto: "The date of the first/oldest review"
-  expresion: host_since IS NULL OR host_since = '' OR first_review IS NULL OR first_review = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') <= TRY_TO_DATE(first_review, 'yyyy-MM-dd')
+    - localizador: C15
+      texto: "The date the host/user was created. For hosts that are Airbnb guests this could be the date they registered as a guest."
+  expresion: first_review IS NULL OR first_review = '' OR host_since IS NULL OR host_since = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') >= TRY_TO_DATE(host_since, 'yyyy-MM-dd')
 
-- descripcion: El número mínimo de noches debe ser menor o igual al número máximo de noches
+- descripcion: La fecha de última reseña no puede ser posterior a la fecha de scraping
+  dimension: timeliness
+  columnas: [last_review, last_scraped]
+  citas:
+    - localizador: C76
+      texto: "The date of the last/newest review"
+    - localizador: C4
+      texto: "UTC. The date and time this listing was \"scraped\"."
+  expresion: last_review IS NULL OR last_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
+
+- descripcion: La fecha de primera reseña no puede ser posterior a la fecha de scraping
+  dimension: timeliness
+  columnas: [first_review, last_scraped]
+  citas:
+    - localizador: C75
+      texto: "The date of the first/oldest review"
+    - localizador: C4
+      texto: "UTC. The date and time this listing was \"scraped\"."
+  expresion: first_review IS NULL OR first_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
+
+- descripcion: El número de camas no puede superar la capacidad máxima del alojamiento
   dimension: consistency
-  columnas: [minimum_nights, maximum_nights]
+  columnas: [beds, accommodates]
   citas:
-    - localizador: C53
-      texto: "minimum number of night stay for the listing (calendar rules may be different)"
-    - localizador: C54
-      texto: "maximum number of night stay for the listing (calendar rules may be different)"
-  expresion: minimum_nights IS NULL OR minimum_nights = '' OR maximum_nights IS NULL OR maximum_nights = '' OR TRY_CAST(minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)
-
-- descripcion: La latitud debe estar en el rango válido para Bogotá (aproximadamente entre 4 y 5 grados norte)
-  dimension: accuracy
-  columnas: [latitude]
-  citas:
-    - localizador: C37
-      texto: "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
-  expresion: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude AS DOUBLE) >= 3.5 AND TRY_CAST(latitude AS DOUBLE) <= 5.5)
-
-- descripcion: La longitud debe estar en el rango válido para Bogotá (aproximadamente entre -75 y -73 grados oeste)
-  dimension: accuracy
-  columnas: [longitude]
-  citas:
-    - localizador: C38
-      texto: "Uses the World Geodetic System (WGS84) projection for latitude and longitude."
-  expresion: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude AS DOUBLE) >= -75.5 AND TRY_CAST(longitude AS DOUBLE) <= -73.5)
-
-- descripcion: Si has_availability es falso, todas las disponibilidades futuras deben ser cero
-  dimension: consistency
-  columnas: [has_availability, availability_30, availability_60, availability_90, availability_365]
-  citas:
-    - localizador: C62
-      texto: "[t=true; f=false]"
-    - localizador: C63
-      texto: "avaliability_x. The availability of the listing x days in the future as determined by the calendar. Note a listing may not be available because it has been booked by a guest or blocked by the host."
-  expresion: has_availability IS NULL OR has_availability = '' OR has_availability != 'f' OR (availability_30 IS NOT NULL AND availability_30 != '' AND TRY_CAST(availability_30 AS INT) IS NOT NULL AND TRY_CAST(availability_30 AS INT) = 0) OR availability_30 IS NULL OR availability_30 = '' OR TRY_CAST(availability_30 AS INT) IS NULL
+    - localizador: C45
+      texto: "The number of bed(s)"
+    - localizador: C41
+      texto: "The maximum capacity of the listing"
+  expresion: beds IS NULL OR beds = '' OR accommodates IS NULL OR accommodates = '' OR TRY_CAST(beds AS INT) IS NULL OR TRY_CAST(accommodates AS INT) IS NULL OR TRY_CAST(beds AS INT) <= TRY_CAST(accommodates AS INT) * 2
 ```

@@ -1,9 +1,9 @@
 n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
 1,El identificador del listado debe ser un número entero válido,id,C1,19505,0,1.0,15040,0.771084,revisar,viola el 77.11% de los registros oficiales
 2,El identificador del host debe ser un número entero válido,host_id,C10,19505,0,1.0,380,0.019482,revisar,viola el 1.95% de los registros oficiales
-3,La fecha de scraping debe tener formato válido yyyy-MM-dd,last_scraped,C4,0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
+3,La fecha de scraping debe tener formato válido yyyy-MM-dd,last_scraped,C4,19505,0,1.0,0,0.0,aceptada,
 4,La fuente debe ser neighbourhood search o previous scrape,source,C5,19505,0,1.0,19187,0.983696,revisar,viola el 98.37% de los registros oficiales
-5,La fecha desde que el host está registrado debe tener formato válido,host_since,C15,0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
+5,La fecha desde que el host está registrado debe tener formato válido,host_since,C15,19505,0,1.0,0,0.0,aceptada,
 6,El campo host_is_superhost debe contener t o f,host_is_superhost,C25,19505,0,1.0,0,0.0,aceptada,
 7,El campo host_has_profile_pic debe contener t o f,host_has_profile_pic,C32,19505,0,1.0,0,0.0,aceptada,
 8,El campo host_identity_verified debe contener t o f,host_identity_verified,C33,19505,0,1.0,0,0.0,aceptada,
@@ -19,7 +19,7 @@ n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violacion
 18,El precio debe tener formato de moneda con símbolo $ y separador de miles,price,C47,19505,0,1.0,711,0.036452,revisar,viola el 3.65% de los registros oficiales
 19,Las noches mínimas deben ser un entero válido,minimum_nights,C53,19505,0,1.0,7,0.000359,aceptada,
 20,Las noches máximas deben ser un entero válido,maximum_nights,C54,19505,0,1.0,7,0.000359,aceptada,
-21,Las noches mínimas no pueden ser mayores que las noches máximas,"minimum_nights,maximum_nights","C53,C54",19505,0,1.0,0,0.0,aceptada,
+21,Las noches mínimas deben ser menores o iguales a las noches máximas,"minimum_nights,maximum_nights","C53,C54",19505,0,1.0,0,0.0,aceptada,
 22,El valor mínimo de minimum_nights debe ser un entero válido,minimum_minimum_nights,C55,19505,0,1.0,7,0.000359,aceptada,
 23,El valor máximo de minimum_nights debe ser un entero válido,maximum_minimum_nights,C56,19505,0,1.0,7,0.000359,aceptada,
 24,El valor mínimo de maximum_nights debe ser un entero válido,minimum_maximum_nights,C57,19505,0,1.0,7,0.000359,aceptada,
@@ -31,17 +31,17 @@ n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violacion
 30,La disponibilidad a 60 días debe ser un entero válido entre 0 y 60,availability_60,C64,19505,0,1.0,0,0.0,aceptada,
 31,La disponibilidad a 90 días debe ser un entero válido entre 0 y 90,availability_90,C65,19505,0,1.0,0,0.0,aceptada,
 32,La disponibilidad a 365 días debe ser un entero válido entre 0 y 365,availability_365,C66,19505,0,1.0,0,0.0,aceptada,
-33,La disponibilidad a 30 días no puede exceder la disponibilidad a 60 días,"availability_30,availability_60","C63,C64",19505,0,1.0,0,0.0,aceptada,
-34,La disponibilidad a 60 días no puede exceder la disponibilidad a 90 días,"availability_60,availability_90","C64,C65",19505,0,1.0,0,0.0,aceptada,
-35,La disponibilidad a 90 días no puede exceder la disponibilidad a 365 días,"availability_90,availability_365","C65,C66",19505,0,1.0,0,0.0,aceptada,
+33,La disponibilidad a 30 días no debe exceder la disponibilidad a 60 días,"availability_30,availability_60","C63,C64",19505,0,1.0,0,0.0,aceptada,
+34,La disponibilidad a 60 días no debe exceder la disponibilidad a 90 días,"availability_60,availability_90","C64,C65",19505,0,1.0,0,0.0,aceptada,
+35,La disponibilidad a 90 días no debe exceder la disponibilidad a 365 días,"availability_90,availability_365","C65,C66",19505,0,1.0,0,0.0,aceptada,
 36,El número de reseñas debe ser un entero válido,number_of_reviews,C68,19505,0,1.0,0,0.0,aceptada,
 37,El número de reseñas en los últimos 12 meses debe ser un entero válido,number_of_reviews_ltm,C69,19505,0,1.0,0,0.0,aceptada,
 38,El número de reseñas en los últimos 30 días debe ser un entero válido,number_of_reviews_l30d,C70,19505,0,1.0,0,0.0,aceptada,
-39,Las reseñas de los últimos 30 días no pueden exceder las de los últimos 12 meses,"number_of_reviews_l30d,number_of_reviews_ltm","C70,C69",19505,0,1.0,0,0.0,aceptada,
-40,Las reseñas de los últimos 12 meses no pueden exceder el total de reseñas,"number_of_reviews_ltm,number_of_reviews","C69,C68",19505,0,1.0,0,0.0,aceptada,
-41,La fecha de la primera reseña debe tener formato válido,first_review,C75,0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
-42,La fecha de la última reseña debe tener formato válido,last_review,C76,0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
-43,La primera reseña no puede ser posterior a la última reseña,"first_review,last_review","C75,C76",0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
+39,Las reseñas de los últimos 30 días no deben exceder las de los últimos 12 meses,"number_of_reviews_l30d,number_of_reviews_ltm","C70,C69",19505,0,1.0,0,0.0,aceptada,
+40,Las reseñas de los últimos 12 meses no deben exceder el total de reseñas,"number_of_reviews_ltm,number_of_reviews","C69,C68",19505,0,1.0,0,0.0,aceptada,
+41,La fecha de la primera reseña debe tener formato válido,first_review,C75,19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
+42,La fecha de la última reseña debe tener formato válido,last_review,C76,19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
+43,La primera reseña debe ser anterior o igual a la última reseña,"first_review,last_review","C75,C76",19505,0,1.0,0,0.0,aceptada,
 44,Si hay reseñas debe existir fecha de primera reseña,"number_of_reviews,first_review","C68,C75",19505,0,1.0,0,0.0,aceptada,
 45,Si hay reseñas debe existir fecha de última reseña,"number_of_reviews,last_review","C68,C76",19505,0,1.0,0,0.0,aceptada,
 46,El campo instant_bookable debe contener t o f,instant_bookable,C85,19505,0,1.0,0,0.0,aceptada,
@@ -49,62 +49,51 @@ n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violacion
 48,El conteo de casas/apartamentos completos del host debe ser un entero válido,calculated_host_listings_count_entire_homes,C87,19505,0,1.0,0,0.0,aceptada,
 49,El conteo de habitaciones privadas del host debe ser un entero válido,calculated_host_listings_count_private_rooms,C88,19505,0,1.0,0,0.0,aceptada,
 50,El conteo de habitaciones compartidas del host debe ser un entero válido,calculated_host_listings_count_shared_rooms,C89,19505,0,1.0,0,0.0,aceptada,
-51,La suma de listados por tipo debe coincidir con el total de listados del host,"calculated_host_listings_count,calculated_host_listings_count_entire_homes,calculated_host_listings_count_private_rooms,calculated_host_listings_count_shared_rooms","C86,C87,C88,C89",19505,0,1.0,82,0.004204,revisar,viola el 0.42% de los registros oficiales
+51,La suma de listados por tipo debe ser igual al total de listados del host,"calculated_host_listings_count,calculated_host_listings_count_entire_homes,calculated_host_listings_count_private_rooms,calculated_host_listings_count_shared_rooms","C86,C87,C88,C89",19505,0,1.0,82,0.004204,revisar,viola el 0.42% de los registros oficiales
 52,El promedio de reseñas por mes debe ser un valor numérico válido,reviews_per_month,C90,19505,0,1.0,0,0.0,aceptada,
 53,El identificador del listado debe estar presente,id,C1,19505,0,1.0,0,0.0,aceptada,
 54,El identificador del host debe estar presente,host_id,C10,19505,0,1.0,0,0.0,aceptada,
-55,La fecha de scraping debe estar presente,last_scraped,C4,19505,0,1.0,0,0.0,aceptada,
-56,El tipo de habitación debe estar presente,room_type,C40,19505,0,1.0,0,0.0,aceptada,
+55,El tipo de habitación debe estar presente,room_type,C40,19505,0,1.0,0,0.0,aceptada,
+56,El número de personas que acomoda debe estar presente,accommodates,C41,19505,0,1.0,0,0.0,aceptada,
 57,El precio debe estar presente,price,C47,19505,0,1.0,0,0.0,aceptada,
-58,La latitud debe estar presente,latitude,C37,19505,0,1.0,0,0.0,aceptada,
-59,La longitud debe estar presente,longitude,C38,19505,0,1.0,0,0.0,aceptada,
-60,El identificador del listado debe ser único,id,C1,0,0,0.0,0,0.0,repite la expresión de la propuesta 53,repite la expresión de la propuesta 53
-61,El número de personas que acomoda debe ser mayor que cero,accommodates,C41,19505,0,1.0,0,0.0,aceptada,
-62,El número de baños debe ser mayor o igual a cero,bathrooms,C42,19505,0,1.0,0,0.0,aceptada,
-63,El número de habitaciones debe ser mayor o igual a cero,bedrooms,C44,19505,0,1.0,0,0.0,aceptada,
-64,El número de camas debe ser mayor o igual a cero,beds,C45,19505,0,1.0,0,0.0,aceptada,
-65,Las noches mínimas deben ser mayor o igual a uno,minimum_nights,C53,19505,0,1.0,0,0.0,aceptada,
-66,Las noches máximas deben ser mayor o igual a uno,maximum_nights,C54,19505,0,1.0,0,0.0,aceptada,
-67,El número de reseñas debe ser mayor o igual a cero,number_of_reviews,C68,19505,0,1.0,0,0.0,aceptada,
-68,El promedio de reseñas por mes debe ser mayor o igual a cero,reviews_per_month,C90,19505,0,1.0,0,0.0,aceptada,
-69,La fecha de host_since no puede ser posterior a last_scraped,"host_since,last_scraped","C15,C4",0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
-70,La fecha de first_review no puede ser posterior a last_scraped,"first_review,last_scraped","C75,C4",0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
-71,La fecha de last_review no puede ser posterior a last_scraped,"last_review,last_scraped","C76,C4",0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
-72,Si no hay reseñas no debe haber fecha de primera reseña,"number_of_reviews,first_review","C68,C75",19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
-73,Si no hay reseñas no debe haber fecha de última reseña,"number_of_reviews,last_review","C68,C76",19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
-74,El valor mínimo de minimum_nights no puede exceder minimum_nights,"minimum_minimum_nights,minimum_nights","C55,C53",19505,0,1.0,0,0.0,aceptada,
-75,El valor máximo de minimum_nights no puede ser menor que minimum_nights,"maximum_minimum_nights,minimum_nights","C56,C53",19505,0,1.0,0,0.0,aceptada,
-76,El valor mínimo de maximum_nights no puede exceder maximum_nights,"minimum_maximum_nights,maximum_nights","C57,C54",19505,0,1.0,0,0.0,aceptada,
-77,El valor máximo de maximum_nights no puede ser menor que maximum_nights,"maximum_maximum_nights,maximum_nights","C58,C54",19505,0,1.0,0,0.0,aceptada,
-78,El mínimo de minimum_nights no puede exceder el máximo de minimum_nights,"minimum_minimum_nights,maximum_minimum_nights","C55,C56",19505,0,1.0,0,0.0,aceptada,
-79,El mínimo de maximum_nights no puede exceder el máximo de maximum_nights,"minimum_maximum_nights,maximum_maximum_nights","C57,C58",19505,0,1.0,0,0.0,aceptada,
-80,El conteo de listados del host debe ser al menos 1 si el listado existe,calculated_host_listings_count,C86,19505,0,1.0,0,0.0,aceptada,
-81,"Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la primera reseña","number_of_reviews,first_review","C68,C75",19505,0,1.0,0,0.0,aceptada,
-82,"Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la última reseña","number_of_reviews,last_review","C68,C76",19505,0,1.0,0,0.0,aceptada,
-83,"Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de primera reseña","number_of_reviews,first_review","C68,C75",0,0,0.0,0,0.0,repite la expresión de la propuesta 72,repite la expresión de la propuesta 72
-84,"Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de última reseña","number_of_reviews,last_review","C68,C76",0,0,0.0,0,0.0,repite la expresión de la propuesta 73,repite la expresión de la propuesta 73
-85,La fecha de la primera reseña no puede ser posterior a la fecha de la última reseña,"first_review,last_review","C75,C76",0,0,0.0,0,0.0,repite la expresión de la propuesta 43,repite la expresión de la propuesta 43
-86,El número de reseñas en los últimos 12 meses no puede superar el número total de reseñas,"number_of_reviews_ltm,number_of_reviews","C69,C68",0,0,0.0,0,0.0,repite la expresión de la propuesta 40,repite la expresión de la propuesta 40
-87,El número de reseñas en los últimos 30 días no puede superar el número de reseñas en los últimos 12 meses,"number_of_reviews_l30d,number_of_reviews_ltm","C70,C69",0,0,0.0,0,0.0,repite la expresión de la propuesta 39,repite la expresión de la propuesta 39
-88,El número de reseñas en los últimos 30 días no puede superar el número total de reseñas,"number_of_reviews_l30d,number_of_reviews","C70,C68",19505,0,1.0,0,0.0,aceptada,
-89,El mínimo de noches mínimas no puede superar el máximo de noches mínimas,"minimum_minimum_nights,maximum_minimum_nights","C55,C56",0,0,0.0,0,0.0,repite la expresión de la propuesta 78,repite la expresión de la propuesta 78
-90,El mínimo de noches máximas no puede superar el máximo de noches máximas,"minimum_maximum_nights,maximum_maximum_nights","C57,C58",0,0,0.0,0,0.0,repite la expresión de la propuesta 79,repite la expresión de la propuesta 79
-91,La disponibilidad a 30 días no puede superar los 30 días,availability_30,C63,19505,0,1.0,0,0.0,aceptada,
-92,La disponibilidad a 60 días no puede superar los 60 días,availability_60,C64,19505,0,1.0,0,0.0,aceptada,
-93,La disponibilidad a 90 días no puede superar los 90 días,availability_90,C65,19505,0,1.0,0,0.0,aceptada,
-94,La disponibilidad a 365 días no puede superar los 365 días,availability_365,C66,19505,0,1.0,0,0.0,aceptada,
-95,La disponibilidad a 30 días no puede superar la disponibilidad a 60 días,"availability_30,availability_60","C63,C64",0,0,0.0,0,0.0,repite la expresión de la propuesta 33,repite la expresión de la propuesta 33
-96,La disponibilidad a 60 días no puede superar la disponibilidad a 90 días,"availability_60,availability_90","C64,C65",0,0,0.0,0,0.0,repite la expresión de la propuesta 34,repite la expresión de la propuesta 34
-97,La disponibilidad a 90 días no puede superar la disponibilidad a 365 días,"availability_90,availability_365","C65,C66",0,0,0.0,0,0.0,repite la expresión de la propuesta 35,repite la expresión de la propuesta 35
-98,El número de listados de casas enteras del host no puede superar el total de listados calculados del host,"calculated_host_listings_count_entire_homes,calculated_host_listings_count","C87,C86",19505,0,1.0,0,0.0,aceptada,
-99,El número de listados de habitaciones privadas del host no puede superar el total de listados calculados del host,"calculated_host_listings_count_private_rooms,calculated_host_listings_count","C88,C86",19505,0,1.0,0,0.0,aceptada,
-100,El número de listados de habitaciones compartidas del host no puede superar el total de listados calculados del host,"calculated_host_listings_count_shared_rooms,calculated_host_listings_count","C89,C86",19505,0,1.0,0,0.0,aceptada,
-101,La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados del host,"calculated_host_listings_count_entire_homes,calculated_host_listings_count_private_rooms,calculated_host_listings_count_shared_rooms,calculated_host_listings_count","C87,C88,C89,C86",19505,0,1.0,0,0.0,aceptada,
-102,La fecha de última reseña no puede ser posterior a la fecha de último scraping,"last_review,last_scraped","C76,C4",0,0,0.0,0,0.0,repite la expresión de la propuesta 71,repite la expresión de la propuesta 71
-103,La fecha de primera reseña no puede ser posterior a la fecha de último scraping,"first_review,last_scraped","C75,C4",0,0,0.0,0,0.0,repite la expresión de la propuesta 70,repite la expresión de la propuesta 70
-104,La fecha host_since no puede ser posterior a la fecha de último scraping,"host_since,last_scraped","C15,C4",0,0,0.0,0,0.0,repite la expresión de la propuesta 69,repite la expresión de la propuesta 69
-105,La fecha host_since no puede ser posterior a la fecha de primera reseña,"host_since,first_review","C15,C75",0,0,0.0,0,0.0,"la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l","la expresion no se puede ejecutar: AnalysisException: [UNRESOLVED_ROUTINE] Cannot resolve routine `TRY_TO_DATE` on search path [`system`.`builtin`, `system`.`session`, `spark_catalog`.`default`]. SQLSTATE: 42883; l"
-106,El número mínimo de noches debe ser menor o igual al número máximo de noches,"minimum_nights,maximum_nights","C53,C54",0,0,0.0,0,0.0,repite la expresión de la propuesta 21,repite la expresión de la propuesta 21
-107,La latitud debe estar en el rango válido para Bogotá (aproximadamente entre 4 y 5 grados norte),latitude,C37,19505,0,1.0,0,0.0,aceptada,
-108,La longitud debe estar en el rango válido para Bogotá (aproximadamente entre -75 y -73 grados oeste),longitude,C38,19505,0,1.0,0,0.0,aceptada,
-109,"Si has_availability es falso, todas las disponibilidades futuras deben ser cero","has_availability,availability_30,availability_60,availability_90,availability_365","C62,C63",0,0,0.0,0,0.0,la regla relaciona 5 columnas y cita 2 variables: cada una necesita su sustento,la regla relaciona 5 columnas y cita 2 variables: cada una necesita su sustento
+58,El número de personas que acomoda debe ser mayor que cero,accommodates,C41,19505,0,1.0,0,0.0,aceptada,
+59,El número de baños debe ser mayor o igual a cero,bathrooms,C42,19505,0,1.0,0,0.0,aceptada,
+60,El número de habitaciones debe ser mayor o igual a cero,bedrooms,C44,19505,0,1.0,0,0.0,aceptada,
+61,El número de camas debe ser mayor o igual a cero,beds,C45,19505,0,1.0,0,0.0,aceptada,
+62,Las noches mínimas deben ser mayor o igual a uno,minimum_nights,C53,19505,0,1.0,0,0.0,aceptada,
+63,Las noches máximas deben ser mayor o igual a uno,maximum_nights,C54,19505,0,1.0,0,0.0,aceptada,
+64,El número de reseñas debe ser mayor o igual a cero,number_of_reviews,C68,19505,0,1.0,0,0.0,aceptada,
+65,El promedio de reseñas por mes debe ser mayor o igual a cero,reviews_per_month,C90,19505,0,1.0,0,0.0,aceptada,
+66,El conteo de listados del host debe ser mayor o igual a uno,calculated_host_listings_count,C86,19505,0,1.0,0,0.0,aceptada,
+67,La fecha de scraping debe ser posterior o igual a la fecha desde que el host está registrado,"last_scraped,host_since","C4,C15",19505,0,1.0,0,0.0,aceptada,
+68,La fecha de scraping debe ser posterior o igual a la primera reseña,"last_scraped,first_review","C4,C75",19505,0,1.0,0,0.0,aceptada,
+69,La fecha de scraping debe ser posterior o igual a la última reseña,"last_scraped,last_review","C4,C76",19505,0,1.0,0,0.0,aceptada,
+70,Si no hay reseñas no debe haber fecha de primera reseña,"number_of_reviews,first_review","C68,C75",19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
+71,Si no hay reseñas no debe haber fecha de última reseña,"number_of_reviews,last_review","C68,C76",19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
+72,Si no hay reseñas el promedio de reseñas por mes debe ser cero o nulo,"number_of_reviews,reviews_per_month","C68,C90",19505,0,1.0,4089,0.209639,revisar,viola el 20.96% de los registros oficiales
+73,El número de camas debe ser mayor o igual al número de habitaciones,"beds,bedrooms","C45,C44",19505,0,1.0,272,0.013945,revisar,viola el 1.39% de los registros oficiales
+74,El identificador del listado debe ser único,id,C1,0,0,0.0,0,0.0,repite la expresión de la propuesta 53,repite la expresión de la propuesta 53
+75,"Si hay reseñas (number_of_reviews > 0), debe existir fecha de primera reseña","number_of_reviews,first_review","C68,C75",0,0,0.0,0,0.0,repite la expresión de la propuesta 44,repite la expresión de la propuesta 44
+76,"Si hay reseñas (number_of_reviews > 0), debe existir fecha de última reseña","number_of_reviews,last_review","C68,C76",0,0,0.0,0,0.0,repite la expresión de la propuesta 45,repite la expresión de la propuesta 45
+77,La fecha de primera reseña no puede ser posterior a la fecha de última reseña,"first_review,last_review","C75,C76",0,0,0.0,0,0.0,repite la expresión de la propuesta 43,repite la expresión de la propuesta 43
+78,"Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de primera reseña","number_of_reviews,first_review","C68,C75",0,0,0.0,0,0.0,repite la expresión de la propuesta 70,repite la expresión de la propuesta 70
+79,"Si no hay reseñas (number_of_reviews = 0), no debe haber fecha de última reseña","number_of_reviews,last_review","C68,C76",0,0,0.0,0,0.0,repite la expresión de la propuesta 71,repite la expresión de la propuesta 71
+80,Las reseñas de los últimos 12 meses no pueden superar el total de reseñas,"number_of_reviews_ltm,number_of_reviews","C69,C68",0,0,0.0,0,0.0,repite la expresión de la propuesta 40,repite la expresión de la propuesta 40
+81,Las reseñas de los últimos 30 días no pueden superar las de los últimos 12 meses,"number_of_reviews_l30d,number_of_reviews_ltm","C70,C69",0,0,0.0,0,0.0,repite la expresión de la propuesta 39,repite la expresión de la propuesta 39
+82,Las reseñas de los últimos 30 días no pueden superar el total de reseñas,"number_of_reviews_l30d,number_of_reviews","C70,C68",19505,0,1.0,0,0.0,aceptada,
+83,El mínimo de noches mínimas no puede superar el máximo de noches mínimas,"minimum_minimum_nights,maximum_minimum_nights","C55,C56",19505,0,1.0,0,0.0,aceptada,
+84,El mínimo de noches máximas no puede superar el máximo de noches máximas,"minimum_maximum_nights,maximum_maximum_nights","C57,C58",19505,0,1.0,0,0.0,aceptada,
+85,Las noches mínimas no pueden superar las noches máximas,"minimum_nights,maximum_nights","C53,C54",0,0,0.0,0,0.0,repite la expresión de la propuesta 21,repite la expresión de la propuesta 21
+86,La disponibilidad a 30 días no puede superar los 30 días,availability_30,C63,19505,0,1.0,0,0.0,aceptada,
+87,La disponibilidad a 60 días no puede superar los 60 días,availability_60,C64,19505,0,1.0,0,0.0,aceptada,
+88,La disponibilidad a 90 días no puede superar los 90 días,availability_90,C65,19505,0,1.0,0,0.0,aceptada,
+89,La disponibilidad a 365 días no puede superar los 365 días,availability_365,C66,19505,0,1.0,0,0.0,aceptada,
+90,La disponibilidad a 30 días no puede superar la disponibilidad a 60 días,"availability_30,availability_60","C63,C64",0,0,0.0,0,0.0,repite la expresión de la propuesta 33,repite la expresión de la propuesta 33
+91,La disponibilidad a 60 días no puede superar la disponibilidad a 90 días,"availability_60,availability_90","C64,C65",0,0,0.0,0,0.0,repite la expresión de la propuesta 34,repite la expresión de la propuesta 34
+92,La disponibilidad a 90 días no puede superar la disponibilidad a 365 días,"availability_90,availability_365","C65,C66",0,0,0.0,0,0.0,repite la expresión de la propuesta 35,repite la expresión de la propuesta 35
+93,La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados del host,"calculated_host_listings_count,calculated_host_listings_count_entire_homes,calculated_host_listings_count_private_rooms,calculated_host_listings_count_shared_rooms","C86,C87,C88,C89",19505,0,1.0,0,0.0,aceptada,
+94,La fecha de host_since no puede ser posterior a la fecha de scraping,"host_since,last_scraped","C15,C4",19505,0,1.0,0,0.0,aceptada,
+95,La fecha de primera reseña no puede ser anterior a la fecha de host_since,"first_review,host_since","C75,C15",19505,0,1.0,0,0.0,aceptada,
+96,La fecha de última reseña no puede ser posterior a la fecha de scraping,"last_review,last_scraped","C76,C4",19505,0,1.0,0,0.0,aceptada,
+97,La fecha de primera reseña no puede ser posterior a la fecha de scraping,"first_review,last_scraped","C75,C4",19505,0,1.0,0,0.0,aceptada,
+98,El número de camas no puede superar la capacidad máxima del alojamiento,"beds,accommodates","C45,C41",19505,0,1.0,131,0.006716,revisar,viola el 0.67% de los registros oficiales

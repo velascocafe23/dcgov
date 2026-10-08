@@ -22,10 +22,10 @@ schema:
   description: Todos los valores como texto, codigos sin ceros a la izquierda. Reglas producidas por la superficie
     de autoria de dcgov.
   quality:
-  - id: dcgov-R014
+  - id: dcgov-R016
     type: custom
     engine: dqx
-    description: Las noches mínimas no pueden ser mayores que las noches máximas
+    description: Las noches mínimas deben ser menores o iguales a las noches máximas
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -64,7 +64,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r014
+      name: dcgov_r016
       criticality: error
       check:
         function: sql_expression
@@ -75,10 +75,10 @@ schema:
           columns:
           - minimum_nights
           - maximum_nights
-  - id: dcgov-R026
+  - id: dcgov-R028
     type: custom
     engine: dqx
-    description: La disponibilidad a 30 días no puede exceder la disponibilidad a 60 días
+    description: La disponibilidad a 30 días no debe exceder la disponibilidad a 60 días
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -119,7 +119,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r026
+      name: dcgov_r028
       criticality: error
       check:
         function: sql_expression
@@ -130,10 +130,10 @@ schema:
           columns:
           - availability_30
           - availability_60
-  - id: dcgov-R027
+  - id: dcgov-R029
     type: custom
     engine: dqx
-    description: La disponibilidad a 60 días no puede exceder la disponibilidad a 90 días
+    description: La disponibilidad a 60 días no debe exceder la disponibilidad a 90 días
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -174,7 +174,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r027
+      name: dcgov_r029
       criticality: error
       check:
         function: sql_expression
@@ -185,10 +185,10 @@ schema:
           columns:
           - availability_60
           - availability_90
-  - id: dcgov-R028
+  - id: dcgov-R030
     type: custom
     engine: dqx
-    description: La disponibilidad a 90 días no puede exceder la disponibilidad a 365 días
+    description: La disponibilidad a 90 días no debe exceder la disponibilidad a 365 días
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -229,7 +229,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r028
+      name: dcgov_r030
       criticality: error
       check:
         function: sql_expression
@@ -240,10 +240,10 @@ schema:
           columns:
           - availability_90
           - availability_365
-  - id: dcgov-R032
+  - id: dcgov-R034
     type: custom
     engine: dqx
-    description: Las reseñas de los últimos 30 días no pueden exceder las de los últimos 12 meses
+    description: Las reseñas de los últimos 30 días no deben exceder las de los últimos 12 meses
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -282,7 +282,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r032
+      name: dcgov_r034
       criticality: error
       check:
         function: sql_expression
@@ -293,10 +293,10 @@ schema:
           columns:
           - number_of_reviews_l30d
           - number_of_reviews_ltm
-  - id: dcgov-R033
+  - id: dcgov-R035
     type: custom
     engine: dqx
-    description: Las reseñas de los últimos 12 meses no pueden exceder el total de reseñas
+    description: Las reseñas de los últimos 12 meses no deben exceder el total de reseñas
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -335,7 +335,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r033
+      name: dcgov_r035
       criticality: error
       check:
         function: sql_expression
@@ -346,7 +346,60 @@ schema:
           columns:
           - number_of_reviews_ltm
           - number_of_reviews
-  - id: dcgov-R034
+  - id: dcgov-R036
+    type: custom
+    engine: dqx
+    description: La primera reseña debe ser anterior o igual a la última reseña
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C75
+      description: The date of the first/oldest review
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C76
+      description: The date of the last/newest review
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C75
+      - C76
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r036
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: first_review IS NULL OR first_review = '' OR last_review IS NULL OR last_review = '' OR TRY_TO_DATE(first_review,
+            'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review,
+            'yyyy-MM-dd') <= TRY_TO_DATE(last_review, 'yyyy-MM-dd')
+          columns:
+          - first_review
+          - last_review
+  - id: dcgov-R037
     type: custom
     engine: dqx
     description: Si hay reseñas debe existir fecha de primera reseña
@@ -388,7 +441,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r034
+      name: dcgov_r037
       criticality: error
       check:
         function: sql_expression
@@ -398,7 +451,7 @@ schema:
           columns:
           - number_of_reviews
           - first_review
-  - id: dcgov-R035
+  - id: dcgov-R038
     type: custom
     engine: dqx
     description: Si hay reseñas debe existir fecha de última reseña
@@ -440,7 +493,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r035
+      name: dcgov_r038
       criticality: error
       check:
         function: sql_expression
@@ -450,129 +503,24 @@ schema:
           columns:
           - number_of_reviews
           - last_review
-  - id: dcgov-R057
-    type: custom
-    engine: dqx
-    description: El valor mínimo de minimum_nights no puede exceder minimum_nights
-    dimension: consistency
-    authoritativeDefinitions:
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C55
-      description: the smallest minimum_night value from the calender (looking 365 nights in the future)
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C53
-      description: minimum number of night stay for the listing (calendar rules may be different)
-    customProperties:
-    - property: dcgovLocalizadores
-      value:
-      - C55
-      - C53
-    - property: dcgovCenso
-      value:
-        muestra: muestra de airbnb_bogota, 19,505 filas
-        filas: 19505
-        evaluables: 19505
-        noEvaluables: 0
-        coberturaEvaluable: 1.0
-        coberturaMinima: 0.5
-        violacionesNativas: 0
-        tasa: 0.0
-        umbral: 0.005
-        veredicto: aceptada
-        motivo: ''
-    - property: dcgovRevision
-      value:
-        decision: aceptada
-        revisor: adopcion
-        fecha: '2026-10-08'
-        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-    - property: dcgovAutoria
-      value:
-        origen: llm
-        modelo: databricks-claude-sonnet-4-5
-        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-    implementation:
-      name: dcgov_r057
-      criticality: error
-      check:
-        function: sql_expression
-        arguments:
-          expression: minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR minimum_nights IS NULL OR
-            minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS
-            INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(minimum_nights AS INT)
-          columns:
-          - minimum_minimum_nights
-          - minimum_nights
-  - id: dcgov-R058
-    type: custom
-    engine: dqx
-    description: El valor máximo de minimum_nights no puede ser menor que minimum_nights
-    dimension: consistency
-    authoritativeDefinitions:
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C56
-      description: the largest minimum_night value from the calender (looking 365 nights in the future)
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C53
-      description: minimum number of night stay for the listing (calendar rules may be different)
-    customProperties:
-    - property: dcgovLocalizadores
-      value:
-      - C56
-      - C53
-    - property: dcgovCenso
-      value:
-        muestra: muestra de airbnb_bogota, 19,505 filas
-        filas: 19505
-        evaluables: 19505
-        noEvaluables: 0
-        coberturaEvaluable: 1.0
-        coberturaMinima: 0.5
-        violacionesNativas: 0
-        tasa: 0.0
-        umbral: 0.005
-        veredicto: aceptada
-        motivo: ''
-    - property: dcgovRevision
-      value:
-        decision: aceptada
-        revisor: adopcion
-        fecha: '2026-10-08'
-        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-    - property: dcgovAutoria
-      value:
-        origen: llm
-        modelo: databricks-claude-sonnet-4-5
-        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-    implementation:
-      name: dcgov_r058
-      criticality: error
-      check:
-        function: sql_expression
-        arguments:
-          expression: maximum_minimum_nights IS NULL OR maximum_minimum_nights = '' OR minimum_nights IS NULL OR
-            minimum_nights = '' OR TRY_CAST(maximum_minimum_nights AS INT) IS NULL OR TRY_CAST(minimum_nights AS
-            INT) IS NULL OR TRY_CAST(maximum_minimum_nights AS INT) >= TRY_CAST(minimum_nights AS INT)
-          columns:
-          - maximum_minimum_nights
-          - minimum_nights
   - id: dcgov-R059
     type: custom
     engine: dqx
-    description: El valor mínimo de maximum_nights no puede exceder maximum_nights
+    description: La fecha de scraping debe ser posterior o igual a la fecha desde que el host está registrado
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C57
-      description: the smallest maximum_night value from the calender (looking 365 nights in the future)
+      url: docs/fuentes/airbnb_bogota.diccionario#C4
+      description: UTC. The date and time this listing was "scraped".
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C54
-      description: maximum number of night stay for the listing (calendar rules may be different)
+      url: docs/fuentes/airbnb_bogota.diccionario#C15
+      description: The date the host/user was created. For hosts that are Airbnb guests this could be the date they
+        registered as a guest.
     customProperties:
     - property: dcgovLocalizadores
       value:
-      - C57
-      - C54
+      - C4
+      - C15
     - property: dcgovCenso
       value:
         muestra: muestra de airbnb_bogota, 19,505 filas
@@ -603,29 +551,29 @@ schema:
       check:
         function: sql_expression
         arguments:
-          expression: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_nights IS NULL OR
-            maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS
-            INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_nights AS INT)
+          expression: last_scraped IS NULL OR last_scraped = '' OR host_since IS NULL OR host_since = '' OR TRY_TO_DATE(last_scraped,
+            'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped,
+            'yyyy-MM-dd') >= TRY_TO_DATE(host_since, 'yyyy-MM-dd')
           columns:
-          - minimum_maximum_nights
-          - maximum_nights
+          - last_scraped
+          - host_since
   - id: dcgov-R060
     type: custom
     engine: dqx
-    description: El valor máximo de maximum_nights no puede ser menor que maximum_nights
+    description: La fecha de scraping debe ser posterior o igual a la primera reseña
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C58
-      description: the largest maximum_night value from the calender (looking 365 nights in the future)
+      url: docs/fuentes/airbnb_bogota.diccionario#C4
+      description: UTC. The date and time this listing was "scraped".
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C54
-      description: maximum number of night stay for the listing (calendar rules may be different)
+      url: docs/fuentes/airbnb_bogota.diccionario#C75
+      description: The date of the first/oldest review
     customProperties:
     - property: dcgovLocalizadores
       value:
-      - C58
-      - C54
+      - C4
+      - C75
     - property: dcgovCenso
       value:
         muestra: muestra de airbnb_bogota, 19,505 filas
@@ -656,29 +604,29 @@ schema:
       check:
         function: sql_expression
         arguments:
-          expression: maximum_maximum_nights IS NULL OR maximum_maximum_nights = '' OR maximum_nights IS NULL OR
-            maximum_nights = '' OR TRY_CAST(maximum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_nights AS
-            INT) IS NULL OR TRY_CAST(maximum_maximum_nights AS INT) >= TRY_CAST(maximum_nights AS INT)
+          expression: last_scraped IS NULL OR last_scraped = '' OR first_review IS NULL OR first_review = '' OR
+            TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR
+            TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') >= TRY_TO_DATE(first_review, 'yyyy-MM-dd')
           columns:
-          - maximum_maximum_nights
-          - maximum_nights
+          - last_scraped
+          - first_review
   - id: dcgov-R061
     type: custom
     engine: dqx
-    description: El mínimo de minimum_nights no puede exceder el máximo de minimum_nights
+    description: La fecha de scraping debe ser posterior o igual a la última reseña
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C55
-      description: the smallest minimum_night value from the calender (looking 365 nights in the future)
+      url: docs/fuentes/airbnb_bogota.diccionario#C4
+      description: UTC. The date and time this listing was "scraped".
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C56
-      description: the largest minimum_night value from the calender (looking 365 nights in the future)
+      url: docs/fuentes/airbnb_bogota.diccionario#C76
+      description: The date of the last/newest review
     customProperties:
     - property: dcgovLocalizadores
       value:
-      - C55
-      - C56
+      - C4
+      - C76
     - property: dcgovCenso
       value:
         muestra: muestra de airbnb_bogota, 19,505 filas
@@ -709,173 +657,16 @@ schema:
       check:
         function: sql_expression
         arguments:
-          expression: minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR maximum_minimum_nights IS
-            NULL OR maximum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_minimum_nights
-            AS INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(maximum_minimum_nights AS INT)
+          expression: last_scraped IS NULL OR last_scraped = '' OR last_review IS NULL OR last_review = '' OR TRY_TO_DATE(last_scraped,
+            'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped,
+            'yyyy-MM-dd') >= TRY_TO_DATE(last_review, 'yyyy-MM-dd')
           columns:
-          - minimum_minimum_nights
-          - maximum_minimum_nights
+          - last_scraped
+          - last_review
   - id: dcgov-R062
     type: custom
     engine: dqx
-    description: El mínimo de maximum_nights no puede exceder el máximo de maximum_nights
-    dimension: consistency
-    authoritativeDefinitions:
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C57
-      description: the smallest maximum_night value from the calender (looking 365 nights in the future)
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C58
-      description: the largest maximum_night value from the calender (looking 365 nights in the future)
-    customProperties:
-    - property: dcgovLocalizadores
-      value:
-      - C57
-      - C58
-    - property: dcgovCenso
-      value:
-        muestra: muestra de airbnb_bogota, 19,505 filas
-        filas: 19505
-        evaluables: 19505
-        noEvaluables: 0
-        coberturaEvaluable: 1.0
-        coberturaMinima: 0.5
-        violacionesNativas: 0
-        tasa: 0.0
-        umbral: 0.005
-        veredicto: aceptada
-        motivo: ''
-    - property: dcgovRevision
-      value:
-        decision: aceptada
-        revisor: adopcion
-        fecha: '2026-10-08'
-        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-    - property: dcgovAutoria
-      value:
-        origen: llm
-        modelo: databricks-claude-sonnet-4-5
-        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-    implementation:
-      name: dcgov_r062
-      criticality: error
-      check:
-        function: sql_expression
-        arguments:
-          expression: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_maximum_nights IS
-            NULL OR maximum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights
-            AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_maximum_nights AS INT)
-          columns:
-          - minimum_maximum_nights
-          - maximum_maximum_nights
-  - id: dcgov-R064
-    type: custom
-    engine: dqx
-    description: Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la primera reseña
-    dimension: consistency
-    authoritativeDefinitions:
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C68
-      description: The number of reviews the listing has
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C75
-      description: The date of the first/oldest review
-    customProperties:
-    - property: dcgovLocalizadores
-      value:
-      - C68
-      - C75
-    - property: dcgovCenso
-      value:
-        muestra: muestra de airbnb_bogota, 19,505 filas
-        filas: 19505
-        evaluables: 19505
-        noEvaluables: 0
-        coberturaEvaluable: 1.0
-        coberturaMinima: 0.5
-        violacionesNativas: 0
-        tasa: 0.0
-        umbral: 0.005
-        veredicto: aceptada
-        motivo: ''
-    - property: dcgovRevision
-      value:
-        decision: aceptada
-        revisor: adopcion
-        fecha: '2026-10-08'
-        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-    - property: dcgovAutoria
-      value:
-        origen: llm
-        modelo: databricks-claude-sonnet-4-5
-        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-    implementation:
-      name: dcgov_r064
-      criticality: error
-      check:
-        function: sql_expression
-        arguments:
-          expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
-            IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR first_review IS NOT NULL
-          columns:
-          - number_of_reviews
-          - first_review
-  - id: dcgov-R065
-    type: custom
-    engine: dqx
-    description: Si hay reseñas (number_of_reviews > 0), debe existir la fecha de la última reseña
-    dimension: consistency
-    authoritativeDefinitions:
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C68
-      description: The number of reviews the listing has
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C76
-      description: The date of the last/newest review
-    customProperties:
-    - property: dcgovLocalizadores
-      value:
-      - C68
-      - C76
-    - property: dcgovCenso
-      value:
-        muestra: muestra de airbnb_bogota, 19,505 filas
-        filas: 19505
-        evaluables: 19505
-        noEvaluables: 0
-        coberturaEvaluable: 1.0
-        coberturaMinima: 0.5
-        violacionesNativas: 0
-        tasa: 0.0
-        umbral: 0.005
-        veredicto: aceptada
-        motivo: ''
-    - property: dcgovRevision
-      value:
-        decision: aceptada
-        revisor: adopcion
-        fecha: '2026-10-08'
-        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-    - property: dcgovAutoria
-      value:
-        origen: llm
-        modelo: databricks-claude-sonnet-4-5
-        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-    implementation:
-      name: dcgov_r065
-      criticality: error
-      check:
-        function: sql_expression
-        arguments:
-          expression: number_of_reviews IS NULL OR number_of_reviews = '' OR TRY_CAST(number_of_reviews AS INT)
-            IS NULL OR TRY_CAST(number_of_reviews AS INT) = 0 OR last_review IS NOT NULL
-          columns:
-          - number_of_reviews
-          - last_review
-  - id: dcgov-R066
-    type: custom
-    engine: dqx
-    description: El número de reseñas en los últimos 30 días no puede superar el número total de reseñas
+    description: Las reseñas de los últimos 30 días no pueden superar el total de reseñas
     dimension: consistency
     authoritativeDefinitions:
     - type: sourceDocumentation
@@ -914,7 +705,7 @@ schema:
         modelo: databricks-claude-sonnet-4-5
         huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
     implementation:
-      name: dcgov_r066
+      name: dcgov_r062
       criticality: error
       check:
         function: sql_expression
@@ -925,25 +716,254 @@ schema:
           columns:
           - number_of_reviews_l30d
           - number_of_reviews
-  - id: dcgov-R071
+  - id: dcgov-R063
     type: custom
     engine: dqx
-    description: El número de listados de casas enteras del host no puede superar el total de listados calculados
+    description: El mínimo de noches mínimas no puede superar el máximo de noches mínimas
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C55
+      description: the smallest minimum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C56
+      description: the largest minimum_night value from the calender (looking 365 nights in the future)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C55
+      - C56
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r063
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_minimum_nights IS NULL OR minimum_minimum_nights = '' OR maximum_minimum_nights IS
+            NULL OR maximum_minimum_nights = '' OR TRY_CAST(minimum_minimum_nights AS INT) IS NULL OR TRY_CAST(maximum_minimum_nights
+            AS INT) IS NULL OR TRY_CAST(minimum_minimum_nights AS INT) <= TRY_CAST(maximum_minimum_nights AS INT)
+          columns:
+          - minimum_minimum_nights
+          - maximum_minimum_nights
+  - id: dcgov-R064
+    type: custom
+    engine: dqx
+    description: El mínimo de noches máximas no puede superar el máximo de noches máximas
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C57
+      description: the smallest maximum_night value from the calender (looking 365 nights in the future)
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C58
+      description: the largest maximum_night value from the calender (looking 365 nights in the future)
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C57
+      - C58
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r064
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: minimum_maximum_nights IS NULL OR minimum_maximum_nights = '' OR maximum_maximum_nights IS
+            NULL OR maximum_maximum_nights = '' OR TRY_CAST(minimum_maximum_nights AS INT) IS NULL OR TRY_CAST(maximum_maximum_nights
+            AS INT) IS NULL OR TRY_CAST(minimum_maximum_nights AS INT) <= TRY_CAST(maximum_maximum_nights AS INT)
+          columns:
+          - minimum_maximum_nights
+          - maximum_maximum_nights
+  - id: dcgov-R069
+    type: custom
+    engine: dqx
+    description: La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados
       del host
     dimension: consistency
     authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C86
+      description: The number of listings the host has in the current scrape, in the city/region geography.
     - type: sourceDocumentation
       url: docs/fuentes/airbnb_bogota.diccionario#C87
       description: The number of Entire home/apt listings the host has in the current scrape, in the city/region
         geography
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C86
-      description: The number of listings the host has in the current scrape, in the city/region geography.
+      url: docs/fuentes/airbnb_bogota.diccionario#C88
+      description: The number of Private room listings the host has in the current scrape, in the city/region geography
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C89
+      description: The number of Shared room listings the host has in the current scrape, in the city/region geography
     customProperties:
     - property: dcgovLocalizadores
       value:
-      - C87
       - C86
+      - C87
+      - C88
+      - C89
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.0025
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r069
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR calculated_host_listings_count_entire_homes
+            IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count_private_rooms
+            IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count_shared_rooms
+            IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms
+            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR (TRY_CAST(calculated_host_listings_count_entire_homes
+            AS INT) + TRY_CAST(calculated_host_listings_count_private_rooms AS INT) + TRY_CAST(calculated_host_listings_count_shared_rooms
+            AS INT)) <= TRY_CAST(calculated_host_listings_count AS INT)
+          columns:
+          - calculated_host_listings_count
+          - calculated_host_listings_count_entire_homes
+          - calculated_host_listings_count_private_rooms
+          - calculated_host_listings_count_shared_rooms
+  - id: dcgov-R070
+    type: custom
+    engine: dqx
+    description: La fecha de host_since no puede ser posterior a la fecha de scraping
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C15
+      description: The date the host/user was created. For hosts that are Airbnb guests this could be the date they
+        registered as a guest.
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C4
+      description: UTC. The date and time this listing was "scraped".
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C15
+      - C4
+    - property: dcgovCenso
+      value:
+        muestra: muestra de airbnb_bogota, 19,505 filas
+        filas: 19505
+        evaluables: 19505
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: adopcion
+        fecha: '2026-10-08'
+        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+    implementation:
+      name: dcgov_r070
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: host_since IS NULL OR host_since = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(host_since,
+            'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since,
+            'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
+          columns:
+          - host_since
+          - last_scraped
+  - id: dcgov-R071
+    type: custom
+    engine: dqx
+    description: La fecha de primera reseña no puede ser anterior a la fecha de host_since
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C75
+      description: The date of the first/oldest review
+    - type: sourceDocumentation
+      url: docs/fuentes/airbnb_bogota.diccionario#C15
+      description: The date the host/user was created. For hosts that are Airbnb guests this could be the date they
+        registered as a guest.
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - C75
+      - C15
     - property: dcgovCenso
       value:
         muestra: muestra de airbnb_bogota, 19,505 filas
@@ -974,31 +994,29 @@ schema:
       check:
         function: sql_expression
         arguments:
-          expression: calculated_host_listings_count_entire_homes IS NULL OR calculated_host_listings_count_entire_homes
-            = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_entire_homes
-            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes
-            AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
+          expression: first_review IS NULL OR first_review = '' OR host_since IS NULL OR host_since = '' OR TRY_TO_DATE(first_review,
+            'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(first_review,
+            'yyyy-MM-dd') >= TRY_TO_DATE(host_since, 'yyyy-MM-dd')
           columns:
-          - calculated_host_listings_count_entire_homes
-          - calculated_host_listings_count
+          - first_review
+          - host_since
   - id: dcgov-R072
     type: custom
     engine: dqx
-    description: El número de listados de habitaciones privadas del host no puede superar el total de listados calculados
-      del host
-    dimension: consistency
+    description: La fecha de última reseña no puede ser posterior a la fecha de scraping
+    dimension: timeliness
     authoritativeDefinitions:
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C88
-      description: The number of Private room listings the host has in the current scrape, in the city/region geography
+      url: docs/fuentes/airbnb_bogota.diccionario#C76
+      description: The date of the last/newest review
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C86
-      description: The number of listings the host has in the current scrape, in the city/region geography.
+      url: docs/fuentes/airbnb_bogota.diccionario#C4
+      description: UTC. The date and time this listing was "scraped".
     customProperties:
     - property: dcgovLocalizadores
       value:
-      - C88
-      - C86
+      - C76
+      - C4
     - property: dcgovCenso
       value:
         muestra: muestra de airbnb_bogota, 19,505 filas
@@ -1029,31 +1047,29 @@ schema:
       check:
         function: sql_expression
         arguments:
-          expression: calculated_host_listings_count_private_rooms IS NULL OR calculated_host_listings_count_private_rooms
-            = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_private_rooms
-            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms
-            AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
+          expression: last_review IS NULL OR last_review = '' OR last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_review,
+            'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_review,
+            'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
           columns:
-          - calculated_host_listings_count_private_rooms
-          - calculated_host_listings_count
+          - last_review
+          - last_scraped
   - id: dcgov-R073
     type: custom
     engine: dqx
-    description: El número de listados de habitaciones compartidas del host no puede superar el total de listados
-      calculados del host
-    dimension: consistency
+    description: La fecha de primera reseña no puede ser posterior a la fecha de scraping
+    dimension: timeliness
     authoritativeDefinitions:
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C89
-      description: The number of Shared room listings the host has in the current scrape, in the city/region geography
+      url: docs/fuentes/airbnb_bogota.diccionario#C75
+      description: The date of the first/oldest review
     - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C86
-      description: The number of listings the host has in the current scrape, in the city/region geography.
+      url: docs/fuentes/airbnb_bogota.diccionario#C4
+      description: UTC. The date and time this listing was "scraped".
     customProperties:
     - property: dcgovLocalizadores
       value:
-      - C89
-      - C86
+      - C75
+      - C4
     - property: dcgovCenso
       value:
         muestra: muestra de airbnb_bogota, 19,505 filas
@@ -1084,83 +1100,12 @@ schema:
       check:
         function: sql_expression
         arguments:
-          expression: calculated_host_listings_count_shared_rooms IS NULL OR calculated_host_listings_count_shared_rooms
-            = '' OR calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR TRY_CAST(calculated_host_listings_count_shared_rooms
-            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms
-            AS INT) <= TRY_CAST(calculated_host_listings_count AS INT)
+          expression: first_review IS NULL OR first_review = '' OR last_scraped IS NULL OR last_scraped = '' OR
+            TRY_TO_DATE(first_review, 'yyyy-MM-dd') IS NULL OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS NULL OR
+            TRY_TO_DATE(first_review, 'yyyy-MM-dd') <= TRY_TO_DATE(last_scraped, 'yyyy-MM-dd')
           columns:
-          - calculated_host_listings_count_shared_rooms
-          - calculated_host_listings_count
-  - id: dcgov-R074
-    type: custom
-    engine: dqx
-    description: La suma de listados por tipo de habitación debe ser igual o menor al total de listados calculados
-      del host
-    dimension: consistency
-    authoritativeDefinitions:
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C87
-      description: The number of Entire home/apt listings the host has in the current scrape, in the city/region
-        geography
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C88
-      description: The number of Private room listings the host has in the current scrape, in the city/region geography
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C89
-      description: The number of Shared room listings the host has in the current scrape, in the city/region geography
-    - type: sourceDocumentation
-      url: docs/fuentes/airbnb_bogota.diccionario#C86
-      description: The number of listings the host has in the current scrape, in the city/region geography.
-    customProperties:
-    - property: dcgovLocalizadores
-      value:
-      - C87
-      - C88
-      - C89
-      - C86
-    - property: dcgovCenso
-      value:
-        muestra: muestra de airbnb_bogota, 19,505 filas
-        filas: 19505
-        evaluables: 19505
-        noEvaluables: 0
-        coberturaEvaluable: 1.0
-        coberturaMinima: 0.5
-        violacionesNativas: 0
-        tasa: 0.0
-        umbral: 0.0025
-        veredicto: aceptada
-        motivo: ''
-    - property: dcgovRevision
-      value:
-        decision: aceptada
-        revisor: adopcion
-        fecha: '2026-10-08'
-        justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-    - property: dcgovAutoria
-      value:
-        origen: llm
-        modelo: databricks-claude-sonnet-4-5
-        huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-    implementation:
-      name: dcgov_r074
-      criticality: error
-      check:
-        function: sql_expression
-        arguments:
-          expression: calculated_host_listings_count IS NULL OR calculated_host_listings_count = '' OR calculated_host_listings_count_entire_homes
-            IS NULL OR calculated_host_listings_count_entire_homes = '' OR calculated_host_listings_count_private_rooms
-            IS NULL OR calculated_host_listings_count_private_rooms = '' OR calculated_host_listings_count_shared_rooms
-            IS NULL OR calculated_host_listings_count_shared_rooms = '' OR TRY_CAST(calculated_host_listings_count
-            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_entire_homes AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_private_rooms
-            AS INT) IS NULL OR TRY_CAST(calculated_host_listings_count_shared_rooms AS INT) IS NULL OR (TRY_CAST(calculated_host_listings_count_entire_homes
-            AS INT) + TRY_CAST(calculated_host_listings_count_private_rooms AS INT) + TRY_CAST(calculated_host_listings_count_shared_rooms
-            AS INT)) <= TRY_CAST(calculated_host_listings_count AS INT)
-          columns:
-          - calculated_host_listings_count_entire_homes
-          - calculated_host_listings_count_private_rooms
-          - calculated_host_listings_count_shared_rooms
-          - calculated_host_listings_count
+          - first_review
+          - last_scraped
   properties:
   - name: row_id
     logicalType: string
@@ -1171,7 +1116,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R042
+    - id: dcgov-R045
       type: custom
       engine: dqx
       description: El identificador del listado debe estar presente
@@ -1209,7 +1154,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r042
+        name: dcgov_r045
         criticality: error
         check:
           function: sql_expression
@@ -1230,11 +1175,11 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R044
+    - id: dcgov-R001
       type: custom
       engine: dqx
-      description: La fecha de scraping debe estar presente
-      dimension: completeness
+      description: La fecha de scraping debe tener formato válido yyyy-MM-dd
+      dimension: conformity
       authoritativeDefinitions:
       - type: sourceDocumentation
         url: docs/fuentes/airbnb_bogota.diccionario#C4
@@ -1268,12 +1213,13 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r044
+        name: dcgov_r001
         criticality: error
         check:
           function: sql_expression
           arguments:
-            expression: last_scraped IS NOT NULL AND last_scraped != ''
+            expression: last_scraped IS NULL OR last_scraped = '' OR TRY_TO_DATE(last_scraped, 'yyyy-MM-dd') IS
+              NOT NULL
             columns:
             - last_scraped
   - name: source
@@ -1301,7 +1247,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R043
+    - id: dcgov-R046
       type: custom
       engine: dqx
       description: El identificador del host debe estar presente
@@ -1339,7 +1285,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r043
+        name: dcgov_r046
         criticality: error
         check:
           function: sql_expression
@@ -1367,6 +1313,54 @@ schema:
     logicalType: string
     physicalType: STRING
     required: false
+    quality:
+    - id: dcgov-R002
+      type: custom
+      engine: dqx
+      description: La fecha desde que el host está registrado debe tener formato válido
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C15
+        description: The date the host/user was created. For hosts that are Airbnb guests this could be the date
+          they registered as a guest.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C15
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r002
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: host_since IS NULL OR host_since = '' OR TRY_TO_DATE(host_since, 'yyyy-MM-dd') IS NOT NULL
+            columns:
+            - host_since
   - name: hosts_time_as_user_years
     logicalType: string
     physicalType: STRING
@@ -1408,7 +1402,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R001
+    - id: dcgov-R003
       type: custom
       engine: dqx
       description: El campo host_is_superhost debe contener t o f
@@ -1446,7 +1440,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r001
+        name: dcgov_r003
         criticality: error
         check:
           function: sql_expression
@@ -1483,7 +1477,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R002
+    - id: dcgov-R004
       type: custom
       engine: dqx
       description: El campo host_has_profile_pic debe contener t o f
@@ -1521,7 +1515,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r002
+        name: dcgov_r004
         criticality: error
         check:
           function: sql_expression
@@ -1535,7 +1529,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R003
+    - id: dcgov-R005
       type: custom
       engine: dqx
       description: El campo host_identity_verified debe contener t o f
@@ -1573,7 +1567,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r003
+        name: dcgov_r005
         criticality: error
         check:
           function: sql_expression
@@ -1599,57 +1593,11 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R004
+    - id: dcgov-R006
       type: custom
       engine: dqx
       description: La latitud debe ser un valor numérico válido en el sistema WGS84
       dimension: conformity
-      authoritativeDefinitions:
-      - type: sourceDocumentation
-        url: docs/fuentes/airbnb_bogota.diccionario#C37
-        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
-      customProperties:
-      - property: dcgovLocalizadores
-        value:
-        - C37
-      - property: dcgovCenso
-        value:
-          muestra: muestra de airbnb_bogota, 19,505 filas
-          filas: 19505
-          evaluables: 19505
-          noEvaluables: 0
-          coberturaEvaluable: 1.0
-          coberturaMinima: 0.5
-          violacionesNativas: 0
-          tasa: 0.0
-          umbral: 0.01
-          veredicto: aceptada
-          motivo: ''
-      - property: dcgovRevision
-        value:
-          decision: aceptada
-          revisor: adopcion
-          fecha: '2026-10-08'
-          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-      - property: dcgovAutoria
-        value:
-          origen: llm
-          modelo: databricks-claude-sonnet-4-5
-          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-      implementation:
-        name: dcgov_r004
-        criticality: error
-        check:
-          function: sql_expression
-          arguments:
-            expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NOT NULL
-            columns:
-            - latitude
-    - id: dcgov-R006
-      type: custom
-      engine: dqx
-      description: La latitud debe estar en el rango válido para Bogotá (aproximadamente 4 a 5 grados norte)
-      dimension: accuracy
       authoritativeDefinitions:
       - type: sourceDocumentation
         url: docs/fuentes/airbnb_bogota.diccionario#C37
@@ -1688,60 +1636,13 @@ schema:
         check:
           function: sql_expression
           arguments:
-            expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude
-              AS DOUBLE) BETWEEN 3.5 AND 5.5)
+            expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NOT NULL
             columns:
             - latitude
-    - id: dcgov-R047
+    - id: dcgov-R008
       type: custom
       engine: dqx
-      description: La latitud debe estar presente
-      dimension: completeness
-      authoritativeDefinitions:
-      - type: sourceDocumentation
-        url: docs/fuentes/airbnb_bogota.diccionario#C37
-        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
-      customProperties:
-      - property: dcgovLocalizadores
-        value:
-        - C37
-      - property: dcgovCenso
-        value:
-          muestra: muestra de airbnb_bogota, 19,505 filas
-          filas: 19505
-          evaluables: 19505
-          noEvaluables: 0
-          coberturaEvaluable: 1.0
-          coberturaMinima: 0.5
-          violacionesNativas: 0
-          tasa: 0.0
-          umbral: 0.01
-          veredicto: aceptada
-          motivo: ''
-      - property: dcgovRevision
-        value:
-          decision: aceptada
-          revisor: adopcion
-          fecha: '2026-10-08'
-          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-      - property: dcgovAutoria
-        value:
-          origen: llm
-          modelo: databricks-claude-sonnet-4-5
-          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-      implementation:
-        name: dcgov_r047
-        criticality: error
-        check:
-          function: sql_expression
-          arguments:
-            expression: latitude IS NOT NULL AND latitude != ''
-            columns:
-            - latitude
-    - id: dcgov-R075
-      type: custom
-      engine: dqx
-      description: La latitud debe estar en el rango válido para Bogotá (aproximadamente entre 4 y 5 grados norte)
+      description: La latitud debe estar en el rango válido para Bogotá (aproximadamente 4 a 5 grados norte)
       dimension: accuracy
       authoritativeDefinitions:
       - type: sourceDocumentation
@@ -1776,13 +1677,13 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r075
+        name: dcgov_r008
         criticality: error
         check:
           function: sql_expression
           arguments:
             expression: latitude IS NULL OR latitude = '' OR TRY_CAST(latitude AS DOUBLE) IS NULL OR (TRY_CAST(latitude
-              AS DOUBLE) >= 3.5 AND TRY_CAST(latitude AS DOUBLE) <= 5.5)
+              AS DOUBLE) BETWEEN 3.5 AND 5.5)
             columns:
             - latitude
   - name: longitude
@@ -1790,57 +1691,11 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R005
+    - id: dcgov-R007
       type: custom
       engine: dqx
       description: La longitud debe ser un valor numérico válido en el sistema WGS84
       dimension: conformity
-      authoritativeDefinitions:
-      - type: sourceDocumentation
-        url: docs/fuentes/airbnb_bogota.diccionario#C38
-        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
-      customProperties:
-      - property: dcgovLocalizadores
-        value:
-        - C38
-      - property: dcgovCenso
-        value:
-          muestra: muestra de airbnb_bogota, 19,505 filas
-          filas: 19505
-          evaluables: 19505
-          noEvaluables: 0
-          coberturaEvaluable: 1.0
-          coberturaMinima: 0.5
-          violacionesNativas: 0
-          tasa: 0.0
-          umbral: 0.01
-          veredicto: aceptada
-          motivo: ''
-      - property: dcgovRevision
-        value:
-          decision: aceptada
-          revisor: adopcion
-          fecha: '2026-10-08'
-          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-      - property: dcgovAutoria
-        value:
-          origen: llm
-          modelo: databricks-claude-sonnet-4-5
-          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-      implementation:
-        name: dcgov_r005
-        criticality: error
-        check:
-          function: sql_expression
-          arguments:
-            expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NOT NULL
-            columns:
-            - longitude
-    - id: dcgov-R007
-      type: custom
-      engine: dqx
-      description: La longitud debe estar en el rango válido para Bogotá (aproximadamente -75 a -73 grados oeste)
-      dimension: accuracy
       authoritativeDefinitions:
       - type: sourceDocumentation
         url: docs/fuentes/airbnb_bogota.diccionario#C38
@@ -1879,61 +1734,13 @@ schema:
         check:
           function: sql_expression
           arguments:
-            expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude
-              AS DOUBLE) BETWEEN -75.5 AND -73.5)
+            expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NOT NULL
             columns:
             - longitude
-    - id: dcgov-R048
+    - id: dcgov-R009
       type: custom
       engine: dqx
-      description: La longitud debe estar presente
-      dimension: completeness
-      authoritativeDefinitions:
-      - type: sourceDocumentation
-        url: docs/fuentes/airbnb_bogota.diccionario#C38
-        description: Uses the World Geodetic System (WGS84) projection for latitude and longitude.
-      customProperties:
-      - property: dcgovLocalizadores
-        value:
-        - C38
-      - property: dcgovCenso
-        value:
-          muestra: muestra de airbnb_bogota, 19,505 filas
-          filas: 19505
-          evaluables: 19505
-          noEvaluables: 0
-          coberturaEvaluable: 1.0
-          coberturaMinima: 0.5
-          violacionesNativas: 0
-          tasa: 0.0
-          umbral: 0.01
-          veredicto: aceptada
-          motivo: ''
-      - property: dcgovRevision
-        value:
-          decision: aceptada
-          revisor: adopcion
-          fecha: '2026-10-08'
-          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
-      - property: dcgovAutoria
-        value:
-          origen: llm
-          modelo: databricks-claude-sonnet-4-5
-          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
-      implementation:
-        name: dcgov_r048
-        criticality: error
-        check:
-          function: sql_expression
-          arguments:
-            expression: longitude IS NOT NULL AND longitude != ''
-            columns:
-            - longitude
-    - id: dcgov-R076
-      type: custom
-      engine: dqx
-      description: La longitud debe estar en el rango válido para Bogotá (aproximadamente entre -75 y -73 grados
-        oeste)
+      description: La longitud debe estar en el rango válido para Bogotá (aproximadamente -75 a -73 grados oeste)
       dimension: accuracy
       authoritativeDefinitions:
       - type: sourceDocumentation
@@ -1968,13 +1775,13 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r076
+        name: dcgov_r009
         criticality: error
         check:
           function: sql_expression
           arguments:
             expression: longitude IS NULL OR longitude = '' OR TRY_CAST(longitude AS DOUBLE) IS NULL OR (TRY_CAST(longitude
-              AS DOUBLE) >= -75.5 AND TRY_CAST(longitude AS DOUBLE) <= -73.5)
+              AS DOUBLE) BETWEEN -75.5 AND -73.5)
             columns:
             - longitude
   - name: property_type
@@ -1986,7 +1793,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R008
+    - id: dcgov-R010
       type: custom
       engine: dqx
       description: El tipo de habitación debe ser uno de los cuatro valores permitidos
@@ -2024,7 +1831,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r008
+        name: dcgov_r010
         criticality: error
         check:
           function: sql_expression
@@ -2033,7 +1840,7 @@ schema:
               'Shared room', 'Hotel')
             columns:
             - room_type
-    - id: dcgov-R045
+    - id: dcgov-R047
       type: custom
       engine: dqx
       description: El tipo de habitación debe estar presente
@@ -2071,7 +1878,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r045
+        name: dcgov_r047
         criticality: error
         check:
           function: sql_expression
@@ -2084,7 +1891,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R009
+    - id: dcgov-R011
       type: custom
       engine: dqx
       description: El número de personas que acomoda debe ser un entero válido
@@ -2122,7 +1929,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r009
+        name: dcgov_r011
         criticality: error
         check:
           function: sql_expression
@@ -2130,7 +1937,53 @@ schema:
             expression: accommodates IS NULL OR accommodates = '' OR TRY_CAST(accommodates AS INT) IS NOT NULL
             columns:
             - accommodates
-    - id: dcgov-R049
+    - id: dcgov-R048
+      type: custom
+      engine: dqx
+      description: El número de personas que acomoda debe estar presente
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/airbnb_bogota.diccionario#C41
+        description: The maximum capacity of the listing
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - C41
+      - property: dcgovCenso
+        value:
+          muestra: muestra de airbnb_bogota, 19,505 filas
+          filas: 19505
+          evaluables: 19505
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: adopcion
+          fecha: '2026-10-08'
+          justificacion: 'Estudio de adopción: se acepta lo que el censo avala.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
+      implementation:
+        name: dcgov_r048
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: accommodates IS NOT NULL AND accommodates != ''
+            columns:
+            - accommodates
+    - id: dcgov-R050
       type: custom
       engine: dqx
       description: El número de personas que acomoda debe ser mayor que cero
@@ -2168,7 +2021,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r049
+        name: dcgov_r050
         criticality: error
         check:
           function: sql_expression
@@ -2182,7 +2035,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R010
+    - id: dcgov-R012
       type: custom
       engine: dqx
       description: El número de baños debe ser un valor numérico válido
@@ -2220,7 +2073,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r010
+        name: dcgov_r012
         criticality: error
         check:
           function: sql_expression
@@ -2228,7 +2081,7 @@ schema:
             expression: bathrooms IS NULL OR bathrooms = '' OR TRY_CAST(bathrooms AS DOUBLE) IS NOT NULL
             columns:
             - bathrooms
-    - id: dcgov-R050
+    - id: dcgov-R051
       type: custom
       engine: dqx
       description: El número de baños debe ser mayor o igual a cero
@@ -2266,7 +2119,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r050
+        name: dcgov_r051
         criticality: error
         check:
           function: sql_expression
@@ -2284,7 +2137,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R011
+    - id: dcgov-R013
       type: custom
       engine: dqx
       description: El número de habitaciones debe ser un entero válido
@@ -2322,7 +2175,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r011
+        name: dcgov_r013
         criticality: error
         check:
           function: sql_expression
@@ -2330,7 +2183,7 @@ schema:
             expression: bedrooms IS NULL OR bedrooms = '' OR TRY_CAST(bedrooms AS INT) IS NOT NULL
             columns:
             - bedrooms
-    - id: dcgov-R051
+    - id: dcgov-R052
       type: custom
       engine: dqx
       description: El número de habitaciones debe ser mayor o igual a cero
@@ -2368,7 +2221,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r051
+        name: dcgov_r052
         criticality: error
         check:
           function: sql_expression
@@ -2382,7 +2235,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R052
+    - id: dcgov-R053
       type: custom
       engine: dqx
       description: El número de camas debe ser mayor o igual a cero
@@ -2420,7 +2273,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r052
+        name: dcgov_r053
         criticality: error
         check:
           function: sql_expression
@@ -2437,7 +2290,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R046
+    - id: dcgov-R049
       type: custom
       engine: dqx
       description: El precio debe estar presente
@@ -2475,7 +2328,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r046
+        name: dcgov_r049
         criticality: error
         check:
           function: sql_expression
@@ -2508,7 +2361,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R012
+    - id: dcgov-R014
       type: custom
       engine: dqx
       description: Las noches mínimas deben ser un entero válido
@@ -2546,7 +2399,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r012
+        name: dcgov_r014
         criticality: error
         check:
           function: sql_expression
@@ -2555,7 +2408,7 @@ schema:
               NULL
             columns:
             - minimum_nights
-    - id: dcgov-R053
+    - id: dcgov-R054
       type: custom
       engine: dqx
       description: Las noches mínimas deben ser mayor o igual a uno
@@ -2593,7 +2446,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r053
+        name: dcgov_r054
         criticality: error
         check:
           function: sql_expression
@@ -2607,7 +2460,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R013
+    - id: dcgov-R015
       type: custom
       engine: dqx
       description: Las noches máximas deben ser un entero válido
@@ -2645,7 +2498,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r013
+        name: dcgov_r015
         criticality: error
         check:
           function: sql_expression
@@ -2654,7 +2507,7 @@ schema:
               NULL
             columns:
             - maximum_nights
-    - id: dcgov-R054
+    - id: dcgov-R055
       type: custom
       engine: dqx
       description: Las noches máximas deben ser mayor o igual a uno
@@ -2692,7 +2545,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r054
+        name: dcgov_r055
         criticality: error
         check:
           function: sql_expression
@@ -2706,7 +2559,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R015
+    - id: dcgov-R017
       type: custom
       engine: dqx
       description: El valor mínimo de minimum_nights debe ser un entero válido
@@ -2744,7 +2597,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r015
+        name: dcgov_r017
         criticality: error
         check:
           function: sql_expression
@@ -2758,7 +2611,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R016
+    - id: dcgov-R018
       type: custom
       engine: dqx
       description: El valor máximo de minimum_nights debe ser un entero válido
@@ -2796,7 +2649,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r016
+        name: dcgov_r018
         criticality: error
         check:
           function: sql_expression
@@ -2810,7 +2663,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R017
+    - id: dcgov-R019
       type: custom
       engine: dqx
       description: El valor mínimo de maximum_nights debe ser un entero válido
@@ -2848,7 +2701,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r017
+        name: dcgov_r019
         criticality: error
         check:
           function: sql_expression
@@ -2862,7 +2715,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R018
+    - id: dcgov-R020
       type: custom
       engine: dqx
       description: El valor máximo de maximum_nights debe ser un entero válido
@@ -2900,7 +2753,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r018
+        name: dcgov_r020
         criticality: error
         check:
           function: sql_expression
@@ -2914,7 +2767,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R019
+    - id: dcgov-R021
       type: custom
       engine: dqx
       description: El promedio de noches mínimas debe ser un valor numérico válido
@@ -2952,7 +2805,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r019
+        name: dcgov_r021
         criticality: error
         check:
           function: sql_expression
@@ -2966,7 +2819,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R020
+    - id: dcgov-R022
       type: custom
       engine: dqx
       description: El promedio de noches máximas debe ser un valor numérico válido
@@ -3004,7 +2857,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r020
+        name: dcgov_r022
         criticality: error
         check:
           function: sql_expression
@@ -3022,7 +2875,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R021
+    - id: dcgov-R023
       type: custom
       engine: dqx
       description: El campo has_availability debe contener t o f
@@ -3060,7 +2913,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r021
+        name: dcgov_r023
         criticality: error
         check:
           function: sql_expression
@@ -3073,7 +2926,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R022
+    - id: dcgov-R024
       type: custom
       engine: dqx
       description: La disponibilidad a 30 días debe ser un entero válido entre 0 y 30
@@ -3112,7 +2965,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r022
+        name: dcgov_r024
         criticality: error
         check:
           function: sql_expression
@@ -3121,7 +2974,7 @@ schema:
               NOT NULL AND TRY_CAST(availability_30 AS INT) BETWEEN 0 AND 30)
             columns:
             - availability_30
-    - id: dcgov-R067
+    - id: dcgov-R065
       type: custom
       engine: dqx
       description: La disponibilidad a 30 días no puede superar los 30 días
@@ -3160,7 +3013,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r067
+        name: dcgov_r065
         criticality: error
         check:
           function: sql_expression
@@ -3174,7 +3027,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R023
+    - id: dcgov-R025
       type: custom
       engine: dqx
       description: La disponibilidad a 60 días debe ser un entero válido entre 0 y 60
@@ -3213,7 +3066,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r023
+        name: dcgov_r025
         criticality: error
         check:
           function: sql_expression
@@ -3222,7 +3075,7 @@ schema:
               NOT NULL AND TRY_CAST(availability_60 AS INT) BETWEEN 0 AND 60)
             columns:
             - availability_60
-    - id: dcgov-R068
+    - id: dcgov-R066
       type: custom
       engine: dqx
       description: La disponibilidad a 60 días no puede superar los 60 días
@@ -3261,7 +3114,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r068
+        name: dcgov_r066
         criticality: error
         check:
           function: sql_expression
@@ -3275,7 +3128,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R024
+    - id: dcgov-R026
       type: custom
       engine: dqx
       description: La disponibilidad a 90 días debe ser un entero válido entre 0 y 90
@@ -3314,7 +3167,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r024
+        name: dcgov_r026
         criticality: error
         check:
           function: sql_expression
@@ -3323,7 +3176,7 @@ schema:
               NOT NULL AND TRY_CAST(availability_90 AS INT) BETWEEN 0 AND 90)
             columns:
             - availability_90
-    - id: dcgov-R069
+    - id: dcgov-R067
       type: custom
       engine: dqx
       description: La disponibilidad a 90 días no puede superar los 90 días
@@ -3362,7 +3215,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r069
+        name: dcgov_r067
         criticality: error
         check:
           function: sql_expression
@@ -3376,7 +3229,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R025
+    - id: dcgov-R027
       type: custom
       engine: dqx
       description: La disponibilidad a 365 días debe ser un entero válido entre 0 y 365
@@ -3415,7 +3268,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r025
+        name: dcgov_r027
         criticality: error
         check:
           function: sql_expression
@@ -3424,7 +3277,7 @@ schema:
               IS NOT NULL AND TRY_CAST(availability_365 AS INT) BETWEEN 0 AND 365)
             columns:
             - availability_365
-    - id: dcgov-R070
+    - id: dcgov-R068
       type: custom
       engine: dqx
       description: La disponibilidad a 365 días no puede superar los 365 días
@@ -3463,7 +3316,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r070
+        name: dcgov_r068
         criticality: error
         check:
           function: sql_expression
@@ -3481,7 +3334,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R029
+    - id: dcgov-R031
       type: custom
       engine: dqx
       description: El número de reseñas debe ser un entero válido
@@ -3519,7 +3372,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r029
+        name: dcgov_r031
         criticality: error
         check:
           function: sql_expression
@@ -3528,7 +3381,7 @@ schema:
               IS NOT NULL
             columns:
             - number_of_reviews
-    - id: dcgov-R055
+    - id: dcgov-R056
       type: custom
       engine: dqx
       description: El número de reseñas debe ser mayor o igual a cero
@@ -3566,7 +3419,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r055
+        name: dcgov_r056
         criticality: error
         check:
           function: sql_expression
@@ -3580,7 +3433,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R030
+    - id: dcgov-R032
       type: custom
       engine: dqx
       description: El número de reseñas en los últimos 12 meses debe ser un entero válido
@@ -3618,7 +3471,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r030
+        name: dcgov_r032
         criticality: error
         check:
           function: sql_expression
@@ -3632,7 +3485,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R031
+    - id: dcgov-R033
       type: custom
       engine: dqx
       description: El número de reseñas en los últimos 30 días debe ser un entero válido
@@ -3670,7 +3523,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r031
+        name: dcgov_r033
         criticality: error
         check:
           function: sql_expression
@@ -3740,7 +3593,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R036
+    - id: dcgov-R039
       type: custom
       engine: dqx
       description: El campo instant_bookable debe contener t o f
@@ -3779,7 +3632,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r036
+        name: dcgov_r039
         criticality: error
         check:
           function: sql_expression
@@ -3792,7 +3645,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R037
+    - id: dcgov-R040
       type: custom
       engine: dqx
       description: El conteo calculado de listados del host debe ser un entero válido
@@ -3830,7 +3683,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r037
+        name: dcgov_r040
         criticality: error
         check:
           function: sql_expression
@@ -3839,10 +3692,10 @@ schema:
               AS INT) IS NOT NULL
             columns:
             - calculated_host_listings_count
-    - id: dcgov-R063
+    - id: dcgov-R058
       type: custom
       engine: dqx
-      description: El conteo de listados del host debe ser al menos 1 si el listado existe
+      description: El conteo de listados del host debe ser mayor o igual a uno
       dimension: accuracy
       authoritativeDefinitions:
       - type: sourceDocumentation
@@ -3877,7 +3730,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r063
+        name: dcgov_r058
         criticality: error
         check:
           function: sql_expression
@@ -3891,7 +3744,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R038
+    - id: dcgov-R041
       type: custom
       engine: dqx
       description: El conteo de casas/apartamentos completos del host debe ser un entero válido
@@ -3930,7 +3783,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r038
+        name: dcgov_r041
         criticality: error
         check:
           function: sql_expression
@@ -3944,7 +3797,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R039
+    - id: dcgov-R042
       type: custom
       engine: dqx
       description: El conteo de habitaciones privadas del host debe ser un entero válido
@@ -3983,7 +3836,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r039
+        name: dcgov_r042
         criticality: error
         check:
           function: sql_expression
@@ -3997,7 +3850,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R040
+    - id: dcgov-R043
       type: custom
       engine: dqx
       description: El conteo de habitaciones compartidas del host debe ser un entero válido
@@ -4035,7 +3888,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r040
+        name: dcgov_r043
         criticality: error
         check:
           function: sql_expression
@@ -4049,7 +3902,7 @@ schema:
     physicalType: STRING
     required: false
     quality:
-    - id: dcgov-R041
+    - id: dcgov-R044
       type: custom
       engine: dqx
       description: El promedio de reseñas por mes debe ser un valor numérico válido
@@ -4087,7 +3940,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r041
+        name: dcgov_r044
         criticality: error
         check:
           function: sql_expression
@@ -4096,7 +3949,7 @@ schema:
               IS NOT NULL
             columns:
             - reviews_per_month
-    - id: dcgov-R056
+    - id: dcgov-R057
       type: custom
       engine: dqx
       description: El promedio de reseñas por mes debe ser mayor o igual a cero
@@ -4134,7 +3987,7 @@ schema:
           modelo: databricks-claude-sonnet-4-5
           huellaEntrada: fba6cf61dd528ce55dfc1b712d8df4d99a9d83dba856e5a565378a6047edc361
       implementation:
-        name: dcgov_r056
+        name: dcgov_r057
         criticality: error
         check:
           function: sql_expression
