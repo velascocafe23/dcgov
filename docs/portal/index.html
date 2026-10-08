@@ -576,7 +576,7 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
     </div>
 
     <div class="prosa">
-      <p>Una regla de una sola columna (no nula, dentro de un dominio, entre dos límites) la induce un perfilador en un minuto. Las 12 de la derecha no están en el esquema ni en las estadísticas: están en la prosa de dos o tres definiciones que hay que leer y relacionar. <strong>Las tres líneas que no leen el documento cubren 0 de las 12; el contrato de dcgov cubre 6, y el mismo modelo sin el proceso cubre 1.</strong></p>
+      <p>Una regla de una sola columna (no nula, dentro de un dominio, entre dos límites) la induce un perfilador en un minuto. Las 12 de la derecha no están en el esquema ni en las estadísticas: están en la prosa de dos o tres definiciones que hay que leer y relacionar. <strong>Las tres líneas que no leen el documento cubren 0 de las 12; el contrato de dcgov cubre 6 en esta corrida y 4 en la corregida, y el mismo modelo sin el proceso cubre 1.</strong></p>
       <p>Y el modo de fallo de L1 es el que importa para quien opera: 0,92 % de falsos positivos sobre filas que no tienen nada de malo. Reglas inducidas de un mes de datos marcan como error el primer valor legítimo que ese mes no trajo.</p>
     </div>
 
@@ -589,12 +589,12 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
           <tr><td><span class="linea">L1</span></td><td class="num">11/31</td><td class="num">0/12</td><td class="num">0,355</td><td class="num">0,564</td><td class="num">0,92 %</td><td class="num">0 %</td></tr>
           <tr><td><span class="linea">L2</span></td><td class="num">4/31</td><td class="num">0/12</td><td class="num">0,129</td><td class="num">0,990</td><td class="num">0,01 %</td><td class="num">0,15 %</td></tr>
           <tr><td><span class="linea">L3</span></td><td class="num">16/31</td><td class="num">0/12</td><td class="num">0,516</td><td class="num">1,0</td><td class="num">0 %</td><td class="num">0 %</td></tr>
-          <tr class="propuesta"><td><span class="linea">L4</span></td><td class="num">24/31</td><td class="num">6/12</td><td class="num">0,763</td><td class="num">0,776</td><td class="num">0,04 %</td><td class="num">0 %</td></tr>
+          <tr class="propuesta"><td><span class="linea">L4</span></td><td class="num">21 a 24/31</td><td class="num">4 a 6/12</td><td class="num">0,69 a 0,76</td><td class="num">0,76 a 0,78</td><td class="num">0,04 a 0,07 %</td><td class="num">0 a 0,18 %</td></tr>
           <tr><td><span class="linea">L5</span></td><td class="num">17/31</td><td class="num">1/12</td><td class="num">0,549</td><td class="num">0,501</td><td class="num">1,38 %</td><td class="num">7,7 %</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="nota-tabla"><strong>Iteración 3 de L4 y L5</strong> (ledger 4ee089ab). La cobertura se lee con la precisión y el control al lado: L5 consigue su única relación entre campos conservando la regla que el censo devuelve, y le cuesta el 7,7 % de los casos legítimos. Las precisiones son cotas inferiores hasta adjudicar las fichas, y L4 en las iteraciones 2 y 3 es cota inferior por un tope de salida del modelo ya corregido. Las tres iteraciones y las cinco predicciones refutadas están en el preregistro.</p>
+    <p class="nota-tabla"><strong>Iteración 3 de L4 y L5</strong> (ledger 4ee089ab). La cobertura se lee con la precisión y el control al lado: L5 consigue su única relación entre campos conservando la regla que el censo devuelve, y le cuesta el 7,7 % de los casos legítimos. Las precisiones son cotas inferiores hasta adjudicar las fichas. L4 es el rango de las dos corridas de la iteración 3 con la misma entrada (24 y 21 instancias): la diferencia es varianza del modelo, que a temperatura cero no es determinista. Las tres iteraciones y las cinco predicciones refutadas están en el preregistro.</p>
   </div>
 </section>
 
@@ -681,12 +681,12 @@ footer p { font-size: 0.875rem; color: var(--tinta-media); }
       <article>
         <span class="estado"><i class="punto listo"></i>Hecho</span>
         <h3>Las cinco líneas medidas</h3>
-        <p>L1 11/31, L2 4/31, L3 16/31, L4 24/31 y L5 17/31 sobre el mismo corpus. L4 y L5 en tres iteraciones preinscritas, con el veredicto de P1 a P18 en el preregistro.</p>
+        <p>L1 11/31, L2 4/31, L3 16/31, L4 21 a 24/31 y L5 17/31 sobre el mismo corpus. L4 y L5 en tres iteraciones preinscritas, con el veredicto de P1 a P18 en el preregistro.</p>
       </article>
       <article>
         <span class="estado"><i class="punto falta"></i>Falta</span>
         <h3>Adjudicar y recalcular</h3>
-        <p>Las fichas de adjudicación están muestreadas y sin llenar; el paquete de recálculo se produce una vez con los microdatos presentes. Y la corrida corregida de la iteración 3, con el tope de salida igualado al de L5.</p>
+        <p>Las fichas de adjudicación están muestreadas y sin llenar; el paquete de recálculo se produce una vez con los microdatos presentes. Y réplicas de la iteración 3 con la misma entrada: dos corridas dieron 24 y 21.</p>
       </article>
       <article>
         <span class="estado"><i class="punto curso"></i>En curso</span>
