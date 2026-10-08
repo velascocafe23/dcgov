@@ -131,6 +131,7 @@ if "L5" in LINEAS:
         "huella_entrada": huella_texto(lb.INSTRUCCION_L5 + texto_ddi),
         "caracteres_entrada": len(lb.INSTRUCCION_L5 + texto_ddi),
         "segundos_generacion": round(time.perf_counter() - inicio, 1),
+        "max_tokens_salida": lb.MAX_TOKENS_SALIDA,
     }
     if reglas["L5"] is not None:
         with open(f"{SALIDA}/reglas_L5.yaml", "w") as f:
@@ -154,5 +155,8 @@ tabla = comparison_table(resultados)
 tabla.to_csv(f"{SALIDA}/comparativa.csv", index=False)
 json.dump({"ledger_checksum": ledger.checksum(), "n_filas": N, **notas},
           open(f"{SALIDA}/notas.json", "w"), indent=2, default=str)
-display(tabla)
+if len(tabla):
+    display(tabla)
+else:
+    print("ninguna linea produjo reglas; el motivo esta en notas.json")
 print(f"resultados en {SALIDA}")

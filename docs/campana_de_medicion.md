@@ -254,6 +254,18 @@ make lineas-base LINEAS=L4     # o make autoria, para producir el contrato prime
 make recoger SALIDA=<marca de tiempo> DESTINO=docs/resultados/<nombre>
 ```
 
+**Lo que salió el 7 de octubre de 2026 con L5, y lo que se cambió.** La primera
+corrida de L5 (`20261008T004206Z`) no produjo reglas: el modelo respondió en 63 s
+con 31.011 caracteres de entrada, y DQX 0.16 corta la respuesta en 1.000 tokens
+(`LLMModelConfig.max_tokens`), de modo que la lista JSON llegó partida y el
+adaptador de DSPy no pudo leerla. Se subió el tope a 16.000 tokens y el tiempo por
+llamada a 600 s (`MAX_TOKENS_SALIDA` y `TIEMPO_LIMITE` en
+`src/dcgov/lineas_base/spark.py`), y la corrida lo registra en `notas.json`. No
+cambia lo que el modelo recibe: la huella de entrada es la misma. Como L2 pasa por
+el mismo generador y se midió con el tope viejo, **L2 se vuelve a correr junto
+con L5**, para que las dos líneas que llaman al modelo lo hagan con el mismo
+tope; L1 y L3 no llaman al modelo y no se repiten.
+
 **L5 antes que L4, y no por comodidad.** L5 es el mismo modelo con el mismo
 documento sin el proceso, de modo que es la línea que decide si el aporte es el
 proceso o la mera disponibilidad del documento. Medirla después de L4 invita a

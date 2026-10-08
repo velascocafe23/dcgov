@@ -33,6 +33,21 @@ def aplicar_dqx(ws: Any, df: Any, checks: list[dict]) -> Extraccion:
     return detecciones_dqx(r.asDict(recursive=True) for r in filas)
 
 
+MAX_TOKENS_SALIDA = 16000
+"""Tope de tokens de la respuesta del modelo, para L2 y L5.
+
+DQX 0.16 trae `LLMModelConfig.max_tokens = 1000` por omision. Con treinta y nueve
+columnas, la respuesta del modelo es bastante mas larga que eso: la primera corrida
+de L5 (sesion 8, 8 de octubre de 2026) se corto a mitad de la lista JSON y el
+adaptador de DSPy no pudo leerla, de modo que la linea quedo sin reglas y el
+cuaderno sin tabla. Subir el tope no cambia lo que el modelo recibe -la huella de
+entrada es la misma- sino cuanto se le deja decir; y la tesis compara lo que el
+modelo propone, no lo que cabe en mil tokens."""
+
+TIEMPO_LIMITE = 600.0
+"""Segundos por llamada. Los 30 por omision no alcanzan para una respuesta larga."""
+
+
 def _generador(ws: Any, spark: Any, modelo: str | None = None):
     from databricks.labs.dqx.profiler.generator import DQGenerator
 
@@ -40,7 +55,8 @@ def _generador(ws: Any, spark: Any, modelo: str | None = None):
         return DQGenerator(workspace_client=ws, spark=spark)
     from databricks.labs.dqx.config import LLMModelConfig
 
-    return DQGenerator(workspace_client=ws, spark=spark, llm_model_config=LLMModelConfig(model_name=modelo))
+    config = LLMModelConfig(model_name=modelo, max_tokens=MAX_TOKENS_SALIDA, timeout=TIEMPO_LIMITE)
+    return DQGenerator(workspace_client=ws, spark=spark, llm_model_config=config)
 
 
 def perfilar(ws: Any, spark: Any, limpio: Any) -> tuple[Any, Any, dict]:
