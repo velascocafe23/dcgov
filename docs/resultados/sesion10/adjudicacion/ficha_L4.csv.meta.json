@@ -1,0 +1,62 @@
+{
+  "esquema_ficha": 1,
+  "checksum_sha256": "4e90dd40ef90cbd0a1ad60817fbead4a59dbd482131911bbc866a5ec67301947",
+  "muestra_sha256": "bc6dac033728217481d469fac7bf4aa36ff03dfaa12dfbf7fbdd641e00bde9cd",
+  "vocabulario": [
+    "atribucion",
+    "falso_positivo",
+    "indecidible",
+    "nativa"
+  ],
+  "linea": "L4",
+  "etiqueta_semilla": "adjudicacion:L4",
+  "global_seed": 20260902,
+  "semilla_derivada": 259162985,
+  "confianza": 0.95,
+  "margen_objetivo": 0.04,
+  "n_detecciones": 3823,
+  "n_validas": 2966,
+  "n_invalidas": 857,
+  "n_muestra": 31,
+  "precision_cruda": 0.775830499607638,
+  "poblacion_por_estrato": {
+    "A1_nulo_campo_obligatorio": 100,
+    "B13_aten_par_dominio_declarado": 99,
+    "B25_codpres_iso3166": 294,
+    "B31_residencia_extranjera_con_departamento": 200,
+    "B9_educacion_vs_edad": 68,
+    "resto_colapsado": 96
+  },
+  "poblacion_por_estrato_declarado": {
+    "A1_nulo_campo_obligatorio": 100,
+    "B12_sit_parto_dominio_declarado": 2,
+    "B13_aten_par_dominio_declarado": 99,
+    "B16_apgar2_dominio_declarado": 2,
+    "B19_ano_dominio_declarado": 2,
+    "B21_profesion_dominio_declarado": 48,
+    "B25_codpres_iso3166": 294,
+    "B2_regimen_vs_administradora": 2,
+    "B31_residencia_extranjera_con_departamento": 200,
+    "B9_educacion_vs_edad": 68,
+    "sin_anotacion": 40
+  },
+  "colapso_de_estratos": {
+    "B12_sit_parto_dominio_declarado": "resto_colapsado",
+    "B16_apgar2_dominio_declarado": "resto_colapsado",
+    "B19_ano_dominio_declarado": "resto_colapsado",
+    "B21_profesion_dominio_declarado": "resto_colapsado",
+    "B2_regimen_vs_administradora": "resto_colapsado",
+    "sin_anotacion": "resto_colapsado"
+  },
+  "minimo_por_estrato": 2,
+  "muestra_por_estrato": {
+    "A1_nulo_campo_obligatorio": 4,
+    "B13_aten_par_dominio_declarado": 4,
+    "B25_codpres_iso3166": 11,
+    "B31_residencia_extranjera_con_departamento": 7,
+    "B9_educacion_vs_edad": 2,
+    "resto_colapsado": 3
+  },
+  "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
+  "n_excluidas": 63
+}
