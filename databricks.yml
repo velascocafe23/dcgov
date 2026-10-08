@@ -86,3 +86,15 @@ resources:
               fuente: eevv_2023
               contrato: /Volumes/${var.catalog}/${var.schema}/eevv/contrato_l4.yaml
               origen: /Volumes/${var.catalog}/${var.schema}/eevv/corrupto.parquet
+
+# Lo que NO se sube al workspace con el bundle. Los resultados publicados pesan
+# cientos de megas y no los lee ningun cuaderno; el despliegue de la sesion 10
+# se cayo a mitad de subirlos («write: broken pipe») y L5 no llego a correr.
+sync:
+  exclude:
+    - docs/resultados/**
+    - docs/tesis/**
+    - docs/presentacion/**
+    - data/**
+    - .venv/**
+    - "**/__pycache__/**"
