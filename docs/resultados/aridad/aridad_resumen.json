@@ -18,10 +18,10 @@
     "aridad_maxima": 1
   },
   {
-    "instancias_cubiertas": 3,
+    "instancias_cubiertas": 4,
     "multicampo": 0,
     "con_relacion_entre_columnas": 0,
-    "con_regla_de_una_columna": 3,
+    "con_regla_de_una_columna": 4,
     "con_regla_por_columna": 0,
     "sin_juzgar": 0,
     "proporcion_con_relacion": 0.0,
@@ -29,7 +29,7 @@
     "multicampo_sin_juzgar": 0,
     "proporcion_multicampo_con_relacion": null,
     "linea": "L2",
-    "reglas": 8,
+    "reglas": 10,
     "reglas_multicampo": 0,
     "reglas_por_columna": 0,
     "reglas_con_aridad_desconocida": 0,
@@ -52,5 +52,41 @@
     "reglas_por_columna": 0,
     "reglas_con_aridad_desconocida": 0,
     "aridad_maxima": 1
+  },
+  {
+    "instancias_cubiertas": 15,
+    "multicampo": 1,
+    "con_relacion_entre_columnas": 2,
+    "con_regla_de_una_columna": 13,
+    "con_regla_por_columna": 0,
+    "sin_juzgar": 0,
+    "proporcion_con_relacion": 0.13333333333333333,
+    "multicampo_con_relacion_entre_columnas": 1,
+    "multicampo_sin_juzgar": 0,
+    "proporcion_multicampo_con_relacion": 1.0,
+    "linea": "L4",
+    "reglas": 35,
+    "reglas_multicampo": 3,
+    "reglas_por_columna": 0,
+    "reglas_con_aridad_desconocida": 0,
+    "aridad_maxima": 2
+  },
+  {
+    "instancias_cubiertas": 14,
+    "multicampo": 0,
+    "con_relacion_entre_columnas": 1,
+    "con_regla_de_una_columna": 13,
+    "con_regla_por_columna": 0,
+    "sin_juzgar": 0,
+    "proporcion_con_relacion": 0.07142857142857142,
+    "multicampo_con_relacion_entre_columnas": 0,
+    "multicampo_sin_juzgar": 0,
+    "proporcion_multicampo_con_relacion": null,
+    "linea": "L5",
+    "reglas": 30,
+    "reglas_multicampo": 1,
+    "reglas_por_columna": 0,
+    "reglas_con_aridad_desconocida": 0,
+    "aridad_maxima": 2
   }
 ]

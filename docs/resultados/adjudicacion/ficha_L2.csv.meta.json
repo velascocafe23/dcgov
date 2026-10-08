@@ -1,0 +1,35 @@
+{
+  "esquema_ficha": 1,
+  "checksum_sha256": "5d8b5df3ed28627a6ba102816840b475ca902f9a8e190b56a40f93d18519a1ea",
+  "muestra_sha256": "86df9edbcf075c6488513f5f15bd92e717993f54e64c56a009111f1dcbddf8bc",
+  "vocabulario": [
+    "atribucion",
+    "falso_positivo",
+    "indecidible",
+    "nativa"
+  ],
+  "linea": "L2",
+  "etiqueta_semilla": "adjudicacion:L2",
+  "global_seed": 20260902,
+  "semilla_derivada": 621821542,
+  "confianza": 0.95,
+  "margen_objetivo": 0.04,
+  "n_detecciones": 404,
+  "n_validas": 400,
+  "n_invalidas": 4,
+  "n_muestra": 1,
+  "precision_cruda": 0.9900990099009901,
+  "poblacion_por_estrato": {
+    "control": 4
+  },
+  "poblacion_por_estrato_declarado": {
+    "control": 4
+  },
+  "colapso_de_estratos": {},
+  "minimo_por_estrato": 2,
+  "muestra_por_estrato": {
+    "control": 1
+  },
+  "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
+  "n_excluidas": 63
+}

@@ -1,4 +1,5 @@
 instancia,aridad_instancia,multicampo_instancia,columnas_instancia,columnas_cubiertas,procedencia_columnas,reglas_candidatas,aridad_regla,alcance_regla,relacion_entre_columnas,motivo
 A1_nulo_campo_obligatorio,1,False,peso_nac,peso_nac,declarada,1,1,una_columna,False,
-B18_mes_dominio_declarado,1,False,mes,mes,declarada,1,1,una_columna,False,
+A2_valor_fuera_de_dominio,1,False,sexo,sexo,declarada,2,1,una_columna,False,
+B18_mes_dominio_declarado,1,False,mes,mes,declarada,2,1,una_columna,False,
 B19_ano_dominio_declarado,1,False,ano,ano,declarada,2,1,una_columna,False,
