@@ -1,0 +1,3421 @@
+# Generado por la superficie de autoria de dcgov; no editar a mano.
+apiVersion: v3.1.0
+kind: DataContract
+id: urn-dcgov-eevv-nacimientos-2023
+name: EEVV Nacimientos 2023 · contrato de dcgov
+version: 1.0.0
+status: draft
+domain: estadisticas-vitales
+description:
+  purpose: Contrato de calidad para eevv_2023.
+customProperties:
+- property: dcgovPerfil
+  value: procedencia/1.0
+- property: dcgovFuente
+  value:
+    documento: COL-DANE-EEVV-2023.xml
+    fichero: F35
+    huella: 1ac7802f08a02308b947510f42341ef8787a02f2eda23e2bc43869b9909060d7
+- property: dcgovFuentesAdicionales
+  value:
+  - documento: MINSALUD-RUAF-ND.nacimientos.txt
+    huella: f46f476e2d9e1173db24e4666344b9f7ca07933de7ea9ff20718720a49709f40
+    prefijo: R
+    titulo: Manual de usuarios del modulo de nacimientos y defunciones RUAF-ND, V3.0 (Ministerio de Salud y Proteccion
+      Social)
+schema:
+- name: eevv_2023
+  physicalType: table
+  description: Todos los valores como texto, codigos sin ceros a la izquierda. Reglas producidas por la superficie
+    de autoria de dcgov.
+  quality:
+  - id: dcgov-R004
+    type: custom
+    engine: dqx
+    description: El campo otro sitio solo debe tener contenido cuando el sitio del parto es 'Otro'
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1784
+      description: Otro sitio, ¿cuál?
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R4
+      description: 'Otro: ¿Cual? Lugar diferente a institución de salud o domicilio. (vía pública, ambulancia, trasporte
+        público, etc.)'
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1784
+      - R4
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r004
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '3' OR (sit_parto = '3' AND otro_sit IS
+            NOT NULL AND otro_sit != '')
+          columns:
+          - sit_parto
+          - otro_sit
+  - id: dcgov-R039
+    type: custom
+    engine: dqx
+    description: Cuando el nivel educativo de la madre es preescolar, el último curso debe estar entre 1 y 3
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1803
+      description: Nivel educativo del la madre 1 = Preescolar
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R26
+      description: 'Preescolar: permite valores entre 1-3.'
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1803
+      - R26
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r039
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: niv_edum IS NULL OR niv_edum = '' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(niv_edum
+            AS INT) != 1 OR TRY_CAST(ultcurmad AS INT) = 99 OR (TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 3)
+          columns:
+          - niv_edum
+          - ultcurmad
+  - id: dcgov-R040
+    type: custom
+    engine: dqx
+    description: Cuando el nivel educativo del padre es preescolar, el último curso debe estar entre 1 y 3
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1815
+      description: Nivel educativo del padre 1 = Preescolar
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R35
+      description: 'Preescolar: permite valores entre 1-3.'
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1815
+      - R35
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r040
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: niv_edup IS NULL OR niv_edup = '' OR ultcurpad IS NULL OR ultcurpad = '' OR TRY_CAST(niv_edup
+            AS INT) != 1 OR TRY_CAST(ultcurpad AS INT) = 99 OR (TRY_CAST(ultcurpad AS INT) BETWEEN 1 AND 3)
+          columns:
+          - niv_edup
+          - ultcurpad
+  - id: dcgov-R041
+    type: custom
+    engine: dqx
+    description: El tiempo de gestación agrupado CIE debe ser consistente con el tiempo de gestación original
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1791
+      description: Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a
+        41 5 = De 42 y más 6 = Ignorado 9 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1792
+      description: Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos de
+        22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1791
+      - V1792
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r041
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: t_ges IS NULL OR t_ges = '' OR t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR t_ges IN ('6',
+            '9') OR t_ges_agru_cie IN ('6', '9') OR (t_ges = '1' AND t_ges_agru_cie = '1') OR (t_ges = '2' AND t_ges_agru_cie
+            = '2') OR (t_ges = '3' AND t_ges_agru_cie IN ('3', '4')) OR (t_ges = '4' AND t_ges_agru_cie = '4') OR
+            (t_ges = '5' AND t_ges_agru_cie = '5')
+          columns:
+          - t_ges
+          - t_ges_agru_cie
+  - id: dcgov-R047
+    type: custom
+    engine: dqx
+    description: Si el sitio del parto es "Otro", debe especificarse cuál en otro_sit
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1784
+      description: Otro sitio, ¿cuál?
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R4
+      description: 'Otro: ¿Cual? Lugar diferente a institución de salud o domicilio. (vía pública, ambulancia, trasporte
+        público, etc.)'
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1784
+      - R4
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r047
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '3' OR (otro_sit IS NOT NULL AND otro_sit
+            != '')
+          columns:
+          - sit_parto
+          - otro_sit
+  - id: dcgov-R048
+    type: custom
+    engine: dqx
+    description: Si el sitio del parto no es "Otro", otro_sit debe estar vacío
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1784
+      description: Otro sitio, ¿cuál?
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1784
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r048
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto = '3' OR otro_sit IS NULL OR otro_sit = ''
+          columns:
+          - sit_parto
+          - otro_sit
+  - id: dcgov-R050
+    type: custom
+    engine: dqx
+    description: El número de consultas prenatales debe ser coherente con el tiempo de gestación
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1793
+      description: Número de consultas prenatales que tuvo la madre del nacido vivo 00= Ninguna 99 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1791
+      description: Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a
+        41 5 = De 42 y más 6 = Ignorado 9 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R13
+      description: Permite ingresar valores numéricos entre 0 y 25
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1793
+      - V1791
+      - R13
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r050
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: numconsul IS NULL OR numconsul = '' OR t_ges IS NULL OR t_ges = '' OR t_ges IN ('6', '9')
+            OR TRY_CAST(numconsul AS INT) IS NULL OR TRY_CAST(numconsul AS INT) BETWEEN 0 AND 25
+          columns:
+          - numconsul
+          - t_ges
+  - id: dcgov-R051
+    type: custom
+    engine: dqx
+    description: El APGAR a los 5 minutos debe ser mayor o igual al APGAR al minuto en condiciones normales
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1796
+      description: APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1797
+      description: APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R16
+      description: El APGAR hace referencia a la valoración que se hace al nacido vivo al minuto y a los cinco minutos
+        después del nacimiento
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1796
+      - V1797
+      - R16
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 15
+        tasa: 0.0003
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r051
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: apgar1 IS NULL OR apgar1 = '' OR apgar2 IS NULL OR apgar2 = '' OR apgar1 = '99' OR apgar2
+            = '99' OR TRY_CAST(apgar1 AS INT) IS NULL OR TRY_CAST(apgar2 AS INT) IS NULL OR TRY_CAST(apgar2 AS INT)
+            >= TRY_CAST(apgar1 AS INT) - 3
+          columns:
+          - apgar1
+          - apgar2
+  - id: dcgov-R052
+    type: custom
+    engine: dqx
+    description: Si hay grupo sanguíneo debe haber factor RH y viceversa
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1798
+      description: 'Hemoclasificación del nacido vivo: Grupo Sanguíneo 1 = A 2 = B 3 = O 4 = AB 9 = Sin información'
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1799
+      description: 'Hemoclasificación del nacido vivo: Factor RH 1 = Positivo 2 = Negativo 9= Sin información'
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R17
+      description: Hace referencia al examen de laboratorio clínico que se realiza al nacido vivo para conocer el
+        tipo de sangre y el factor RH
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1798
+      - V1799
+      - R17
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 2
+        tasa: 4.0e-05
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r052
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: (idhemoclas IS NULL OR idhemoclas = '' OR idhemoclas = '9') AND (idfactorrh IS NULL OR idfactorrh
+            = '' OR idfactorrh = '9') OR (idhemoclas IS NOT NULL AND idhemoclas != '' AND idhemoclas != '9' AND
+            idfactorrh IS NOT NULL AND idfactorrh != '' AND idfactorrh != '9')
+          columns:
+          - idhemoclas
+          - idfactorrh
+  - id: dcgov-R053
+    type: custom
+    engine: dqx
+    description: La edad de la madre debe ser coherente con el número de hijos nacidos vivos
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1801
+      description: Edad de la madre a la fecha del parto 1 = De 10-14 Años 2 = De 15-19 Años 3 = De 20-24 Años 4
+        = De 25-29 Años 5 = De 30-34 Años 6 = De 35-39 Años 7 = De 40-44 Años 8 = De 45-49 Años 9 = De 50-54 Años
+        99 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1809
+      description: Número de hijos nacidos vivos que ha tenido la madre, incluido el presente
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R24
+      description: la edad de la madre será de diligenciamiento OBLIGATORIO en un rango de edad entre los 10 y los
+        54 años
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1801
+      - V1809
+      - R24
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 7
+        tasa: 0.00014
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r053
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: edad_madre IS NULL OR edad_madre = '' OR edad_madre = '99' OR n_hijosv IS NULL OR n_hijosv
+            = '' OR n_hijosv = '99' OR TRY_CAST(n_hijosv AS INT) IS NULL OR TRY_CAST(n_hijosv AS INT) <= 1 OR edad_madre
+            NOT IN ('1')
+          columns:
+          - edad_madre
+          - n_hijosv
+  - id: dcgov-R054
+    type: custom
+    engine: dqx
+    description: Si el número de hijos es 1, no debe haber fecha del nacimiento anterior
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1809
+      description: Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1810
+      description: Fecha de nacimiento del anterior hijo nacido vivo
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R30
+      description: Este dato solo se registra si en la variable número de hijos nacidos vivos es mayor a 1
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1809
+      - V1810
+      - R30
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r054
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv != '1' OR fecha_nacm IS NULL OR fecha_nacm =
+            ''
+          columns:
+          - n_hijosv
+          - fecha_nacm
+  - id: dcgov-R055
+    type: custom
+    engine: dqx
+    description: Si hay país de residencia extranjero, no debe haber departamento ni municipio de residencia en
+      Colombia
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1805
+      description: País de residencia habitual de la madre en el extranjero Código, según listado de países ISO
+        3166/2
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1806
+      description: Departamento de residencia habitual de la madre Código, según la División Político- Administrativa
+        del DANE
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R28
+      description: En el caso que el país de residencia habitual no sea Colombia, se deshabilita el campo Área
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1805
+      - V1806
+      - R28
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r055
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: codpres IS NULL OR codpres = '' OR codpres = '170' OR (codptore IS NULL OR codptore = '')
+            AND (codmunre IS NULL OR codmunre = '')
+          columns:
+          - codpres
+          - codptore
+          - codmunre
+  - id: dcgov-R056
+    type: custom
+    engine: dqx
+    description: Si hay régimen de seguridad social, debe haber entidad administradora
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1812
+      description: Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción
+        4 = Especial 5 = No asegurado 9 = Sin información
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1813
+      description: Entidad Administradora en Salud a la que pertenece la madre
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R33
+      description: Hace referencia al nombre completo de la empresa o entidad administradora de los planes de beneficio,
+        según el régimen de seguridad social al que pertenece la madre
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1812
+      - V1813
+      - R33
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r056
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: seg_social IS NULL OR seg_social = '' OR seg_social IN ('5', '9') OR (idclasadmi IS NOT NULL
+            AND idclasadmi != '' AND idclasadmi != '9')
+          columns:
+          - seg_social
+          - idclasadmi
+  - id: dcgov-R057
+    type: custom
+    engine: dqx
+    description: Si el parto fue en institución de salud, el peso debe estar registrado
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1786
+      description: Peso del nacido vivo, al nacer
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R7
+      description: Es un dato obligatorio cuando el parto es atendido en institución de salud
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1786
+      - R7
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r057
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '1' OR (peso_nac IS NOT NULL AND peso_nac
+            != '' AND peso_nac != '9')
+          columns:
+          - sit_parto
+          - peso_nac
+  - id: dcgov-R058
+    type: custom
+    engine: dqx
+    description: Si el parto fue en institución de salud, la talla debe estar registrada
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1787
+      description: Talla del nacido vivo, al nacer
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R8
+      description: Es un dato obligatorio cuando el parto es atendido en institución de salud
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1787
+      - R8
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 2
+        tasa: 4.0e-05
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r058
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '1' OR (talla_nac IS NOT NULL AND talla_nac
+            != '' AND talla_nac != '9')
+          columns:
+          - sit_parto
+          - talla_nac
+  - id: dcgov-R059
+    type: custom
+    engine: dqx
+    description: Si el parto fue en institución de salud, el tiempo de gestación debe estar registrado
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1791
+      description: Tiempo de gestación del nacido vivo
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R12
+      description: El dato es obligatorio para los partos ocurridos en institución de salud
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1791
+      - R12
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 17
+        tasa: 0.00034
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r059
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '1' OR (t_ges IS NOT NULL AND t_ges !=
+            '' AND t_ges NOT IN ('6', '9'))
+          columns:
+          - sit_parto
+          - t_ges
+  - id: dcgov-R060
+    type: custom
+    engine: dqx
+    description: Si el parto fue en institución de salud, el APGAR debe estar registrado
+    dimension: completeness
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+      description: Sitio de la Parto 1 = Institución de salud
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1796
+      description: APGAR al minuto del nacido vivo
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R16
+      description: Este dato es obligatorio para los partos atendidos en Institución de salud
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1783
+      - V1796
+      - R16
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.003333
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r060
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto != '1' OR ((apgar1 IS NOT NULL AND apgar1
+            != '' AND apgar1 != '99') AND (apgar2 IS NOT NULL AND apgar2 != '' AND apgar2 != '99'))
+          columns:
+          - sit_parto
+          - apgar1
+          - apgar2
+  - id: dcgov-R061
+    type: custom
+    engine: dqx
+    description: El tiempo de gestación agrupado CIE debe ser coherente con el tiempo de gestación original
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1791
+      description: Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a
+        41 5 = De 42 y más
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1792
+      description: Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos de
+        22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1791
+      - V1792
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r061
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: t_ges IS NULL OR t_ges = '' OR t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR (t_ges = '1'
+            AND t_ges_agru_cie = '1') OR (t_ges = '2' AND t_ges_agru_cie = '2') OR (t_ges = '3' AND t_ges_agru_cie
+            IN ('3', '4')) OR (t_ges = '4' AND t_ges_agru_cie = '4') OR (t_ges = '5' AND t_ges_agru_cie = '5') OR
+            t_ges IN ('6', '9') OR t_ges_agru_cie IN ('6', '9')
+          columns:
+          - t_ges
+          - t_ges_agru_cie
+  - id: dcgov-R062
+    type: custom
+    engine: dqx
+    description: Si hay país de residencia extranjero diferente de Colombia, el área de residencia debe estar vacía
+    dimension: consistency
+    authoritativeDefinitions:
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1805
+      description: País de residencia habitual de la madre en el extranjero Código, según listado de países ISO
+        3166/2
+    - type: sourceDocumentation
+      url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1808
+      description: Área de residencia habitual de la madre
+    - type: sourceDocumentation
+      url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R28
+      description: En el caso que el país de residencia habitual no sea Colombia, se deshabilita el campo Área
+    customProperties:
+    - property: dcgovLocalizadores
+      value:
+      - V1805
+      - V1808
+      - R28
+    - property: dcgovCenso
+      value:
+        muestra: corpus limpio de F35, 50,001 filas
+        filas: 50001
+        evaluables: 50001
+        noEvaluables: 0
+        coberturaEvaluable: 1.0
+        coberturaMinima: 0.5
+        violacionesNativas: 0
+        tasa: 0.0
+        umbral: 0.005
+        veredicto: aceptada
+        motivo: ''
+    - property: dcgovRevision
+      value:
+        decision: aceptada
+        revisor: Sebastián Velasco Ardila
+        fecha: '2026-10-08'
+        justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+    - property: dcgovAutoria
+      value:
+        origen: llm
+        modelo: databricks-claude-sonnet-4-5
+        huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+    implementation:
+      name: dcgov_r062
+      criticality: error
+      check:
+        function: sql_expression
+        arguments:
+          expression: codpres IS NULL OR codpres = '' OR codpres = '170' OR area_res IS NULL OR area_res = ''
+          columns:
+          - codpres
+          - area_res
+  properties:
+  - name: row_id
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: cod_dpto
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R001
+      type: custom
+      engine: dqx
+      description: El código de departamento de nacimiento debe pertenecer a la lista oficial de 33 departamentos
+        de Colombia
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1780
+        description: Departamento de Nacimiento Código, según la División Político- Administrativa del DANE. 05=
+          Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23=
+          Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte
+          de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arauca
+          85= Casanare 86= Putumayo 88= Archipiélago de San Andrés, Providencia y Santa Catalina 91= Amazonas 94=
+          Guainía 95= Guaviare 97= Vaupés 99= Vichada
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1780
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r001
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: cod_dpto IS NULL OR cod_dpto = '' OR TRY_CAST(cod_dpto AS INT) IN (5, 8, 11, 13, 15, 17,
+              18, 19, 20, 23, 25, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76, 81, 85, 86, 88, 91, 94, 95,
+              97, 99)
+            columns:
+            - cod_dpto
+    - id: dcgov-R045
+      type: custom
+      engine: dqx
+      description: El departamento de nacimiento no debe ser nulo ni vacío
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1780
+        description: Departamento de Nacimiento Código, según la División Político- Administrativa del DANE.
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R2
+        description: Hace referencia al departamento y municipio donde ocurre el nacimiento.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1780
+        - R2
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r045
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: cod_dpto IS NOT NULL AND cod_dpto != ''
+            columns:
+            - cod_dpto
+  - name: cod_munic
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R037
+      type: custom
+      engine: dqx
+      description: El código de municipio debe tener exactamente 3 dígitos cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1781
+        description: Municipio de Nacimiento Código, según la División Político- Administrativa del DANE.
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R2
+        description: Selección a través de lista desplegable con departamento, municipio y centro poblado de la
+          tabla División Político Administrativa del DANE (DIVIPOLA).
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1781
+        - R2
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r037
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: cod_munic IS NULL OR cod_munic = '' OR (TRY_CAST(cod_munic AS INT) IS NOT NULL AND TRY_CAST(cod_munic
+              AS INT) BETWEEN 1 AND 999)
+            columns:
+            - cod_munic
+    - id: dcgov-R046
+      type: custom
+      engine: dqx
+      description: El municipio de nacimiento no debe ser nulo ni vacío
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1781
+        description: Municipio de Nacimiento Código, según la División Político- Administrativa del DANE.
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R2
+        description: Hace referencia al departamento y municipio donde ocurre el nacimiento.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1781
+        - R2
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r046
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: cod_munic IS NOT NULL AND cod_munic != ''
+            columns:
+            - cod_munic
+  - name: areanac
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R002
+      type: custom
+      engine: dqx
+      description: El área de nacimiento debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural
+        disperso o sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1782
+        description: Área del Nacimiento 1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o
+          caserío) 3 = Rural disperso 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1782
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r002
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: areanac IS NULL OR areanac = '' OR areanac IN ('1', '2', '3', '9')
+            columns:
+            - areanac
+  - name: sit_parto
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R003
+      type: custom
+      engine: dqx
+      description: El sitio del parto debe ser uno de los cuatro valores válidos (institución de salud, domicilio,
+        otro o sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1783
+        description: Sitio de la Parto 1 = Institución de salud 2 = Domicilio 3 = Otro 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1783
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r003
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: sit_parto IS NULL OR sit_parto = '' OR sit_parto IN ('1', '2', '3', '9')
+            columns:
+            - sit_parto
+  - name: otro_sit
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: sexo
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R005
+      type: custom
+      engine: dqx
+      description: El sexo del nacido vivo debe ser masculino, femenino o indeterminado
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1785
+        description: Sexo del nacido vivo 1 = Masculino 2 = Femenino 3= Indeterminado
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R6
+        description: 'Masculino: Poseen características tales como testículos y aparato reproductor masculino. Femenino:
+          Poseen características tales como ovarios y aparato reproductor femenino. Indeterminado: para aquellos
+          nacidos vivos en condición de intersexualidad o con ambigüedad genital.'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1785
+        - R6
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r005
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: sexo IS NULL OR sexo = '' OR sexo IN ('1', '2', '3')
+            columns:
+            - sexo
+    - id: dcgov-R042
+      type: custom
+      engine: dqx
+      description: El sexo del nacido vivo no debe ser nulo ni vacío
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1785
+        description: Sexo del nacido vivo 1 = Masculino 2 = Femenino 3= Indeterminado
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R6
+        description: Requiere doble digitación por parte del certificador para su verificación.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1785
+        - R6
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r042
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: sexo IS NOT NULL AND sexo != ''
+            columns:
+            - sexo
+  - name: peso_nac
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R006
+      type: custom
+      engine: dqx
+      description: El peso del nacido vivo debe estar en uno de los nueve rangos válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1786
+        description: Peso del nacido vivo, al nacer 1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000
+          - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1786
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r006
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: peso_nac IS NULL OR peso_nac = '' OR peso_nac IN ('1', '2', '3', '4', '5', '6', '7', '8',
+              '9')
+            columns:
+            - peso_nac
+  - name: talla_nac
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R007
+      type: custom
+      engine: dqx
+      description: La talla del nacido vivo debe estar en uno de los siete rangos válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1787
+        description: Talla del nacido vivo, al nacer 1 = Menos de 20 2 = 20-29 3 = 30-39 4 = 40-49 5 = 50-59 6 =
+          60 y Más. 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1787
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r007
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: talla_nac IS NULL OR talla_nac = '' OR talla_nac IN ('1', '2', '3', '4', '5', '6', '9')
+            columns:
+            - talla_nac
+  - name: ano
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R008
+      type: custom
+      engine: dqx
+      description: El año de ocurrencia debe ser 2023 según el DDI
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1788
+        description: Año de la ocurrencia 2023
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1788
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r008
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: ano IS NULL OR ano = '' OR ano = '2023'
+            columns:
+            - ano
+    - id: dcgov-R043
+      type: custom
+      engine: dqx
+      description: El año de ocurrencia no debe ser nulo ni vacío
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1788
+        description: Año de la ocurrencia 2023
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R9
+        description: Hace referencia al año, mes y día en el que ocurre el parto.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1788
+        - R9
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r043
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: ano IS NOT NULL AND ano != ''
+            columns:
+            - ano
+  - name: mes
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R009
+      type: custom
+      engine: dqx
+      description: El mes de ocurrencia debe estar entre 01 y 12
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1789
+        description: Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07
+          = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1789
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r009
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: mes IS NULL OR mes = '' OR TRY_CAST(mes AS INT) BETWEEN 1 AND 12
+            columns:
+            - mes
+    - id: dcgov-R044
+      type: custom
+      engine: dqx
+      description: El mes de ocurrencia no debe ser nulo ni vacío
+      dimension: completeness
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1789
+        description: Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07
+          = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R9
+        description: Hace referencia al año, mes y día en el que ocurre el parto.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1789
+        - R9
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r044
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: mes IS NOT NULL AND mes != ''
+            columns:
+            - mes
+    - id: dcgov-R049
+      type: custom
+      engine: dqx
+      description: El mes debe estar entre 01 y 12
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1789
+        description: Mes de la ocurrencia 01 = Enero 02 = Febrero 03 = Marzo 04 = Abril 05 = Mayo 06 = Junio 07
+          = Julio 08 = Agosto 09 = Septiembre 10 = Octubre 11 = Noviembre 12 = Diciembre
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1789
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r049
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: mes IS NULL OR mes = '' OR mes RLIKE '^(1|2|3|4|5|6|7|8|9|10|11|12|01|02|03|04|05|06|07|08|09)$'
+            columns:
+            - mes
+  - name: aten_par
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R010
+      type: custom
+      engine: dqx
+      description: El parto debe ser atendido por uno de los siete tipos de personal válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1790
+        description: El parto fue atendido por 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería 4 = Promotor(a)
+          de salud 5 = Partera 6 = Otro persona 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1790
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r010
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: aten_par IS NULL OR aten_par = '' OR aten_par IN ('1', '2', '3', '4', '5', '6', '9')
+            columns:
+            - aten_par
+  - name: t_ges
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R011
+      type: custom
+      engine: dqx
+      description: El tiempo de gestación debe estar en uno de los siete rangos válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1791
+        description: Tiempo de gestación del nacido vivo 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38
+          a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1791
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r011
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: t_ges IS NULL OR t_ges = '' OR t_ges IN ('1', '2', '3', '4', '5', '6', '9')
+            columns:
+            - t_ges
+  - name: t_ges_agru_cie
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R012
+      type: custom
+      engine: dqx
+      description: El tiempo de gestación agrupado CIE debe estar en uno de los siete rangos válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1792
+        description: Tiempo de gestación del nacido vivo ajustado a la agrupación sugerida por la CIE 1 = Menos
+          de 22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1792
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r012
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR t_ges_agru_cie IN ('1', '2', '3', '4',
+              '5', '6', '9')
+            columns:
+            - t_ges_agru_cie
+  - name: numconsul
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R013
+      type: custom
+      engine: dqx
+      description: El número de consultas prenatales debe estar entre 0 y 25 o ser 99 (sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1793
+        description: Número de consultas prenatales que tuvo la madre del nacido vivo 00= Ninguna 99 = Sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R13
+        description: Permite ingresar valores numéricos entre 0 y 25.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1793
+        - R13
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r013
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: numconsul IS NULL OR numconsul = '' OR (TRY_CAST(numconsul AS INT) IS NOT NULL AND (TRY_CAST(numconsul
+              AS INT) BETWEEN 0 AND 25 OR TRY_CAST(numconsul AS INT) = 99))
+            columns:
+            - numconsul
+  - name: tipo_parto
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R014
+      type: custom
+      engine: dqx
+      description: El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1794
+        description: Tipo de parto de este nacimiento 1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado
+          9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1794
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r014
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: tipo_parto IS NULL OR tipo_parto = '' OR tipo_parto IN ('1', '2', '3', '4', '9')
+            columns:
+            - tipo_parto
+  - name: mul_parto
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R015
+      type: custom
+      engine: dqx
+      description: La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1795
+        description: Multiplicidad del embarazo 1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1795
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r015
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: mul_parto IS NULL OR mul_parto = '' OR mul_parto IN ('1', '2', '3', '4', '9')
+            columns:
+            - mul_parto
+  - name: apgar1
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R016
+      type: custom
+      engine: dqx
+      description: El APGAR al minuto debe estar entre 1 y 10 o ser 99 (sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1796
+        description: APGAR al minuto del nacido vivo 01 - 10 = Al minuto 99 = sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R16
+        description: Se dispone lista desplegable para escoger el resultado de la sumatoria de los criterios en
+          un rango de 1 a 10.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1796
+        - R16
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r016
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: apgar1 IS NULL OR apgar1 = '' OR (TRY_CAST(apgar1 AS INT) IS NOT NULL AND (TRY_CAST(apgar1
+              AS INT) BETWEEN 1 AND 10 OR TRY_CAST(apgar1 AS INT) = 99))
+            columns:
+            - apgar1
+  - name: apgar2
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R017
+      type: custom
+      engine: dqx
+      description: El APGAR a los cinco minutos debe estar entre 1 y 10 o ser 99 (sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1797
+        description: APGAR a los cinco minutos del nacido vivo 01 - 10 = A los cinco minutos 99 = sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R16
+        description: Se dispone lista desplegable para escoger el resultado de la sumatoria de los criterios en
+          un rango de 1 a 10.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1797
+        - R16
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r017
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: apgar2 IS NULL OR apgar2 = '' OR (TRY_CAST(apgar2 AS INT) IS NOT NULL AND (TRY_CAST(apgar2
+              AS INT) BETWEEN 1 AND 10 OR TRY_CAST(apgar2 AS INT) = 99))
+            columns:
+            - apgar2
+  - name: idhemoclas
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R018
+      type: custom
+      engine: dqx
+      description: El grupo sanguíneo debe ser A, B, O, AB o sin información
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1798
+        description: 'Hemoclasificación del nacido vivo: Grupo Sanguíneo 1 = A 2 = B 3 = O 4 = AB 9 = Sin información'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1798
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r018
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: idhemoclas IS NULL OR idhemoclas = '' OR idhemoclas IN ('1', '2', '3', '4', '9')
+            columns:
+            - idhemoclas
+  - name: idfactorrh
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R019
+      type: custom
+      engine: dqx
+      description: El factor RH debe ser positivo, negativo o sin información
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1799
+        description: 'Hemoclasificación del nacido vivo: Factor RH 1 = Positivo 2 = Negativo 9= Sin información'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1799
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r019
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: idfactorrh IS NULL OR idfactorrh = '' OR idfactorrh IN ('1', '2', '3', '9')
+            columns:
+            - idfactorrh
+  - name: idpertet
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R020
+      type: custom
+      engine: dqx
+      description: La pertenencia étnica debe ser uno de los siete valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1800
+        description: De acuerdo con la cultura, pueblo o rasgos físicos, el nacido vivo es reconocido por sus padres
+          como 1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipiélago de San Andrés y Providencia 4 = Palenquero
+          de San Basilio 5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente 6 = Ninguna de las anteriores
+          9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1800
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r020
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: idpertet IS NULL OR idpertet = '' OR idpertet IN ('1', '2', '3', '4', '5', '6', '9')
+            columns:
+            - idpertet
+  - name: edad_madre
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R021
+      type: custom
+      engine: dqx
+      description: La edad de la madre debe estar en uno de los diez rangos válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1801
+        description: Edad de la madre a la fecha del parto 1 = De 10-14 Años 2 = De 15-19 Años 3 = De 20-24 Años
+          4 = De 25-29 Años 5 = De 30-34 Años 6 = De 35-39 Años 7 = De 40-44 Años 8 = De 45-49 Años 9 = De 50-54
+          Años 99 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1801
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r021
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: edad_madre IS NULL OR edad_madre = '' OR edad_madre IN ('1', '2', '3', '4', '5', '6', '7',
+              '8', '9', '99')
+            columns:
+            - edad_madre
+  - name: est_civm
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R022
+      type: custom
+      engine: dqx
+      description: El estado conyugal de la madre debe ser uno de los siete valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1802
+        description: Estado conyugal de la madre 1 = No está casada y lleva dos o más años viviendo con su pareja
+          2 = No está casada y lleva menos de dos años viviendo con su pareja 3 = Está separada, divorciada 4 =
+          Está viuda 5 = Está soltera 6 = Está casada 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1802
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r022
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: est_civm IS NULL OR est_civm = '' OR est_civm IN ('1', '2', '3', '4', '5', '6', '9')
+            columns:
+            - est_civm
+  - name: niv_edum
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R023
+      type: custom
+      engine: dqx
+      description: El nivel educativo de la madre debe ser uno de los catorce valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1803
+        description: Nivel educativo del la madre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media
+          académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional
+          10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1803
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r023
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: niv_edum IS NULL OR niv_edum = '' OR TRY_CAST(niv_edum AS INT) IN (1, 2, 3, 4, 5, 6, 7,
+              8, 9, 10, 11, 12, 13, 99)
+            columns:
+            - niv_edum
+  - name: ultcurmad
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R024
+      type: custom
+      engine: dqx
+      description: El último curso aprobado de la madre debe estar entre 0 y 99
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1804
+        description: Ultimo año o grado aprobado de la madre 99 = Sin información.
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R26
+        description: 'Preescolar: permite valores entre 1-3. Básica primaria: permite valores entre 1-5. Básica
+          Secundaria: permite valores entre 6-9. Media académica o clásica: permite valores entre 10 -11. Media
+          técnica: permite valores entre 10 -11. Normalista: permite valores entre 10 -13. Técnica Profesional:
+          permite valores entre 1-2. Tecnológica: permite valores entre 1-3. Profesional: permite valores entre
+          1-6. Especialización: permite valores entre 1-2. Maestría: permite valores entre 1-3. Doctorado: permite
+          valores entre 1-6.'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1804
+        - R26
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r024
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: ultcurmad IS NULL OR ultcurmad = '' OR (TRY_CAST(ultcurmad AS INT) IS NOT NULL AND TRY_CAST(ultcurmad
+              AS INT) BETWEEN 0 AND 99)
+            columns:
+            - ultcurmad
+  - name: codpres
+    logicalType: string
+    physicalType: STRING
+    required: false
+  - name: codptore
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R025
+      type: custom
+      engine: dqx
+      description: El departamento de residencia de la madre debe pertenecer a la lista oficial de 33 departamentos
+        o estar vacío
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1806
+        description: Departamento de residencia habitual de la madre Código, según la División Político- Administrativa
+          del DANE.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1806
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r025
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: codptore IS NULL OR codptore = '' OR TRY_CAST(codptore AS INT) IN (5, 8, 11, 13, 15, 17,
+              18, 19, 20, 23, 25, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76, 81, 85, 86, 88, 91, 94, 95,
+              97, 99)
+            columns:
+            - codptore
+  - name: codmunre
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R038
+      type: custom
+      engine: dqx
+      description: El código de municipio de residencia debe tener exactamente 3 dígitos cuando está presente
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1807
+        description: Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División
+          Político- Administrativa del DANE
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R27
+        description: Selección a través de lista desplegable con los códigos de departamento, municipio y centro
+          poblado de la tabla División Político Administrativa del DANE (DIVIPOLA)
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1807
+        - R27
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r038
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: codmunre IS NULL OR codmunre = '' OR (TRY_CAST(codmunre AS INT) IS NOT NULL AND TRY_CAST(codmunre
+              AS INT) BETWEEN 1 AND 999)
+            columns:
+            - codmunre
+  - name: area_res
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R026
+      type: custom
+      engine: dqx
+      description: El área de residencia de la madre debe ser uno de los cuatro valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1808
+        description: Área de residencia habitual de la madre 1 = Cabecera municipal 2 = Centro poblado (inspección,
+          corregimiento o caserío) 3 = Rural disperso 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1808
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r026
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: area_res IS NULL OR area_res = '' OR area_res IN ('1', '2', '3', '9')
+            columns:
+            - area_res
+  - name: n_hijosv
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R027
+      type: custom
+      engine: dqx
+      description: El número de hijos nacidos vivos debe estar entre 1 y 22 o ser 99 (sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1809
+        description: Número de hijos nacidos vivos que ha tenido la madre, incluido el presente 1 = 1 hijo 2 = 2
+          hijos 3 = 3 hijos 4 = 4 hijos 5 = 5 hijos 6 = 6 hijos 7 = 7 hijos 8 = 8 hijos 9 = 9 hijos 10 = 10 hijos
+          11 = 11 hijos 12 = 12 hijos 13 = 13 hijos 14 = 14 hijos 15 = 15 hijos 16 = 16 hijos 17 = 17 hijos 18 =
+          18 hijos 19 = 19 hijos 20 = 20 hijos 21 = 21 hijos 22 = 22 hijos 99 = Sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R29
+        description: Debe ser mayor o igual 1 y menor a 20.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1809
+        - R29
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r027
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: n_hijosv IS NULL OR n_hijosv = '' OR (TRY_CAST(n_hijosv AS INT) IS NOT NULL AND ((TRY_CAST(n_hijosv
+              AS INT) BETWEEN 1 AND 22) OR TRY_CAST(n_hijosv AS INT) = 99))
+            columns:
+            - n_hijosv
+  - name: fecha_nacm
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R028
+      type: custom
+      engine: dqx
+      description: La fecha de nacimiento del anterior hijo debe tener formato válido de fecha
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1810
+        description: Fecha de nacimiento del anterior hijo nacido vivo
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R30
+        description: El formato es AAAA-MM-DD.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1810
+        - R30
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r028
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: fecha_nacm IS NULL OR fecha_nacm = '' OR TRY_TO_DATE(fecha_nacm, 'dd/MM/yyyy') IS NOT NULL
+              OR fecha_nacm RLIKE '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+            columns:
+            - fecha_nacm
+  - name: n_emb
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R029
+      type: custom
+      engine: dqx
+      description: El número de embarazos debe estar entre 1 y 24 o ser 99 (sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1811
+        description: Número de embarazos, incluido el presente 99 = Sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R31
+        description: Permite ingresar valores entre 1 y 24
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1811
+        - R31
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r029
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: n_emb IS NULL OR n_emb = '' OR (TRY_CAST(n_emb AS INT) IS NOT NULL AND ((TRY_CAST(n_emb
+              AS INT) BETWEEN 1 AND 24) OR TRY_CAST(n_emb AS INT) = 99))
+            columns:
+            - n_emb
+  - name: seg_social
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R030
+      type: custom
+      engine: dqx
+      description: El régimen de seguridad social debe ser uno de los seis valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1812
+        description: Régimen de seguridad social en salud de la madre 1 = Contributivo 2 = Subsidiado 3 = Excepción
+          4 = Especial 5 = No asegurado 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1812
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r030
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: seg_social IS NULL OR seg_social = '' OR seg_social IN ('1', '2', '3', '4', '5', '9')
+            columns:
+            - seg_social
+  - name: idclasadmi
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R031
+      type: custom
+      engine: dqx
+      description: La clase de administradora debe ser uno de los seis valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1813
+        description: Entidad Administradora en Salud a la que pertenece la madre 1 = Entidad promotora de salud
+          2 = Entidad promotora de salud - Subsidiado 3 = Entidad adaptada de salud 4 = Entidad especial de salud
+          5 = Entidad exceptuada de salud 9 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1813
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r031
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: idclasadmi IS NULL OR idclasadmi = '' OR idclasadmi IN ('1', '2', '3', '4', '5', '9')
+            columns:
+            - idclasadmi
+  - name: edad_padre
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R032
+      type: custom
+      engine: dqx
+      description: La edad del padre debe ser mayor o igual a 13 años o 999 (sin información)
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1814
+        description: Edad del padre en años cumplidos a la fecha del nacimiento de este hijo 999 = Sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R34
+        description: Este campo permite ingresar valores numéricos mayor o igual a 12.
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1814
+        - R34
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r032
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: edad_padre IS NULL OR edad_padre = '' OR (TRY_CAST(edad_padre AS INT) IS NOT NULL AND (TRY_CAST(edad_padre
+              AS INT) >= 12 OR TRY_CAST(edad_padre AS INT) = 999))
+            columns:
+            - edad_padre
+  - name: niv_edup
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R033
+      type: custom
+      engine: dqx
+      description: El nivel educativo del padre debe ser uno de los catorce valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1815
+        description: Nivel educativo del padre 1 = Preescolar 2 = Básica primaria 3 = Básica secundaria 4 = Media
+          académica o clásica 5 = Media técnica 6 = Normalista 7 = Técnica profesional 8 = Tecnológica 9 = Profesional
+          10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1815
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r033
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: niv_edup IS NULL OR niv_edup = '' OR TRY_CAST(niv_edup AS INT) IN (1, 2, 3, 4, 5, 6, 7,
+              8, 9, 10, 11, 12, 13, 99)
+            columns:
+            - niv_edup
+  - name: ultcurpad
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R034
+      type: custom
+      engine: dqx
+      description: El último curso aprobado del padre debe estar entre 0 y 99
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1816
+        description: Último año o grado aprobado del nivel educativo del padre 99 = Sin información
+      - type: sourceDocumentation
+        url: docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt#R35
+        description: 'Preescolar: permite valores entre 1-3. Básica primaria: permite valores entre 1-5. Básica
+          Secundaria: permite valores entre 6-9. Media académica o clásica: permite valores entre 10 -11. Media
+          técnica: permite valores entre 10 -11. Normalista: permite valores entre 10 -13. Técnica Profesional:
+          permite valores entre 1-2. Tecnológica: permite valores entre 1-3. Profesional: permite valores entre
+          1-6. Especialización: permite valores entre 1-2. Maestría: permite valores entre 1-3. Doctorado: permite
+          valores entre 1-6.'
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1816
+        - R35
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r034
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: ultcurpad IS NULL OR ultcurpad = '' OR (TRY_CAST(ultcurpad AS INT) IS NOT NULL AND TRY_CAST(ultcurpad
+              AS INT) BETWEEN 0 AND 99)
+            columns:
+            - ultcurpad
+  - name: profesion
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R035
+      type: custom
+      engine: dqx
+      description: La profesión de quien certifica debe ser uno de los cinco valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1817
+        description: Profesión de quien certifica el nacimiento 1 = Médico 2 = Enfermero(a) 3 = Auxiliar de enfermería
+          4 = Promotor(a) de salud 5 = Funcionario de registro civil 9= Sin Información
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1817
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r035
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: profesion IS NULL OR profesion = '' OR profesion IN ('1', '2', '3', '4', '5', '9')
+            columns:
+            - profesion
+  - name: tipoformulario
+    logicalType: string
+    physicalType: STRING
+    required: false
+    quality:
+    - id: dcgov-R036
+      type: custom
+      engine: dqx
+      description: El tipo de formulario debe ser uno de los tres valores válidos
+      dimension: conformity
+      authoritativeDefinitions:
+      - type: sourceDocumentation
+        url: docs/fuentes/COL-DANE-EEVV-2023.xml#V1818
+        description: Tipo de formulario para la captura de información 1 = Certificado RUAF-ND 2 = Formato de Notificación
+          Étnica 3 = Recuperación cruce RNEC
+      customProperties:
+      - property: dcgovLocalizadores
+        value:
+        - V1818
+      - property: dcgovCenso
+        value:
+          muestra: corpus limpio de F35, 50,001 filas
+          filas: 50001
+          evaluables: 50001
+          noEvaluables: 0
+          coberturaEvaluable: 1.0
+          coberturaMinima: 0.5
+          violacionesNativas: 0
+          tasa: 0.0
+          umbral: 0.01
+          veredicto: aceptada
+          motivo: ''
+      - property: dcgovRevision
+        value:
+          decision: aceptada
+          revisor: Sebastián Velasco Ardila
+          fecha: '2026-10-08'
+          justificacion: 'Protocolo de evaluacion: se acepta lo que el censo avala, sin modificar ni agregar.'
+      - property: dcgovAutoria
+        value:
+          origen: llm
+          modelo: databricks-claude-sonnet-4-5
+          huellaEntrada: 307846b4276acd4fda99d5eaab548956e292cd181cd072fe2de91e0404efb03e
+      implementation:
+        name: dcgov_r036
+        criticality: error
+        check:
+          function: sql_expression
+          arguments:
+            expression: tipoformulario IS NULL OR tipoformulario = '' OR tipoformulario IN ('1', '2', '3')
+            columns:
+            - tipoformulario

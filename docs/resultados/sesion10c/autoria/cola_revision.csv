@@ -1,0 +1,102 @@
+n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
+1,El código de departamento de nacimiento debe pertenecer a la lista oficial de 33 departamentos de Colombia,cod_dpto,V1780,50001,0,1.0,0,0.0,aceptada,
+2,"El área de nacimiento debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)",areanac,V1782,50001,0,1.0,0,0.0,aceptada,
+3,"El sitio del parto debe ser uno de los cuatro valores válidos (institución de salud, domicilio, otro o sin información)",sit_parto,V1783,50001,0,1.0,0,0.0,aceptada,
+4,El campo otro sitio solo debe tener contenido cuando el sitio del parto es 'Otro',"sit_parto,otro_sit","V1783,V1784,R4",50001,0,1.0,0,0.0,aceptada,
+5,"El sexo del nacido vivo debe ser masculino, femenino o indeterminado",sexo,"V1785,R6",50001,0,1.0,0,0.0,aceptada,
+6,El peso del nacido vivo debe estar en uno de los nueve rangos válidos,peso_nac,V1786,50001,0,1.0,0,0.0,aceptada,
+7,La talla del nacido vivo debe estar en uno de los siete rangos válidos,talla_nac,V1787,50001,0,1.0,0,0.0,aceptada,
+8,El año de ocurrencia debe ser 2023 según el DDI,ano,V1788,50001,0,1.0,0,0.0,aceptada,
+9,El mes de ocurrencia debe estar entre 01 y 12,mes,V1789,50001,0,1.0,0,0.0,aceptada,
+10,El parto debe ser atendido por uno de los siete tipos de personal válidos,aten_par,V1790,50001,0,1.0,0,0.0,aceptada,
+11,El tiempo de gestación debe estar en uno de los siete rangos válidos,t_ges,V1791,50001,0,1.0,0,0.0,aceptada,
+12,El tiempo de gestación agrupado CIE debe estar en uno de los siete rangos válidos,t_ges_agru_cie,V1792,50001,0,1.0,0,0.0,aceptada,
+13,El número de consultas prenatales debe estar entre 0 y 25 o ser 99 (sin información),numconsul,"V1793,R13",50001,0,1.0,0,0.0,aceptada,
+14,"El tipo de parto debe ser espontáneo, cesárea, instrumentado, ignorado o sin información",tipo_parto,V1794,50001,0,1.0,0,0.0,aceptada,
+15,"La multiplicidad del embarazo debe ser simple, doble, triple, cuádruple o más, o sin información",mul_parto,V1795,50001,0,1.0,0,0.0,aceptada,
+16,El APGAR al minuto debe estar entre 1 y 10 o ser 99 (sin información),apgar1,"V1796,R16",50001,0,1.0,0,0.0,aceptada,
+17,El APGAR a los cinco minutos debe estar entre 1 y 10 o ser 99 (sin información),apgar2,"V1797,R16",50001,0,1.0,0,0.0,aceptada,
+18,"El grupo sanguíneo debe ser A, B, O, AB o sin información",idhemoclas,V1798,50001,0,1.0,0,0.0,aceptada,
+19,"El factor RH debe ser positivo, negativo o sin información",idfactorrh,V1799,50001,0,1.0,0,0.0,aceptada,
+20,La pertenencia étnica debe ser uno de los siete valores válidos,idpertet,V1800,50001,0,1.0,0,0.0,aceptada,
+21,La edad de la madre debe estar en uno de los diez rangos válidos,edad_madre,V1801,50001,0,1.0,0,0.0,aceptada,
+22,El estado conyugal de la madre debe ser uno de los siete valores válidos,est_civm,V1802,50001,0,1.0,0,0.0,aceptada,
+23,El nivel educativo de la madre debe ser uno de los catorce valores válidos,niv_edum,V1803,50001,0,1.0,0,0.0,aceptada,
+24,El último curso aprobado de la madre debe estar entre 0 y 99,ultcurmad,"V1804,R26",50001,0,1.0,0,0.0,aceptada,
+25,El departamento de residencia de la madre debe pertenecer a la lista oficial de 33 departamentos o estar vacío,codptore,V1806,50001,0,1.0,0,0.0,aceptada,
+26,El área de residencia de la madre debe ser uno de los cuatro valores válidos,area_res,V1808,50001,0,1.0,0,0.0,aceptada,
+27,El número de hijos nacidos vivos debe estar entre 1 y 22 o ser 99 (sin información),n_hijosv,"V1809,R29",50001,0,1.0,0,0.0,aceptada,
+28,La fecha de nacimiento del anterior hijo debe tener formato válido de fecha,fecha_nacm,"V1810,R30",50001,0,1.0,0,0.0,aceptada,
+29,El número de embarazos debe estar entre 1 y 24 o ser 99 (sin información),n_emb,"V1811,R31",50001,0,1.0,0,0.0,aceptada,
+30,El régimen de seguridad social debe ser uno de los seis valores válidos,seg_social,V1812,50001,0,1.0,0,0.0,aceptada,
+31,La clase de administradora debe ser uno de los seis valores válidos,idclasadmi,V1813,50001,0,1.0,0,0.0,aceptada,
+32,La edad del padre debe ser mayor o igual a 13 años o 999 (sin información),edad_padre,"V1814,R34",50001,0,1.0,0,0.0,aceptada,
+33,El nivel educativo del padre debe ser uno de los catorce valores válidos,niv_edup,V1815,50001,0,1.0,0,0.0,aceptada,
+34,El último curso aprobado del padre debe estar entre 0 y 99,ultcurpad,"V1816,R35",50001,0,1.0,0,0.0,aceptada,
+35,La profesión de quien certifica debe ser uno de los cinco valores válidos,profesion,V1817,50001,0,1.0,0,0.0,aceptada,
+36,El tipo de formulario debe ser uno de los tres valores válidos,tipoformulario,V1818,50001,0,1.0,0,0.0,aceptada,
+37,El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos,"n_emb,n_hijosv","V1811,V1809,R31",50001,0,1.0,615,0.0123,revisar,viola el 1.23% de los registros oficiales
+38,"Si el número de hijos nacidos vivos es mayor a 1, debe existir fecha del anterior hijo","n_hijosv,fecha_nacm","V1809,V1810,R30",50001,0,1.0,359,0.00718,revisar,viola el 0.72% de los registros oficiales
+39,El código de municipio debe tener exactamente 3 dígitos cuando está presente,cod_munic,"V1781,R2",50001,0,1.0,0,0.0,aceptada,
+40,El código de municipio de residencia debe tener exactamente 3 dígitos cuando está presente,codmunre,"V1807,R27",50001,0,1.0,0,0.0,aceptada,
+41,"Cuando el nivel educativo de la madre es preescolar, el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1803,R26",50001,0,1.0,0,0.0,aceptada,
+42,"Cuando el nivel educativo de la madre es básica primaria, el último curso debe estar entre 1 y 5","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 2 = Básica primaria',cita que no aparece en el documento: 'Nivel educativo del la madre 2 = Básica primaria'
+43,"Cuando el nivel educativo de la madre es básica secundaria, el último curso debe estar entre 6 y 9","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 3 = Básica secundaria',cita que no aparece en el documento: 'Nivel educativo del la madre 3 = Básica secundaria'
+44,"Cuando el nivel educativo de la madre es media académica, el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 4 = Media académica o clásica',cita que no aparece en el documento: 'Nivel educativo del la madre 4 = Media académica o clásica'
+45,"Cuando el nivel educativo de la madre es media técnica, el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 5 = Media técnica',cita que no aparece en el documento: 'Nivel educativo del la madre 5 = Media técnica'
+46,"Cuando el nivel educativo de la madre es normalista, el último curso debe estar entre 10 y 13","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 6 = Normalista',cita que no aparece en el documento: 'Nivel educativo del la madre 6 = Normalista'
+47,"Cuando el nivel educativo de la madre es técnica profesional, el último curso debe estar entre 1 y 2","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 7 = Técnica profesional',cita que no aparece en el documento: 'Nivel educativo del la madre 7 = Técnica profesional'
+48,"Cuando el nivel educativo de la madre es tecnológica, el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 8 = Tecnológica',cita que no aparece en el documento: 'Nivel educativo del la madre 8 = Tecnológica'
+49,"Cuando el nivel educativo de la madre es profesional, el último curso debe estar entre 1 y 6","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 9 = Profesional',cita que no aparece en el documento: 'Nivel educativo del la madre 9 = Profesional'
+50,"Cuando el nivel educativo de la madre es especialización, el último curso debe estar entre 1 y 2","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 10 = Especialización',cita que no aparece en el documento: 'Nivel educativo del la madre 10 = Especialización'
+51,"Cuando el nivel educativo de la madre es maestría, el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 11 = Maestría',cita que no aparece en el documento: 'Nivel educativo del la madre 11 = Maestría'
+52,"Cuando el nivel educativo de la madre es doctorado, el último curso debe estar entre 1 y 6","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del la madre 12 = Doctorado',cita que no aparece en el documento: 'Nivel educativo del la madre 12 = Doctorado'
+53,"Cuando el nivel educativo de la madre es ninguno, el último curso debe ser 0 o 99","niv_edum,ultcurmad","V1803,R26",0,0,0.0,0,0.0,cita sin texto del documento,cita sin texto del documento
+54,"Cuando el nivel educativo del padre es preescolar, el último curso debe estar entre 1 y 3","niv_edup,ultcurpad","V1815,R35",50001,0,1.0,0,0.0,aceptada,
+55,"Cuando el nivel educativo del padre es básica primaria, el último curso debe estar entre 1 y 5","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 2 = Básica primaria',cita que no aparece en el documento: 'Nivel educativo del padre 2 = Básica primaria'
+56,"Cuando el nivel educativo del padre es básica secundaria, el último curso debe estar entre 6 y 9","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 3 = Básica secundaria',cita que no aparece en el documento: 'Nivel educativo del padre 3 = Básica secundaria'
+57,"Cuando el nivel educativo del padre es media académica, el último curso debe estar entre 10 y 11","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 4 = Media académica o clásica',cita que no aparece en el documento: 'Nivel educativo del padre 4 = Media académica o clásica'
+58,"Cuando el nivel educativo del padre es media técnica, el último curso debe estar entre 10 y 11","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 5 = Media técnica',cita que no aparece en el documento: 'Nivel educativo del padre 5 = Media técnica'
+59,"Cuando el nivel educativo del padre es normalista, el último curso debe estar entre 10 y 13","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 6 = Normalista',cita que no aparece en el documento: 'Nivel educativo del padre 6 = Normalista'
+60,"Cuando el nivel educativo del padre es técnica profesional, el último curso debe estar entre 1 y 2","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 7 = Técnica profesional',cita que no aparece en el documento: 'Nivel educativo del padre 7 = Técnica profesional'
+61,"Cuando el nivel educativo del padre es tecnológica, el último curso debe estar entre 1 y 3","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 8 = Tecnológica',cita que no aparece en el documento: 'Nivel educativo del padre 8 = Tecnológica'
+62,"Cuando el nivel educativo del padre es profesional, el último curso debe estar entre 1 y 6","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 9 = Profesional',cita que no aparece en el documento: 'Nivel educativo del padre 9 = Profesional'
+63,"Cuando el nivel educativo del padre es especialización, el último curso debe estar entre 1 y 2","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 10 = Especialización',cita que no aparece en el documento: 'Nivel educativo del padre 10 = Especialización'
+64,"Cuando el nivel educativo del padre es maestría, el último curso debe estar entre 1 y 3","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 11 = Maestría',cita que no aparece en el documento: 'Nivel educativo del padre 11 = Maestría'
+65,"Cuando el nivel educativo del padre es doctorado, el último curso debe estar entre 1 y 6","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Nivel educativo del padre 12 = Doctorado',cita que no aparece en el documento: 'Nivel educativo del padre 12 = Doctorado'
+66,"Cuando el nivel educativo del padre es ninguno, el último curso debe ser 0 o 99","niv_edup,ultcurpad","V1815,R35",0,0,0.0,0,0.0,cita sin texto del documento,cita sin texto del documento
+67,El tiempo de gestación agrupado CIE debe ser consistente con el tiempo de gestación original,"t_ges,t_ges_agru_cie","V1791,V1792",50001,0,1.0,0,0.0,aceptada,
+68,El sexo del nacido vivo no debe ser nulo ni vacío,sexo,"V1785,R6",50001,0,1.0,0,0.0,aceptada,
+69,El año de ocurrencia no debe ser nulo ni vacío,ano,"V1788,R9",50001,0,1.0,0,0.0,aceptada,
+70,El mes de ocurrencia no debe ser nulo ni vacío,mes,"V1789,R9",50001,0,1.0,0,0.0,aceptada,
+71,El departamento de nacimiento no debe ser nulo ni vacío,cod_dpto,"V1780,R2",50001,0,1.0,0,0.0,aceptada,
+72,El municipio de nacimiento no debe ser nulo ni vacío,cod_munic,"V1781,R2",50001,0,1.0,0,0.0,aceptada,
+73,"Si el sitio del parto es ""Otro"", debe especificarse cuál en otro_sit","sit_parto,otro_sit","V1783,V1784,R4",50001,0,1.0,0,0.0,aceptada,
+74,"Si el sitio del parto no es ""Otro"", otro_sit debe estar vacío","sit_parto,otro_sit","V1783,V1784",50001,0,1.0,0,0.0,aceptada,
+75,El código de municipio debe corresponder al departamento indicado en cod_dpto,"cod_dpto,cod_munic","V1780,V1781,R2",50001,0,1.0,33713,0.674247,revisar,viola el 67.42% de los registros oficiales
+76,El año de nacimiento debe ser 2023 según el alcance de la tabla,ano,"V1788,V1788",0,0,0.0,0,0.0,repite la expresión de la propuesta 8,repite la expresión de la propuesta 8
+77,El mes debe estar entre 01 y 12,mes,V1789,50001,0,1.0,0,0.0,aceptada,
+78,"Si el parto fue atendido por ""Otro persona"", debe especificarse en otro_sit cuando sit_parto es Otro","aten_par,sit_parto,otro_sit","V1790,R11",0,0,0.0,0,0.0,la regla relaciona 3 columnas y cita 2 variables: cada una necesita su sustento,la regla relaciona 3 columnas y cita 2 variables: cada una necesita su sustento
+79,El número de consultas prenatales debe ser coherente con el tiempo de gestación,"numconsul,t_ges","V1793,V1791,R13",50001,0,1.0,0,0.0,aceptada,
+80,"Si la multiplicidad es Simple, el número de productos es uno",mul_parto,"V1795,R15",0,0,0.0,0,0.0,repite la expresión de la propuesta 15,repite la expresión de la propuesta 15
+81,El APGAR a los 5 minutos debe ser mayor o igual al APGAR al minuto en condiciones normales,"apgar1,apgar2","V1796,V1797,R16",50001,0,1.0,15,0.0003,aceptada,
+82,Si hay grupo sanguíneo debe haber factor RH y viceversa,"idhemoclas,idfactorrh","V1798,V1799,R17",50001,0,1.0,2,4e-05,aceptada,
+83,La edad de la madre debe ser coherente con el número de hijos nacidos vivos,"edad_madre,n_hijosv","V1801,V1809,R24",50001,0,1.0,7,0.00014,aceptada,
+84,El número de embarazos debe ser mayor o igual al número de hijos nacidos vivos,"n_emb,n_hijosv","V1811,V1809,R31",50001,0,1.0,615,0.0123,revisar,viola el 1.23% de los registros oficiales
+85,"Si el número de hijos es mayor a 1, debe existir fecha del nacimiento anterior","n_hijosv,fecha_nacm","V1809,V1810,R30",50001,0,1.0,359,0.00718,revisar,viola el 0.72% de los registros oficiales
+86,"Si el número de hijos es 1, no debe haber fecha del nacimiento anterior","n_hijosv,fecha_nacm","V1809,V1810,R30",50001,0,1.0,0,0.0,aceptada,
+87,El departamento de residencia debe corresponder al municipio de residencia,"codptore,codmunre","V1806,V1807,R27",50001,0,1.0,24485,0.48969,revisar,viola el 48.97% de los registros oficiales
+88,"Si hay país de residencia extranjero, no debe haber departamento ni municipio de residencia en Colombia","codpres,codptore,codmunre","V1805,V1806,R28",50001,0,1.0,0,0.0,aceptada,
+89,"Si la residencia es en Colombia, debe haber departamento y municipio","codpres,codptore,codmunre","V1805,V1806,V1807",50001,0,1.0,424,0.00848,revisar,viola el 0.85% de los registros oficiales
+90,"Si hay régimen de seguridad social, debe haber entidad administradora","seg_social,idclasadmi","V1812,V1813,R33",50001,0,1.0,0,0.0,aceptada,
+91,"Si el régimen es No asegurado, no debe haber entidad administradora","seg_social,idclasadmi","V1812,V1813",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Régimen de seguridad social en salud de la madre 5 = No asegurado',cita que no aparece en el documento: 'Régimen de seguridad social en salud de la madre 5 = No asegurado'
+92,El nivel educativo de la madre debe ser coherente con el último curso aprobado,"niv_edum,ultcurmad","V1803,V1804,R26",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Ultimo nivel de estudio que aprobó la madre 01 = Preescolar 02 = Básica primaria',cita que no aparece en el documento: 'Ultimo nivel de estudio que aprobó la madre 01 = Preescolar 02 = Básica primaria'
+93,El nivel educativo del padre debe ser coherente con el último curso aprobado,"niv_edup,ultcurpad","V1815,V1816,R35",0,0,0.0,0,0.0,"cita que no aparece en el documento: 'Nivel educativo del padre, ultimo año de estudio que aprobó el padre 01 = Preesc'","cita que no aparece en el documento: 'Nivel educativo del padre, ultimo año de estudio que aprobó el padre 01 = Preesc'"
+94,"Si el parto fue en institución de salud, el peso debe estar registrado","sit_parto,peso_nac","V1783,V1786,R7",50001,0,1.0,0,0.0,aceptada,
+95,"Si el parto fue en institución de salud, la talla debe estar registrada","sit_parto,talla_nac","V1783,V1787,R8",50001,0,1.0,2,4e-05,aceptada,
+96,"Si el parto fue en institución de salud, el tiempo de gestación debe estar registrado","sit_parto,t_ges","V1783,V1791,R12",50001,0,1.0,17,0.00034,aceptada,
+97,"Si el parto fue en institución de salud, el APGAR debe estar registrado","sit_parto,apgar1,apgar2","V1783,V1796,R16",50001,0,1.0,0,0.0,aceptada,
+98,El tiempo de gestación agrupado CIE debe ser coherente con el tiempo de gestación original,"t_ges,t_ges_agru_cie","V1791,V1792",50001,0,1.0,0,0.0,aceptada,
+99,"Si la profesión del certificador es Funcionario de registro civil, el sitio del parto no debe ser institución de salud","profesion,sit_parto","V1817,V1783,R39",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Profesión de quien certifica el nacimiento 5 = Funcionario de registro civil',cita que no aparece en el documento: 'Profesión de quien certifica el nacimiento 5 = Funcionario de registro civil'
+100,"Si el área de residencia está vacía, debe haber país de residencia extranjero","area_res,codpres","V1808,V1805,R28",50001,0,1.0,424,0.00848,revisar,viola el 0.85% de los registros oficiales
+101,"Si hay país de residencia extranjero diferente de Colombia, el área de residencia debe estar vacía","codpres,area_res","V1805,V1808,R28",50001,0,1.0,0,0.0,aceptada,

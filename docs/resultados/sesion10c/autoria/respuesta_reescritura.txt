@@ -1,0 +1,25 @@
+```yaml
+- descripcion: El código de municipio debe corresponder al departamento indicado (los primeros dos dígitos del código municipal deben coincidir con el código departamental)
+  dimension: consistency
+  columnas:
+  - cod_dpto
+  - cod_munic
+  citas:
+  - localizador: V1780
+    texto: Departamento de Nacimiento Código, según la División Político- Administrativa del DANE.
+  - localizador: V1781
+    texto: Departamento de Nacimiento Código, según la División Político- Administrativa del DANE.
+  expresion: cod_dpto IS NULL OR cod_dpto = '' OR cod_munic IS NULL OR cod_munic = '' OR TRY_CAST(cod_dpto AS INT) IS NULL OR TRY_CAST(cod_munic AS INT) IS NULL OR LENGTH(TRIM(cod_munic)) < 3 OR LPAD(CAST(TRY_CAST(cod_dpto AS INT) AS STRING), 2, '0') = SUBSTRING(LPAD(CAST(TRY_CAST(cod_munic AS INT) AS STRING), 3, '0'), 1, 2)
+
+- descripcion: El código de municipio de residencia debe corresponder al departamento de residencia
+  dimension: consistency
+  columnas:
+  - codptore
+  - codmunre
+  citas:
+  - localizador: V1806
+    texto: Departamento de residencia habitual de la madre Código, según la División Político- Administrativa del DANE.
+  - localizador: V1807
+    texto: Municipio de residencia habitual de la madre Municipio de residencia habitual, según la División Político- Administrativa del DANE
+  expresion: codptore IS NULL OR codptore = '' OR codmunre IS NULL OR codmunre = '' OR TRY_CAST(codptore AS INT) IS NULL OR TRY_CAST(codmunre AS INT) IS NULL OR LENGTH(TRIM(codmunre)) < 3 OR LPAD(CAST(TRY_CAST(codptore AS INT) AS STRING), 2, '0') = SUBSTRING(LPAD(CAST(TRY_CAST(codmunre AS INT) AS STRING), 3, '0'), 1, 2)
+```
