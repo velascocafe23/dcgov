@@ -1,6 +1,6 @@
 tipo,estrategias,n_injected,n_detected,recall,covered
 A1_nulo_campo_obligatorio,E11_anulacion_de_valor,100,100,1.0,True
-A2_valor_fuera_de_dominio,E01_valor_fuera_de_dominio,100,0,0.0,False
+A2_valor_fuera_de_dominio,E01_valor_fuera_de_dominio,100,100,1.0,True
 A3_tipo_incorrecto,E01_valor_fuera_de_dominio,100,0,0.0,False
 A4_duplicado_exacto,E09_duplicado_semantico,100,0,0.0,False
 B11_areanac_dominio_declarado,E01_valor_fuera_de_dominio,100,0,0.0,False

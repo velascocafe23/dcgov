@@ -1,6 +1,11 @@
 {
   "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
   "n_filas": 50101,
+  "corridas": {
+    "L1+L2(1000 tokens)+L3": "20261008T001048Z",
+    "L2+L5": "20261008T011329Z",
+    "L4": "20261008T022828Z"
+  },
   "perfilador": {
     "sample_fraction": 1.0,
     "limit": 50001,
@@ -10,16 +15,45 @@
   "contrato_l3": {
     "origen": "metadatos estructurales del DDI (ADR-003, enmienda 2026-10-02)"
   },
-  "L1_extraccion": {
-    "sin_columnas": 0,
-    "omitidas": 0
+  "L2_tope_tokens": {
+    "primera_corrida": 1000,
+    "publicada": 16000,
+    "nota": "L2 se publica con el tope de 16000, medida en las mismas condiciones que L5; la de 1000 esta en L1L2L3_primera/"
   },
-  "L2_extraccion": {
+  "L5": {
+    "modelo": "databricks/databricks-claude-sonnet-4-5",
+    "huella_entrada": "3a54f76bad7e6462755d161766c134acccaf7a9e844f72721ecf4b3b94d57522",
+    "caracteres_entrada": 31011,
+    "segundos_generacion": 46.3,
+    "max_tokens_salida": 16000
+  },
+  "L4": {
+    "contrato": "autoria/contrato_l4.yaml",
+    "acta": "autoria/acta.json"
+  },
+  "L1_extraccion": {
     "sin_columnas": 0,
     "omitidas": 0
   },
   "L3_extraccion": {
     "sin_columnas": 0,
     "omitidas": 0
+  },
+  "L2_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  },
+  "L5_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": [
+      "(sin nombre): en ejecucion, NumberFormatException: [CAST_INVALID_INPUT] The value 'N/D' of the type \"STRING\" cannot be cast to \"BIGINT\" because it is malformed. Correct the value as per the syntax, or change its"
+    ]
+  },
+  "L4_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
   }
 }

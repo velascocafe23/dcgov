@@ -2,11 +2,6 @@
   check:
     function: is_not_null
     arguments:
-      column: sexo
-- criticality: error
-  check:
-    function: is_not_null
-    arguments:
       column: ano
 - criticality: error
   check:
@@ -16,11 +11,29 @@
       value: 2023
 - criticality: error
   check:
+    function: is_not_null
+    arguments:
+      column: mes
+- criticality: error
+  check:
     function: is_in_range
     arguments:
       column: mes
       min_limit: 1
       max_limit: 12
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: sexo
+- criticality: warn
+  check:
+    function: is_in_list
+    arguments:
+      column: sexo
+      allowed:
+      - 1
+      - 2
 - criticality: warn
   check:
     function: is_not_null

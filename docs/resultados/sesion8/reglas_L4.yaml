@@ -1,0 +1,526 @@
+- check:
+    function: sql_expression
+    arguments:
+      expression: cod_dpto IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+      columns:
+      - cod_dpto
+  name: dcgov_r001
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: cod_dpto
+- check:
+    function: sql_expression
+    arguments:
+      expression: areanac IN ('1','2','3','9')
+      columns:
+      - areanac
+  name: dcgov_r002
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: areanac
+- check:
+    function: sql_expression
+    arguments:
+      expression: sit_parto IN ('1','2','3','9')
+      columns:
+      - sit_parto
+  name: dcgov_r003
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: sit_parto
+- check:
+    function: sql_expression
+    arguments:
+      expression: sexo IN ('1','2','3')
+      columns:
+      - sexo
+  name: dcgov_r005
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: sexo
+- check:
+    function: sql_expression
+    arguments:
+      expression: peso_nac IN ('1','2','3','4','5','6','7','8','9')
+      columns:
+      - peso_nac
+  name: dcgov_r006
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: peso_nac
+- check:
+    function: sql_expression
+    arguments:
+      expression: talla_nac IN ('1','2','3','4','5','6','9')
+      columns:
+      - talla_nac
+  name: dcgov_r007
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: talla_nac
+- check:
+    function: sql_expression
+    arguments:
+      expression: ano = '2023'
+      columns:
+      - ano
+  name: dcgov_r008
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: ano
+- check:
+    function: sql_expression
+    arguments:
+      expression: mes IN ('1','2','3','4','5','6','7','8','9','10','11','12')
+      columns:
+      - mes
+  name: dcgov_r009
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: mes
+- check:
+    function: sql_expression
+    arguments:
+      expression: aten_par IN ('1','2','3','4','5','6','9')
+      columns:
+      - aten_par
+  name: dcgov_r010
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: aten_par
+- check:
+    function: sql_expression
+    arguments:
+      expression: t_ges IN ('1','2','3','4','5','6','9')
+      columns:
+      - t_ges
+  name: dcgov_r011
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: t_ges
+- check:
+    function: sql_expression
+    arguments:
+      expression: t_ges_agru_cie IN ('1','2','3','4','5','6','9')
+      columns:
+      - t_ges_agru_cie
+  name: dcgov_r012
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: t_ges_agru_cie
+- check:
+    function: sql_expression
+    arguments:
+      expression: numconsul IN ('0','00','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','99')
+      columns:
+      - numconsul
+  name: dcgov_r013
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: numconsul
+- check:
+    function: sql_expression
+    arguments:
+      expression: numconsul IN ('0','00','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','99')
+      columns:
+      - numconsul
+  name: dcgov_r033
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: numconsul
+- check:
+    function: sql_expression
+    arguments:
+      expression: tipo_parto IN ('1','2','3','4','9')
+      columns:
+      - tipo_parto
+  name: dcgov_r014
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: tipo_parto
+- check:
+    function: sql_expression
+    arguments:
+      expression: mul_parto IN ('1','2','3','4','9')
+      columns:
+      - mul_parto
+  name: dcgov_r015
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: mul_parto
+- check:
+    function: sql_expression
+    arguments:
+      expression: mul_parto IN ('1','2','3','4','9')
+      columns:
+      - mul_parto
+  name: dcgov_r031
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: mul_parto
+- check:
+    function: sql_expression
+    arguments:
+      expression: apgar1 IN ('1','01','2','02','3','03','4','04','5','05','6','06','7','07','8','08','9','09','10','99')
+      columns:
+      - apgar1
+  name: dcgov_r016
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: apgar1
+- check:
+    function: sql_expression
+    arguments:
+      expression: apgar2 IN ('1','01','2','02','3','03','4','04','5','05','6','06','7','07','8','08','9','09','10','99')
+      columns:
+      - apgar2
+  name: dcgov_r017
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: apgar2
+- check:
+    function: sql_expression
+    arguments:
+      expression: idhemoclas IN ('1','2','3','4','9')
+      columns:
+      - idhemoclas
+  name: dcgov_r018
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: idhemoclas
+- check:
+    function: sql_expression
+    arguments:
+      expression: idfactorrh IN ('1','2','9')
+      columns:
+      - idfactorrh
+  name: dcgov_r019
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: idfactorrh
+- check:
+    function: sql_expression
+    arguments:
+      expression: idpertet IN ('1','2','3','4','5','6','9')
+      columns:
+      - idpertet
+  name: dcgov_r020
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: idpertet
+- check:
+    function: sql_expression
+    arguments:
+      expression: edad_madre IN ('1','2','3','4','5','6','7','8','9','99')
+      columns:
+      - edad_madre
+  name: dcgov_r021
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: edad_madre
+- check:
+    function: sql_expression
+    arguments:
+      expression: est_civm IN ('1','2','3','4','5','6','9')
+      columns:
+      - est_civm
+  name: dcgov_r022
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: est_civm
+- check:
+    function: sql_expression
+    arguments:
+      expression: niv_edum IN ('1','01','2','02','3','03','4','04','5','05','6','06','7','07','8','08','9','09','10','11','12','13','99')
+      columns:
+      - niv_edum
+  name: dcgov_r023
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: niv_edum
+- check:
+    function: sql_expression
+    arguments:
+      expression: codptore IN ('','5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+      columns:
+      - codptore
+  name: dcgov_r024
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: codptore
+- check:
+    function: sql_expression
+    arguments:
+      expression: area_res IN ('','1','2','3','9')
+      columns:
+      - area_res
+  name: dcgov_r025
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: area_res
+- check:
+    function: sql_expression
+    arguments:
+      expression: n_hijosv != '1' OR (n_hijosv = '1')
+      columns:
+      - n_hijosv
+  name: dcgov_r034
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: n_hijosv
+- check:
+    function: sql_expression
+    arguments:
+      expression: seg_social IN ('1','2','3','4','5','9')
+      columns:
+      - seg_social
+  name: dcgov_r026
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: seg_social
+- check:
+    function: sql_expression
+    arguments:
+      expression: idclasadmi IN ('','1','2','3','4','5','9')
+      columns:
+      - idclasadmi
+  name: dcgov_r027
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: idclasadmi
+- check:
+    function: sql_expression
+    arguments:
+      expression: niv_edup IN ('1','01','2','02','3','03','4','04','5','05','6','06','7','07','8','08','9','09','10','11','12','13','99')
+      columns:
+      - niv_edup
+  name: dcgov_r028
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: niv_edup
+- check:
+    function: sql_expression
+    arguments:
+      expression: profesion IN ('','1','2','3','4','5')
+      columns:
+      - profesion
+  name: dcgov_r029
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: profesion
+- check:
+    function: sql_expression
+    arguments:
+      expression: tipoformulario IN ('1','2','3')
+      columns:
+      - tipoformulario
+  name: dcgov_r030
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+    field: tipoformulario
+- check:
+    function: sql_expression
+    arguments:
+      expression: sit_parto != '3' OR (sit_parto = '3' AND otro_sit IS NOT NULL AND
+        TRIM(otro_sit) != '')
+      columns:
+      - sit_parto
+      - otro_sit
+  name: dcgov_r004
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+- check:
+    function: sql_expression
+    arguments:
+      expression: sit_parto = '3' OR otro_sit IS NULL OR TRIM(otro_sit) = ''
+      columns:
+      - sit_parto
+      - otro_sit
+  name: dcgov_r032
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
+- check:
+    function: sql_expression
+    arguments:
+      expression: codptore = '' OR cod_dpto IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+      columns:
+      - cod_dpto
+      - codptore
+  name: dcgov_r035
+  criticality: error
+  user_metadata:
+    contract_id: urn-dcgov-eevv-nacimientos-2023
+    contract_version: 1.0.0
+    odcs_version: v3.1.0
+    schema: eevv_2023
+    rule_type: explicit
