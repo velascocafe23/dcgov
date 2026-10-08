@@ -35,6 +35,7 @@ from unittest.mock import MagicMock
 import pandas as pd
 import pytest
 import yaml
+from conftest import spark_local
 
 from dcgov.fuentes import variables_ddi
 from dcgov.injection.preparacion import como_texto
@@ -63,14 +64,7 @@ def variables():
 
 @pytest.fixture(scope="module")
 def sesion():
-    pyspark = pytest.importorskip("pyspark")
-    s = (
-        pyspark.sql.SparkSession.builder.master("local[1]")
-        .appName("dcgov-lineas-base")
-        .config("spark.ui.enabled", "false")
-        .config("spark.sql.shuffle.partitions", "1")
-        .getOrCreate()
-    )
+    s = spark_local("dcgov-lineas-base")
     yield s
     s.stop()
 

@@ -1,0 +1,19 @@
+# SECOP II · contratos electronicos del Estado colombiano.
+# Portal de datos abiertos de Colombia (Socrata). CC BY-SA 4.0.
+fuente: secop_ii
+titulo: SECOP II, contratos electrónicos
+productor: Agencia Nacional de Contratación Pública, Colombia Compra Eficiente
+pais: Colombia
+sector: público
+licencia: CC BY-SA 4.0
+origen:
+  tipo: socrata
+  dominio: www.datos.gov.co
+  conjunto: jbjy-vk9h
+  filas: 50000
+clave_de_fila: id_contrato
+tabla: secop.contratos_electronicos
+convenciones: >
+  Todos los valores llegan como texto. Los importes vienen como números sin separador
+  de miles, con punto decimal. Las fechas vienen como texto con la forma
+  yyyy-MM-dd'T'HH:mm:ss.SSS o vacías. Los campos booleanos traen Si o No.

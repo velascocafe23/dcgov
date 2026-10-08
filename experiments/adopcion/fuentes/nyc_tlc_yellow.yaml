@@ -1,0 +1,18 @@
+# NYC TLC · viajes en taxi amarillo, enero de 2026. Datos abiertos de la ciudad de
+# Nueva York, con diccionario de datos en PDF.
+fuente: nyc_tlc_yellow
+titulo: NYC TLC, viajes en taxi amarillo (enero 2026)
+productor: New York City Taxi and Limousine Commission
+pais: Estados Unidos
+sector: público
+licencia: datos abiertos de NYC (sin licencia declarada en la página; términos de NYC Open Data)
+origen:
+  tipo: parquet_y_pdf
+  parquet: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet
+  pdf: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf
+  filas: 50000
+clave_de_fila: row_id
+tabla: tlc.yellow_tripdata
+convenciones: >
+  Todos los valores llegan como texto. Las marcas de tiempo vienen como
+  yyyy-MM-dd HH:mm:ss. Los importes vienen como números con punto decimal.

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import pytest
+from conftest import spark_local
 
 from dcgov.contrato import PERFIL, cargar, construir_regla, enriquecer, reglas_dqx, validar
 
@@ -200,16 +201,9 @@ def test_la_compilacion_local_coincide_con_dqx_0_16_de_verdad(contrato):
     """
     from unittest.mock import MagicMock
 
-    pytest.importorskip("pyspark")
+    sesion = spark_local("dcgov-dqx")
     from databricks.labs.dqx.profiler.generator import DQGenerator
-    from pyspark.sql import SparkSession
 
-    sesion = (
-        SparkSession.builder.master("local[1]")
-        .appName("dcgov-dqx")
-        .config("spark.ui.enabled", "false")
-        .getOrCreate()
-    )
     try:
         compiladas = DQGenerator(workspace_client=MagicMock(), spark=sesion).generate_rules_from_contract(
             contract_file=str(EJEMPLO),

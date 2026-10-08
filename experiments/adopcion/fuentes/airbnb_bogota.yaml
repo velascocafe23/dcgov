@@ -1,0 +1,20 @@
+# Inside Airbnb · listados de Bogota. Datos de una empresa privada, publicados por
+# un proyecto independiente bajo CC BY 4.0, con diccionario de datos propio.
+fuente: airbnb_bogota
+titulo: Inside Airbnb, listados de Bogotá
+productor: Inside Airbnb (datos de Airbnb)
+pais: Colombia
+sector: privado
+licencia: CC BY 4.0
+origen:
+  tipo: csv_y_diccionario
+  csv: https://data.insideairbnb.com/colombia/dc/bogotá/2026-09-14/data/listings.csv.gz
+  diccionario: https://docs.google.com/spreadsheets/d/1iWCNJcSutYqpULSQHlNyGInUvHg2BoUGoNRIGa6Szc4/export?format=csv
+  diccionario_columnas: [Field, Type, Description]
+  filas: 50000
+clave_de_fila: id
+tabla: airbnb.listings_bogota
+convenciones: >
+  Todos los valores llegan como texto. Los precios vienen con el símbolo $ y
+  separador de miles con coma. Las fechas vienen como yyyy-MM-dd. Los campos
+  booleanos traen t o f. Los porcentajes vienen con el símbolo %.

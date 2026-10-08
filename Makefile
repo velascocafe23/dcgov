@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -41,6 +41,10 @@ demo: install ## Demo del arnes en 20 segundos, sin descargar datos
 
 demo-autoria: install ## La superficie de autoria en 20 segundos: el caso B8 en miniatura
 	$(BIN)/python experiments/demo/run_autoria.py
+
+spark-local: install ## Dejar el entorno con pyspark de verdad (databricks-connect lo sustituye por uno que solo abre sesiones remotas)
+	-$(BIN)/pip uninstall -y -q databricks-connect
+	$(BIN)/pip install -q --force-reinstall --no-deps "pyspark==4.0.*"
 
 demo-pipeline: install ## El paso Bronze-Silver ejecutado de verdad, con Spark y DQX en local
 	$(BIN)/pip install -q "pyspark==4.0.*" "databricks-labs-dqx==0.16.0"
@@ -240,3 +244,17 @@ clean: ## Borrar artefactos derivados (nunca data/raw)
 	rm -rf $(VENV) .pytest_cache .coverage build dist src/*.egg-info
 	find . -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
 	rm -rf data/interim/* data/processed/*
+
+# --- Estudio de adopcion: el proceso sobre fuentes ajenas, de principio a fin y en local.
+adopcion-preparar: install ## Descargar una fuente ajena y armar su documento con localizadores (FUENTE=experiments/adopcion/fuentes/x.yaml)
+	@test -n "$(FUENTE)" || ( echo "uso: make adopcion-preparar FUENTE=experiments/adopcion/fuentes/secop_ii.yaml"; exit 1 )
+	$(BIN)/pip install -q requests pdfplumber
+	$(BIN)/python experiments/adopcion/preparar.py $(FUENTE)
+
+adopcion: install ## Correr la superficie de autoria sobre una fuente preparada (FUENTE=...); modelo en Databricks, censo en Spark local
+	@test -n "$(FUENTE)" || ( echo "uso: make adopcion FUENTE=experiments/adopcion/fuentes/secop_ii.yaml"; exit 1 )
+	$(BIN)/pip install -q -e ".[spark]"
+	$(BIN)/python experiments/adopcion/correr.py $(FUENTE)
+
+adopcion-resumen: install ## La tabla del estudio de adopcion desde docs/resultados/adopcion/*/resumen.json
+	$(BIN)/python experiments/adopcion/resumen.py

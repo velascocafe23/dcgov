@@ -51,3 +51,29 @@ def registro():
     from dcgov.taxonomies.eevv_nacimientos_2023 import REGISTRO
 
     return REGISTRO
+
+
+def spark_local(nombre: str):
+    """Una sesion de Spark local para las pruebas, o `pytest.skip` con la razon.
+
+    `databricks-connect` sustituye a `pyspark` por una compilacion que solo
+    abre sesiones remotas; en un entorno con ese paquete las pruebas que
+    necesitan Spark local no pueden correr y se omiten diciendolo, en vez de
+    fallar con un error ajeno al codigo. `make spark-local` deja el entorno
+    con el `pyspark` de verdad.
+    """
+    pyspark = pytest.importorskip("pyspark")
+    try:
+        return (
+            pyspark.sql.SparkSession.builder.master("local[1]")
+            .appName(nombre)
+            .config("spark.ui.enabled", "false")
+            .config("spark.sql.shuffle.partitions", "1")
+            .getOrCreate()
+        )
+    except RuntimeError as e:
+        if "Databricks Connect" in str(e):
+            pytest.skip(
+                "el entorno trae databricks-connect, que no abre Spark local: corra `make spark-local`"
+            )
+        raise

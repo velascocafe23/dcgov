@@ -9,6 +9,7 @@ un contrato de verdad sobre filas de verdad.
 from pathlib import Path
 
 import pytest
+from conftest import spark_local
 
 from dcgov.contrato import cargar, enriquecer, reglas_dqx
 from dcgov.operacion import (
@@ -33,14 +34,7 @@ CONTRATO = RAIZ / "contratos/eevv_2023/ejemplo_lenguaje.odcs.yaml"
 
 @pytest.fixture(scope="module")
 def spark():
-    pyspark = pytest.importorskip("pyspark")
-    sesion = (
-        pyspark.sql.SparkSession.builder.master("local[1]")
-        .appName("dcgov-pruebas")
-        .config("spark.ui.enabled", "false")
-        .config("spark.sql.shuffle.partitions", "1")
-        .getOrCreate()
-    )
+    sesion = spark_local("dcgov-pruebas")
     yield sesion
     sesion.stop()
 

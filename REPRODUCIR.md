@@ -37,6 +37,13 @@ recompone las 806 cifras de la tabla publicada sin descargar la fuente. Está al
 para que lo que no depende de él (el manifiesto, la cota) llegue a verificarse antes
 de que la compuerta corte.
 
+Una advertencia sobre el entorno: `databricks-connect` sustituye a `pyspark` por
+una compilación que solo abre sesiones remotas. Si el entorno lo trae (porque se
+instaló para trabajar contra el espacio de Databricks), las pruebas que necesitan
+Spark local se omiten diciéndolo en vez de fallar, y `make reproducir` termina en
+verde sin ejercerlas. Para correrlas de verdad: `make spark-local`, que quita
+`databricks-connect` y reinstala `pyspark`.
+
 Con contenedor, si lo que se quiere es descartar el entorno como explicación:
 
 ```bash
