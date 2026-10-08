@@ -242,3 +242,68 @@ objeción; no la elimina. Eliminarla exige una malla de validación escrita por 
 productor, y ninguno de los tres documentos publica una: la metodología del DANE
 declara en §2.4.5 que diseña instrumentos de edición y validación, y los describe
 en §2.3.8.1, sin publicarlos. Conseguir ese documento queda como la vía abierta.
+
+### Enmienda 4 · 2026-10-08 · Segunda iteración de L4 y L5, escrita después de la sesión 8 y antes de correrla
+
+**Qué la motiva.** La sesión 8 dejó la medición preinscrita, y ésta se publica tal
+cual: L4 15/31, 1/12 entre campos (B29); L5 14/31, 0/12; P3, P4, P5, P6 corroboradas,
+P4 por una instancia; P7 refutada. Tres revisiones independientes del acta de la
+autoría coinciden en que lo que limitó a L4 ocurre **antes** del censo: (a) nueve de
+las 44 propuestas murieron en la compuerta de forma por el dialecto, siete con
+`CAST` desnudo y dos con el operador `~` de PostgreSQL, porque la instrucción dice
+«expresión SQL» sin fijar motor, y entre ellas estaban las que cubrían B23 y B24 y
+dos de las cinco entre campos; (b) el modelo gastó el esfuerzo en 33 reglas de
+dominio de un solo campo y cuatro vacías (una tautología, dos duplicadas), que un
+censo sobre corpus limpio no distingue de reglas correctas; (c) seis de las doce
+instancias entre campos (B2, B6, B9, B26, B27, B28) exigen conocimiento que el DDI
+no declara, y cinco (B3, B29, B30, B31, B32) tienen pista en el DDI que el proceso
+no explotó.
+
+**Qué cambia, en este orden, y qué no.**
+
+1. *Encabezado compartido de dialecto* (`INSTRUCCION_BASE`, que reciben L4 y L5):
+   Spark SQL de Databricks con modo ANSI; `TRY_CAST` y `TRY_TO_DATE` en lugar de
+   `CAST` y `::`; `RLIKE` en lugar de `~`; la convención de ausente (NULL o cadena
+   vacía) y de fecha como texto. Es preprocesamiento del proyecto, del mismo rango
+   que «los códigos sin ceros a la izquierda». No nombra tipos de fallo, instancias
+   ni columnas concretas.
+2. *Pasada de pares* en la superficie de autoría: una segunda llamada, con el mismo
+   documento y la lista de columnas, que pide únicamente reglas que relacionen dos o
+   más variables cuyas definiciones se restrinjan mutuamente, sin nombrar ninguna.
+   Es parte del proceso (hipótesis H1) y coherente con la preferencia que
+   `EXIGENCIA_PROCEDENCIA` ya declaraba; L5 no la recibe, porque L5 es el mismo
+   modelo sin el proceso, y la diferencia se declara aquí.
+3. *Autocrítica de los descartes de forma*: las propuestas que la compuerta rechaza
+   vuelven al modelo con el motivo sintáctico, y nada más (ni datos, ni censo), y
+   la compuerta vuelve a decidir sobre lo reescrito. L4 se reporta **con y sin**
+   esta pasada, porque reescribir sintaxis es ingeniería y no contribución.
+4. *Vacuidad y duplicado* en el filtro de forma: una expresión que se reduce a
+   `X OR NOT X`, o idéntica tras normalizar a otra ya admitida, se descarta con su
+   motivo. No toca los umbrales del censo (1 % de violaciones nativas, 50 % de
+   cobertura evaluable), que quedan como están.
+5. Lo que **no** cambia: el modelo (`databricks-claude-sonnet-4-5`, temperatura 0),
+   el documento, la aceptación mecánica en modo evaluación, el ledger, las 31
+   instancias, el bloque de control y la función de evaluación. El segundo documento
+   del productor (manual del RUAF-ND como fuente con localizadores propios) queda
+   como fase 2 de esta enmienda, condicionada a versionar el PDF y cotejar las citas
+   (bloque A de la campaña), y se preinscribirá aparte cuando eso esté hecho.
+
+**Predicciones nuevas, con su condición de refutación.**
+
+| | Enunciado | Qué la refutaría |
+|---|---|---|
+| P10 | Con el dialecto declarado, la compuerta de forma descarta menos de cinco propuestas de L4 por conversión o sintaxis, y L4 cubre B23 y B24 | Cinco o más descartes de ese tipo, o que B23 o B24 sigan sin cubrirse: el dialecto no era la causa |
+| P11 | La pasada de pares añade al menos una instancia entre campos a L4, además de B29 | Que L4 siga en 1/12: pedir relaciones no basta sobre este documento |
+| P12 | L5 con el mismo dialecto sigue sin cubrir ninguna instancia entre campos | Que L5 cubra alguna: el dialecto, y no el proceso, sería lo que abre las relaciones |
+| P4 bis | L4 cubre más instancias que L5 por más de una | Diferencia de una o ninguna: la ventaja de la sesión 8 era el margen de una regla |
+| P13 | B8 sigue sin cubrirse: la versión `n_emb >= n_hijosv` pasa la compuerta y el censo la devuelve por los partos múltiples de primer embarazo | Que el censo la acepte (los datos no la refutan) o que el modelo proponga la versión con `mul_parto` |
+
+Lo que esta enmienda no espera recuperar, y lo dice para que no parezca sorpresa:
+A1 (las reglas de dominio son ciegas al nulo por construcción, y el texto del DDI no
+declara obligatoriedad), A4 (un duplicado no es un predicado de fila), B25 (sin
+catálogo ISO 3166 en el documento) y B6 (tres campos sin sustento en el DDI).
+
+**Cómo se reporta.** La sesión 8 queda como medición 1 (preinscrita, huella
+`1cc9e724…8304`). La corrida de esta enmienda es la medición 2, con huella propia por
+llamada y del conjunto, L5 primero y L4 después, y la tabla final del informe lleva
+las dos columnas. Las predicciones P1 a P9 no se reescriben.
