@@ -29,7 +29,7 @@
       "que_es": "el plan de inyeccion que construye la verdad-terreno"
     },
     "docs/preregistro.md": {
-      "sha256": "b70b310f83ba63123793c864082f093ace132b582e6a303c44d2b24fbd860f48",
+      "sha256": "fe9c38df858f830f8740e5979dc8161e61aebb5d3d9902fd4d7fbb9ff9f230da",
       "que_es": "lo que se fijo antes de medir"
     },
     "src/dcgov/taxonomies/eevv_nacimientos_2023.py": {
@@ -151,7 +151,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v80-x86_64-with-glibc2.39",
-    "commit": "14ac38512006c34da86b6ed4958582a72abd30a3",
+    "commit": "f39a1803566c995ea3bd0670eaaca4058cd45fe1",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
