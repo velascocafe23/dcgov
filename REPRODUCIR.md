@@ -30,12 +30,12 @@ procedencia; **la verificación contra el manifiesto**; la cota del criterio de
 acierto; el entorno exacto en que corrió, para pegarlo en un acta; y, al final,
 **el recálculo de la tabla comparativa publicada**.
 
-El recálculo va último a propósito, y **hoy sale en rojo**: el paquete que lo
-hace posible se produce una sola vez en la máquina que tiene los microdatos
-(`make exportar-recalculo`). Mientras no exista, ninguna cifra del capítulo de
-resultados es verificable por un tercero, y eso es lo que el rojo dice. Está al
-final para que lo que sí se puede verificar hoy —el manifiesto, la cota— llegue
-a verificarse antes de que la compuerta corte.
+El recálculo va último a propósito, y desde el 8 de octubre de 2026 **sale en verde**:
+el paquete que lo hace posible (`make exportar-recalculo`, una sola vez, en la máquina
+con los microdatos) está versionado en `docs/resultados/recalculo/` con su suma, y
+recompone las 806 cifras de la tabla publicada sin descargar la fuente. Está al final
+para que lo que no depende de él (el manifiesto, la cota) llegue a verificarse antes
+de que la compuerta corte.
 
 Con contenedor, si lo que se quiere es descartar el entorno como explicación:
 

@@ -1,13 +1,12 @@
 # Paquete de recálculo
 
-> **Esta carpeta está vacía todavía.** El mecanismo existe y está probado; el
-> paquete se produce una sola vez, en la máquina que tiene los microdatos, con
-> `make exportar-recalculo`. Hasta entonces `make recalcular` sale en rojo, y
-> esa es la verdad: ninguna cifra del capítulo de resultados es verificable por
-> un tercero. Describirlo en presente sería la misma clase de afirmación que
-> este trabajo denuncia.
+Producido el 8 de octubre de 2026 con `make exportar-recalculo` en la máquina con los
+microdatos. Sin las dos columnas que transcriben celdas del archivo del DANE; con su
+suma en el `.meta.json`, y cubierto por el manifiesto. `make recalcular` sale en verde:
+806 cifras de la sesión 10 (y 162 de la corrida corregida `sesion10c`), todas
+coincidentes.
 
-Los dos ficheros que **permitirán** recalcular todas las cifras publicadas sin
+Los dos ficheros que permiten recalcular todas las cifras publicadas sin
 descargar los microdatos, y por tanto sin registro con correo, sin Spark, sin
 Databricks y sin pedirle nada al autor:
 

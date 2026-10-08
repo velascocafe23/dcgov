@@ -206,7 +206,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Superficie de autoría | listo · contexto, filtro de forma, censo y revisión (ADR-006) |
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
 | Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, y el tablero AI/BI que las junta |
-| Reproducibilidad por terceros | listo · manifiesto, contenedor y plantilla de adopción (`REPRODUCIR.md`) |
+| Reproducibilidad por terceros | listo · manifiesto, paquete de recálculo (806 cifras recalculadas sin los microdatos), contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 37 figuras construidas desde las corridas, verificadas con `make encaje` |
 | Comité de revisión | nueve rondas cerradas · la última, el panel de validez sobre la V1.5 (`revision/actas/ronda-09.md`): sustentar con correcciones, aplicadas |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
@@ -221,10 +221,9 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 La medición está hecha y el informe V1.5 pasa sus compuertas y tres pasadas de QA. Lo que queda, en orden:
 
 1. **Adjudicar las fichas** de `docs/resultados/sesion10/adjudicacion/` y correr `make adjudicar-calcular CORRIDA=docs/resultados/sesion10`: convierte las cotas de precisión en estimaciones con intervalo.
-2. **El paquete de recálculo** (`make exportar-recalculo`, una vez, en la máquina que tiene los microdatos): hace verificables las cifras por quien no tenga la fuente.
-3. **Réplicas de la iteración 3** con la misma entrada, para dar a la cifra un rango con más de dos puntos.
-4. **El segundo caso de estudio**, con su propio preregistro: EEVV Defunciones 2023 primero (mismo manual, misma forma de documentación), y después una fuente de otro productor.
-5. **La lectura en voz alta** de principio a fin y el **ensayo de sustentación** con la [presentación](docs/presentacion/).
+2. **Réplicas de la iteración 3** con la misma entrada, para dar a la cifra un rango con más de dos puntos.
+3. **El segundo caso de estudio**, con su propio preregistro: EEVV Defunciones 2023 primero (mismo manual, misma forma de documentación), y después una fuente de otro productor.
+4. **La lectura en voz alta** de principio a fin y el **ensayo de sustentación** con la [presentación](docs/presentacion/).
 
 **Lo que queda fuera de la entrega**, declarado como tal y no omitido:
 
