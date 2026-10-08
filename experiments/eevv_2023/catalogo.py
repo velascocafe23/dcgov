@@ -154,45 +154,52 @@ def corrida_de_autoria() -> dict:
     }
 
 
+FAMILIAS_DE_PRUEBAS = {
+    "test_taxonomy": "Taxonomía y cierre de facetas",
+    "test_ronda6": "Guiones que componen el informe",
+    "test_espaciado": "Guiones que componen el informe",
+    "test_portada": "Guiones que componen el informe",
+    "test_adjudicacion": "Adjudicación de las detecciones",
+    "test_adjudicar_html": "Adjudicación de las detecciones",
+    "test_arnes": "Arnés de inyección y ledger",
+    "test_estrategias": "Arnés de inyección y ledger",
+    "test_injection": "Arnés de inyección y ledger",
+    "test_ledger": "Arnés de inyección y ledger",
+    "test_autoria": "Superficie de autoría",
+    "test_recalculo": "Recálculo y reproducibilidad",
+    "test_reproducibilidad": "Recálculo y reproducibilidad",
+    "test_seeds": "Recálculo y reproducibilidad",
+    "test_aridad": "Aridad de las reglas",
+    "test_procedencia": "Procedencia y perfil del contrato",
+    "test_sensibilidad": "Sensibilidad al umbral",
+    "test_contrato": "Lenguaje de contratos y compuerta",
+    "test_compuerta": "Lenguaje de contratos y compuerta",
+    "test_oraculo": "Oráculo y función de evaluación",
+    "test_metrics": "Oráculo y función de evaluación",
+    "test_publicacion": "Portal y publicación",
+    "test_equivalencia_portal": "Portal y publicación",
+    "test_portal_fuente_ajena": "Portal y publicación",
+    "test_operacion": "Bronze → Silver con Spark y DQX",
+    "test_lineas_base": "Líneas base",
+    "test_lineas_base_spark": "Líneas base",
+    "test_lineas_base_extraccion": "Líneas base",
+    "test_bloque_control": "Bloque de control",
+    "test_resultados": "Resultados y catálogo de figuras",
+    "test_cli": "Interfaz de línea de comandos",
+    "test_adopcion": "Estudio de adopción",
+    "test_adopcion_fuentes": "Estudio de adopción",
+    "test_gobierno": "Mesa de gobierno de la cuarentena",
+}
+
+"""Cada fichero de pruebas, en su familia. La figura del catalogo y el anexo de
+pruebas del informe leen esta misma lista."""
+
+
 def pruebas_por_modulo() -> dict[str, int]:
     """Cuenta las pruebas de la suite preguntandole a pytest, no a una lista."""
     # Cada fichero de pruebas va a una familia: la suite creció hasta treinta y
     # tres ficheros y una barra por fichero no cabía legible en una página.
-    etiquetas = {
-        "test_taxonomy": "Taxonomía y cierre de facetas",
-        "test_ronda6": "Guiones que componen el informe",
-        "test_espaciado": "Guiones que componen el informe",
-        "test_portada": "Guiones que componen el informe",
-        "test_adjudicacion": "Adjudicación de las detecciones",
-        "test_adjudicar_html": "Adjudicación de las detecciones",
-        "test_arnes": "Arnés de inyección y ledger",
-        "test_estrategias": "Arnés de inyección y ledger",
-        "test_injection": "Arnés de inyección y ledger",
-        "test_ledger": "Arnés de inyección y ledger",
-        "test_autoria": "Superficie de autoría",
-        "test_recalculo": "Recálculo y reproducibilidad",
-        "test_reproducibilidad": "Recálculo y reproducibilidad",
-        "test_seeds": "Recálculo y reproducibilidad",
-        "test_aridad": "Aridad de las reglas",
-        "test_procedencia": "Procedencia y perfil del contrato",
-        "test_sensibilidad": "Sensibilidad al umbral",
-        "test_contrato": "Lenguaje de contratos y compuerta",
-        "test_compuerta": "Lenguaje de contratos y compuerta",
-        "test_oraculo": "Oráculo y función de evaluación",
-        "test_metrics": "Oráculo y función de evaluación",
-        "test_publicacion": "Portal y publicación",
-        "test_equivalencia_portal": "Portal y publicación",
-        "test_portal_fuente_ajena": "Portal y publicación",
-        "test_operacion": "Bronze → Silver con Spark y DQX",
-        "test_lineas_base": "Líneas base",
-        "test_lineas_base_spark": "Líneas base",
-        "test_lineas_base_extraccion": "Líneas base",
-        "test_bloque_control": "Bloque de control",
-        "test_resultados": "Resultados y catálogo de figuras",
-        "test_cli": "Interfaz de línea de comandos",
-        "test_adopcion": "Estudio de adopción",
-        "test_adopcion_fuentes": "Estudio de adopción",
-    }
+    etiquetas = FAMILIAS_DE_PRUEBAS
     try:
         salida = subprocess.run(
             [sys.executable, "-m", "pytest", "--collect-only", "-q", "--no-header", "-p", "no:cacheprovider"],

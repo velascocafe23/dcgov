@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -61,6 +61,9 @@ referencias: ## La compuerta sobre la bibliografia del informe construido
 
 encaje: install ## Que cada figura quepa en la caja de la pagina vertical
 	$(BIN)/python -m dcgov.resultados.encaje docs/resultados/catalogo/informe
+
+anexo-pruebas: install ## Correr la suite y dejar docs/resultados/pruebas/ (resumen, csv, junit) para el anexo del informe
+	$(BIN)/python experiments/eevv_2023/pruebas.py
 
 catalogo: install compuerta ## Regenerar el catalogo completo de figuras del informe
 	$(BIN)/pip install -q cairosvg

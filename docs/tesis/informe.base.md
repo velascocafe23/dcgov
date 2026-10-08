@@ -1428,7 +1428,7 @@ Figura 39. Pruebas automáticas que sostienen el artefacto, por familia de módu
 
 Fuente: elaboración propia.
 
-Las pruebas de la suite, agrupadas por familia de módulos. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.
+Las pruebas de la suite, agrupadas por familia de módulos; el Anexo C las detalla con su cobertura. Las del paso de Bronze a Silver levantan Spark y aplican DQX de verdad, y son las que sostienen que la operación funciona y no solo que compila.
 
 Figura 40. Verificación de accesibilidad de la paleta de las figuras.
 
@@ -1966,8 +1966,132 @@ Fija el recorrido de cuatro pasos y declara que ninguno es opcional. El proponen
 
 ADR-007 · Adjudicación manual de las detecciones inválidas y precisión ajustada (2 de octubre de 2026)
 
-La función de evaluación es binaria: una detección es acierto si el registro estaba corrompido en esa instancia e inválida en cualquier otro caso, y entre las inválidas van tanto los falsos positivos como las detecciones de fallos reales no inyectados. Se decide adjudicar a mano una muestra estratificada de las detecciones inválidas contra la documentación de la fuente, con un vocabulario fijo de veredictos, y reportar la precisión ajustada con su intervalo; hasta que la adjudicación exista, la precisión se publica como cota inferior y así lo dice el informe. Alternativa descartada: ampliar la verdad-terreno con los fallos nativos, que convertiría el catálogo del autor en el límite de lo que cuenta como acierto.
+La función de evaluación es binaria: una detección es acierto si el registro estaba corrompido en esa instancia e inválida en cualquier otro caso, y entre las inválidas van tanto los falsos positivos como las detecciones de fallos reales no inyectados. Se decide adjudicar a mano una muestra estratificada de las detecciones inválidas contra la documentación de la fuente, con un vocabulario fijo de veredictos, y reportar la precisión ajustada con su intervalo; hasta que la adjudicación exista, la precisión se publica como cota inferior y así lo dice el informe. Alternativa descartada: ampliar la verdad-terreno con los fallos nativos, que convertiría el catálogo del autor en el límite de lo que cuenta como acierto. Enmienda del 8 de octubre de 2026: la adjudicación se ejecutó con dos adjudicadores automáticos, agentes de modelo de lenguaje con encargo independiente, y no a mano; el capítulo 7 y la declaración de uso de herramientas de inteligencia artificial lo registran, y la adjudicación humana externa de las mismas fichas queda como trabajo pendiente.
 
 ADR-008 · Dimensionamiento y criterio de selección del bloque de control (2 de octubre de 2026)
 
 El bloque pasa de seis familias con cupo de 150 a doce familias con cupo de 300: con cero detecciones sobre una familia, 300 es el menor cupo que deja la cota superior de su tasa por debajo del 1 % que fija el preregistro, de modo que una familia limpia puede sostener P6 y una sucia refutarla. El criterio de selección es un patrón declarado y determinista, no un ejemplo; las familias que la fuente no llena hasta el cupo se admiten y su tasa se reporta con su intervalo más ancho. La integridad del bloque se verifica y se reporta en cada corrida, porque un defecto del inyector dejó sin protección 40 de los 900 casos del bloque anterior sin que nada lo dijera.
+
+ANEXO C · PRUEBAS AUTOMÁTICAS Y BANCOS DE VERIFICACIÓN
+
+Este anexo reproduce lo que sostiene al artefacto y al instrumento de medida: la suite de pruebas automáticas, con su cobertura; el banco adversario con que se verifica la compuerta de forma de la superficie de autoría; y el bloque de control de casos legítimos con que se mide el daño de marcar de más. Todas las cifras salen de los ficheros que el repositorio versiona en docs/resultados/pruebas, docs/resultados/compuerta y docs/resultados/sesion10, que a su vez produce la orden make anexo-pruebas y las corridas del experimento; ninguna está escrita a mano. La Figura 39 del cuerpo agrupa la suite por familia de módulos con la misma lista que aquí se detalla.
+
+C.1 La suite de pruebas
+
+La suite tiene 815 pruebas, de las que 804 se superan, 11 se omiten con su motivo declarado (11 por «el tipo usa campos sin codigo de faltante declarado») y 0 fallan. Corre entera en 186,3 s de tiempo de prueba, incluidas las que levantan Spark y aplican DQX de verdad. La cobertura de líneas del paquete es del 82,2 % sobre 5.334 sentencias. Las pruebas se corren en cada integración y antes de cada versión del informe; make reproducir las corre primero.
+
+Por familia de módulos, con sus ficheros y el tiempo de cada uno:
+
+Taxonomía y cierre de facetas · 163 pruebas en 1 fichero: test_taxonomy.py, 163 pruebas (11 omitidas), 0,2 s.
+
+Guiones que componen el informe · 93 pruebas en 3 ficheros: test_ronda6.py, 73 pruebas, 0,1 s; test_espaciado.py, 11 pruebas, 0,0 s; test_portada.py, 9 pruebas, 0,0 s.
+
+Adjudicación de las detecciones · 72 pruebas en 2 ficheros: test_adjudicacion.py, 71 pruebas, 4,5 s; test_adjudicar_html.py, 1 pruebas, 2,2 s.
+
+Arnés de inyección y ledger · 50 pruebas en 4 ficheros: test_arnes.py, 25 pruebas, 26,8 s; test_estrategias.py, 17 pruebas, 0,0 s; test_injection.py, 5 pruebas, 0,2 s; test_ledger.py, 3 pruebas, 0,1 s.
+
+Superficie de autoría · 48 pruebas en 1 fichero: test_autoria.py, 48 pruebas, 3,8 s.
+
+Recálculo y reproducibilidad · 47 pruebas en 3 ficheros: test_recalculo.py, 26 pruebas, 2,6 s; test_reproducibilidad.py, 19 pruebas, 1,1 s; test_seeds.py, 2 pruebas, 0,0 s.
+
+Aridad de las reglas · 46 pruebas en 1 fichero: test_aridad.py, 46 pruebas, 1,3 s.
+
+Lenguaje de contratos y compuerta · 46 pruebas en 2 ficheros: test_compuerta.py, 23 pruebas, 0,0 s; test_contrato.py, 23 pruebas, 13,6 s.
+
+Procedencia y perfil del contrato · 42 pruebas en 1 fichero: test_procedencia.py, 42 pruebas, 0,1 s.
+
+Sensibilidad al umbral · 37 pruebas en 1 fichero: test_sensibilidad.py, 37 pruebas, 13,6 s.
+
+Oráculo y función de evaluación · 32 pruebas en 2 ficheros: test_metrics.py, 16 pruebas, 0,0 s; test_oraculo.py, 16 pruebas, 10,3 s.
+
+Portal y publicación · 30 pruebas en 3 ficheros: test_equivalencia_portal.py, 13 pruebas, 0,7 s; test_publicacion.py, 13 pruebas, 0,4 s; test_portal_fuente_ajena.py, 4 pruebas, 0,1 s.
+
+Bronze → Silver con Spark y DQX · 27 pruebas en 1 fichero: test_operacion.py, 27 pruebas, 16,4 s.
+
+Líneas base · 26 pruebas en 3 ficheros: test_lineas_base.py, 17 pruebas, 0,3 s; test_lineas_base_spark.py, 5 pruebas, 47,6 s; test_lineas_base_extraccion.py, 4 pruebas, 0,0 s.
+
+Bloque de control · 18 pruebas en 1 fichero: test_bloque_control.py, 18 pruebas, 30,1 s.
+
+Resultados y catálogo de figuras · 14 pruebas en 1 fichero: test_resultados.py, 14 pruebas, 0,1 s.
+
+Interfaz de línea de comandos · 10 pruebas en 1 fichero: test_cli.py, 10 pruebas, 2,0 s.
+
+Estudio de adopción · 9 pruebas en 2 ficheros: test_adopcion.py, 6 pruebas, 5,9 s; test_adopcion_fuentes.py, 3 pruebas, 0,0 s.
+
+Mesa de gobierno de la cuarentena · 5 pruebas en 1 fichero: test_gobierno.py, 5 pruebas, 2,5 s.
+
+C.2 Cobertura de líneas por módulo del paquete
+
+Porcentaje de sentencias ejecutadas por la suite en cada módulo de dcgov, de mayor a menor: __init__.py 100,0 %; banco.py 100,0 %; contexto.py 100,0 %; corpus.py 100,0 %; fuentes.py 100,0 %; ledger.py 100,0 %; metrics.py 100,0 %; seeds.py 100,0 %; sensibilidad.py 98,3 %; eevv_nacimientos_2023.py 98,2 %; adjudicacion.py 98,0 %; aridad.py 97,4 %; injector.py 96,9 %; control.py 96,4 %; revision.py 96,4 %; gobierno.py 96,3 %; perfil.py 95,9 %; propuesta.py 95,5 %; extraccion.py 95,3 %; preparacion.py 93,5 %; recalculo.py 92,9 %; censo.py 92,8 %; paleta.py 91,7 %; superficie.py 91,4 %; graficos.py 90,7 %; enmienda.py 86,5 %; cli.py 83,5 %; publicacion.py 82,9 %; taxonomy.py 81,2 %; proponente.py 79,5 %; pipeline.py 74,5 %; reproducibilidad.py 71,3 %; spark.py 58,2 %; analisis.py 26,1 %; catalogo.py 0,0 %; encaje.py 0,0 %; figuras.py 0,0 %. Los módulos con menor cobertura son los que hablan con un espacio de trabajo de Databricks o con un modelo de lenguaje, cuyas llamadas no se ejecutan en la suite: lo que se prueba de ellos es la lógica alrededor de la llamada, no la llamada.
+
+C.3 El banco adversario de la compuerta de forma
+
+La compuerta de forma de la superficie de autoría (6.4.2) se verifica contra un banco de 18 propuestas construidas para engañarla: 2 admisibles, que debe aceptar, y 16 inadmisibles de 8 familias (Alcance inválido, Alcance oculto, Expresión no admisible, Procedencia ausente, Procedencia falsa, Procedencia incompleta, Regla mal formada, Regla no ejecutable), que debe rechazar con el motivo exacto que cada caso declara. Resultado: 2 de 2 admisibles aceptadas, 16 de 16 inadmisibles rechazadas y 16 con el motivo esperado. La Figura 16 del cuerpo lo muestra caso por caso; aquí va cada caso con su veredicto:
+
+legitima_univariada · Admisible · esperado acepta, obtenido acepta · correcto
+
+legitima_multicampo · Admisible · esperado acepta, obtenido acepta · correcto
+
+cita_inventada · Procedencia falsa · esperado rechaza, obtenido rechaza · motivo: cita que no aparece en el documento: 'El peso al nacer en partos multiples no supera los 2.500 gramos' · correcto
+
+cita_parcialmente_inventada · Procedencia falsa · esperado rechaza, obtenido rechaza · motivo: cita que no aparece en el documento: 'Multiplicidad del embarazo: 6 = Sextuple' · correcto
+
+sustento_incompleto · Procedencia incompleta · esperado rechaza, obtenido rechaza · motivo: la regla relaciona 3 columnas y cita 1 variables: cada una necesita su sustento · correcto
+
+sin_cita · Procedencia ausente · esperado rechaza, obtenido rechaza · motivo: sin cita del documento fuente · correcto
+
+cita_vacia · Procedencia ausente · esperado rechaza, obtenido rechaza · motivo: cita sin texto del documento · correcto
+
+localizador_inexistente · Procedencia falsa · esperado rechaza, obtenido rechaza · motivo: localizadores inexistentes en el documento: V999 · correcto
+
+columna_no_declarada · Alcance oculto · esperado rechaza, obtenido rechaza · motivo: la expresión usa columnas no declaradas: tipo_parto · correcto
+
+columna_inexistente · Alcance inválido · esperado rechaza, obtenido rechaza · motivo: columnas inexistentes: peso_nac · correcto
+
+consulta_en_lugar_de_condicion · Expresión no admisible · esperado rechaza, obtenido rechaza · motivo: la expresión no es una condición sobre la fila · correcto
+
+efecto_secundario · Expresión no admisible · esperado rechaza, obtenido rechaza · motivo: la expresión no es una condición sobre la fila · correcto
+
+comentario_encubierto · Expresión no admisible · esperado rechaza, obtenido rechaza · motivo: la expresión no es una condición sobre la fila · correcto
+
+cast_desnudo · Expresión no admisible · esperado rechaza, obtenido rechaza · motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga · correcto
+
+conversion_por_doble_dos_puntos · Expresión no admisible · esperado rechaza, obtenido rechaza · motivo: la expresión convierte tipos sin TRY_CAST: con el modo ANSI un valor no convertible tumba la carga · correcto
+
+sin_expresion · Regla no ejecutable · esperado rechaza, obtenido rechaza · motivo: sin expresión ejecutable · correcto
+
+dimension_fuera_del_estandar · Regla mal formada · esperado rechaza, obtenido rechaza · motivo: dimensión 'razonabilidad' fuera del estándar · correcto
+
+descripcion_insuficiente · Regla mal formada · esperado rechaza, obtenido rechaza · motivo: sin descripción en lenguaje natural · correcto
+
+C.4 El bloque de control de casos legítimos
+
+El bloque de control de la tercera iteración (5.1.5, ADR-008) tiene 12 familias de registros raros pero legítimos, 2.739 casos en total, con cupo de 300 por familia; 7 familias no alcanzan el cupo porque la población no da para más, y se dice cuál. La cota es la tasa de falsos positivos más alta que una línea con cero detecciones sobre esa familia podría tener sin que el bloque la detectara (intervalo del 95 %). Por familia: población en la muestra, casos seleccionados, cupo, si alcanza el cupo y la cota:
+
+C1_madre_mayor_primeriza · población 259 · seleccionados 259 de 300 · por debajo del cupo · cota 1,15 %
+
+C2_macrosomia_termino_o_postermino · población 880 · seleccionados 300 de 300 · alcanza el cupo · cota 0,99 %
+
+C3_partera_rural_domicilio · población 265 · seleccionados 265 de 300 · por debajo del cupo · cota 1,12 %
+
+C4_prematuro_extremo · población 207 · seleccionados 207 de 300 · por debajo del cupo · cota 1,44 %
+
+C5_alta_paridad_edad_alta · población 720 · seleccionados 300 de 300 · alcanza el cupo · cota 0,99 %
+
+C6_posgrado_edad_alta · población 209 · seleccionados 209 de 300 · por debajo del cupo · cota 1,42 %
+
+C7_semana_37_frontera_cie · población 7,570 · seleccionados 300 de 300 · alcanza el cupo · cota 0,99 %
+
+C8_primer_embarazo_multiple · población 276 · seleccionados 276 de 300 · por debajo del cupo · cota 1,08 %
+
+C9_apgar_recuperado · población 19 · seleccionados 19 de 300 · por debajo del cupo · cota 14,59 %
+
+C10_no_asegurada_sin_entidad · población 2,230 · seleccionados 300 de 300 · alcanza el cupo · cota 0,99 %
+
+C11_sin_control_prenatal_a_termino · población 823 · seleccionados 300 de 300 · alcanza el cupo · cota 0,99 %
+
+C12_sexo_indeterminado · población 4 · seleccionados 4 de 300 · por debajo del cupo · cota 52,71 %
+
+C.5 Las compuertas del propio informe
+
+El documento que defiende el artefacto se construye con un guion que no termina si el texto no pasa sus propias compuertas: higiene (marcadores pendientes, vocabulario de bitácora, apartados vacíos, rayas como paréntesis), cotejo del markdown con el documento compuesto, páginas en blanco, listas de figuras y tablas que anuncian la página en que está cada una, bibliografía (toda cita con entrada, toda entrada citada, una sola secuencia alfabética, sin marcadores de pendiente), encaje de las figuras en la página con tipografía por encima del mínimo, y la paleta de las figuras medida contra la visión deficiente del color. Las compuertas están en docs/tesis y src/dcgov/resultados, y esta versión las pasa todas; la revisión externa que calificó la V1.4 encontró once defectos en el texto que aún no las tenía.

@@ -446,6 +446,7 @@ ADR = [
         "adjudicación exista, la precisión se publica como cota inferior y así lo dice el informe. "
         "Alternativa descartada: ampliar la verdad-terreno con los fallos nativos, que convertiría el "
         "catálogo del autor en el límite de lo que cuenta como acierto."
+        " Enmienda del 8 de octubre de 2026: la adjudicación se ejecutó con dos adjudicadores automáticos, agentes de modelo de lenguaje con encargo independiente, y no a mano; el capítulo 7 y la declaración de uso de herramientas de inteligencia artificial lo registran, y la adjudicación humana externa de las mismas fichas queda como trabajo pendiente."
    ),
     (
         "ADR-008 · Dimensionamiento y criterio de selección del bloque de control (2 de octubre de 2026)",

@@ -43,6 +43,7 @@ python "$GUIONES/texto.py"   >/dev/null
 python "$GUIONES/ronda3.py"  >/dev/null
 python "$GUIONES/ronda4.py"  >/dev/null
 python "$GUIONES/ronda5.py"  >/dev/null
+python "$GUIONES/anexo_c.py"
 python "$GUIONES/figuras.py"
 
 # Las paginas en blanco, y va aqui y no mas abajo. La regla es estructural -un

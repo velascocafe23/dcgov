@@ -1,0 +1,424 @@
+{
+  "total": 815,
+  "superadas": 804,
+  "omitidas": 11,
+  "fallidas": 0,
+  "segundos": 186.3,
+  "motivos_de_omision": {
+    "el tipo usa campos sin codigo de faltante declarado": 11
+  },
+  "familias": {
+    "Taxonomía y cierre de facetas": {
+      "pruebas": 163,
+      "omitidas": 11,
+      "ficheros": 1
+    },
+    "Guiones que componen el informe": {
+      "pruebas": 93,
+      "omitidas": 0,
+      "ficheros": 3
+    },
+    "Adjudicación de las detecciones": {
+      "pruebas": 72,
+      "omitidas": 0,
+      "ficheros": 2
+    },
+    "Arnés de inyección y ledger": {
+      "pruebas": 50,
+      "omitidas": 0,
+      "ficheros": 4
+    },
+    "Superficie de autoría": {
+      "pruebas": 48,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Recálculo y reproducibilidad": {
+      "pruebas": 47,
+      "omitidas": 0,
+      "ficheros": 3
+    },
+    "Aridad de las reglas": {
+      "pruebas": 46,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Lenguaje de contratos y compuerta": {
+      "pruebas": 46,
+      "omitidas": 0,
+      "ficheros": 2
+    },
+    "Procedencia y perfil del contrato": {
+      "pruebas": 42,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Sensibilidad al umbral": {
+      "pruebas": 37,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Oráculo y función de evaluación": {
+      "pruebas": 32,
+      "omitidas": 0,
+      "ficheros": 2
+    },
+    "Portal y publicación": {
+      "pruebas": 30,
+      "omitidas": 0,
+      "ficheros": 3
+    },
+    "Bronze → Silver con Spark y DQX": {
+      "pruebas": 27,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Líneas base": {
+      "pruebas": 26,
+      "omitidas": 0,
+      "ficheros": 3
+    },
+    "Bloque de control": {
+      "pruebas": 18,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Resultados y catálogo de figuras": {
+      "pruebas": 14,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Interfaz de línea de comandos": {
+      "pruebas": 10,
+      "omitidas": 0,
+      "ficheros": 1
+    },
+    "Estudio de adopción": {
+      "pruebas": 9,
+      "omitidas": 0,
+      "ficheros": 2
+    },
+    "Mesa de gobierno de la cuarentena": {
+      "pruebas": 5,
+      "omitidas": 0,
+      "ficheros": 1
+    }
+  },
+  "ficheros": [
+    {
+      "fichero": "test_adjudicacion",
+      "familia": "Adjudicación de las detecciones",
+      "pruebas": 71,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 4.5
+    },
+    {
+      "fichero": "test_adjudicar_html",
+      "familia": "Adjudicación de las detecciones",
+      "pruebas": 1,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 2.2
+    },
+    {
+      "fichero": "test_adopcion",
+      "familia": "Estudio de adopción",
+      "pruebas": 6,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 5.9
+    },
+    {
+      "fichero": "test_adopcion_fuentes",
+      "familia": "Estudio de adopción",
+      "pruebas": 3,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_aridad",
+      "familia": "Aridad de las reglas",
+      "pruebas": 46,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 1.3
+    },
+    {
+      "fichero": "test_arnes",
+      "familia": "Arnés de inyección y ledger",
+      "pruebas": 25,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 26.8
+    },
+    {
+      "fichero": "test_autoria",
+      "familia": "Superficie de autoría",
+      "pruebas": 48,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 3.8
+    },
+    {
+      "fichero": "test_bloque_control",
+      "familia": "Bloque de control",
+      "pruebas": 18,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 30.1
+    },
+    {
+      "fichero": "test_cli",
+      "familia": "Interfaz de línea de comandos",
+      "pruebas": 10,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 2.0
+    },
+    {
+      "fichero": "test_compuerta",
+      "familia": "Lenguaje de contratos y compuerta",
+      "pruebas": 23,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_contrato",
+      "familia": "Lenguaje de contratos y compuerta",
+      "pruebas": 23,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 13.6
+    },
+    {
+      "fichero": "test_equivalencia_portal",
+      "familia": "Portal y publicación",
+      "pruebas": 13,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.7
+    },
+    {
+      "fichero": "test_espaciado",
+      "familia": "Guiones que componen el informe",
+      "pruebas": 11,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_estrategias",
+      "familia": "Arnés de inyección y ledger",
+      "pruebas": 17,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_gobierno",
+      "familia": "Mesa de gobierno de la cuarentena",
+      "pruebas": 5,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 2.5
+    },
+    {
+      "fichero": "test_injection",
+      "familia": "Arnés de inyección y ledger",
+      "pruebas": 5,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.2
+    },
+    {
+      "fichero": "test_ledger",
+      "familia": "Arnés de inyección y ledger",
+      "pruebas": 3,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.1
+    },
+    {
+      "fichero": "test_lineas_base",
+      "familia": "Líneas base",
+      "pruebas": 17,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.3
+    },
+    {
+      "fichero": "test_lineas_base_extraccion",
+      "familia": "Líneas base",
+      "pruebas": 4,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_lineas_base_spark",
+      "familia": "Líneas base",
+      "pruebas": 5,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 47.6
+    },
+    {
+      "fichero": "test_metrics",
+      "familia": "Oráculo y función de evaluación",
+      "pruebas": 16,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_operacion",
+      "familia": "Bronze → Silver con Spark y DQX",
+      "pruebas": 27,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 16.4
+    },
+    {
+      "fichero": "test_oraculo",
+      "familia": "Oráculo y función de evaluación",
+      "pruebas": 16,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 10.3
+    },
+    {
+      "fichero": "test_portada",
+      "familia": "Guiones que componen el informe",
+      "pruebas": 9,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_portal_fuente_ajena",
+      "familia": "Portal y publicación",
+      "pruebas": 4,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.1
+    },
+    {
+      "fichero": "test_procedencia",
+      "familia": "Procedencia y perfil del contrato",
+      "pruebas": 42,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.1
+    },
+    {
+      "fichero": "test_publicacion",
+      "familia": "Portal y publicación",
+      "pruebas": 13,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.4
+    },
+    {
+      "fichero": "test_recalculo",
+      "familia": "Recálculo y reproducibilidad",
+      "pruebas": 26,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 2.6
+    },
+    {
+      "fichero": "test_reproducibilidad",
+      "familia": "Recálculo y reproducibilidad",
+      "pruebas": 19,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 1.1
+    },
+    {
+      "fichero": "test_resultados",
+      "familia": "Resultados y catálogo de figuras",
+      "pruebas": 14,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.1
+    },
+    {
+      "fichero": "test_ronda6",
+      "familia": "Guiones que componen el informe",
+      "pruebas": 73,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.1
+    },
+    {
+      "fichero": "test_seeds",
+      "familia": "Recálculo y reproducibilidad",
+      "pruebas": 2,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
+    {
+      "fichero": "test_sensibilidad",
+      "familia": "Sensibilidad al umbral",
+      "pruebas": 37,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 13.6
+    },
+    {
+      "fichero": "test_taxonomy",
+      "familia": "Taxonomía y cierre de facetas",
+      "pruebas": 163,
+      "omitidas": 11,
+      "fallidas": 0,
+      "segundos": 0.2
+    }
+  ],
+  "cobertura": {
+    "lineas_cubiertas_pct": 82.2,
+    "lineas": 5334,
+    "por_modulo": {
+      "__init__.py": 100.0,
+      "banco.py": 100.0,
+      "censo.py": 92.8,
+      "contexto.py": 100.0,
+      "proponente.py": 79.5,
+      "propuesta.py": 95.5,
+      "revision.py": 96.4,
+      "superficie.py": 91.4,
+      "cli.py": 83.5,
+      "perfil.py": 95.9,
+      "corpus.py": 100.0,
+      "adjudicacion.py": 98.0,
+      "aridad.py": 97.4,
+      "metrics.py": 100.0,
+      "sensibilidad.py": 98.3,
+      "fuentes.py": 100.0,
+      "control.py": 96.4,
+      "injector.py": 96.9,
+      "ledger.py": 100.0,
+      "preparacion.py": 93.5,
+      "extraccion.py": 95.3,
+      "spark.py": 58.2,
+      "enmienda.py": 86.5,
+      "gobierno.py": 96.3,
+      "pipeline.py": 74.5,
+      "recalculo.py": 92.9,
+      "reproducibilidad.py": 71.3,
+      "analisis.py": 26.1,
+      "catalogo.py": 0.0,
+      "encaje.py": 0.0,
+      "figuras.py": 0.0,
+      "graficos.py": 90.7,
+      "paleta.py": 91.7,
+      "publicacion.py": 82.9,
+      "seeds.py": 100.0,
+      "eevv_nacimientos_2023.py": 98.2,
+      "taxonomy.py": 81.2
+    }
+  }
+}
