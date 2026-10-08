@@ -433,10 +433,13 @@ def reemplazar_texto(parrafo: str, nuevo: str) -> str:
     if not any(_TEXTO.search(r) for r in runs):
         return parrafo
     base = formato_predominante(parrafo)
-    if len(nuevo.split()) > PALABRAS_DE_TITULO and _CURSIVA_PREDOMINANTE.search(base):
+    if len(nuevo.split()) > PALABRAS_DE_TITULO and (
+        _CURSIVA_PREDOMINANTE.search(base) or _ESTILO_DE_TITULO.search(parrafo)
+    ):
         # El alineador puede emparejar un parrafo largo del markdown con una nota
-        # de fuente en cursiva: el texto nuevo saldria entero en cursiva y a diez
-        # puntos. Un parrafo largo es cuerpo, salvo que el markdown lo declare.
+        # de fuente en cursiva o con un titulo: el texto nuevo saldria entero en
+        # cursiva y a diez puntos, o en la fuente del titulo (Carlito, negrita).
+        # Un parrafo largo es cuerpo, salvo que el markdown lo declare.
         base = _RPR_CUERPO
         parrafo = _PPR.sub(_PPR_CUERPO, parrafo, count=1) if _PPR.search(parrafo) else parrafo
     nuevos = _runs_del_markdown(nuevo, base)

@@ -64,6 +64,10 @@
     "archivo": "b12_precision_y_falsos_positivos.png"
   },
   {
+    "figura": "b13_precision_ajustada",
+    "archivo": "b13_precision_ajustada.png"
+  },
+  {
     "figura": "b07_recall_por_instancia",
     "archivo": "b07_recall_por_instancia.png"
   },
@@ -134,6 +138,10 @@
   {
     "figura": "e02_estado_de_los_objetivos",
     "archivo": "e02_estado_de_los_objetivos.png"
+  },
+  {
+    "figura": "e03_pruebas_automaticas",
+    "archivo": "e03_pruebas_automaticas.png"
   },
   {
     "figura": "e04_verificacion_de_la_paleta",

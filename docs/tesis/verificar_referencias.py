@@ -91,6 +91,13 @@ def clave(entrada: str) -> tuple[str, str]:
     return primero, m.group(2)
 
 
+def autores_planos(entrada: str) -> str:
+    """La cadena de autores entera, sin puntuacion ni tildes, para ordenar."""
+    m = re.match(r"^(.+?)\s*\((\d{4}[a-z]?)[),]", entrada)
+    autores = m.group(1) if m else clave(entrada)[0]
+    return plano(re.sub(r"[^\w ]", "", autores))
+
+
 def citas(cuerpo: str) -> set[tuple[str, str]]:
     """Las citas del cuerpo, en parentesis o narrativas."""
     halladas: set[tuple[str, str]] = set()
@@ -145,8 +152,10 @@ def verificar(ruta: Path) -> list[str]:
         if (autor, anio) not in invocadas:
             fallos.append(f"entrada no citada por el cuerpo: {autor} ({anio}) · {cuales[0][:60]}")
 
-    # 3 · una sola secuencia alfabetica
-    orden = [plano(clave(e)[0]) + clave(e)[1] for e in entradas]
+    # 3 · una sola secuencia alfabetica, por la cadena de autores entera y no
+    # solo por el primero: dos trabajos del mismo primer autor se ordenan por el
+    # segundo (Abedjan, Chu… antes que Abedjan, Golab…), como manda APA.
+    orden = [autores_planos(e) + clave(e)[1] for e in entradas]
     for anterior, siguiente, entrada in zip(orden, orden[1:], entradas[1:]):
         if siguiente < anterior:
             fallos.append(f"lista fuera de orden alfabetico en: {entrada[:60]}")

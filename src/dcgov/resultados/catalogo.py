@@ -69,7 +69,7 @@ def _pct(v: float) -> str:
 
 def a01_inventario_de_formas(registro) -> str:
     filas = [
-        (f"{f.id.split('_')[0]} · {_nombre_corto(f.nombre, 52)}", len(f.instancias))
+        (f"{f.id.split('_')[0]} · {_nombre_corto(f.nombre, 62)}", len(f.instancias))
         for f in sorted(registro.formas, key=lambda f: -len(f.instancias))
     ]
     return g.barras(
@@ -361,7 +361,7 @@ def b09_relaciones_entre_campos(matriz, lineas) -> str:
     multicampo = relaciones_entre_campos(matriz, lineas)
     celdas, filas = {}, []
     for _, f in multicampo.iterrows():
-        etiqueta = f"{f['instancia'].split('_')[0]} · {_nombre_corto(f['forma_nombre'], 44)}"
+        etiqueta = f"{f['instancia'].split('_')[0]} · {_nombre_corto(f['forma_nombre'], 60)}"
         filas.append(etiqueta)
         for linea in lineas:
             cubierta = bool(f[linea])
@@ -376,7 +376,7 @@ def b09_relaciones_entre_campos(matriz, lineas) -> str:
         "Las instancias que relacionan dos o más campos, una por una",
         f"{len(multicampo)} instancias; ninguna línea sin documentación cubre ninguna. "
         "Es la predicción P1 del preregistro, y está confirmada.",
-        x0=560,
+        x0=420,
         alto_fila=52,
         pie=g.PIE_CORRIDA,
     )
@@ -600,7 +600,7 @@ def c06_cola_de_revision(cola) -> str:
         "La cola de revisión que el responsable de gobierno recibe",
         "Ninguna regla llega al contrato sin pasar por aquí. La columna de localizadores es la que permite "
         "ir de la regla al párrafo del documento que la sustenta sin salir de la tabla.",
-        anchos=[0.04, 0.27, 0.16, 0.12, 0.12, 0.10, 0.19],
+        anchos=[0.08, 0.25, 0.16, 0.12, 0.12, 0.10, 0.17],
         estados=estados,
     )
 
@@ -727,7 +727,8 @@ def d05_procedencia_en_la_cuarentena(muestra) -> str:
         "Lo que una fila en cuarentena lleva consigo",
         "La procedencia no se vuelve a buscar en el contrato: viaja en los metadatos que DQX propaga a cada "
         "fila marcada. Es la decisión de ADR-004 y es lo que hace la cuarentena revisable.",
-        anchos=[0.08, 0.14, 0.24, 0.18, 0.36],
+        anchos=[0.08, 0.14, 0.20, 0.16, 0.42],
+        max_lineas=4,
     )
 
 
@@ -844,7 +845,7 @@ def e03_pruebas_automaticas(por_modulo) -> str:
     filas = [(modulo, n) for modulo, n in sorted(por_modulo.items(), key=lambda kv: -kv[1])]
     return g.barras(
         filas,
-        "Las pruebas que sostienen el artefacto, por módulo",
+        "Las pruebas que sostienen el artefacto, por familia de módulos",
         f"{sum(por_modulo.values())} pruebas. Las del paso de Bronze a Silver levantan Spark y aplican DQX "
         "de verdad: son las más caras de la suite y las únicas que van marcadas.",
         x0=400,

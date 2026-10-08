@@ -142,7 +142,7 @@ def rotulos_del_anexo(x: str) -> tuple[str, int]:
         t = txt(p)
         runs = re.findall(r"<w:r[ >].*?</w:r>", p, flags=re.S)
         con_texto = [r for r in runs if "<w:t" in r]
-        if not t or len(t.split()) > 14 or "<w:keepNext/>" in p or not con_texto:
+        if not t or len(t.split()) > 20 or "<w:keepNext/>" in p or not con_texto:
             continue
         if not all('<w:b/>' in r or '<w:b w:val="true"/>' in r for r in con_texto):
             continue

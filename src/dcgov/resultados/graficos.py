@@ -550,10 +550,10 @@ def envolver_celda(contenido: str, limite: float, tam: float = 12, peso: int = 4
     return [recortar(ln, limite, tam, peso) for ln in lineas] or [""]
 
 
-def tabla(cabeceras, filas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, anchos=None, estados=None):
+def tabla(cabeceras, filas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, anchos=None, estados=None, max_lineas=3):
     """Tabla con cabecera. `filas`: listas de celdas; `estados`: estado por fila, opcional.
 
-    Las celdas se envuelven hasta en tres lineas y la fila crece con ellas."""
+    Las celdas se envuelven hasta en `max_lineas` lineas y la fila crece con ellas."""
     anchos = anchos or [1 / len(cabeceras)] * len(cabeceras)
     total = ancho - 68
     alto_linea, margen = 17, 17
@@ -571,9 +571,9 @@ def tabla(cabeceras, filas, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, 
         for i, celda in enumerate(fila):
             caben = total * anchos[i] - 14
             if i == 0 and estado in ESTADOS:
-                envueltas.append(envolver_celda(str(celda), caben - 10, 12, 500))
+                envueltas.append(envolver_celda(str(celda), caben - 10, 12, 500, max_lineas))
             else:
-                envueltas.append(envolver_celda(str(celda), caben, 12, 500 if i == 0 else 400))
+                envueltas.append(envolver_celda(str(celda), caben, 12, 500 if i == 0 else 400, max_lineas))
         celdas_por_fila.append(envueltas)
     altos = [max(len(c) for c in envueltas) * alto_linea + margen for envueltas in celdas_por_fila]
     alto_cab = alto_linea + margen
@@ -620,7 +620,7 @@ def apiladas(filas, series, titulo, subtitulo="", ancho=ANCHO, pie=PIE_CORRIDA, 
     extra = _desplazamiento(subtitulo, ancho)
     alto = 150 + extra + len(filas) * paso + 44
     util = ancho - x0 - 150
-    s = [encabezado(titulo, subtitulo, ancho=ancho), leyenda(x0, 102 + extra, series)]
+    s = [encabezado(titulo, subtitulo, ancho=ancho), leyenda(x0, 110 + extra, series)]
     y = 142 + extra
     for etiqueta, valores in filas:
         suma = sum(valores) or 1
