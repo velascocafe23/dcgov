@@ -249,8 +249,11 @@ informe = informe_de_recenso(desviadas, FUENTE, contrato["version"])
 spark.createDataFrame(pd.DataFrame(filas_de_recenso(informe))).write.mode("append").saveAsTable(
     f"{CAT}.{ESQ}.recensos"
 )
+# El JSON va al lado del contrato, en el volumen que ya existe: escribirlo en un
+# volumen `contratos` aparte exigia crearlo a mano, y la corrida del 8 de octubre
+# de 2026 llego hasta aqui con todo escrito y se cayo en esta linea.
 dbutils.fs.put(  # noqa: F821 - lo provee el entorno del cuaderno
-    f"/Volumes/{CAT}/{ESQ}/contratos/recensos/{ejecucion.id}.json", json.dumps(informe), True
+    f"{CONTRATO.rsplit('/', 1)[0]}/recensos/{ejecucion.id}.json", json.dumps(informe), True
 )
 
 print(f"{SILVER} · {CUARENTENA} · {len(etiquetadas)} columnas etiquetadas")
