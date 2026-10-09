@@ -2,8 +2,9 @@
 
 Lo que se entrega con la tesis, dónde está cada cosa y cómo se comprueba. Todo
 está en el repositorio en la versión `v1.9.0`, publicada como [release en GitHub](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0)
-con el informe en Word y PDF y el paquete `dcgov-1.9.0-entrega.zip`, que trae las seis
-piezas en carpetas numeradas con un índice; nada de lo que
+con el informe en Word y PDF y el paquete de entrega en dos partes,
+`dcgov-1.9.0-entrega.zip` y `dcgov-1.9.0-codigo.zip` (`make entrega`), que
+descomprimidas en el mismo sitio dejan las seis piezas en carpetas numeradas con un índice; nada de lo que
 sigue requiere los microdatos del DANE salvo donde se dice.
 
 | # | Pieza | Dónde | Cómo se comprueba |
