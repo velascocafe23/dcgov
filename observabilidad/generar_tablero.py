@@ -189,7 +189,28 @@ def tablero(catalogo: str, esquema: str) -> dict:
             "displayName": "Comparativa de lineas base",
             "queryLines": q("v_comparativa"),
         },
-        {"name": "aridad", "displayName": "Cobertura por aridad", "queryLines": q("v_cobertura_por_aridad")},
+        # Las barras no pueden sumar corridas: con tres verdades-terreno en el
+        # volumen, «precision por linea» daba 3 para L2 (9 de octubre de 2026).
+        # Estos dos conjuntos leen solo la corrida vigente de cada linea sobre
+        # la verdad-terreno mas reciente.
+        {
+            "name": "comparativa_vigente",
+            "displayName": "Comparativa de la verdad-terreno vigente",
+            "queryLines": [
+                f"SELECT * FROM {catalogo}.{esquema}.v_comparativa WHERE ledger_checksum = "
+                f"(SELECT ledger_checksum FROM {catalogo}.{esquema}.v_corridas ORDER BY momento DESC LIMIT 1)"
+            ],
+        },
+        {
+            "name": "aridad",
+            "displayName": "Cobertura por aridad, corrida vigente de cada linea",
+            "queryLines": [
+                f"SELECT a.* FROM {catalogo}.{esquema}.v_cobertura_por_aridad a "
+                f"JOIN {catalogo}.{esquema}.v_comparativa c ON a.linea = c.linea AND a.corrida = c.corrida "
+                f"WHERE c.ledger_checksum = (SELECT ledger_checksum FROM {catalogo}.{esquema}.v_corridas "
+                "ORDER BY momento DESC LIMIT 1)"
+            ],
+        },
         {
             "name": "matriz",
             "displayName": "Matriz instancia x linea",
@@ -250,7 +271,7 @@ def tablero(catalogo: str, esquema: str) -> dict:
             ),
             barras(
                 "recall_por_linea",
-                "comparativa",
+                "comparativa_vigente",
                 "linea",
                 "recall",
                 "Recall por linea",
@@ -260,7 +281,7 @@ def tablero(catalogo: str, esquema: str) -> dict:
             ),
             barras(
                 "precision_por_linea",
-                "comparativa",
+                "comparativa_vigente",
                 "linea",
                 "precision",
                 "Precision por linea",

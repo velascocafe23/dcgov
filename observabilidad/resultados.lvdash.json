@@ -8,10 +8,17 @@
       ]
     },
     {
-      "name": "aridad",
-      "displayName": "Cobertura por aridad",
+      "name": "comparativa_vigente",
+      "displayName": "Comparativa de la verdad-terreno vigente",
       "queryLines": [
-        "SELECT * FROM az_dbk_sva.dcgov.v_cobertura_por_aridad"
+        "SELECT * FROM az_dbk_sva.dcgov.v_comparativa WHERE ledger_checksum = (SELECT ledger_checksum FROM az_dbk_sva.dcgov.v_corridas ORDER BY momento DESC LIMIT 1)"
+      ]
+    },
+    {
+      "name": "aridad",
+      "displayName": "Cobertura por aridad, corrida vigente de cada linea",
+      "queryLines": [
+        "SELECT a.* FROM az_dbk_sva.dcgov.v_cobertura_por_aridad a JOIN az_dbk_sva.dcgov.v_comparativa c ON a.linea = c.linea AND a.corrida = c.corrida WHERE c.ledger_checksum = (SELECT ledger_checksum FROM az_dbk_sva.dcgov.v_corridas ORDER BY momento DESC LIMIT 1)"
       ]
     },
     {
@@ -365,7 +372,7 @@
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "comparativa",
+                  "datasetName": "comparativa_vigente",
                   "fields": [
                     {
                       "name": "linea",
@@ -419,7 +426,7 @@
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "comparativa",
+                  "datasetName": "comparativa_vigente",
                   "fields": [
                     {
                       "name": "linea",
