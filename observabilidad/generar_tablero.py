@@ -65,6 +65,7 @@ def tabla(nombre, dataset, columnas, titulo, y, *, x=0, ancho=ANCHO, alto=7) -> 
                 # 'allowHTMLByDefault'»), y la pagina sale en blanco (9 de
                 # octubre de 2026, primera publicacion en el espacio de trabajo).
                 "allowHTMLByDefault": False,
+                "invisibleColumns": [],
                 "itemsPerPage": 25,
                 "paginationSize": "default",
                 "condensed": True,
