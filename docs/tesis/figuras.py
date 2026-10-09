@@ -25,6 +25,7 @@ from PIL import Image
 DOC = pathlib.Path("un/word/document.xml")
 RELS = pathlib.Path("un/word/_rels/document.xml.rels")
 CAT = pathlib.Path("/home/claude/dcgov/docs/resultados/catalogo/informe")
+DOCS = pathlib.Path("/home/claude/dcgov/docs")
 MEDIA = pathlib.Path("un/word/media")
 
 ANCHO_CM, ALTO_MAX_CM = 13.5, 14.5
@@ -41,6 +42,7 @@ fin: una sola orientacion, un salto de pagina por figura y ninguna seccion nueva
 FUENTE_PROPIA = "Fuente: elaboración propia."
 FUENTE_CORRIDA = "Fuente: elaboración propia a partir de la corrida del experimento."
 FUENTE_TAX = "Fuente: elaboración propia a partir del registro de la taxonomía."
+FUENTE_CAPTURA = "Fuente: captura de pantalla del artefacto en ejecución."
 
 esc = lambda t: html.escape(t, quote=False)  # noqa: E731
 
@@ -115,6 +117,25 @@ BLOQUES = [
             ("e06_estudio_de_adopcion", "Estudio de adopción: el proceso sobre tres fuentes ajenas.", FUENTE_PROPIA),
         ],
    ),
+    (
+        "7b",  # cierra 7.1.3, tras el estudio de adopcion: el artefacto en manos de un usuario
+        "Figuras del artefacto en uso",
+        "Las figuras que siguen son capturas de pantalla del artefacto en manos de un usuario, y no "
+        "figuras construidas desde los datos: el taller del portal con una fuente cargada, paso a paso; la "
+        "compuerta de citas rechazando una regla; la mesa de gobierno sobre la cuarentena de una carga; y "
+        "el tablero publicado en el espacio de trabajo de Databricks sobre las tablas que dejó la corrida "
+        "real del paso de Bronze a Silver.",
+        [
+            ("portal/capturas/taller_1_datos", "El taller del portal, paso 1: los datos cargados y su perfil.", FUENTE_CAPTURA),
+            ("portal/capturas/taller_2_documento", "El taller del portal, paso 2: el documento con sus localizadores.", FUENTE_CAPTURA),
+            ("portal/capturas/taller_3_reglas", "El taller del portal, paso 3: reglas admitidas y reglas devueltas por el censo.", FUENTE_CAPTURA),
+            ("portal/capturas/taller_3b_compuerta", "La compuerta de citas rechaza una regla con un localizador que el documento no tiene.", FUENTE_CAPTURA),
+            ("portal/capturas/taller_4_contrato", "El taller del portal, paso 4: el contrato ODCS que sale del proceso.", FUENTE_CAPTURA),
+            ("portal/capturas/gobierno", "La mesa de gobierno sobre la cuarentena exportada de una carga.", FUENTE_CAPTURA),
+            ("tablero/capturas/databricks-resultados", "El tablero en el espacio de trabajo de Databricks: los resultados del experimento.", FUENTE_CAPTURA),
+            ("tablero/capturas/databricks-operacion", "El tablero en el espacio de trabajo de Databricks: la frontera en operación.", FUENTE_CAPTURA),
+        ],
+   ),
 ]
 
 
@@ -122,6 +143,14 @@ BLOQUES = [
 # fuente. Sin esto, una figura es un adorno entre dos parrafos; con esto, el
 # lector sabe que buscar antes de pasar la pagina.
 LECTURAS = {
+    "portal/capturas/taller_1_datos": "El usuario arrastra un CSV y el taller lo perfila sin consultar la documentación: tipo observado, vacíos, distintos y valores de muestra por columna. Es todo lo que un perfilador puede decir de los datos, y ninguna de esas columnas es todavía una regla.",
+    "portal/capturas/taller_2_documento": "El documento que define las variables, leído y partido en localizadores (aquí los identificadores de variable del manual). De este texto salen las citas, y contra él se verifica cada una carácter por carácter.",
+    "portal/capturas/taller_3_reglas": "Las reglas admitidas, con su dimensión, su cita, cuántas filas evaluó el censo y cuántas violan la regla; debajo, lo que no entró y por qué: dos reglas bien citadas que los datos refutan vuelven con su tasa en vez de entrar al contrato.",
+    "portal/capturas/taller_3b_compuerta": "Una regla escrita a mano con una cita a un localizador que el documento no tiene. La compuerta de forma la devuelve con el motivo exacto, antes de que el censo la ejecute: una cita bien formada a algo ausente no entra.",
+    "portal/capturas/taller_4_contrato": "El contrato ODCS v3.1.0 con el perfil de procedencia, listo para descargar: cada regla lleva su cita en authoritativeDefinitions y su censo en customProperties, y pasa la misma orden de validación del artefacto.",
+    "portal/capturas/gobierno": "La cuarentena de una carga, regla por regla a la izquierda y fila por fila a la derecha, con las columnas que la regla relaciona marcadas y el mensaje del motor. El responsable decide con cinco motivos y la decisión sale con quién y cuándo para que dcgov remediar la escriba en la tabla.",
+    "tablero/capturas/databricks-resultados": "La primera página del tablero AI/BI publicado en el espacio de trabajo, sobre las tablas Delta que dejó la publicación de las corridas: la tabla de la sustentación por verdad-terreno, la cobertura por aridad, quién cubre qué y la serie por corrida.",
+    "tablero/capturas/databricks-operacion": "La segunda página, sobre la carga real del paso de Bronze a Silver con el contrato de L4: cómo salió la última carga de cada fuente, la tasa de cuarentena por versión del contrato, las reglas más incumplidas con su localizador y las columnas que el contrato gobierna.",
     "a01_inventario_de_formas": "Las quince formas van ordenadas por número de instancias. Una sola, el valor fuera del dominio declarado por el instrumento, reúne catorce de las treinta y seis; once formas tienen una instancia cada una, y entre ellas están casi todas las que relacionan campos.",
     "a02_instancias_por_procedencia": "Veintinueve de las treinta y seis instancias necesitan la definición de la variable en prosa, y solo cuatro salen de la distribución observada. Esa proporción es la que fija qué puede alcanzar un perfilador y qué no, antes de medir nada.",
     "a03_instancias_por_alcance": "Dieciséis instancias relacionan campos de la misma fila, una relaciona filas y una se contrasta con un catálogo, frente a dieciocho de un solo campo. La mitad de lo que la taxonomía declara no se puede expresar columna por columna.",
@@ -168,6 +197,7 @@ ANCLAS = {
     "4": "La contribución de este trabajo no es ese proceso, que converge",
     "6": "A la fecha de esta versión del informe",
     "7": "La primera medición sobre el caso de EEVV Nacimientos 2023",
+    "7b": "En las tres fuentes el proceso terminó y el contrato validó",
 }
 
 x = DOC.read_text(encoding="utf8")
@@ -280,6 +310,9 @@ LLAMADAS = {
     "7": "La Figura {matriz} es la central del capítulo: lo que muestra no es cuánto detecta cada línea "
          "sino dónde deja de detectar. Las Figuras {primera} a {ultima_b} presentan la medición, y las "
          "Figuras {rigor} a {ultima} documentan el rigor del procedimiento.",
+    "7b": "Las Figuras {primera} a {contrato} recorren los cuatro pasos del taller (la {cierre} es la "
+          "compuerta devolviendo una regla); la Figura {medio} es la mesa de gobierno; las Figuras "
+          "{siguiente} y {ultima} son el tablero publicado en el espacio de trabajo.",
 }
 
 for clave, titulo, lead, figuras in BLOQUES:
@@ -288,6 +321,7 @@ for clave, titulo, lead, figuras in BLOQUES:
         "primera": primera,
         "ultima": primera + len(figuras) - 1,
         "cierre": primera + 3,
+        "contrato": primera + 4,
         "medio": primera + 5,
         "siguiente": primera + 6,
         "hallazgo": primera + 2,
@@ -299,10 +333,11 @@ for clave, titulo, lead, figuras in BLOQUES:
     lead = lead + " " + LLAMADAS[clave].format(**numeros)
     piezas = [encabezado(titulo, 2), parrafo(lead, sangria=True)]
     for archivo, pie, fuente in figuras:
-        origen = CAT / f"{archivo}.png"
+        # Las figuras del catalogo viven en CAT; las capturas de pantalla, en docs/.
+        origen = (DOCS / f"{archivo}.png") if "/" in archivo else (CAT / f"{archivo}.png")
         if not origen.exists():
             raise SystemExit(f"falta la figura {origen}")
-        destino = f"fig_{archivo}.png"
+        destino = f"fig_{archivo.replace('/', '_')}.png"
         (MEDIA / destino).write_bytes(origen.read_bytes())
         w, h = Image.open(origen).size
         ancho = min(ANCHO_CM, ALTO_MAX_CM * w / h)
