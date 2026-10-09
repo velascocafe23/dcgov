@@ -31,6 +31,8 @@ dbutils.widgets.text("esquema", "dcgov")
 dbutils.widgets.text("volumen", "/Volumes/az_dbk_sva/dcgov/eevv")
 dbutils.widgets.text("corridas", "", "Marcas de tiempo separadas por + (vacio = todas)")
 dbutils.widgets.text("registro", "dcgov.taxonomies.eevv_nacimientos_2023")
+dbutils.widgets.text("fuente", "eevv_2023", "Fuente de la frontera en operacion (sus vistas por fuente)")
+dbutils.widgets.text("clave", "row_id", "Clave de fila de esa fuente")
 
 CATALOGO = dbutils.widgets.get("catalogo")
 ESQUEMA = dbutils.widgets.get("esquema")
@@ -105,5 +107,29 @@ for trozo in sql.split(";"):
     if tiene_sentencia(trozo):
         spark.sql(trozo)
         creadas += 1
-print(f"{creadas} vistas creadas")
+print(f"{creadas} vistas del experimento creadas")
+
+# Y las vistas de la frontera en operacion (tablero.sql), que el tablero AI/BI
+# lee en su segunda pagina. Antes habia que crearlas a mano con la CLI de SQL y
+# nadie lo hacia: la primera publicacion del tablero (9 de octubre de 2026) se
+# encontro v_reglas_mas_incumplidas sin crear. Las vistas por fuente llevan la
+# fuente y su clave de fila como parametros.
+operacion = open(os.path.abspath("../observabilidad/tablero.sql")).read()
+operacion = (
+    operacion.replace("${catalogo}", CATALOGO)
+    .replace("${esquema}", ESQUEMA)
+    .replace("${fuente}", dbutils.widgets.get("fuente"))
+    .replace("${clave}", dbutils.widgets.get("clave"))
+)
+operacion = "\n".join(linea for linea in operacion.splitlines() if not linea.strip().startswith("--"))
+creadas = 0
+for trozo in operacion.split(";"):
+    if tiene_sentencia(trozo):
+        try:
+            spark.sql(trozo)
+            creadas += 1
+        except Exception as exc:  # una vista sobre una tabla que esta carga no dejo
+            nombre = trozo.strip().split(" AS")[0].replace("CREATE OR REPLACE VIEW ", "")
+            print(f"no se creo {nombre}: {str(exc).splitlines()[0][:160]}")
+print(f"{creadas} vistas de la frontera en operacion creadas")
 display(spark.table(f"{CATALOGO}.{ESQUEMA}.v_comparativa"))

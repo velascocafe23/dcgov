@@ -73,6 +73,8 @@ resources:
               volumen: /Volumes/${var.catalog}/${var.schema}/eevv
               corridas: ""
               registro: dcgov.taxonomies.eevv_nacimientos_2023
+              fuente: eevv_2023
+              clave: row_id
 
     pipeline:
       name: "[dcgov] Pipeline Bronze-Silver con validacion por contrato (sesion 7)"
