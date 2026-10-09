@@ -1,6 +1,6 @@
 """El paquete de la entrega, armado desde lo que el repositorio versiona.
 
-    make entrega        # escribe dist/dcgov-<version>-entrega.zip
+    make entrega        # escribe dist/dcgov-<version>-entrega.zip y dist/dcgov-<version>-codigo.zip
 
 Sale de `git archive HEAD` y no del arbol de trabajo: lo que no esta confirmado
 no entra, y dos personas que corran esto sobre el mismo commit obtienen el mismo
@@ -10,6 +10,11 @@ El paquete ordena las seis piezas de docs/entrega.md en carpetas numeradas, con
 un LEEME.md que dice que abrir primero en cada una. La carpeta 02_codigo lleva el
 repositorio entero en ese commit, salvo las versiones anteriores del informe, que
 siguen en el historial de git y en los releases anteriores.
+
+Sale en dos ficheros para que cada uno quepa en los limites habituales de
+adjuntos (30 MB): `-entrega.zip` con el informe y las carpetas 03 a 07, y
+`-codigo.zip` con la carpeta 02. Descomprimidos en el mismo sitio forman una
+sola carpeta. El informe va una sola vez, en 01, y no repetido dentro del codigo.
 """
 
 # ruff: noqa: E501  (la tabla del LEEME es markdown y va en una linea por fila)
@@ -79,7 +84,7 @@ Este paquete se arma con `make entrega` desde ese commit; nada en él está escr
 | Carpeta | Pieza | Qué abrir |
 |---|---|---|
 | `01_documento_final` | El informe | `Informe_Final_MCD_UPB_Velasco_{informe}.pdf` (y el `.docx` editable) |
-| `02_codigo` | El código completo | `dcgov-{version}/README.md`; para reproducir, `dcgov-{version}/REPRODUCIR.md` |
+| `02_codigo` | El código completo (viene en `dcgov-{version}-codigo.zip`; descomprímalo en este mismo sitio) | `dcgov-{version}/README.md`; para reproducir, `dcgov-{version}/REPRODUCIR.md` |
 | `03_tablero_de_resultados` | El tablero | `autocontenido/index.html` en un navegador, sin instalar nada; `databricks/` trae la definición del tablero AI/BI y las capturas del tablero publicado |
 | `04_carga_de_datos_nuevos` | El artefacto para fuentes nuevas | `portal/index.html` (el taller, con un ejemplo cargable) y `adopcion.md` (la guía paso a paso sobre los taxis de Nueva York) |
 | `05_mesa_de_gobierno` | Decidir si un dato en cuarentena está bien | `gobierno.html` en un navegador, con `cuarentena_de_ejemplo.csv`; `gobierno.md` explica el circuito hasta `dcgov remediar` |
@@ -102,7 +107,9 @@ Databricks lo dice `REPRODUCIR.md`, con el paso que hay que dar.
 
 Los microdatos del DANE (se descargan del catálogo del DANE con la orden que
 indica `REPRODUCIR.md`) y las versiones anteriores del informe, que están en el
-historial del repositorio y en sus releases.
+historial del repositorio y en sus releases. El informe vigente va en
+`01_documento_final` y no se repite dentro de `02_codigo/dcgov-{version}/docs/tesis`,
+donde están sus fuentes (`informe.md` y los guiones que lo construyen).
 """
 
 
@@ -222,7 +229,10 @@ def main() -> int:
             "CITATION.cff",
         )
 
-        # 02 · el repositorio entero, al final para no copiar desde lo que ya se movio
+        # 02 · el repositorio entero, al final para no copiar desde lo que ya se movio;
+        # sin el informe, que ya va en 01
+        for p in (repo / "docs" / "tesis").glob(f"Informe_Final_MCD_UPB_Velasco_{informe}.*"):
+            p.unlink()
         shutil.move(str(repo), d["02_codigo"] / repo.name)
 
         (paquete / "LEEME.md").write_text(
@@ -230,18 +240,23 @@ def main() -> int:
         )
 
         DIST.mkdir(exist_ok=True)
-        salida = DIST / f"dcgov-{v}-entrega.zip"
-        salida.unlink(missing_ok=True)
-        with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-            for p in sorted(paquete.rglob("*")):
-                if p.is_file() and "__pycache__" not in p.parts:
-                    z.write(p, p.relative_to(paquete.parent))
-        n = sum(1 for _ in zipfile.ZipFile(salida).namelist())
-
-    print(
-        f"{salida.relative_to(RAIZ)}: {salida.stat().st_size / 1e6:.1f} MB, {n} ficheros, "
-        f"commit {commit}, informe {informe}"
-    )
+        partes = {
+            DIST / f"dcgov-{v}-entrega.zip": lambda rel: rel.parts[1] != "02_codigo",
+            DIST / f"dcgov-{v}-codigo.zip": lambda rel: rel.parts[1] in ("02_codigo", "LEEME.md"),
+        }
+        for salida, entra in partes.items():
+            salida.unlink(missing_ok=True)
+            n = 0
+            with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+                for p in sorted(paquete.rglob("*")):
+                    rel = p.relative_to(paquete.parent)
+                    if p.is_file() and "__pycache__" not in p.parts and entra(rel):
+                        z.write(p, rel)
+                        n += 1
+            print(
+                f"{salida.relative_to(RAIZ)}: {salida.stat().st_size / 2**20:.1f} MiB, {n} ficheros, "
+                f"commit {commit}, informe {informe}"
+            )
     return 0
 
 
