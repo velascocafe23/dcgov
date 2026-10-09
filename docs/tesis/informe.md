@@ -382,6 +382,24 @@ Figura 41. Artefactos congelados y su huella.
 
 Figura 42. Estudio de adopción: el proceso sobre tres fuentes ajenas.
 
+Figura 43. El taller del portal, paso 1: los datos cargados y su perfil.
+
+Figura 44. El taller del portal, paso 2: el documento con sus localizadores.
+
+Figura 45. El taller del portal, paso 3: reglas admitidas y reglas devueltas por el censo.
+
+Figura 46. La compuerta de citas rechaza una regla con un localizador que el documento no tiene.
+
+Figura 47. El taller del portal, paso 4: el contrato ODCS que sale del proceso.
+
+Figura 48. La mesa de gobierno sobre la cuarentena exportada de una carga.
+
+Figura 49. El tablero en el espacio de trabajo de Databricks: los resultados del experimento.
+
+Figura 50. El tablero en el espacio de trabajo de Databricks: la frontera en operación.
+
+Figura 51. El tablero en el espacio de trabajo de Databricks: las reglas más incumplidas con el localizador de su documento.
+
 
 
 
@@ -1428,6 +1446,82 @@ Queda una pregunta distinta de la de si las cifras son correctas: la de si salen
 El experimento mide el proceso sobre una fuente, y el objetivo general lo quiere usable sobre cualquiera que tenga documentación. Para separar las dos cosas se corrió la superficie de autoría completa, sin tocar código y sin intervención, sobre tres fuentes públicas que no son EEVV y que cualquiera puede descargar: los contratos electrónicos de SECOP II, publicados por Colombia Compra Eficiente (50.000 filas y 95 columnas, con la descripción de cada campo tomada del portal de datos abiertos), los listados de Bogotá de Inside Airbnb (datos de una empresa privada publicados bajo CC BY 4.0, 19.505 filas y 90 columnas, con su diccionario en una hoja de cálculo) y los viajes en taxi amarillo de enero de 2026 de la comisión de taxis de Nueva York (50.000 filas y 20 columnas, con su diccionario en PDF). Son dos países, dos sectores y tres formas de documentación. Lo que se mide aquí no es cuántos fallos detecta el contrato, porque eso exige una taxonomía y un corpus corrompido por fuente que este trabajo no construyó, sino si el proceso corre de principio a fin y qué produce: propuestas, lo que la compuerta de forma descarta y por qué, lo que el censo devuelve, lo que entra al contrato, cuántas reglas relacionan dos o más columnas y si el contrato valida contra el estándar.
 
 En las tres fuentes el proceso terminó y el contrato validó contra ODCS v3.1.0 y el perfil de procedencia. Sobre SECOP II el modelo propuso 90 reglas, la compuerta descartó 26, el censo devolvió 12 y entraron 52, 22 de ellas entre campos, que gobiernan 46 de las 95 columnas; sobre Inside Airbnb, 98 propuestas, 12 descartadas, 13 devueltas y 73 aceptadas, 20 entre campos, sobre 39 de las 54 columnas que el diccionario documenta (de 90 en el fichero); sobre los taxis de Nueva York, 36 propuestas, 10 descartadas, 12 devueltas y 14 aceptadas, 4 entre campos, sobre 15 de 20 columnas. Lo que la compuerta descartó cambia con la fuente y es un resultado en sí mismo: en SECOP II las 26 propuestas descartadas convertían tipos sin TRY_CAST, que el dialecto prohíbe porque en modo ANSI una conversión fallida detiene la carga entera; en Inside Airbnb las 12 eran repeticiones de una expresión ya propuesta; y en los taxis siete de las diez citaban texto que el diccionario no dice, que es la familia de fallo para la que la compuerta de citas se escribió. Lo que el censo devolvió es igual de instructivo, porque en las tres fuentes devolvió reglas bien citadas que los datos refutan: en los taxis, un dominio de dos códigos de proveedor copiado literalmente del diccionario, que el 98 % de los viajes no cumple porque el texto extraído del PDF perdió los otros dos códigos que el fichero usa; en SECOP II, campos de la sección ambiental que el diccionario declara como Si o No y que vienen vacíos o con otro valor en casi todas las filas; en Inside Airbnb, un identificador que la regla quiso entero de 32 bits y que en el 77 % de las filas no cabe. Son los casos en que la documentación y el dato discrepan, y el proceso los deja en la cola de revisión con su cifra en vez de meterlos al contrato o de perderlos. Cada corrida deja la entrada exacta del modelo con su huella, las respuestas crudas, el acta, la cola de revisión y el contrato en la carpeta del estudio de adopción del repositorio, y los mismos dos ficheros que la preparación produce, la muestra y el documento con un localizador por campo, se pueden cargar en el taller del portal, cuyo contrato pasa la misma compuerta de validación. Lo que este estudio no dice es si esas reglas detectan fallos reales en esas fuentes: eso es el segundo caso de estudio, y sigue pendiente.
+
+Figuras del artefacto en uso
+
+Las figuras que siguen son capturas de pantalla del artefacto en manos de un usuario, y no figuras construidas desde los datos: el taller del portal con una fuente cargada, paso a paso; la compuerta de citas rechazando una regla; la mesa de gobierno sobre la cuarentena de una carga; y el tablero publicado en el espacio de trabajo de Databricks sobre las tablas que dejó la corrida real del paso de Bronze a Silver. Las Figuras 43 a 47 recorren los cuatro pasos del taller (la 46 es la compuerta devolviendo una regla); la Figura 48 es la mesa de gobierno; las Figuras 49 a 51 son el tablero publicado en el espacio de trabajo.
+
+Figura 43. El taller del portal, paso 1: los datos cargados y su perfil.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+El usuario arrastra un CSV y el taller lo perfila sin consultar la documentación: tipo observado, vacíos, distintos y valores de muestra por columna. Es todo lo que un perfilador puede decir de los datos, y ninguna de esas columnas es todavía una regla.
+
+Figura 44. El taller del portal, paso 2: el documento con sus localizadores.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+El documento que define las variables, leído y partido en localizadores (aquí los identificadores de variable del manual). De este texto salen las citas, y contra él se verifica cada una carácter por carácter.
+
+Figura 45. El taller del portal, paso 3: reglas admitidas y reglas devueltas por el censo.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+Las reglas admitidas, con su dimensión, su cita, cuántas filas evaluó el censo y cuántas violan la regla; debajo, lo que no entró y por qué: dos reglas bien citadas que los datos refutan vuelven con su tasa en vez de entrar al contrato.
+
+Figura 46. La compuerta de citas rechaza una regla con un localizador que el documento no tiene.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+Una regla escrita a mano con una cita a un localizador que el documento no tiene. La compuerta de forma la devuelve con el motivo exacto, antes de que el censo la ejecute: una cita bien formada a algo ausente no entra.
+
+Figura 47. El taller del portal, paso 4: el contrato ODCS que sale del proceso.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+El contrato ODCS v3.1.0 con el perfil de procedencia, listo para descargar: cada regla lleva su cita en authoritativeDefinitions y su censo en customProperties, y pasa la misma orden de validación del artefacto.
+
+Figura 48. La mesa de gobierno sobre la cuarentena exportada de una carga.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+La cuarentena de una carga, regla por regla a la izquierda y fila por fila a la derecha, con las columnas que la regla relaciona marcadas y el mensaje del motor. El responsable decide con cinco motivos y la decisión sale con quién y cuándo para que dcgov remediar la escriba en la tabla.
+
+Figura 49. El tablero en el espacio de trabajo de Databricks: los resultados del experimento.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+La primera página del tablero AI/BI publicado en el espacio de trabajo, sobre las tablas Delta que dejó la publicación de las corridas: la tabla de la sustentación por verdad-terreno, la cobertura por aridad, quién cubre qué y la serie por corrida.
+
+Figura 50. El tablero en el espacio de trabajo de Databricks: la frontera en operación.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+La segunda página, sobre la carga real del paso de Bronze a Silver con el contrato de L4: cómo salió la última carga de cada fuente, la tasa de cuarentena por versión del contrato, las reglas más incumplidas con su localizador y las columnas que el contrato gobierna.
+
+Figura 51. El tablero en el espacio de trabajo de Databricks: las reglas más incumplidas con el localizador de su documento.
+
+
+
+Fuente: captura de pantalla del artefacto en ejecución.
+
+El detalle de la misma página: cada regla incumplida con la dimensión, el localizador del documento que la justifica y cuántas filas de la carga la violan. Es la trazabilidad del contrato puesta donde el responsable mira cuando algo sale mal: de la fila en cuarentena a la frase del manual.
 
 
 

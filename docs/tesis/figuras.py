@@ -134,6 +134,7 @@ BLOQUES = [
             ("portal/capturas/gobierno", "La mesa de gobierno sobre la cuarentena exportada de una carga.", FUENTE_CAPTURA),
             ("tablero/capturas/databricks-resultados", "El tablero en el espacio de trabajo de Databricks: los resultados del experimento.", FUENTE_CAPTURA),
             ("tablero/capturas/databricks-operacion", "El tablero en el espacio de trabajo de Databricks: la frontera en operación.", FUENTE_CAPTURA),
+            ("tablero/capturas/databricks-reglas", "El tablero en el espacio de trabajo de Databricks: las reglas más incumplidas con el localizador de su documento.", FUENTE_CAPTURA),
         ],
    ),
 ]
@@ -151,6 +152,7 @@ LECTURAS = {
     "portal/capturas/gobierno": "La cuarentena de una carga, regla por regla a la izquierda y fila por fila a la derecha, con las columnas que la regla relaciona marcadas y el mensaje del motor. El responsable decide con cinco motivos y la decisión sale con quién y cuándo para que dcgov remediar la escriba en la tabla.",
     "tablero/capturas/databricks-resultados": "La primera página del tablero AI/BI publicado en el espacio de trabajo, sobre las tablas Delta que dejó la publicación de las corridas: la tabla de la sustentación por verdad-terreno, la cobertura por aridad, quién cubre qué y la serie por corrida.",
     "tablero/capturas/databricks-operacion": "La segunda página, sobre la carga real del paso de Bronze a Silver con el contrato de L4: cómo salió la última carga de cada fuente, la tasa de cuarentena por versión del contrato, las reglas más incumplidas con su localizador y las columnas que el contrato gobierna.",
+    "tablero/capturas/databricks-reglas": "El detalle de la misma página: cada regla incumplida con la dimensión, el localizador del documento que la justifica y cuántas filas de la carga la violan. Es la trazabilidad del contrato puesta donde el responsable mira cuando algo sale mal: de la fila en cuarentena a la frase del manual.",
     "a01_inventario_de_formas": "Las quince formas van ordenadas por número de instancias. Una sola, el valor fuera del dominio declarado por el instrumento, reúne catorce de las treinta y seis; once formas tienen una instancia cada una, y entre ellas están casi todas las que relacionan campos.",
     "a02_instancias_por_procedencia": "Veintinueve de las treinta y seis instancias necesitan la definición de la variable en prosa, y solo cuatro salen de la distribución observada. Esa proporción es la que fija qué puede alcanzar un perfilador y qué no, antes de medir nada.",
     "a03_instancias_por_alcance": "Dieciséis instancias relacionan campos de la misma fila, una relaciona filas y una se contrasta con un catálogo, frente a dieciocho de un solo campo. La mitad de lo que la taxonomía declara no se puede expresar columna por columna.",
@@ -197,7 +199,7 @@ ANCLAS = {
     "4": "La contribución de este trabajo no es ese proceso, que converge",
     "6": "A la fecha de esta versión del informe",
     "7": "La primera medición sobre el caso de EEVV Nacimientos 2023",
-    "7b": "En las tres fuentes el proceso terminó y el contrato validó",
+    "7b": "Antes de interpretar las cifras hay que reportar los controles",
 }
 
 x = DOC.read_text(encoding="utf8")
@@ -312,7 +314,7 @@ LLAMADAS = {
          "Figuras {rigor} a {ultima} documentan el rigor del procedimiento.",
     "7b": "Las Figuras {primera} a {contrato} recorren los cuatro pasos del taller (la {cierre} es la "
           "compuerta devolviendo una regla); la Figura {medio} es la mesa de gobierno; las Figuras "
-          "{siguiente} y {ultima} son el tablero publicado en el espacio de trabajo.",
+          "{siguiente} a {ultima} son el tablero publicado en el espacio de trabajo.",
 }
 
 for clave, titulo, lead, figuras in BLOQUES:
