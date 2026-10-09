@@ -145,6 +145,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -156,7 +161,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Linea",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "origen_reglas",
@@ -167,7 +180,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "De donde salen sus reglas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "recall",
@@ -178,7 +199,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Recall",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "precision",
@@ -189,7 +218,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "Precision",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "fp_filas_limpias",
@@ -200,7 +237,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 4
+                    "visible": true,
+                    "order": 4,
+                    "title": "FP en filas limpias",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "fp_trampas",
@@ -211,7 +256,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 5
+                    "visible": true,
+                    "order": 5,
+                    "title": "FP sobre trampas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "instancias_cubiertas",
@@ -222,7 +275,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 6
+                    "visible": true,
+                    "order": 6,
+                    "title": "Instancias cubiertas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "instancias_totales",
@@ -233,7 +294,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 7
+                    "visible": true,
+                    "order": 7,
+                    "title": "De",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "detecciones",
@@ -244,7 +313,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 8
+                    "visible": true,
+                    "order": 8,
+                    "title": "Detecciones",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "ledger_checksum",
@@ -255,7 +332,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 9
+                    "visible": true,
+                    "order": 9,
+                    "title": "Verdad-terreno",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
@@ -490,6 +575,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -501,7 +591,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Instancia",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "campos_que_relaciona",
@@ -512,7 +610,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "Campos",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "inyectadas",
@@ -523,7 +629,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Inyectadas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "mejor_recall",
@@ -534,7 +648,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "Mejor recall",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
@@ -596,6 +718,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -607,7 +734,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Instancia",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "campos_que_relaciona",
@@ -618,7 +753,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "Campos",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "linea",
@@ -629,7 +772,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Linea",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "inyectadas",
@@ -640,7 +791,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "Inyectadas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "detectadas",
@@ -651,7 +810,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 4
+                    "visible": true,
+                    "order": 4,
+                    "title": "Detectadas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "recall",
@@ -662,7 +829,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 5
+                    "visible": true,
+                    "order": 5,
+                    "title": "Recall",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "cubierta",
@@ -673,7 +848,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 6
+                    "visible": true,
+                    "order": 6,
+                    "title": "Cubierta",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
@@ -800,6 +983,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -811,7 +999,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Corrida",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "momento",
@@ -822,7 +1018,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "Momento",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "ledger_checksum",
@@ -833,7 +1037,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Verdad-terreno",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "n_filas",
@@ -844,7 +1056,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "Filas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "lineas_medidas",
@@ -855,7 +1075,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 4
+                    "visible": true,
+                    "order": 4,
+                    "title": "Lineas medidas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "modelo_l2",
@@ -866,7 +1094,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 5
+                    "visible": true,
+                    "order": 5,
+                    "title": "Modelo de L2",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "modelo_l5",
@@ -877,7 +1113,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 6
+                    "visible": true,
+                    "order": 6,
+                    "title": "Modelo de L5",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
@@ -961,6 +1205,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -972,7 +1221,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Fuente",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "contrato_version",
@@ -983,7 +1240,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "Version del contrato",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "filas_entrada",
@@ -994,7 +1259,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Entraron",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "filas_conformes",
@@ -1005,7 +1278,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "A Silver",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "filas_cuarentena",
@@ -1016,7 +1297,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 4
+                    "visible": true,
+                    "order": 4,
+                    "title": "A cuarentena",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "filas_con_advertencia",
@@ -1027,7 +1316,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 5
+                    "visible": true,
+                    "order": 5,
+                    "title": "Con advertencia",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "tasa_cuarentena",
@@ -1038,7 +1335,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 6
+                    "visible": true,
+                    "order": 6,
+                    "title": "Tasa",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "ultima_ejecucion",
@@ -1049,7 +1354,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 7
+                    "visible": true,
+                    "order": 7,
+                    "title": "Ultima carga",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
@@ -1168,6 +1481,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -1179,7 +1497,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Fuente",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "regla",
@@ -1190,7 +1516,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "Regla",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "incumplimientos",
@@ -1201,7 +1535,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Incumplimientos",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "filas_afectadas",
@@ -1212,7 +1554,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "Filas",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "localizadores",
@@ -1223,7 +1573,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 4
+                    "visible": true,
+                    "order": 4,
+                    "title": "Donde lo dice el documento",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
@@ -1273,6 +1631,11 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
@@ -1284,7 +1647,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 0
+                    "visible": true,
+                    "order": 0,
+                    "title": "Tabla",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "columna",
@@ -1295,7 +1666,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 1
+                    "visible": true,
+                    "order": 1,
+                    "title": "Columna",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "estado",
@@ -1306,7 +1685,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 2
+                    "visible": true,
+                    "order": 2,
+                    "title": "Estado",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   },
                   {
                     "fieldName": "reglas",
@@ -1317,7 +1704,15 @@
                     ],
                     "type": "string",
                     "displayAs": "string",
-                    "order": 3
+                    "visible": true,
+                    "order": 3,
+                    "title": "Reglas que la gobiernan",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
                   }
                 ]
               },
