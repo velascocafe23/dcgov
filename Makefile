@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -116,6 +116,9 @@ exportar-recalculo: install ## (una vez, con los microdatos presentes) producir 
 		--ledger data/processed/eevv_2023_ledger.csv \
 		--excluidas data/processed/eevv_2023_nativas.csv \
 		--destino $(RECALCULO)
+
+entrega: ## El paquete de la entrega desde el commit actual (dist/dcgov-<version>-entrega.zip); arbol limpio
+	$(BIN)/python scripts/empaquetar_entrega.py
 
 reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demos, recalculo y verificacion
 	$(BIN)/pytest -q

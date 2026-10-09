@@ -62,7 +62,7 @@ El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), qu
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
 | OE4 · Evaluar con experimento controlado | **completo en un caso** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`) · falta el segundo caso de estudio |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_9.docx`](docs/tesis/) (la V1.8 va adjunta al [release v1.8.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.8.0)) · 177 páginas, 51 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), una sola orientación vertical, todas las compuertas en verde.
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_9.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.9.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0) · 177 páginas, 51 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), una sola orientación vertical, todas las compuertas en verde.
 
 ## El lenguaje de contratos
 
@@ -166,7 +166,7 @@ make tablero-estatico             # el mismo tablero en docs/tablero/index.html,
 
 Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_sva` y el volumen, `az_dbk_sva.dcgov.eevv`.
 
-La entrega completa, pieza por pieza y con cómo se comprueba cada una, está en [`docs/entrega.md`](docs/entrega.md); el código y el informe, congelados, en el [release v1.8.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.8.0). Para poner dcgov sobre una fuente nueva, con su documentación, la guía paso a paso sobre un caso ya corrido (los taxis de Nueva York) está en [`docs/adopcion.md`](docs/adopcion.md).
+La entrega completa, pieza por pieza y con cómo se comprueba cada una, está en [`docs/entrega.md`](docs/entrega.md); el código y el informe, congelados, en el [release v1.9.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0), con un paquete de entrega que trae las seis piezas ordenadas. Para poner dcgov sobre una fuente nueva, con su documentación, la guía paso a paso sobre un caso ya corrido (los taxis de Nueva York) está en [`docs/adopcion.md`](docs/adopcion.md).
 
 | Línea | Origen de las reglas | Qué representa |
 |---|---|---|

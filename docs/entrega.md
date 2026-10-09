@@ -1,14 +1,15 @@
 # La entrega, pieza por pieza
 
 Lo que se entrega con la tesis, dónde está cada cosa y cómo se comprueba. Todo
-está en el repositorio en la versión `v1.8.0`, publicada como [release en GitHub](https://github.com/velascocafe23/dcgov/releases/tag/v1.8.0)
-con el informe en Word y PDF y el acta de la ronda 10 adjuntos; nada de lo que
+está en el repositorio en la versión `v1.9.0`, publicada como [release en GitHub](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0)
+con el informe en Word y PDF y el paquete `dcgov-1.9.0-entrega.zip`, que trae las seis
+piezas en carpetas numeradas con un índice; nada de lo que
 sigue requiere los microdatos del DANE salvo donde se dice.
 
 | # | Pieza | Dónde | Cómo se comprueba |
 |---|---|---|---|
 | 1 | **Documento final** | `docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_9.docx` y `.pdf` (177 páginas, 51 figuras, anexos A, B y C; las Figuras 43 a 51 son capturas del artefacto en uso) | `sh docs/tesis/construir.sh V1_9 <dir>` lo reconstruye desde `informe.md` y pasa sus compuertas (higiene, cotejo, espaciado, listas, bibliografía, tabla de contenido) |
-| 2 | **Código** | este repositorio, etiqueta `v1.8.0`; `CITATION.cff`; paquete `dcgov` 1.8.0 | `make reproducir`: pruebas, demostraciones, banco adversario, validación de contratos, verificación contra el manifiesto y recálculo de las 806 cifras del capítulo 7 |
+| 2 | **Código** | este repositorio, etiqueta `v1.9.0`; `CITATION.cff`; paquete `dcgov` 1.9.0 | `make reproducir`: pruebas, demostraciones, banco adversario, validación de contratos, verificación contra el manifiesto y recálculo de las 806 cifras del capítulo 7 |
 | 3 | **Tablero de resultados** | el AI/BI de Databricks (`observabilidad/`, `make tablero-publicar`; capturas del tablero publicado en `docs/tablero/capturas/databricks-*.png`) y su versión autocontenida con capturas (`docs/tablero/index.html`, `docs/tablero/capturas/`) | `make tablero-estatico`; las cifras salen de `docs/resultados/` |
 | 4 | **Artefacto para cargar datos nuevos con su documentación** | la guía paso a paso sobre un caso corrido, `docs/adopcion.md`; el taller del portal (`docs/portal/index.html`); `make adopcion-preparar` y `make adopcion`; `plantilla/` | `docs/resultados/adopcion/` trae las tres corridas con su entrada, su acta y su contrato validado |
 | 5 | **Mesa de gobierno** (¿este dato está bien o no?) | `docs/portal/gobierno.html` y `dcgov remediar`; `docs/gobierno.md` | `tests/test_gobierno.py`, de extremo a extremo sobre la cuarentena de la demostración |

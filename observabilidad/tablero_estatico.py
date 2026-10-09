@@ -30,6 +30,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 RES = RAIZ / "docs" / "resultados"
 CAT = RES / "catalogo"
 SALIDA = RAIZ / "docs" / "tablero" / "index.html"
+# El portal enlaza su tablero como tablero.html, a su lado: la misma pagina, para
+# que el enlace funcione abierto desde el repositorio, el paquete o el portal publicado.
+COPIA_DEL_PORTAL = RAIZ / "docs" / "portal" / "tablero.html"
 
 ITERACIONES = [
     ("sesion8", "Iteración 1 · preinscrita"),
@@ -350,8 +353,11 @@ if (location.hash === '#operacion') mostrar('operacion');
 
 def main() -> int:
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    SALIDA.write_text(pagina(), encoding="utf8")
+    html = pagina()
+    SALIDA.write_text(html, encoding="utf8")
+    COPIA_DEL_PORTAL.write_text(html, encoding="utf8")
     print(f"{SALIDA.relative_to(RAIZ)}: {SALIDA.stat().st_size // 1024} KB, dos páginas")
+    print(f"{COPIA_DEL_PORTAL.relative_to(RAIZ)}: la misma, junto al portal")
     return 0
 
 
