@@ -13,6 +13,8 @@ medicion no confunda «no pude leer la regla» con «la regla mira una columna»
 Ninguna cifra de esas corresponde a una corrida del experimento.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 
 import pandas as pd
