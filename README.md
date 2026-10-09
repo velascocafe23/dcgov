@@ -62,7 +62,7 @@ El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), qu
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
 | OE4 · Evaluar con experimento controlado | **completo en un caso** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`) · falta el segundo caso de estudio |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_9.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.9.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0) · 177 páginas, 51 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), una sola orientación vertical, todas las compuertas en verde.
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_9.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.9.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0) · 173 páginas, 51 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), una sola orientación vertical, todas las compuertas en verde.
 
 ## El lenguaje de contratos
 
