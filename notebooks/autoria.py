@@ -32,6 +32,7 @@ dbutils.widgets.text("ddi", "../docs/fuentes/COL-DANE-EEVV-2023.xml")
 dbutils.widgets.text("manual", "../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt")  # vacio: sin segundo documento
 dbutils.widgets.text("reescritura", "no")  # Enmienda 5: retirada; "si" la vuelve a activar
 dbutils.widgets.text("fichero", "F35")
+dbutils.widgets.text("tabla", "nacimientos")  # segundo caso: "defunciones", con fichero F38
 dbutils.widgets.text("revisor", "Sebastián Velasco Ardila")
 dbutils.widgets.text("modo", "evaluacion")
 dbutils.widgets.text("umbral", "0.01")
@@ -40,6 +41,7 @@ VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo")
 DDI = os.path.abspath(dbutils.widgets.get("ddi"))
 FICHERO = dbutils.widgets.get("fichero")
+TABLA = dbutils.widgets.get("tabla")
 REVISOR = dbutils.widgets.get("revisor")
 MODO = dbutils.widgets.get("modo")
 UMBRAL = float(dbutils.widgets.get("umbral"))
@@ -63,11 +65,13 @@ from dcgov.autoria import ProponenteLLM, Superficie, aplicador_spark, contexto_d
 limpio = spark.read.parquet(f"{VOL}/limpio.parquet")
 # Enmienda 5: el manual del RUAF-ND como segundo documento, con localizadores R.
 # Lo reciben L4 y L5 por igual; es documento, no proceso.
-from dcgov.autoria.contexto import manual_ruaf
+from dcgov.autoria.contexto import instruccion_eevv, manual_ruaf
 
 MANUAL = dbutils.widgets.get("manual").strip()
 adicionales = [manual_ruaf(os.path.abspath(MANUAL))] if MANUAL else []
-contexto = contexto_desde_ddi(DDI, FICHERO, limpio.columns, adicionales=adicionales)
+contexto = contexto_desde_ddi(
+    DDI, FICHERO, limpio.columns, adicionales=adicionales, instruccion=instruccion_eevv(TABLA)
+)
 print(f"documentos: DDI ({contexto.huella_documento[:12]})" + "".join(f" + {d.nombre} ({d.huella[:12]}, {len(d.localizadores)} localizadores)" for d in adicionales))
 
 print(f"documento   {contexto.documento} · fichero {contexto.fichero}")

@@ -23,6 +23,19 @@ sha256sum -c data/raw/CHECKSUMS.txt
 
 Fecha de descarga: 2026-09-02. Archivo fechado por el productor el 2025-01-15.
 
+### EEVV Defunciones no fetales 2023 (segundo caso de estudio)
+
+Misma ficha (catálogo 843), archivo `BD-EEVV-Defunciones-2023`. El ZIP trae
+`nofetal2023` y `fetal2023` en `.csv`, `.dta` y `.sav`; el proyecto usa solo el
+`.sav` de las no fetales, con el nombre con que el DANE lo distribuye:
+
+| Archivo | SHA-256 | Registros | Variables |
+|---|---|---|---|
+| `BD-EEVV-Defuncionesnofetales-2023.sav` | `9d4d59056c3367a4e36572d8c1b46365aeae04d776c1a3b18878186d6467baa2` | 268.411 | 59 |
+
+Fecha de descarga: 2026-10-14. La huella está también en
+`experiments/eevv_defunciones_2023/config.yaml`, que es donde `prepare` la lee.
+
 La documentación instrumental correspondiente está en
 [`docs/fuentes/`](../docs/fuentes/README.md) y sí se versiona.
 

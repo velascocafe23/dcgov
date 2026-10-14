@@ -99,6 +99,16 @@ el motivo sintactico del descarte, y nada mas: ni datos, ni censo, ni que paso c
 las demas. La compuerta vuelve a decidir sobre lo reescrito."""
 
 
+def instruccion_eevv(tabla: str) -> str:
+    """El encabezado comun con el nombre de la tabla cambiado, y nada mas.
+
+    `INSTRUCCION_BASE` nombra la tabla de nacimientos porque ese fue el primer
+    caso de estudio. El segundo caso (defunciones) recibe exactamente el mismo
+    texto con esa palabra cambiada, de modo que entre los dos casos cambia el
+    documento y no la instruccion. Una fuente adoptada usa `instruccion_para`."""
+    return INSTRUCCION_BASE.replace("tabla de nacimientos", f"tabla de {tabla}")
+
+
 @dataclass(frozen=True)
 class DocumentoAdicional:
     """Un documento mas del productor, con localizadores de prefijo propio."""
@@ -111,7 +121,8 @@ class DocumentoAdicional:
     """SHA-256 del fichero original (el PDF), que es lo que el inventario registra."""
     prefijo: str = "R"
     localizadores: tuple[str, ...] = ()
-    """Los localizadores que el documento declara (R1 a R41 en el manual)."""
+    """Los localizadores que el documento declara (R1 a R41 en el certificado de
+    nacido vivo del manual; D1 a D58 en el de defuncion)."""
 
 
 def manual_ruaf(ruta_txt: str | Path, ruta_pdf: str | Path | None = None) -> DocumentoAdicional:
@@ -125,6 +136,9 @@ def manual_ruaf(ruta_txt: str | Path, ruta_pdf: str | Path | None = None) -> Doc
     texto = ruta_txt.read_text(encoding="utf8")
     pdf = Path(ruta_pdf) if ruta_pdf else ruta_txt.with_name("MINSALUD-RUAF-ND.pdf")
     huella = hashlib.sha256(pdf.read_bytes()).hexdigest() if pdf.exists() else huella_texto(texto)
+    # El prefijo lo declara el propio texto: R en nacimientos, D en defunciones.
+    localizadores = tuple(re.findall(r"^## ([A-Z]\d+) ", texto, flags=re.M))
+    prefijo = localizadores[0][0] if localizadores else "R"
     return DocumentoAdicional(
         nombre=ruta_txt.name,
         titulo=(
@@ -133,8 +147,8 @@ def manual_ruaf(ruta_txt: str | Path, ruta_pdf: str | Path | None = None) -> Doc
         ),
         texto=texto,
         huella=huella,
-        prefijo="R",
-        localizadores=tuple(re.findall(r"^## (R\d+) ", texto, flags=re.M)),
+        prefijo=prefijo,
+        localizadores=localizadores,
     )
 
 
@@ -207,7 +221,9 @@ def _sangrar(texto: str, n: int = 4) -> str:
     return "\n".join(" " * n + linea for linea in texto.strip().splitlines())
 
 
-def contexto_desde_ddi(ddi: str | Path, fichero: str, columnas, adicionales=()) -> ContextoBase:
+def contexto_desde_ddi(
+    ddi: str | Path, fichero: str, columnas, adicionales=(), instruccion: str = INSTRUCCION_BASE
+) -> ContextoBase:
     ruta = Path(ddi)
     return ContextoBase(
         documento=ruta.name,
@@ -215,6 +231,7 @@ def contexto_desde_ddi(ddi: str | Path, fichero: str, columnas, adicionales=()) 
         texto_ddi=ddi_como_texto(ruta, fichero),
         columnas=tuple(c for c in columnas if c != "row_id"),
         huella_documento=hashlib.sha256(ruta.read_bytes()).hexdigest(),
+        instruccion=instruccion,
         adicionales=tuple(adicionales),
     )
 

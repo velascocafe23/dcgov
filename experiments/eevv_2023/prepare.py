@@ -64,7 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     if not raw.exists():
         print(f"Falta {raw}. Ver data/README.md", file=sys.stderr)
         return 1
-    if sha256(raw) != SHA256_SAV:
+    # El SHA-256 publicado del archivo: el de nacimientos por omision; el segundo
+    # caso lo declara en su propia configuracion (experiments/eevv_defunciones_2023).
+    if sha256(raw) != prep.get("sha256", SHA256_SAV):
         print(f"{raw} no coincide con el SHA-256 publicado. No se prepara.", file=sys.stderr)
         return 1
 
@@ -94,9 +96,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"muestra estratificada por {muestra['estratos']}: {len(frame):,} filas")
 
     ctx = cargar_contexto(prep.get("divipola"))
-    for catalogo, instancia in (("divipola", "B1"), ("iso", "B25")):
-        if catalogo not in ctx:
-            print(f"sin catalogo {catalogo}: {instancia} queda no evaluable y fuera del experimento")
+    for inst in registro.instancias:
+        for catalogo in inst.requiere_contexto:
+            if catalogo not in ctx:
+                print(f"sin catalogo {catalogo}: {inst.id} queda no evaluable y fuera del experimento")
 
     censo = censo_de_instancias(frame, registro, ctx, umbral_revision=float(prep["umbral_revision_nativa"]))
     trampas, conteo = seleccionar_trampas(

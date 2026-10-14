@@ -229,7 +229,9 @@ constante, de modo que un cambio de dialecto llega a las dos lineas o a ninguna.
 No menciona la taxonomia, los tipos de fallo ni el experimento."""
 
 
-def reglas_l5(ws: Any, spark: Any, texto_ddi: str, ruta_limpio: str, modelo: str) -> list[dict]:
+def reglas_l5(
+    ws: Any, spark: Any, texto_ddi: str, ruta_limpio: str, modelo: str, instruccion: str = INSTRUCCION_L5
+) -> list[dict]:
     """Ablacion de L4: mismo modelo y mismo DDI, sin el proceso de dcgov.
 
     Sin localizadores obligatorios, sin censo contra datos reales y sin
@@ -240,6 +242,6 @@ def reglas_l5(ws: Any, spark: Any, texto_ddi: str, ruta_limpio: str, modelo: str
     from databricks.labs.dqx.config import InputConfig
 
     return _generador(ws, spark, modelo).generate_dq_rules_ai_assisted(
-        user_input=INSTRUCCION_L5 + texto_ddi,
+        user_input=instruccion + texto_ddi,
         input_config=InputConfig(location=ruta_limpio, format="parquet"),
     )

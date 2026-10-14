@@ -230,6 +230,7 @@ def corrida_de_autoria() -> dict:
 
 FAMILIAS_DE_PRUEBAS = {
     "test_taxonomy": "Taxonomía y cierre de facetas",
+    "test_taxonomia_defunciones": "Taxonomía y cierre de facetas",
     "test_ronda6": "Guiones que componen el informe",
     "test_espaciado": "Guiones que componen el informe",
     "test_portada": "Guiones que componen el informe",

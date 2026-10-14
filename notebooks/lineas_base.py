@@ -39,8 +39,15 @@ dbutils.widgets.text("modelo_llm", "databricks/databricks-claude-sonnet-4-5")
 dbutils.widgets.text("lineas", "L1,L2,L3,L4,L5")
 dbutils.widgets.text("contrato_l4", "contrato_l4.yaml")  # o contrato_l4_sin_reescritura.yaml (Enmienda 4)
 dbutils.widgets.text("manual", "../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt")  # Enmienda 5; vacio: solo el DDI
+# Segundo caso de estudio: fichero F38, registro de defunciones, tabla "defunciones" y volumen eevv_defunciones.
+dbutils.widgets.text("fichero", "F35")
+dbutils.widgets.text("registro", "dcgov.taxonomies.eevv_nacimientos_2023")
+dbutils.widgets.text("tabla", "nacimientos")
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo_llm")
+FICHERO = dbutils.widgets.get("fichero")
+TABLA = dbutils.widgets.get("tabla")
+DDI = os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml")
 # Se admite coma, punto y coma o signo mas como separador. La coma es la natural
 # y es la que el cuaderno trae por defecto, pero `databricks bundle run
 # --notebook-params` separa sus propios pares por coma: pasar "L1,L2,L3" desde la
@@ -56,7 +63,7 @@ corrupto = spark.read.parquet(f"{VOL}/corrupto.parquet")
 ledger = Ledger.load(f"{VOL}/ledger.csv")
 nativas = [r.strip() for r in open(f"{VOL}/nativas.csv").read().splitlines()[1:] if r.strip()]
 nativas = [r.split(",")[0] for r in nativas]
-registro = cargar_registro("dcgov.taxonomies.eevv_nacimientos_2023")
+registro = cargar_registro(dbutils.widgets.get("registro"))
 N = corrupto.count()
 print(f"corrupto: {N:,} filas | ledger: {len(ledger.corruptions)} corrupciones, {len(ledger.traps)} trampas")
 
@@ -65,10 +72,10 @@ print(f"corrupto: {N:,} filas | ledger: {len(ledger.corruptions)} corrupciones, 
 reglas, extracciones, notas = {}, {}, {}
 
 
-def intentar(linea, funcion, *args):
+def intentar(linea, funcion, *args, **kwargs):
     """Una linea base que falla no detiene a las demas: el error queda en notas."""
     try:
-        return funcion(*args)
+        return funcion(*args, **kwargs)
     except Exception as exc:  # noqa: BLE001
         notas[f"{linea}_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
         print(f"{linea} FALLO: {notas[linea + '_error']}")
@@ -98,10 +105,13 @@ if "L3" in LINEAS:
     # sin que nada lo dijera: justo despues de rehacer L3, esa condicion habria
     # hecho que la medicion nueva repitiera la vieja.
     ruta = f"{VOL}/contrato_l3.yaml"
-    variables = variables_ddi(os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35")
+    variables = variables_ddi(DDI, FICHERO)
     with open(ruta, "w") as f:
         yaml.safe_dump(
-            contrato_desde_ddi("eevv_2023", variables, limpio.columns), f, sort_keys=False, allow_unicode=True
+            contrato_desde_ddi(f"eevv_{TABLA}_2023" if TABLA != "nacimientos" else "eevv_2023", variables, limpio.columns),
+            f,
+            sort_keys=False,
+            allow_unicode=True,
         )
     notas["contrato_l3"] = {"origen": "metadatos estructurales del DDI (ADR-003, enmienda 2026-10-02)"}
     reglas["L3"] = intentar("L3", lb.reglas_contrato, ws, spark, ruta)
@@ -123,26 +133,27 @@ for linea, checks in [(k, v) for k, v in reglas.items() if v is not None]:
 if "L5" in LINEAS:
     import time
 
-    from dcgov.fuentes import ddi_como_texto, huella_texto
+    from dcgov.fuentes import huella_texto
 
     # Enmienda 5: L5 recibe los mismos documentos que L4 (DDI y manual), por el
     # mismo constructor de contexto, de modo que el texto es identico salvo el proceso.
-    from dcgov.autoria.contexto import contexto_desde_ddi, manual_ruaf
+    from dcgov.autoria.contexto import contexto_desde_ddi, instruccion_eevv, manual_ruaf
 
     MANUAL = dbutils.widgets.get("manual").strip()
     _adicionales = [manual_ruaf(os.path.abspath(MANUAL))] if MANUAL else []
-    texto_ddi = contexto_desde_ddi(
-        os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml"), "F35", limpio.columns, adicionales=_adicionales
-    ).texto_documentos()
+    INSTRUCCION = instruccion_eevv(TABLA)  # identica a lb.INSTRUCCION_L5 para nacimientos
+    texto_ddi = contexto_desde_ddi(DDI, FICHERO, limpio.columns, adicionales=_adicionales).texto_documentos()
     notas["documentos_L5"] = ["COL-DANE-EEVV-2023.xml"] + [d.nombre for d in _adicionales]
     with open(f"{SALIDA}/entrada_L5.txt", "w") as f:
-        f.write(lb.INSTRUCCION_L5 + texto_ddi)
+        f.write(INSTRUCCION + texto_ddi)
     inicio = time.perf_counter()
-    reglas["L5"] = intentar("L5", lb.reglas_l5, ws, spark, texto_ddi, f"{VOL}/limpio.parquet", MODELO)
+    reglas["L5"] = intentar(
+        "L5", lb.reglas_l5, ws, spark, texto_ddi, f"{VOL}/limpio.parquet", MODELO, instruccion=INSTRUCCION
+    )
     notas["L5"] = {
         "modelo": MODELO,
-        "huella_entrada": huella_texto(lb.INSTRUCCION_L5 + texto_ddi),
-        "caracteres_entrada": len(lb.INSTRUCCION_L5 + texto_ddi),
+        "huella_entrada": huella_texto(INSTRUCCION + texto_ddi),
+        "caracteres_entrada": len(INSTRUCCION + texto_ddi),
         "segundos_generacion": round(time.perf_counter() - inicio, 1),
         "max_tokens_salida": lb.MAX_TOKENS_SALIDA,
     }

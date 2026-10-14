@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: prepare-defunciones inject-defunciones reproduce-defunciones subir-defunciones spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -97,6 +97,29 @@ inject-eevv: install ## Inyectar segun el plan de EEVV 2023
 
 reproduce-eevv: prepare-eevv inject-eevv ## Preparar e inyectar EEVV 2023
 
+# --- Segundo caso de estudio: EEVV Defunciones no fetales 2023. Mismo codigo,
+# otra configuracion (experiments/eevv_defunciones_2023/config.yaml) y otro
+# registro. Para las lineas base en Databricks: make lineas-base CASO=defunciones.
+prepare-defunciones: install-dane ## Verificar, censar y seleccionar trampas sobre EEVV Defunciones 2023
+	@test -f data/raw/BD-EEVV-Defuncionesnofetales-2023.sav || \
+		( echo "Falta data/raw/BD-EEVV-Defuncionesnofetales-2023.sav"; \
+		  echo "Descargar BD-EEVV-Defunciones-2023 de microdatos.dane.gov.co (catalogo 843) y ver data/README.md"; \
+		  exit 1 )
+	$(BIN)/python experiments/eevv_2023/prepare.py --config experiments/eevv_defunciones_2023/config.yaml
+
+inject-defunciones: install ## Inyectar segun el plan de EEVV Defunciones 2023
+	$(BIN)/dcgov inject --config experiments/eevv_defunciones_2023/config.yaml
+
+reproduce-defunciones: prepare-defunciones inject-defunciones ## Preparar e inyectar EEVV Defunciones 2023
+
+subir-defunciones: ## Subir el corpus del segundo caso a su propio volumen (eevv_defunciones)
+	-databricks volumes create $(CATALOGO) $(ESQUEMA) eevv_defunciones MANAGED
+	databricks fs cp --overwrite data/interim/eevv_defunciones_2023.parquet $(VOL_DEF)/limpio.parquet
+	databricks fs cp --overwrite data/processed/eevv_defunciones_2023_corrupto.parquet $(VOL_DEF)/corrupto.parquet
+	databricks fs cp --overwrite data/processed/eevv_defunciones_2023_ledger.csv $(VOL_DEF)/ledger.csv
+	databricks fs cp --overwrite data/processed/eevv_defunciones_2023_ledger.csv.meta.json $(VOL_DEF)/ledger.csv.meta.json
+	databricks fs cp --overwrite data/processed/eevv_defunciones_2023_nativas.csv $(VOL_DEF)/nativas.csv
+
 # --- Reproducibilidad por terceros. Ver REPRODUCIR.md.
 manifiesto: install ## Escribir el manifiesto de reproduccion desde el arbol actual
 	$(BIN)/python -m dcgov.reproducibilidad manifiesto --corrida $(CORRIDA)
@@ -149,6 +172,21 @@ CATALOGO ?= az_dbk_sva
 ESQUEMA  ?= dcgov
 VOLUMEN  ?= eevv
 VOL      := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/$(VOLUMEN)
+VOL_DEF  := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/eevv_defunciones
+# CASO=nacimientos (primer caso, por omision) o CASO=defunciones (segundo caso):
+# fija fichero del DDI, registro, manual y volumen de los jobs de autoria y lineas base.
+CASO     ?= nacimientos
+ifeq ($(CASO),defunciones)
+FICHERO  := F38
+REGISTRO_NB := dcgov.taxonomies.eevv_defunciones_2023
+MANUAL_CASO := ../docs/fuentes/MINSALUD-RUAF-ND.defunciones.txt
+VOLUMEN_NB := /Volumes/$(CATALOGO)/$(ESQUEMA)/eevv_defunciones
+else
+FICHERO  := F35
+REGISTRO_NB := dcgov.taxonomies.eevv_nacimientos_2023
+MANUAL_CASO := ../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
+VOLUMEN_NB := /Volumes/$(CATALOGO)/$(ESQUEMA)/$(VOLUMEN)
+endif
 LINEAS   ?= L1+L2+L3+L4+L5
 DESTINO  ?= docs/resultados/sesion8
 CORRIDA  ?= docs/resultados/sesion10
@@ -173,20 +211,20 @@ subir-eevv: ## Subir corpus limpio y corrompido, ledger y nativas
 desplegar: ## Desplegar el bundle (job de lineas base)
 	databricks bundle deploy -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
-autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce el contrato L4 (MANUAL= sin manual)
+autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce el contrato L4 (MANUAL= sin manual; CASO=defunciones)
 	databricks bundle run autoria -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
-		--notebook-params manual="$(MANUAL)"
+		--notebook-params manual="$(MANUAL)",fichero="$(FICHERO)",tabla="$(CASO)",volumen="$(VOLUMEN_NB)"
 
 pipeline: desplegar ## Ejecutar el pipeline Bronze-Silver con validacion por contrato
 	databricks bundle run pipeline -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 
 CONTRATO_L4 ?= contrato_l4.yaml
-MANUAL   ?= ../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
+MANUAL   ?= $(MANUAL_CASO)
 # MANUAL= (vacio) mide sin el segundo documento, como en las sesiones 8 y 9.
 
-lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas; CONTRATO_L4=... para L4; MANUAL= sin manual)
+lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas; CONTRATO_L4=... para L4; MANUAL= sin manual; CASO=defunciones)
 	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
-		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)",manual="$(MANUAL)"
+		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)",manual="$(MANUAL)",fichero="$(FICHERO)",registro="$(REGISTRO_NB)",tabla="$(CASO)",volumen="$(VOLUMEN_NB)"
 
 bloque-control: install ## El bloque de control y su auditoria, sobre corpus sintetico del DDI
 	$(BIN)/python experiments/control/run_bloque_control.py
