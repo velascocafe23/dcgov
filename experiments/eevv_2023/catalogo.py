@@ -154,10 +154,11 @@ OBJETIVOS = [
         "ejecutado con Spark y DQX, orquestación en Airflow y tablero de observabilidad.",
     ),
     (
-        "pendiente",
+        "si",
         "Objetivo 4 · Evaluar el artefacto frente a las alternativas",
-        "Cinco líneas medidas sobre el corpus congelado, L4 y L5 en tres iteraciones preinscritas y una "
-        "corrida corregida; la predicción central sostenida en todas. Falta el segundo caso de estudio.",
+        "Cinco líneas sobre dos casos de estudio: nacimientos (tres iteraciones preinscritas y una corrida "
+        "corregida) y defunciones (una corrida con el protocolo final); la predicción central, sostenida "
+        "en ambos.",
     ),
 ]
 
@@ -172,6 +173,11 @@ ARTEFACTOS = [
         "huella de entrada 307846b4…",
     ],
     ["Preregistro", "Hipótesis, predicciones, cinco enmiendas y veredicto", "docs/preregistro.md"],
+    [
+        "Segundo caso",
+        "Defunciones 2023: registro v1.0.0, preregistro Q1 a Q12, ledger 6c25167e…",
+        "docs/resultados/defunciones",
+    ],
     ["Decisiones de diseño", "Las ocho ADR que fijan por qué el artefacto es así", "ADR-000 … ADR-008"],
 ]
 

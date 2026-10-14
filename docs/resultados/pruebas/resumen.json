@@ -1,18 +1,18 @@
 {
-  "total": 825,
-  "superadas": 813,
+  "total": 869,
+  "superadas": 857,
   "omitidas": 12,
   "fallidas": 0,
-  "segundos": 183.4,
+  "segundos": 202.7,
   "motivos_de_omision": {
     "el tipo usa campos sin codigo de faltante declarado": 11,
     "collection skipped": 1
   },
   "familias": {
     "Taxonomía y cierre de facetas": {
-      "pruebas": 163,
+      "pruebas": 207,
       "omitidas": 11,
-      "ficheros": 1
+      "ficheros": 2
     },
     "Guiones que componen el informe": {
       "pruebas": 93,
@@ -125,7 +125,7 @@
       "pruebas": 71,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 4.2
+      "segundos": 3.9
     },
     {
       "fichero": "test_adjudicar_html",
@@ -133,7 +133,7 @@
       "pruebas": 1,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.9
+      "segundos": 14.2
     },
     {
       "fichero": "test_adopcion",
@@ -141,7 +141,7 @@
       "pruebas": 6,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.2
+      "segundos": 1.7
     },
     {
       "fichero": "test_adopcion_fuentes",
@@ -149,7 +149,7 @@
       "pruebas": 3,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.0
+      "segundos": 0.1
     },
     {
       "fichero": "test_aridad",
@@ -165,7 +165,7 @@
       "pruebas": 25,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 27.8
+      "segundos": 24.0
     },
     {
       "fichero": "test_autoria",
@@ -173,7 +173,7 @@
       "pruebas": 48,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 3.6
+      "segundos": 2.6
     },
     {
       "fichero": "test_bloque_control",
@@ -181,7 +181,7 @@
       "pruebas": 18,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 34.3
+      "segundos": 30.9
     },
     {
       "fichero": "test_catalogo_uc",
@@ -189,7 +189,7 @@
       "pruebas": 9,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.5
+      "segundos": 0.9
     },
     {
       "fichero": "test_cli",
@@ -197,7 +197,7 @@
       "pruebas": 10,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.9
+      "segundos": 1.6
     },
     {
       "fichero": "test_compuerta",
@@ -213,7 +213,7 @@
       "pruebas": 23,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 11.7
+      "segundos": 29.1
     },
     {
       "fichero": "test_equivalencia_portal",
@@ -221,7 +221,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.7
+      "segundos": 0.9
     },
     {
       "fichero": "test_espaciado",
@@ -285,7 +285,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 45.7
+      "segundos": 39.3
     },
     {
       "fichero": "test_metrics",
@@ -301,7 +301,7 @@
       "pruebas": 27,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 15.5
+      "segundos": 12.9
     },
     {
       "fichero": "test_oraculo",
@@ -309,7 +309,7 @@
       "pruebas": 16,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 11.6
+      "segundos": 19.3
     },
     {
       "fichero": "test_portada",
@@ -325,7 +325,7 @@
       "pruebas": 4,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.1
+      "segundos": 0.2
     },
     {
       "fichero": "test_procedencia",
@@ -333,7 +333,7 @@
       "pruebas": 42,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.1
+      "segundos": 0.2
     },
     {
       "fichero": "test_publicacion",
@@ -341,7 +341,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.2
+      "segundos": 0.3
     },
     {
       "fichero": "test_recalculo",
@@ -349,7 +349,7 @@
       "pruebas": 26,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.4
+      "segundos": 2.1
     },
     {
       "fichero": "test_reproducibilidad",
@@ -357,7 +357,7 @@
       "pruebas": 19,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.3
+      "segundos": 1.1
     },
     {
       "fichero": "test_resultados",
@@ -365,7 +365,7 @@
       "pruebas": 14,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.1
+      "segundos": 0.0
     },
     {
       "fichero": "test_ronda6",
@@ -389,7 +389,15 @@
       "pruebas": 37,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 15.0
+      "segundos": 13.0
+    },
+    {
+      "fichero": "test_taxonomia_defunciones",
+      "familia": "Taxonomía y cierre de facetas",
+      "pruebas": 44,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.1
     },
     {
       "fichero": "test_taxonomy",
@@ -401,14 +409,14 @@
     }
   ],
   "cobertura": {
-    "lineas_cubiertas_pct": 82.8,
-    "lineas": 5426,
+    "lineas_cubiertas_pct": 83.5,
+    "lineas": 5713,
     "por_modulo": {
       "__init__.py": 100.0,
       "banco.py": 100.0,
       "censo.py": 92.8,
       "contexto.py": 100.0,
-      "proponente.py": 79.5,
+      "proponente.py": 76.3,
       "propuesta.py": 95.5,
       "revision.py": 96.4,
       "superficie.py": 91.4,
@@ -440,6 +448,7 @@
       "paleta.py": 91.7,
       "publicacion.py": 82.9,
       "seeds.py": 100.0,
+      "eevv_defunciones_2023.py": 97.9,
       "eevv_nacimientos_2023.py": 98.2,
       "taxonomy.py": 81.2
     }

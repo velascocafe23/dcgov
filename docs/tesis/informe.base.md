@@ -400,6 +400,10 @@ Figura 50. El tablero en el espacio de trabajo de Databricks: la frontera en ope
 
 Figura 51. El tablero en el espacio de trabajo de Databricks: las reglas más incumplidas con el localizador de su documento.
 
+Figura 52. Cobertura por instancia y línea base en el segundo caso de estudio, agrupada por las dos facetas.
+
+Figura 53. Cobertura según cuántos campos mira la regla, en el segundo caso de estudio.
+
 
 
 
@@ -1550,6 +1554,26 @@ Fuente: captura de pantalla del artefacto en ejecución.
 
 El detalle de la misma página: cada regla incumplida con la dimensión, el localizador del documento que la justifica y cuántas filas de la carga la violan. Es la trazabilidad del contrato puesta donde el responsable mira cuando algo sale mal: de la fila en cuarentena a la frase del manual.
 
+Figuras del segundo caso de estudio
+
+Las dos figuras que siguen presentan la medición de las cinco líneas sobre el corpus corrompido de defunciones, con las cuarenta y tres instancias de su registro; se leen con las Figuras 25 y 27 del primer caso al lado. La Figura 52 muestra dónde deja de detectar cada línea y la Figura 53 la cobertura según cuántos campos mira la regla.
+
+Figura 52. Cobertura por instancia y línea base en el segundo caso de estudio, agrupada por las dos facetas.
+
+
+
+Fuente: elaboración propia a partir de la corrida del segundo caso de estudio.
+
+Cada fila es una instancia del registro de defunciones y cada columna una línea; una celda llena es una instancia cubierta. Las tres primeras columnas se vacían donde empiezan las instancias entre campos, salvo tres celdas que una regla de una sola columna acredita por atribución; la cuarta cubre once de las diecinueve de presencia condicional y rango condicionado, y la quinta ninguna. Las cuatro de régimen frente a administradora y las dos de doble codificación quedan vacías en las cinco columnas.
+
+Figura 53. Cobertura según cuántos campos mira la regla, en el segundo caso de estudio.
+
+
+
+Fuente: elaboración propia a partir de la corrida del segundo caso de estudio.
+
+En las instancias de un campo las cinco líneas compiten y L3 las alcanza casi todas, a costa de marcar todas las filas; en las de varios campos tres líneas están en cero o cerca, y la distancia entre L4 y L5, once frente a cero, es la del proceso.
+
 [PENDIENTE — Medición de L4 y L5 con la superficie de autoría ya implementada, réplicas preregistradas y segundo caso de estudio.]
 
 
@@ -2072,45 +2096,45 @@ Este anexo reproduce lo que sostiene al artefacto y al instrumento de medida: la
 
 C.1 La suite de pruebas
 
-La suite tiene 825 pruebas, de las que 813 se superan, 12 se omiten con su motivo declarado (11 por «el tipo usa campos sin codigo de faltante declarado»; 1 por «collection skipped») y 0 fallan. Corre entera en 183,4 s de tiempo de prueba, incluidas las que levantan Spark y aplican DQX de verdad. La cobertura de líneas del paquete es del 82,8 % sobre 5.426 sentencias. Las pruebas se corren en cada integración y antes de cada versión del informe; make reproducir las corre primero.
+La suite tiene 869 pruebas, de las que 857 se superan, 12 se omiten con su motivo declarado (11 por «el tipo usa campos sin codigo de faltante declarado»; 1 por «collection skipped») y 0 fallan. Corre entera en 202,7 s de tiempo de prueba, incluidas las que levantan Spark y aplican DQX de verdad. La cobertura de líneas del paquete es del 83,5 % sobre 5.713 sentencias. Las pruebas se corren en cada integración y antes de cada versión del informe; make reproducir las corre primero.
 
 Por familia de módulos, con sus ficheros y el tiempo de cada uno:
 
-Taxonomía y cierre de facetas · 163 pruebas en 1 fichero: test_taxonomy.py, 163 pruebas (11 omitidas), 0,2 s.
+Taxonomía y cierre de facetas · 207 pruebas en 2 ficheros: test_taxonomy.py, 163 pruebas (11 omitidas), 0,2 s; test_taxonomia_defunciones.py, 44 pruebas, 0,1 s.
 
 Guiones que componen el informe · 93 pruebas en 3 ficheros: test_ronda6.py, 73 pruebas, 0,1 s; test_espaciado.py, 11 pruebas, 0,0 s; test_portada.py, 9 pruebas, 0,0 s.
 
-Adjudicación de las detecciones · 72 pruebas en 2 ficheros: test_adjudicacion.py, 71 pruebas, 4,2 s; test_adjudicar_html.py, 1 pruebas, 1,9 s.
+Adjudicación de las detecciones · 72 pruebas en 2 ficheros: test_adjudicacion.py, 71 pruebas, 3,9 s; test_adjudicar_html.py, 1 pruebas, 14,2 s.
 
-Arnés de inyección y ledger · 50 pruebas en 4 ficheros: test_arnes.py, 25 pruebas, 27,8 s; test_estrategias.py, 17 pruebas, 0,0 s; test_injection.py, 5 pruebas, 0,2 s; test_ledger.py, 3 pruebas, 0,1 s.
+Arnés de inyección y ledger · 50 pruebas en 4 ficheros: test_arnes.py, 25 pruebas, 24,0 s; test_estrategias.py, 17 pruebas, 0,0 s; test_injection.py, 5 pruebas, 0,2 s; test_ledger.py, 3 pruebas, 0,1 s.
 
-Superficie de autoría · 48 pruebas en 1 fichero: test_autoria.py, 48 pruebas, 3,6 s.
+Superficie de autoría · 48 pruebas en 1 fichero: test_autoria.py, 48 pruebas, 2,6 s.
 
-Recálculo y reproducibilidad · 47 pruebas en 3 ficheros: test_recalculo.py, 26 pruebas, 2,4 s; test_reproducibilidad.py, 19 pruebas, 0,3 s; test_seeds.py, 2 pruebas, 0,0 s.
+Recálculo y reproducibilidad · 47 pruebas en 3 ficheros: test_recalculo.py, 26 pruebas, 2,1 s; test_reproducibilidad.py, 19 pruebas, 1,1 s; test_seeds.py, 2 pruebas, 0,0 s.
 
 Aridad de las reglas · 46 pruebas en 1 fichero: test_aridad.py, 46 pruebas, 1,3 s.
 
-Lenguaje de contratos y compuerta · 46 pruebas en 2 ficheros: test_compuerta.py, 23 pruebas, 0,0 s; test_contrato.py, 23 pruebas, 11,7 s.
+Lenguaje de contratos y compuerta · 46 pruebas en 2 ficheros: test_compuerta.py, 23 pruebas, 0,0 s; test_contrato.py, 23 pruebas, 29,1 s.
 
-Procedencia y perfil del contrato · 42 pruebas en 1 fichero: test_procedencia.py, 42 pruebas, 0,1 s.
+Procedencia y perfil del contrato · 42 pruebas en 1 fichero: test_procedencia.py, 42 pruebas, 0,2 s.
 
-Sensibilidad al umbral · 37 pruebas en 1 fichero: test_sensibilidad.py, 37 pruebas, 15,0 s.
+Sensibilidad al umbral · 37 pruebas en 1 fichero: test_sensibilidad.py, 37 pruebas, 13,0 s.
 
-Bronze → Silver con Spark y DQX · 36 pruebas en 2 ficheros: test_operacion.py, 27 pruebas, 15,5 s; test_catalogo_uc.py, 9 pruebas, 0,5 s.
+Bronze → Silver con Spark y DQX · 36 pruebas en 2 ficheros: test_operacion.py, 27 pruebas, 12,9 s; test_catalogo_uc.py, 9 pruebas, 0,9 s.
 
-Oráculo y función de evaluación · 32 pruebas en 2 ficheros: test_metrics.py, 16 pruebas, 0,0 s; test_oraculo.py, 16 pruebas, 11,6 s.
+Oráculo y función de evaluación · 32 pruebas en 2 ficheros: test_metrics.py, 16 pruebas, 0,0 s; test_oraculo.py, 16 pruebas, 19,3 s.
 
-Portal y publicación · 30 pruebas en 3 ficheros: test_equivalencia_portal.py, 13 pruebas, 0,7 s; test_publicacion.py, 13 pruebas, 0,2 s; test_portal_fuente_ajena.py, 4 pruebas, 0,1 s.
+Portal y publicación · 30 pruebas en 3 ficheros: test_equivalencia_portal.py, 13 pruebas, 0,9 s; test_publicacion.py, 13 pruebas, 0,3 s; test_portal_fuente_ajena.py, 4 pruebas, 0,2 s.
 
-Líneas base · 26 pruebas en 3 ficheros: test_lineas_base.py, 17 pruebas, 0,2 s; test_lineas_base_spark.py, 5 pruebas, 45,7 s; test_lineas_base_extraccion.py, 4 pruebas, 0,0 s.
+Líneas base · 26 pruebas en 3 ficheros: test_lineas_base.py, 17 pruebas, 0,2 s; test_lineas_base_spark.py, 5 pruebas, 39,3 s; test_lineas_base_extraccion.py, 4 pruebas, 0,0 s.
 
-Bloque de control · 18 pruebas en 1 fichero: test_bloque_control.py, 18 pruebas, 34,3 s.
+Bloque de control · 18 pruebas en 1 fichero: test_bloque_control.py, 18 pruebas, 30,9 s.
 
-Resultados y catálogo de figuras · 14 pruebas en 1 fichero: test_resultados.py, 14 pruebas, 0,1 s.
+Resultados y catálogo de figuras · 14 pruebas en 1 fichero: test_resultados.py, 14 pruebas, 0,0 s.
 
-Interfaz de línea de comandos · 10 pruebas en 1 fichero: test_cli.py, 10 pruebas, 1,9 s.
+Interfaz de línea de comandos · 10 pruebas en 1 fichero: test_cli.py, 10 pruebas, 1,6 s.
 
-Estudio de adopción · 9 pruebas en 2 ficheros: test_adopcion.py, 6 pruebas, 1,2 s; test_adopcion_fuentes.py, 3 pruebas, 0,0 s.
+Estudio de adopción · 9 pruebas en 2 ficheros: test_adopcion.py, 6 pruebas, 1,7 s; test_adopcion_fuentes.py, 3 pruebas, 0,1 s.
 
 Mesa de gobierno de la cuarentena · 5 pruebas en 1 fichero: test_gobierno.py, 5 pruebas, 2,3 s.
 
@@ -2118,7 +2142,7 @@ Mesa de gobierno de la cuarentena · 5 pruebas en 1 fichero: test_gobierno.py, 5
 
 C.2 Cobertura de líneas por módulo del paquete
 
-Porcentaje de sentencias ejecutadas por la suite en cada módulo de dcgov, de mayor a menor: __init__.py 100,0 %; banco.py 100,0 %; contexto.py 100,0 %; corpus.py 100,0 %; fuentes.py 100,0 %; ledger.py 100,0 %; metrics.py 100,0 %; seeds.py 100,0 %; sensibilidad.py 98,3 %; eevv_nacimientos_2023.py 98,2 %; adjudicacion.py 98,0 %; catalogo_uc.py 97,7 %; aridad.py 97,4 %; injector.py 96,9 %; control.py 96,4 %; revision.py 96,4 %; gobierno.py 96,3 %; perfil.py 95,9 %; propuesta.py 95,5 %; extraccion.py 95,3 %; preparacion.py 93,5 %; recalculo.py 92,9 %; censo.py 92,8 %; paleta.py 91,7 %; superficie.py 91,4 %; graficos.py 90,7 %; enmienda.py 86,6 %; pipeline.py 84,2 %; cli.py 83,5 %; publicacion.py 82,9 %; taxonomy.py 81,2 %; proponente.py 79,5 %; reproducibilidad.py 71,3 %; spark.py 58,2 %; analisis.py 26,1 %; catalogo.py 0,0 %; encaje.py 0,0 %; figuras.py 0,0 %. Los módulos con menor cobertura son los que hablan con un espacio de trabajo de Databricks o con un modelo de lenguaje, cuyas llamadas no se ejecutan en la suite: lo que se prueba de ellos es la lógica alrededor de la llamada, no la llamada.
+Porcentaje de sentencias ejecutadas por la suite en cada módulo de dcgov, de mayor a menor: __init__.py 100,0 %; banco.py 100,0 %; contexto.py 100,0 %; corpus.py 100,0 %; fuentes.py 100,0 %; ledger.py 100,0 %; metrics.py 100,0 %; seeds.py 100,0 %; sensibilidad.py 98,3 %; eevv_nacimientos_2023.py 98,2 %; adjudicacion.py 98,0 %; eevv_defunciones_2023.py 97,9 %; catalogo_uc.py 97,7 %; aridad.py 97,4 %; injector.py 96,9 %; control.py 96,4 %; revision.py 96,4 %; gobierno.py 96,3 %; perfil.py 95,9 %; propuesta.py 95,5 %; extraccion.py 95,3 %; preparacion.py 93,5 %; recalculo.py 92,9 %; censo.py 92,8 %; paleta.py 91,7 %; superficie.py 91,4 %; graficos.py 90,7 %; enmienda.py 86,6 %; pipeline.py 84,2 %; cli.py 83,5 %; publicacion.py 82,9 %; taxonomy.py 81,2 %; proponente.py 76,3 %; reproducibilidad.py 71,3 %; spark.py 58,2 %; analisis.py 26,1 %; catalogo.py 0,0 %; encaje.py 0,0 %; figuras.py 0,0 %. Los módulos con menor cobertura son los que hablan con un espacio de trabajo de Databricks o con un modelo de lenguaje, cuyas llamadas no se ejecutan en la suite: lo que se prueba de ellos es la lógica alrededor de la llamada, no la llamada.
 
 C.3 El banco adversario de la compuerta de forma
 

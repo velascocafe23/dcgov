@@ -43,6 +43,7 @@ FUENTE_PROPIA = "Fuente: elaboración propia."
 FUENTE_CORRIDA = "Fuente: elaboración propia a partir de la corrida del experimento."
 FUENTE_TAX = "Fuente: elaboración propia a partir del registro de la taxonomía."
 FUENTE_CAPTURA = "Fuente: captura de pantalla del artefacto en ejecución."
+FUENTE_SEGUNDO = "Fuente: elaboración propia a partir de la corrida del segundo caso de estudio."
 
 esc = lambda t: html.escape(t, quote=False)  # noqa: E731
 
@@ -137,6 +138,17 @@ BLOQUES = [
             ("tablero/capturas/databricks-reglas", "El tablero en el espacio de trabajo de Databricks: las reglas más incumplidas con el localizador de su documento.", FUENTE_CAPTURA),
         ],
    ),
+    (
+        "7c",  # cierra 7.1.3: la medicion del segundo caso de estudio
+        "Figuras del segundo caso de estudio",
+        "Las dos figuras que siguen presentan la medición de las cinco líneas sobre el corpus corrompido de "
+        "defunciones, con las cuarenta y tres instancias de su registro; se leen con las Figuras 25 y 27 del "
+        "primer caso al lado.",
+        [
+            ("resultados/defunciones/figuras/cobertura_por_instancia", "Cobertura por instancia y línea base en el segundo caso de estudio, agrupada por las dos facetas.", FUENTE_SEGUNDO),
+            ("resultados/defunciones/figuras/cobertura_por_alcance", "Cobertura según cuántos campos mira la regla, en el segundo caso de estudio.", FUENTE_SEGUNDO),
+        ],
+    ),
 ]
 
 
@@ -144,6 +156,8 @@ BLOQUES = [
 # fuente. Sin esto, una figura es un adorno entre dos parrafos; con esto, el
 # lector sabe que buscar antes de pasar la pagina.
 LECTURAS = {
+    "resultados/defunciones/figuras/cobertura_por_instancia": "Cada fila es una instancia del registro de defunciones y cada columna una línea; una celda llena es una instancia cubierta. Las tres primeras columnas se vacían donde empiezan las instancias entre campos, salvo tres celdas que una regla de una sola columna acredita por atribución; la cuarta cubre once de las diecinueve de presencia condicional y rango condicionado, y la quinta ninguna. Las cuatro de régimen frente a administradora y las dos de doble codificación quedan vacías en las cinco columnas.",
+    "resultados/defunciones/figuras/cobertura_por_alcance": "En las instancias de un campo las cinco líneas compiten y L3 las alcanza casi todas, a costa de marcar todas las filas; en las de varios campos tres líneas están en cero o cerca, y la distancia entre L4 y L5, once frente a cero, es la del proceso.",
     "portal/capturas/taller_1_datos": "El usuario arrastra un CSV y el taller lo perfila sin consultar la documentación: tipo observado, vacíos, distintos y valores de muestra por columna. Es todo lo que un perfilador puede decir de los datos, y ninguna de esas columnas es todavía una regla.",
     "portal/capturas/taller_2_documento": "El documento que define las variables, leído y partido en localizadores (aquí los identificadores de variable del manual). De este texto salen las citas, y contra él se verifica cada una carácter por carácter.",
     "portal/capturas/taller_3_reglas": "Las reglas admitidas, con su dimensión, su cita, cuántas filas evaluó el censo y cuántas violan la regla; debajo, lo que no entró y por qué: dos reglas bien citadas que los datos refutan vuelven con su tasa en vez de entrar al contrato.",
@@ -200,6 +214,7 @@ ANCLAS = {
     "6": "A la fecha de esta versión del informe",
     "7": "La primera medición sobre el caso de EEVV Nacimientos 2023",
     "7b": "Antes de interpretar las cifras hay que reportar los controles",
+    "7c": "El detalle de la misma página: cada regla incumplida con la dimensión",
 }
 
 x = DOC.read_text(encoding="utf8")
@@ -315,6 +330,8 @@ LLAMADAS = {
     "7b": "Las Figuras {primera} a {contrato} recorren los cuatro pasos del taller (la {cierre} es la "
           "compuerta devolviendo una regla); la Figura {medio} es la mesa de gobierno; las Figuras "
           "{siguiente} a {ultima} son el tablero publicado en el espacio de trabajo.",
+    "7c": "La Figura {primera} muestra dónde deja de detectar cada línea y la Figura {ultima} la cobertura "
+          "según cuántos campos mira la regla.",
 }
 
 for clave, titulo, lead, figuras in BLOQUES:
