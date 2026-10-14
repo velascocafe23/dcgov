@@ -26,7 +26,9 @@ operación Estadísticas Vitales 2023.
 | Fecha de consulta | 2026-09-02 |
 | Ficheros descritos | F35 `nac2023` (39 variables), F38 `nofetal2023`, F39 `fetal2023` |
 
-El proyecto emplea únicamente el fichero **F35**, correspondiente a nacimientos.
+El primer caso de estudio emplea el fichero **F35** (nacimientos); el segundo, el
+fichero **F38** (defunciones no fetales, 59 variables, `V1921` a `V1979`). El
+fichero F39 no se usa.
 
 Contiene, por variable: etiqueta, universo, unidad de respuesta y el conjunto de
 categorías con sus valores y significados. Es la única fuente de semántica
@@ -75,6 +77,25 @@ lado del DDI y comprueba que los dos ficheros están aquí con la huella declara
 Localizador: **el número de variable**, impreso en el documento, y no la página.
 Dos lecturas del mismo PDF devolvieron páginas distintas para `numconsul` y para
 `peso_nac`.
+
+### Los textos del manual que recibe el modelo
+
+`extraer_manual.py` lee con `pdfplumber` las tablas de variables de los dos
+certificados del manual y las versiona como texto, fila a fila y con el número
+de variable delante, porque ese número es el localizador con el que una cita
+remite al documento. El job de Databricks recibe el texto versionado, no el PDF;
+`--comprobar` regenera y compara, y `tests/test_oraculo.py` lo ejecuta.
+
+| Fichero | Certificado | Variables | Localizadores | Caso de estudio |
+|---|---|---|---|---|
+| `MINSALUD-RUAF-ND.nacimientos.txt` | Nacido vivo | 41 | `R1` a `R41` | Primero (F35) |
+| `MINSALUD-RUAF-ND.defunciones.txt` | Defunción | 58, en siete secciones | `D1` a `D58` | Segundo (F38) |
+
+El certificado de defunción reparte sus variables en secciones condicionales que
+el DDI no declara: `D26` a `D40` solo aplican a muertes fetales o de menores de
+un año, `D41` y `D42` a mujeres de 10 a 54 años, `D43` a `D45` a muertes no
+naturales y `D46` a `D48` a quienes tuvieron cirugía en el último año. Esas
+condiciones son cruces entre campos que solo el manual enuncia.
 
 ## Vigencia
 
