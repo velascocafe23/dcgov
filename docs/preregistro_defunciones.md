@@ -1,6 +1,6 @@
 # Preregistro del segundo caso de estudio · EEVV Defunciones no fetales 2023
 
-**Estado:** fijado · **Fecha:** 2026-10-14 · **Versión:** 1.0
+**Estado:** fijado, con una enmienda fechada · **Fecha:** 2026-10-14 · **Versión:** 1.0
 
 Este documento fija, **antes de ejecutar ninguna línea base sobre esta fuente**, qué se compara, cómo se mide y qué resultado confirmaría o refutaría las hipótesis del trabajo en un segundo caso. El primer caso ([`preregistro.md`](preregistro.md)) terminó con tres iteraciones y cinco enmiendas; lo que aprendió está incorporado aquí como protocolo fijo, y por eso este caso se corre **una sola vez**, con la configuración de la tercera iteración del primero. Lo que aquí se fije solo cambia con una enmienda fechada al final del documento.
 
@@ -82,7 +82,7 @@ Cada predicción lleva la condición que la refutaría. Q1, Q2 y Q8 replican P1,
 | Umbral de revisión del censo | 1 % por celda | Enmienda 5 del primer caso |
 | Umbral de cobertura | 50 % de los registros de la instancia | Igual que el primer caso |
 | Pasada de pares | sí; reescritura, no | Enmiendas 4 y 5 |
-| Tope de salida del modelo | 16.000 tokens | El de la corrida corregida del primer caso |
+| Tope de salida del modelo | 16.000 tokens; **32.000 desde la Enmienda 1** | El de la corrida corregida del primer caso; la respuesta de defunciones no cabe en él |
 | Documentos | DDI F38 + manual, certificado de defunción (`D1` a `D58`) | Lo que el primer caso terminó usando |
 | Muestra | 50.002 registros, estratificada por departamento | Misma fracción de muestreo que el primer caso |
 | Cupo del bloque de control | 300 por familia | ADR-008 |
@@ -107,4 +107,12 @@ Cada predicción lleva la condición que la refutaría. Q1, Q2 y Q8 replican P1,
 
 ## Enmiendas
 
-Ninguna.
+### Enmienda 1 · 2026-10-14 · Tope de salida a 32.000 tokens, antes de leer ningún resultado
+
+**Qué pasó.** La primera corrida de la autoría (job `702856060113984`, 15:54 hora de Bogotá) terminó con la respuesta del modelo cortada: 42.941 caracteres, la valla de código abierta y la última clave sin valor, con el endpoint sin informar `finish_reason`. La lectura la rechazó («la respuesta no es YAML válido») y la corrida no produjo contrato. La respuesta cruda quedó en el volumen; sus 76 reglas legibles antes del corte incluyen las de rango por nivel educativo (D17, D38), una por nivel, que es lo que la hizo más larga que la de nacimientos.
+
+**Qué cambia.** El tope de salida del modelo pasa de 16.000 a 32.000 tokens para L4 y para L5 (y L2, que usa el mismo generador), de modo que las dos líneas comparadas siguen recibiendo el mismo tope. L5 se vuelve a correr con el tope nuevo, antes que L4, como fija el procedimiento; L1 y L3 no dependen del tope y no se repiten. El proponente, además, rechaza desde ahora una respuesta que termine dentro de una valla de código abierta aunque el endpoint no declare el motivo, para que una respuesta cortada no pase por mal formada.
+
+**Qué no cambia.** Modelo, temperatura, documentos, enunciado, umbrales, cupo, corpus y ledger (`6c25167e…92fe5`). Ninguna predicción se reescribe.
+
+**Por qué es admisible.** El apartado 8 lo previó: «si una línea falla por una causa técnica ajena al protocolo (tope de salida, error del servicio), se repite esa línea y se declara; no se cambia el protocolo». El tope es un parámetro de ejecución, no del proceso: no cambia lo que el modelo recibe (la huella de entrada es la misma) sino cuánto se le deja decir. Se escribe antes de recoger o leer el resultado de ninguna línea del segundo caso.

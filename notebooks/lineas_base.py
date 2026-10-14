@@ -43,10 +43,12 @@ dbutils.widgets.text("manual", "../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
 dbutils.widgets.text("fichero", "F35")
 dbutils.widgets.text("registro", "dcgov.taxonomies.eevv_nacimientos_2023")
 dbutils.widgets.text("tabla", "nacimientos")
+dbutils.widgets.text("tope_tokens", "16000")  # L2 y L5; segundo caso: 32000
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo_llm")
 FICHERO = dbutils.widgets.get("fichero")
 TABLA = dbutils.widgets.get("tabla")
+TOPE_TOKENS = int(dbutils.widgets.get("tope_tokens"))
 DDI = os.path.abspath("../docs/fuentes/COL-DANE-EEVV-2023.xml")
 # Se admite coma, punto y coma o signo mas como separador. La coma es la natural
 # y es la que el cuaderno trae por defecto, pero `databricks bundle run
@@ -88,7 +90,7 @@ if {"L1", "L2"} & set(LINEAS):
 if "L1" in LINEAS:
     reglas["L1"] = intentar("L1", lb.reglas_l1, ws, spark, perfiles)
 if "L2" in LINEAS:
-    reglas["L2"] = intentar("L2", lb.reglas_l2, ws, spark, stats, MODELO)
+    reglas["L2"] = intentar("L2", lb.reglas_l2, ws, spark, stats, MODELO, tope_tokens=TOPE_TOKENS)
     notas["modelo_l2"] = MODELO
 if "L3" in LINEAS:
     # L3 recibe los metadatos ESTRUCTURALES del DDI -tipo, ancho, rango valido y
@@ -148,14 +150,22 @@ if "L5" in LINEAS:
         f.write(INSTRUCCION + texto_ddi)
     inicio = time.perf_counter()
     reglas["L5"] = intentar(
-        "L5", lb.reglas_l5, ws, spark, texto_ddi, f"{VOL}/limpio.parquet", MODELO, instruccion=INSTRUCCION
+        "L5",
+        lb.reglas_l5,
+        ws,
+        spark,
+        texto_ddi,
+        f"{VOL}/limpio.parquet",
+        MODELO,
+        instruccion=INSTRUCCION,
+        tope_tokens=TOPE_TOKENS,
     )
     notas["L5"] = {
         "modelo": MODELO,
         "huella_entrada": huella_texto(INSTRUCCION + texto_ddi),
         "caracteres_entrada": len(INSTRUCCION + texto_ddi),
         "segundos_generacion": round(time.perf_counter() - inicio, 1),
-        "max_tokens_salida": lb.MAX_TOKENS_SALIDA,
+        "max_tokens_salida": TOPE_TOKENS,
     }
     if reglas["L5"] is not None:
         with open(f"{SALIDA}/reglas_L5.yaml", "w") as f:

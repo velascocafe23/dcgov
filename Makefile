@@ -177,11 +177,13 @@ VOL_DEF  := dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/eevv_defunciones
 # fija fichero del DDI, registro, manual y volumen de los jobs de autoria y lineas base.
 CASO     ?= nacimientos
 ifeq ($(CASO),defunciones)
+TOPE_TOKENS ?= 32000
 FICHERO  := F38
 REGISTRO_NB := dcgov.taxonomies.eevv_defunciones_2023
 MANUAL_CASO := ../docs/fuentes/MINSALUD-RUAF-ND.defunciones.txt
 VOLUMEN_NB := /Volumes/$(CATALOGO)/$(ESQUEMA)/eevv_defunciones
 else
+TOPE_TOKENS ?= 16000
 FICHERO  := F35
 REGISTRO_NB := dcgov.taxonomies.eevv_nacimientos_2023
 MANUAL_CASO := ../docs/fuentes/MINSALUD-RUAF-ND.nacimientos.txt
@@ -213,7 +215,7 @@ desplegar: ## Desplegar el bundle (job de lineas base)
 
 autoria: desplegar ## Ejecutar la superficie de autoria en Databricks: produce el contrato L4 (MANUAL= sin manual; CASO=defunciones)
 	databricks bundle run autoria -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
-		--notebook-params manual="$(MANUAL)",fichero="$(FICHERO)",tabla="$(CASO)",volumen="$(VOLUMEN_NB)"
+		--notebook-params manual="$(MANUAL)",fichero="$(FICHERO)",tabla="$(CASO)",volumen="$(VOLUMEN_NB)",tope_tokens="$(TOPE_TOKENS)"
 
 pipeline: desplegar ## Ejecutar el pipeline Bronze-Silver con validacion por contrato
 	databricks bundle run pipeline -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
@@ -224,7 +226,7 @@ MANUAL   ?= $(MANUAL_CASO)
 
 lineas-base: desplegar ## Ejecutar las lineas base en Databricks (LINEAS=L1+L2+L3 para solo esas; CONTRATO_L4=... para L4; MANUAL= sin manual; CASO=defunciones)
 	databricks bundle run lineas_base -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)" \
-		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)",manual="$(MANUAL)",fichero="$(FICHERO)",registro="$(REGISTRO_NB)",tabla="$(CASO)",volumen="$(VOLUMEN_NB)"
+		--notebook-params lineas="$(LINEAS)",contrato_l4="$(CONTRATO_L4)",manual="$(MANUAL)",fichero="$(FICHERO)",registro="$(REGISTRO_NB)",tabla="$(CASO)",volumen="$(VOLUMEN_NB)",tope_tokens="$(TOPE_TOKENS)"
 
 bloque-control: install ## El bloque de control y su auditoria, sobre corpus sintetico del DDI
 	$(BIN)/python experiments/control/run_bloque_control.py

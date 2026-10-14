@@ -149,7 +149,17 @@ class ProponenteLLM:
                 f"el modelo no termino la respuesta (finish_reason={motivo!r}, tope {self.max_tokens} "
                 "tokens): la corrida no se da por buena con una respuesta cortada"
             )
-        return eleccion.message.content
+        contenido = eleccion.message.content
+        # El endpoint puede no informar finish_reason. La autoria de defunciones
+        # (14 de octubre de 2026) volvio con 42.941 caracteres, una valla de
+        # codigo abierta y la ultima clave sin valor: cortada por el tope y sin
+        # motivo declarado. Una valla abierta es la senal mas fiable que queda.
+        if contenido and contenido.count("```") % 2 == 1:
+            raise RespuestaIncompleta(
+                f"la respuesta termina dentro de una valla de codigo abierta (tope {self.max_tokens} "
+                "tokens, finish_reason no informado): la corrida no se da por buena con una respuesta cortada"
+            )
+        return contenido
 
 
 class RespuestaIncompleta(RuntimeError):

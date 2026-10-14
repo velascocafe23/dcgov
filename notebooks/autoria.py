@@ -36,6 +36,7 @@ dbutils.widgets.text("tabla", "nacimientos")  # segundo caso: "defunciones", con
 dbutils.widgets.text("revisor", "Sebastián Velasco Ardila")
 dbutils.widgets.text("modo", "evaluacion")
 dbutils.widgets.text("umbral", "0.01")
+dbutils.widgets.text("tope_tokens", "16000")  # segundo caso: 32000 (Enmienda 1 de su preregistro)
 
 VOL = dbutils.widgets.get("volumen")
 MODELO = dbutils.widgets.get("modelo")
@@ -45,6 +46,7 @@ TABLA = dbutils.widgets.get("tabla")
 REVISOR = dbutils.widgets.get("revisor")
 MODO = dbutils.widgets.get("modo")
 UMBRAL = float(dbutils.widgets.get("umbral"))
+TOPE_TOKENS = int(dbutils.widgets.get("tope_tokens"))
 SALIDA = f"{VOL}/autoria"
 os.makedirs(SALIDA, exist_ok=True)
 
@@ -93,7 +95,7 @@ print(f"corpus      {limpio.count():,} filas")
 ws = ProponenteLLM.cliente_paciente()  # espera lo que tarda el modelo; WorkspaceClient() corta a los 60 s
 superficie = Superficie(
     contexto=contexto,
-    proponente=ProponenteLLM(ws, MODELO),
+    proponente=ProponenteLLM(ws, MODELO, max_tokens=TOPE_TOKENS),
     aplicador=aplicador_spark(limpio),
     muestra=f"corpus limpio de {FICHERO}, {limpio.count():,} filas",
     umbral=UMBRAL,

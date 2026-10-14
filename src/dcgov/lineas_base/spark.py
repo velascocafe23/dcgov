@@ -143,14 +143,14 @@ TIEMPO_LIMITE = 600.0
 """Segundos por llamada. Los 30 por omision no alcanzan para una respuesta larga."""
 
 
-def _generador(ws: Any, spark: Any, modelo: str | None = None):
+def _generador(ws: Any, spark: Any, modelo: str | None = None, tope_tokens: int = MAX_TOKENS_SALIDA):
     from databricks.labs.dqx.profiler.generator import DQGenerator
 
     if modelo is None:
         return DQGenerator(workspace_client=ws, spark=spark)
     from databricks.labs.dqx.config import LLMModelConfig
 
-    config = LLMModelConfig(model_name=modelo, max_tokens=MAX_TOKENS_SALIDA, timeout=TIEMPO_LIMITE)
+    config = LLMModelConfig(model_name=modelo, max_tokens=tope_tokens, timeout=TIEMPO_LIMITE)
     return DQGenerator(workspace_client=ws, spark=spark, llm_model_config=config)
 
 
@@ -175,9 +175,11 @@ def reglas_l1(ws: Any, spark: Any, perfiles: Any) -> list[dict]:
     return _generador(ws, spark).generate_dq_rules(perfiles)
 
 
-def reglas_l2(ws: Any, spark: Any, stats: Any, modelo: str) -> list[dict]:
+def reglas_l2(
+    ws: Any, spark: Any, stats: Any, modelo: str, tope_tokens: int = MAX_TOKENS_SALIDA
+) -> list[dict]:
     """Sin contexto de negocio: el LLM infiere reglas solo de las estadisticas."""
-    return _generador(ws, spark, modelo).generate_dq_rules_ai_assisted(summary_stats=stats)
+    return _generador(ws, spark, modelo, tope_tokens).generate_dq_rules_ai_assisted(summary_stats=stats)
 
 
 def reglas_contrato(ws: Any, spark: Any, ruta_contrato: str) -> list[dict]:
@@ -230,7 +232,13 @@ No menciona la taxonomia, los tipos de fallo ni el experimento."""
 
 
 def reglas_l5(
-    ws: Any, spark: Any, texto_ddi: str, ruta_limpio: str, modelo: str, instruccion: str = INSTRUCCION_L5
+    ws: Any,
+    spark: Any,
+    texto_ddi: str,
+    ruta_limpio: str,
+    modelo: str,
+    instruccion: str = INSTRUCCION_L5,
+    tope_tokens: int = MAX_TOKENS_SALIDA,
 ) -> list[dict]:
     """Ablacion de L4: mismo modelo y mismo DDI, sin el proceso de dcgov.
 
@@ -241,7 +249,7 @@ def reglas_l5(
     """
     from databricks.labs.dqx.config import InputConfig
 
-    return _generador(ws, spark, modelo).generate_dq_rules_ai_assisted(
+    return _generador(ws, spark, modelo, tope_tokens).generate_dq_rules_ai_assisted(
         user_input=instruccion + texto_ddi,
         input_config=InputConfig(location=ruta_limpio, format="parquet"),
     )
