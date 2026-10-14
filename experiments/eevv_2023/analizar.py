@@ -15,17 +15,19 @@ from pathlib import Path
 
 import pandas as pd
 
+from dcgov.cli import cargar_registro
 from dcgov.resultados import analisis, cargar, matriz_de_cobertura
 from dcgov.resultados.figuras import cobertura_por_faceta, perfil_de_lineas
 from dcgov.resultados.figuras import matriz_de_cobertura as figura_matriz
-from dcgov.taxonomies.eevv_nacimientos_2023 import REGISTRO
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("corrida", nargs="?", default="docs/resultados/sesion10")
     p.add_argument("--salida", default="docs/resultados/figuras")
+    p.add_argument("--registro", default="dcgov.taxonomies.eevv_nacimientos_2023")
     args = p.parse_args()
+    REGISTRO = cargar_registro(args.registro)
 
     corrida, salida = Path(args.corrida), Path(args.salida)
     por_linea = cargar(corrida)
