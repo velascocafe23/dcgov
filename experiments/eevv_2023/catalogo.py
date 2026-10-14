@@ -254,6 +254,8 @@ FAMILIAS_DE_PRUEBAS = {
     "test_equivalencia_portal": "Portal y publicación",
     "test_portal_fuente_ajena": "Portal y publicación",
     "test_operacion": "Bronze → Silver con Spark y DQX",
+    "test_catalogo_uc": "Bronze → Silver con Spark y DQX",
+    "test_dag_airflow": "Orquestación en Airflow",
     "test_lineas_base": "Líneas base",
     "test_lineas_base_spark": "Líneas base",
     "test_lineas_base_extraccion": "Líneas base",

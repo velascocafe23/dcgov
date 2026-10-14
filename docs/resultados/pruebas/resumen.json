@@ -1,11 +1,12 @@
 {
-  "total": 815,
-  "superadas": 804,
-  "omitidas": 11,
+  "total": 825,
+  "superadas": 813,
+  "omitidas": 12,
   "fallidas": 0,
-  "segundos": 186.3,
+  "segundos": 183.4,
   "motivos_de_omision": {
-    "el tipo usa campos sin codigo de faltante declarado": 11
+    "el tipo usa campos sin codigo de faltante declarado": 11,
+    "collection skipped": 1
   },
   "familias": {
     "Taxonomía y cierre de facetas": {
@@ -58,6 +59,11 @@
       "omitidas": 0,
       "ficheros": 1
     },
+    "Bronze → Silver con Spark y DQX": {
+      "pruebas": 36,
+      "omitidas": 0,
+      "ficheros": 2
+    },
     "Oráculo y función de evaluación": {
       "pruebas": 32,
       "omitidas": 0,
@@ -67,11 +73,6 @@
       "pruebas": 30,
       "omitidas": 0,
       "ficheros": 3
-    },
-    "Bronze → Silver con Spark y DQX": {
-      "pruebas": 27,
-      "omitidas": 0,
-      "ficheros": 1
     },
     "Líneas base": {
       "pruebas": 26,
@@ -102,16 +103,29 @@
       "pruebas": 5,
       "omitidas": 0,
       "ficheros": 1
+    },
+    ".py": {
+      "pruebas": 1,
+      "omitidas": 1,
+      "ficheros": 1
     }
   },
   "ficheros": [
+    {
+      "fichero": ".py",
+      "familia": ".py",
+      "pruebas": 1,
+      "omitidas": 1,
+      "fallidas": 0,
+      "segundos": 0.0
+    },
     {
       "fichero": "test_adjudicacion",
       "familia": "Adjudicación de las detecciones",
       "pruebas": 71,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 4.5
+      "segundos": 4.2
     },
     {
       "fichero": "test_adjudicar_html",
@@ -119,7 +133,7 @@
       "pruebas": 1,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.2
+      "segundos": 1.9
     },
     {
       "fichero": "test_adopcion",
@@ -127,7 +141,7 @@
       "pruebas": 6,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 5.9
+      "segundos": 1.2
     },
     {
       "fichero": "test_adopcion_fuentes",
@@ -151,7 +165,7 @@
       "pruebas": 25,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 26.8
+      "segundos": 27.8
     },
     {
       "fichero": "test_autoria",
@@ -159,7 +173,7 @@
       "pruebas": 48,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 3.8
+      "segundos": 3.6
     },
     {
       "fichero": "test_bloque_control",
@@ -167,7 +181,15 @@
       "pruebas": 18,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 30.1
+      "segundos": 34.3
+    },
+    {
+      "fichero": "test_catalogo_uc",
+      "familia": "Bronze → Silver con Spark y DQX",
+      "pruebas": 9,
+      "omitidas": 0,
+      "fallidas": 0,
+      "segundos": 0.5
     },
     {
       "fichero": "test_cli",
@@ -175,7 +197,7 @@
       "pruebas": 10,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.0
+      "segundos": 1.9
     },
     {
       "fichero": "test_compuerta",
@@ -191,7 +213,7 @@
       "pruebas": 23,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 13.6
+      "segundos": 11.7
     },
     {
       "fichero": "test_equivalencia_portal",
@@ -223,7 +245,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.5
+      "segundos": 2.3
     },
     {
       "fichero": "test_injection",
@@ -247,7 +269,7 @@
       "pruebas": 17,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.3
+      "segundos": 0.2
     },
     {
       "fichero": "test_lineas_base_extraccion",
@@ -263,7 +285,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 47.6
+      "segundos": 45.7
     },
     {
       "fichero": "test_metrics",
@@ -279,7 +301,7 @@
       "pruebas": 27,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 16.4
+      "segundos": 15.5
     },
     {
       "fichero": "test_oraculo",
@@ -287,7 +309,7 @@
       "pruebas": 16,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 10.3
+      "segundos": 11.6
     },
     {
       "fichero": "test_portada",
@@ -319,7 +341,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.4
+      "segundos": 0.2
     },
     {
       "fichero": "test_recalculo",
@@ -327,7 +349,7 @@
       "pruebas": 26,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.6
+      "segundos": 2.4
     },
     {
       "fichero": "test_reproducibilidad",
@@ -335,7 +357,7 @@
       "pruebas": 19,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.1
+      "segundos": 0.3
     },
     {
       "fichero": "test_resultados",
@@ -367,7 +389,7 @@
       "pruebas": 37,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 13.6
+      "segundos": 15.0
     },
     {
       "fichero": "test_taxonomy",
@@ -379,8 +401,8 @@
     }
   ],
   "cobertura": {
-    "lineas_cubiertas_pct": 82.2,
-    "lineas": 5334,
+    "lineas_cubiertas_pct": 82.8,
+    "lineas": 5426,
     "por_modulo": {
       "__init__.py": 100.0,
       "banco.py": 100.0,
@@ -404,9 +426,10 @@
       "preparacion.py": 93.5,
       "extraccion.py": 95.3,
       "spark.py": 58.2,
-      "enmienda.py": 86.5,
+      "catalogo_uc.py": 97.7,
+      "enmienda.py": 86.6,
       "gobierno.py": 96.3,
-      "pipeline.py": 74.5,
+      "pipeline.py": 84.2,
       "recalculo.py": 92.9,
       "reproducibilidad.py": 71.3,
       "analisis.py": 26.1,

@@ -1,0 +1,64 @@
+{
+  "momento": "2026-10-14T15:58:46+00:00",
+  "tablas": {
+    "bronze": "az_dbk_sva.dcgov.eevv_2023_bronze",
+    "silver": "az_dbk_sva.dcgov.eevv_2023_silver",
+    "cuarentena": "az_dbk_sva.dcgov.eevv_2023_cuarentena"
+  },
+  "contrato": {
+    "id": "urn-dcgov-eevv-nacimientos-2023",
+    "version": "1.0.0",
+    "huella": "c32878fbba7177b59cc63789e09e78e0f74efdc23880aa2db11fe3997d122daf"
+  },
+  "comprobaciones": {
+    "propiedades_silver": {
+      "ok": true,
+      "propiedades": {
+        "dcgov.contrato.id": "urn-dcgov-eevv-nacimientos-2023",
+        "dcgov.contrato.version": "1.0.0",
+        "dcgov.contrato.huella": "c32878fbba7177b59cc63789e09e78e0f74efdc23880aa2db11fe3997d122daf",
+        "dcgov.ejecucion": "eevv_2023-8fac69a00a3becd6"
+      },
+      "faltan": [],
+      "distintas": {}
+    },
+    "propiedades_cuarentena": {
+      "ok": true,
+      "propiedades": {
+        "dcgov.contrato.id": "urn-dcgov-eevv-nacimientos-2023",
+        "dcgov.contrato.version": "1.0.0",
+        "dcgov.contrato.huella": "c32878fbba7177b59cc63789e09e78e0f74efdc23880aa2db11fe3997d122daf",
+        "dcgov.ejecucion": "eevv_2023-8fac69a00a3becd6"
+      },
+      "faltan": [],
+      "distintas": {}
+    },
+    "etiquetas_de_columna": {
+      "ok": true,
+      "esperadas": 39,
+      "leidas": 39,
+      "faltan": [],
+      "sobran": [],
+      "distintas": []
+    },
+    "linaje_de_tablas": {
+      "ok": true,
+      "fuente": "API lineage-tracking",
+      "sistema_no_disponible": "AnalysisException: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:\nUser does not have USE SCHEMA on Schema 'system.access'. SQLSTATE: 42501\n\nJVM stacktrace:\norg.apache.spark.s",
+      "aristas": [
+        "az_dbk_sva.dcgov.eevv_2023_bronze -> az_dbk_sva.dcgov.eevv_2023_cuarentena",
+        "az_dbk_sva.dcgov.eevv_2023_bronze -> az_dbk_sva.dcgov.eevv_2023_silver"
+      ],
+      "faltan": []
+    },
+    "linaje_de_columnas": {
+      "ok": true,
+      "fuente": "API lineage-tracking",
+      "sistema_no_disponible": "AnalysisException: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:\nUser does not have USE SCHEMA on Schema 'system.access'. SQLSTATE: 42501\n\nJVM stacktrace:\norg.apache.spark.s",
+      "columnas_con_linaje": 39,
+      "gobernadas": 39,
+      "gobernadas_sin_linaje": []
+    }
+  },
+  "todo_ok": true
+}

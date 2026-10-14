@@ -62,7 +62,7 @@ El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), qu
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
 | OE4 · Evaluar con experimento controlado | **completo en un caso** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`) · falta el segundo caso de estudio |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_9.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.9.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0) · 173 páginas, 51 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), una sola orientación vertical, todas las compuertas en verde.
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_10.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.9.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.9.0) · 178 páginas, 51 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), una sola orientación vertical, todas las compuertas en verde.
 
 ## El lenguaje de contratos
 
@@ -198,7 +198,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 | Componente | Estado |
 |---|---|
-| Entorno reproducible y CI | listo · 815 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
+| Entorno reproducible y CI | listo · 825 pruebas, Python 3.9–3.12, versiones de Spark y DQX fijadas |
 | Ledger de verdad-terreno y métricas | listo · acierto por fila dentro de la instancia, FP por fila |
 | Taxonomía formal | v1.1.0rc1 · 15 formas, 36 instancias, 32/36 con procedencia, 39/39 variables recorridas |
 | Arnés de inyección | listo · 11 estrategias, oráculo de instancia, censo de nativas, bloque de control de 12 familias (ADR-008) |
@@ -215,7 +215,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Comité de revisión | diez rondas cerradas · la última, el panel de validez sobre la V1.6 (`revision/actas/ronda-10.md`): sustentar, 4,0 sobre 5, correcciones aplicadas |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
-| Informe | V1.9 · cinco líneas en tres iteraciones, precisión ajustada por dos adjudicadores automáticos, estudio de adopción en tres fuentes, declaración de uso de IA en el cuerpo, Anexo C de pruebas generado desde pytest, capturas del artefacto en uso y del tablero publicado, compuertas en verde |
+| Informe | V1.10 · cinco líneas en tres iteraciones, precisión ajustada por dos adjudicadores automáticos, estudio de adopción en tres fuentes, declaración de uso de IA en el cuerpo, Anexo C de pruebas generado desde pytest, capturas del artefacto en uso y del tablero publicado, reflejo en Unity Catalog verificado y DAG de Airflow probado de punta a punta, compuertas en verde |
 | Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · medida: 16/31 |
 | Precisión ajustada | listo · 297 fichas adjudicadas por dos adjudicadores independientes (acuerdo 283/297), desacuerdos resueltos por el autor: L4 0,776 → 1,000, L5 0,501 → 0,556 (`docs/resultados/sesion10/adjudicacion/precision_ajustada.csv`) |
 | Estudio de adopción | listo · el proceso completo sobre tres fuentes públicas ajenas (SECOP II, Inside Airbnb Bogotá, NYC TLC): 139 reglas aceptadas, 46 entre campos, tres contratos válidos (`docs/resultados/adopcion/README.md`); el taller del portal recibe los mismos ficheros |
@@ -223,7 +223,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 ## Qué falta
 
-La medición está hecha y el informe V1.9 pasa sus compuertas y la segunda lectura del panel de validez (4,0 sobre 5). Lo que queda, en orden:
+La medición está hecha y el informe V1.10 pasa sus compuertas y la segunda lectura del panel de validez (4,0 sobre 5). Lo que queda, en orden:
 
 1. **Una adjudicación humana externa** de las mismas fichas (`docs/adjudicacion/adjudicar.html`), para medir el acuerdo con los dos adjudicadores automáticos.
 2. **Réplicas de la iteración 3** con la misma entrada, para dar a la cifra un rango con más de dos puntos.
