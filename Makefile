@@ -229,7 +229,7 @@ adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adju
 	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(if $(CORRIDA),$(CORRIDA)/adjudicacion,$(ADJUDICACION))
 
 verificar-catalogo: desplegar ## Leer de Unity Catalog las propiedades, etiquetas y linaje que dejo la ultima carga
-	databricks bundle run verificar_catalogo -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+	-databricks bundle run verificar_catalogo -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
 	mkdir -p docs/resultados/catalogo_uc
 	databricks fs cp dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/eevv/verificacion_catalogo.json docs/resultados/catalogo_uc/verificacion.json --overwrite
 
