@@ -216,7 +216,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
-    "commit": "a6108d4b0c395e190b43c9a0c8a01eb340634bcf",
+    "commit": "8ec8c9d909895e74a57c8971704de9dd5571a33a",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
