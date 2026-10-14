@@ -1,0 +1,35 @@
+<section id="precision" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">03 · La precisión, revisada</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">En esta corrida, el error de L4 es atribuir a la columna gemela, no inventar</h2>
+</div>
+<div style="display:flex;gap:48px;align-items:start">
+<table style="font-size:28px;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;width:1000px">
+<tr style="background:#EFE9DF"><th style="width:16%;text-align:left">Línea</th><th style="width:20%;text-align:right">Cruda</th><th style="width:22%;text-align:right">Ajustada</th><th style="width:42%;text-align:right">IC 95 %</th></tr>
+<tr><td>L1</td><td style="text-align:right">0,564</td><td style="text-align:right">0,564</td><td style="text-align:right">0,564 a 0,578</td></tr>
+<tr><td>L2</td><td style="text-align:right">0,990</td><td style="text-align:right">0,990</td><td style="text-align:right">0,990 a 0,998</td></tr>
+<tr style="background:#F6E7E9"><td><b>L4</b></td><td style="text-align:right"><b>0,776</b></td><td style="text-align:right"><b>1,000</b></td><td style="text-align:right"><b>0,975 a 1,000</b></td></tr>
+<tr><td>L5</td><td style="text-align:right">0,501</td><td style="text-align:right">0,556</td><td style="text-align:right">0,536 a 0,586</td></tr>
+</table>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:2px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:700;line-height:1;color:#8E1A2E">283 / 297</p><p style="font-size:26px;color:#4E4446">fichas en que los dos adjudicadores automáticos coincidieron</p></div>
+<div style="display:flex;flex-direction:column;gap:2px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:700;line-height:1;color:#8E1A2E">0,990</p><p style="font-size:26px;color:#4E4446">precisión de L4 aun si las 40 detecciones dudosas fueran error</p></div>
+</div>
+</div>
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-left:6px solid #8E1A2E;padding:2px 0px 2px 24px">
+<p style="font-size:28px;font-weight:600;color:#1E1A1B">Los desacuerdos, contra la propia propuesta</p>
+<p style="font-size:26px;line-height:1.4;color:#4E4446">Los 14, todos sobre L5, se resolvieron con la lectura más estricta. Con la contraria, L5 sería 0,603 y su intervalo seguiría sin tocar el de L4.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-left:6px solid #C9A24B;padding:2px 0px 2px 24px">
+<p style="font-size:28px;font-weight:600;color:#1E1A1B">Sensibilidad al criterio de acierto</p>
+<p style="font-size:26px;line-height:1.4;color:#4E4446">Exigiendo la celda exacta, ninguna cobertura cambia. La precisión cruda de L4 baja a 0,633 y la de L5 a 0,473.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">Muestra estratificada de la corrida cortada · intervalo de Wilson ajustado al diseño · adjudicación humana externa pendiente</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">16 / 30</p>
+</div>
+<aside>Un minuto y medio. La precisión cruda es una cota inferior porque cuenta como error toda detección que la verdad-terreno no anota. Para separar falsos positivos auténticos de fallos reales no inyectados y de la columna gemela, se adjudicó una muestra estratificada de 297 detecciones de la corrida cortada (115 de L1, 1 de L2, 31 de L4 y 150 de L5), contra el DDI, el manual y un evaluador que ejecuta las reglas sobre cada fila. Dos adjudicadores automáticos, agentes de modelo de lenguaje y no personas, juzgaron en blanco sin ver el uno al otro: coincidieron en 283 (en L1, L2 y L4 en todos; en L5 kappa de 0,671). El autor resolvió los 14 desacuerdos a favor de la lectura más estricta, es decir, en contra de la línea comparadora. Lo que vale la frase «1,000 para L4»: de las 857 detecciones inválidas de L4, 817 caen en filas que otra instancia corrompió, donde la atribución a la columna gemela se verifica por programa; las 40 restantes, sobre 20 filas limpias, son el único sitio donde cabría un falso positivo auténtico, y aun si las 40 lo fueran, la precisión por fila sería 0,990. Una precisión ajustada de 1,0 sobre 31 fichas no prueba que L4 no se equivoque nunca: muestra que su modo de error es atribuir, no inventar. Sensibilidad: con el criterio estricto (la celda exacta) la cobertura de ninguna línea cambia; la precisión cruda baja en L4 de 0,776 a 0,633 (corrida corregida de 0,759 a 0,639) y en L5 de 0,501 a 0,473. La adjudicación humana externa está pendiente y es lo primero del trabajo futuro.</aside>
+</section>

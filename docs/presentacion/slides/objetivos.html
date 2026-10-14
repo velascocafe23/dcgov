@@ -1,0 +1,35 @@
+<section id="objetivos" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">01 · Objetivos del anteproyecto</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">Cuatro objetivos específicos, y el estado de cada uno dicho al principio</h2>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:110px 1fr 360px;align-items:center;gap:24px;padding:22px 0px;border-top:2px solid #D9CFC4">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:34px;font-weight:600;color:#8E1A2E">OE1</p>
+<p style="font-size:30px;line-height:1.35;color:#2A2324"><b>Caracterizar</b> el estado del arte en contratos de datos, observabilidad y gobernanza shift-left sobre Lakehouse</p>
+<p style="font-size:26px;font-weight:600;color:#245A2F;background:#E2EEE1;border-radius:999px;padding:8px 24px;text-align:center">Cumplido</p>
+</div>
+<div style="display:grid;grid-template-columns:110px 1fr 360px;align-items:center;gap:24px;padding:22px 0px;border-top:2px solid #D9CFC4">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:34px;font-weight:600;color:#8E1A2E">OE2</p>
+<p style="font-size:30px;line-height:1.35;color:#2A2324"><b>Diseñar</b> la arquitectura y el lenguaje de contratos en YAML, integrados a Unity Catalog</p>
+<p style="font-size:26px;font-weight:600;color:#245A2F;background:#E2EEE1;border-radius:999px;padding:8px 24px;text-align:center">Cumplido</p>
+</div>
+<div style="display:grid;grid-template-columns:110px 1fr 360px;align-items:center;gap:24px;padding:22px 0px;border-top:2px solid #D9CFC4">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:34px;font-weight:600;color:#8E1A2E">OE3</p>
+<p style="font-size:30px;line-height:1.35;color:#2A2324"><b>Implementar</b> en PySpark sobre Databricks: esquema, semántica, cuarentena, observabilidad y orquestación</p>
+<p style="font-size:26px;font-weight:600;color:#245A2F;background:#E2EEE1;border-radius:999px;padding:8px 24px;text-align:center">Cumplido</p>
+</div>
+<div style="display:grid;grid-template-columns:110px 1fr 360px;align-items:center;gap:24px;padding:22px 0px;border-top:2px solid #D9CFC4;border-bottom:2px solid #D9CFC4">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:34px;font-weight:600;color:#8E1A2E">OE4</p>
+<p style="font-size:30px;line-height:1.35;color:#2A2324"><b>Evaluar</b> con un experimento controlado de inyección de fallas sobre dos casos de estudio</p>
+<p style="font-size:26px;font-weight:600;color:#245A2F;background:#E2EEE1;border-radius:999px;padding:8px 24px;text-align:center">Cumplido</p>
+</div>
+</div>
+<p style="font-size:30px;line-height:1.4;color:#4E4446">Los cuatro, cerrados con evidencia versionada: el reflejo en Unity Catalog leído del catálogo real, el grafo de Airflow corriendo en integración continua y el experimento sobre los dos casos de estudio que el cuarto compromete. Lo que el objetivo general nombra y no se midió, el tiempo de remediación en una organización, se dice en el cierre.</p>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">Sebastián Velasco Ardila · Maestría en Ciencia de Datos · UPB</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">05 / 30</p>
+</div>
+<aside>Un minuto. Los objetivos son los del anteproyecto, con su redacción literal y sin enmienda (el informe los juzga en 7.2). Decir en voz alta, mirando al jurado: los cuatro están cumplidos, y el cuarto sobre los dos casos de estudio que compromete, nacimientos y defunciones de 2023; lo que queda fuera es una cláusula del objetivo general, el tiempo de remediación en una organización, y se dice al cierre. Decirlo al principio compra crédito para todo lo demás. Lo que cerró la V1.10, por si preguntan: la verificación del 14 de octubre leyó del catálogo real las propiedades del contrato en Silver y cuarentena, la etiqueta en las 39 columnas gobernadas y el linaje por tabla y por columna; y el DAG corre con Airflow 2.10.5 real en CI, con Databricks simulado. Esa prueba encontró un defecto: validar_contrato abría /Volumes con open(), ruta que no existe en el worker de Airflow; ya está corregido. Lo que sigue sin prueba es un despliegue de Airflow conectado al espacio de trabajo. El objetivo general habla de reducir el tiempo de detección y remediación: lo que el trabajo muestra es que con el proceso se verifican en la ingesta fallos que ninguna alternativa alcanza; no midió tiempos de remediación en una organización.</aside>
+</section>

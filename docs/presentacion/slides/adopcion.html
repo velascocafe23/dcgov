@@ -1,0 +1,28 @@
+<section id="adopcion" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">04 · Recorrido: fuentes que no son EEVV</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">El mismo proceso, sin tocar código, sobre tres fuentes ajenas</h2>
+</div>
+<table style="font-size:27px;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#EFE9DF"><th style="width:28%;text-align:left">Fuente</th><th style="width:12%;text-align:right">Propuestas</th><th style="width:12%;text-align:right">Forma</th><th style="width:12%;text-align:right">Censo</th><th style="width:12%;text-align:right">Aceptadas</th><th style="width:12%;text-align:right">Entre campos</th><th style="width:12%;text-align:right">Columnas doc.</th></tr>
+<tr><td><b>SECOP II</b> · Colombia, sector público</td><td style="text-align:right">90</td><td style="text-align:right">−26</td><td style="text-align:right">−12</td><td style="text-align:right"><b>52</b></td><td style="text-align:right"><b>22</b></td><td style="text-align:right">46 de 95</td></tr>
+<tr><td><b>Inside Airbnb</b> · Bogotá, sector privado</td><td style="text-align:right">98</td><td style="text-align:right">−12</td><td style="text-align:right">−13</td><td style="text-align:right"><b>73</b></td><td style="text-align:right"><b>20</b></td><td style="text-align:right">39 de 54</td></tr>
+<tr><td><b>Taxis de Nueva York</b> · EE. UU., público</td><td style="text-align:right">36</td><td style="text-align:right">−10</td><td style="text-align:right">−12</td><td style="text-align:right"><b>14</b></td><td style="text-align:right"><b>4</b></td><td style="text-align:right">15 de 20</td></tr>
+</table>
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-left:6px solid #8E1A2E;padding:2px 0px 2px 24px">
+<p style="font-size:28px;font-weight:600;color:#1E1A1B">Lo que cada compuerta atrapó</p>
+<p style="font-size:26px;line-height:1.4;color:#4E4446">En los taxis, 7 de 10 descartes citaban texto que el diccionario no dice. En SECOP II, conversiones que detendrían la carga entera.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-left:6px solid #C9A24B;padding:2px 0px 2px 24px">
+<p style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:28px;font-weight:600;color:#1E1A1B">Lo que esto no dice todavía</p>
+<p style="font-size:26px;line-height:1.4;color:#4E4446">Tres contratos válidos con reglas entre campos. Cuánto detectan exige taxonomía y corpus corrompido por fuente: es lo que el segundo caso hizo sobre defunciones.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">docs/adopcion.md (guía paso a paso sobre los taxis) · docs/resultados/adopcion · Figura 42 del informe</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">24 / 30</p>
+</div>
+<aside>Un minuto. El objetivo general pide un framework usable sobre cualquier fuente documentada, y el experimento mide una. El estudio de adopción corrió el proceso completo sobre tres fuentes públicas de dos países y dos sectores, documentadas de tres maneras distintas (descripciones de un portal Socrata, un diccionario en hoja de cálculo y un diccionario en PDF), sin cambiar código. En las tres el contrato validó contra ODCS v3.1.0 y el perfil de procedencia. Lo que descartó la compuerta cambia con la fuente: en SECOP II, conversiones sin TRY_CAST que en modo estricto detienen la carga; en Airbnb, repeticiones; en los taxis, siete de diez citaban texto inexistente. El censo devolvió en las tres reglas bien citadas que los datos refutan: en los taxis, un dominio de dos códigos de proveedor que el 98 % de los viajes no cumple porque el PDF perdió dos códigos al extraerse; en SECOP II, campos ambientales declarados como Sí/No que vienen vacíos; en Airbnb, un identificador que no cabe en un entero de 32 bits en el 77 % de las filas. Son los casos en que documentación y dato discrepan, y quedan en la cola de revisión con su cifra. Columnas doc.: columnas gobernadas de las que el diccionario documenta (en Airbnb, 54 de las 90 del fichero). La guía docs/adopcion.md recorre el caso de los taxis paso a paso. Lo que no dice: si esas reglas detectan fallos reales; eso exige taxonomía y corpus corrompido por fuente.</aside>
+</section>

@@ -1,19 +1,22 @@
-<section id="vacio" data-transition="fade" style="background:#F7F8FA;color:#141A24;font-family:'Source Serif 4', Georgia, serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#4A5566">El vacío, acotado</p>
-<h2 style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:76px;font-weight:700;line-height:1.08;letter-spacing:-2px">Lo que ya existe y lo que no</h2>
-<table style="font-family:'Source Serif 4', Georgia, serif;font-size:30px;color:#141A24">
-<tr>
-<th style="width:40%;text-align:left;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;font-weight:600;color:#4A5566">Pieza</th>
-<th style="width:30%;text-align:left;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;font-weight:600;color:#4A5566">¿DQX 0.16 ya lo hace?</th>
-<th style="width:30%;text-align:left;font-family:'IBM Plex Sans', Arial, sans-serif;font-size:26px;font-weight:600;color:#4A5566">¿Lo añade dcgov?</th>
-</tr>
-<tr><td>Compilar ODCS a verificaciones</td><td>Sí, desde 0.11</td><td style="color:#4A5566">Nada: delegado</td></tr>
-<tr><td>Partir conforme y no conforme</td><td>Sí</td><td style="color:#4A5566">Nada: delegado</td></tr>
-<tr><td>Perfilador y generación asistida</td><td>Sí, desde 0.12</td><td style="color:#4A5566">Nada</td></tr>
-<tr><td>Cita verificable contra el documento</td><td>No</td><td style="color:#2B4B9B"><b>Sí</b></td></tr>
-<tr><td>Compuerta de censo contra datos reales</td><td>No</td><td style="color:#2B4B9B"><b>Sí</b></td></tr>
-<tr><td>Cuarentena con el localizador que la condenó</td><td>No</td><td style="color:#2B4B9B"><b>Sí</b></td></tr>
+<section id="vacio" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">01 · El vacío, acotado</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">Las herramientas inducen reglas columna por columna, y ninguna lee el documento</h2>
+</div>
+<table style="font-size:28px;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif">
+<tr style="background:#EFE9DF"><th style="width:52%;text-align:left">Pieza</th><th style="width:24%;text-align:left">¿La plataforma ya lo hace?</th><th style="width:24%;text-align:left">¿Qué aporta dcgov?</th></tr>
+<tr><td>Compilar un contrato ODCS a verificaciones ejecutables</td><td>Sí, DQX</td><td>Nada: se delega</td></tr>
+<tr><td>Separar filas conformes y no conformes</td><td>Sí, DQX</td><td>Nada: se delega</td></tr>
+<tr><td>Perfilar los datos y sugerir reglas con un modelo</td><td>Sí, DQX</td><td>Nada: es línea base</td></tr>
+<tr style="background:#F6E7E9"><td><b>Cita verificable de cada regla contra el documento</b></td><td>No</td><td><b>Aporte</b></td></tr>
+<tr style="background:#F6E7E9"><td><b>Censo contra datos reales como compuerta, no como informe</b></td><td>No</td><td><b>Aporte</b></td></tr>
+<tr><td>El localizador del documento hasta la fila en cuarentena</td><td>No</td><td>Consecuencia de la cita</td></tr>
 </table>
-<p style="font-size:34px;line-height:1.4;width:1550px">El aporte son <b>dos piezas, no seis</b>: la compuerta de censo y la verificación de procedencia. Lo demás es configuración de plataforma, y conviene decirlo antes de que lo diga el jurado.</p>
-<aside>Un revisor externo redujo el delta a estas dos filas y tenía razón. Presentarlo así desarma la pregunta «¿qué hace esto que DQX no haga?», que es la primera que va a llegar. Si insisten con LeDQeR (Glock et al., 2026): ellos filtran contra datos, no verifican procedencia; ése es el delta y hay que concederlo todo lo demás.</aside>
+<p style="font-size:32px;line-height:1.4;color:#2A2324">El aporte son <b>dos piezas, no seis</b>. Lo demás es plataforma, y se reutiliza en lugar de reescribirse.</p>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">Sebastián Velasco Ardila · Maestría en Ciencia de Datos · UPB</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">04 / 30</p>
+</div>
+<aside>Un minuto. Esta diapositiva desarma la primera pregunta que llega siempre: qué hace esto que DQX no haga. Conceder todo lo que la plataforma ya hace y nombrar el delta con precisión: la verificación de procedencia (cada regla cita un localizador del documento y la cita se comprueba carácter por carácter) y el censo contra el corpus limpio como compuerta que rechaza. El estado del arte (capítulo 4.2) recorre ocho líneas de trabajo y concluye que la especificación de reglas entre variables con procedencia documental y contraste empírico no está resuelta. Si mencionan LeDQeR (Glock et al., 2026): filtran reglas contra datos pero no verifican procedencia; ese es el delta. Si mencionan el Context Ontology Accelerator de AWS (julio de 2026, posterior al estado del arte): construye una ontología para que los agentes entiendan el negocio; no ejecuta reglas sobre filas ni exige que cada concepto cite el pasaje del documento. Hay una diapositiva de respaldo con la comparación.</aside>
 </section>

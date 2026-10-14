@@ -1,36 +1,40 @@
 # Presentación de sustentación
 
-Diecisiete diapositivas, con notas del orador en cada una. El fuente vive aquí y se
-publica como artefacto; `deck.json` es el índice —orden, secciones y tipografías— y
-`slides/<id>.html` es una diapositiva cada uno.
+Treinta diapositivas más dos de respaldo, con notas del orador en cada una (`<aside>`). El fuente vive aquí y se publica como artefacto de Claude (tipo Slides); `deck.json` es el índice (orden, secciones y tipografías) y `slides/<id>.html` es una diapositiva cada uno. Paleta de la UPB (carmesí `#8E1A2E`, dorado `#C9A24B`) sobre fondo blanco; tipografías Source Serif 4, IBM Plex Sans e IBM Plex Mono.
 
-El orden, y por qué:
-
-| # | Diapositiva | Qué hace |
+| # | Diapositiva | Título |
 |---|---|---|
-| 1 | portada | |
-| 2 | problema | Un dato puede estar mal sin que ninguno de sus valores lo esté. **La que decide si el jurado entiende el trabajo.** |
-| 3 | episodio | Los partos múltiples: dos reglas citaban el documento y solo los datos las distinguieron |
-| 4 | objetivo | Los cuatro objetivos, con el cuarto abierto y dicho al principio |
-| 5 | vacío | Qué hace DQX 0.16 y qué no: el delta son dos piezas, no seis |
-| 6 | propuesta | La cadena, con las dos compuertas marcadas |
-| 7 | lenguaje | ODCS más perfil de procedencia, con una regla real |
-| 8 | censo | La compuerta, y lo que no alcanza |
-| 9 | experimento | L1–L5 y el diseño |
-| 10 | matriz | **El argumento visual: el bloque de la derecha vacío en las tres filas que no leen el documento, y lleno en la cuarta** |
-| 11 | cifras | Las cinco líneas, con la precisión y el control al lado de la cobertura |
-| 12 | medido | Lo que se midió (24 frente a 17, 6 frente a 1) y lo que no, con la misma voz. **De pie, despacio y sin matizar.** |
-| 13 | revisión | Ocho rondas, y las dos últimas contra el instrumento |
-| 14 | reproducir | Qué tiene que salir igual y qué no puede |
-| 15 | tablero | La versión del contrato como dimensión central |
-| 16 | falta | Lo que queda, en orden |
-| 17 | cierre | La frase del principio, entera |
+| 1 | portada | Diseño y evaluación de un framework de contratos de datos con observabilidad activa para la gobernanza shift-left de pipelines Bronze–Silver en Databricks |
+| 2 | agenda | El recorrido de hoy, en cinco partes |
+| 3 | problema | Un dato puede estar mal sin que ninguno de sus valores lo esté |
+| 4 | vacio | Las herramientas inducen reglas columna por columna, y ninguna lee el documento |
+| 5 | objetivos | Cuatro objetivos específicos, y el estado de cada uno dicho al principio |
+| 6 | metodo | Design Science Research sobre un registro oficial con documentación formal |
+| 7 | taxonomia | Clasificar el fallo por de dónde sale su regla, no por su dimensión de calidad |
+| 8 | cadena | Del documento a la cuarentena, sin un paso que no deje rastro |
+| 9 | lenguaje | ODCS v3.1.0 estándar, más un perfil de procedencia |
+| 10 | episodio | Citar no basta: dos reglas citaban el documento y solo los datos las distinguieron |
+| 11 | ia | Cuatro usos distintos, y cada uno declarado con su alcance |
+| 12 | experimento | Cinco maneras de proponer reglas, una sola verdad-terreno |
+| 13 | calculos | La misma función de evaluación para las cinco líneas |
+| 14 | matriz | El bloque de la derecha está vacío en las tres líneas que no leen el documento |
+| 15 | cifras | La cobertura se lee con la precisión y el control al lado |
+| 16 | precision | En esta corrida, el error de L4 es atribuir a la columna gemela, no inventar |
+| 17 | segundo | Defunciones 2023: el mismo protocolo, una corrida, el doble de margen |
+| 18 | medido | Lo no medido se dice con la misma voz que lo medido |
+| 19 | entrega | Seis piezas, publicadas en GitHub como la versión 1.11.0 |
+| 20 | taller | De un CSV y su documento a un contrato válido, en cuatro pasos |
+| 21 | compuerta | Una cita bien formada a algo que el documento no dice, no entra |
+| 22 | databricks | El contrato aplicado en un espacio de trabajo real, y su tablero |
+| 23 | gobierno | ¿Este dato en cuarentena está bien o no? Lo decide una persona |
+| 24 | adopcion | El mismo proceso, sin tocar código, sobre tres fuentes ajenas |
+| 25 | reproducir | Un tercero lo verifica con una orden, sin datos y sin cuenta en la nube |
+| 26 | cumplimiento | Cada objetivo, con la evidencia que lo cierra |
+| 27 | conclusiones | Lo que el trabajo encontró |
+| 28 | limites | Lo que este trabajo todavía no concluye |
+| 29 | futuro | Lo que sigue, en el orden en que conviene hacerlo |
+| 30 | cierre | La documentación propone las reglas; los datos las refutan. |
+| R | respaldo-iteraciones | Cada iteración, declarada antes de correrla, y todas reportadas |
+| R | respaldo-coa | Context Ontology Accelerator de AWS: otra capa, complementaria |
 
-Las notas del orador llevan, además de lo que decir, **las respuestas a las preguntas que
-cada diapositiva invita**. Salen de las ocho rondas de revisión, en particular de la
-[octava](../../revision/actas/ronda-08.md), donde seis profesores externos escribieron las
-diez preguntas más duras de la sustentación.
-
-Ninguna cifra de la presentación está escrita a mano: todas salen de
-[`docs/resultados/sesion10/`](../resultados/sesion10/) (iteración 3) y la matriz de la
-diapositiva 10 se regenera desde `por_instancia_L*.csv`.
+El discurso, con el texto de cada diapositiva, los tiempos y quince preguntas probables, es un documento aparte entregado con la presentación. Los números de pie van de 01 a 30; las dos de respaldo no se numeran.

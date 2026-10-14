@@ -1,0 +1,31 @@
+<section id="ia" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">02 · Dónde entra la inteligencia artificial</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">Cuatro usos distintos, y cada uno declarado con su alcance</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FAF7F3;border:2px solid #D9CFC4;border-left:10px solid #8E1A2E;border-radius:14px;padding:30px 34px">
+<p style="font-size:32px;font-weight:600;color:#1E1A1B">En el artefacto: el modelo propone</p>
+<p style="font-size:27px;line-height:1.4;color:#4E4446">Un modelo de lenguaje lee el documento y propone reglas con su cita. No decide nada: la compuerta, el censo y una persona deciden.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FAF7F3;border:2px solid #D9CFC4;border-left:10px solid #8E1A2E;border-radius:14px;padding:30px 34px">
+<p style="font-size:32px;font-weight:600;color:#1E1A1B">En el experimento: el objeto medido</p>
+<p style="font-size:27px;line-height:1.4;color:#4E4446">L2, L4 y L5 usan el mismo modelo, databricks-claude-sonnet-4-5, a temperatura 0, fijado antes de medir, para que la diferencia entre ellas no venga del modelo.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FAF7F3;border:2px solid #D9CFC4;border-left:10px solid #C9A24B;border-radius:14px;padding:30px 34px">
+<p style="font-size:32px;font-weight:600;color:#1E1A1B">En la adjudicación: dos agentes, no personas</p>
+<p style="font-size:27px;line-height:1.4;color:#4E4446">Dos adjudicadores automáticos independientes juzgaron 297 detecciones y coincidieron en 283. La adjudicación humana externa está pendiente y se dice.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FAF7F3;border:2px solid #D9CFC4;border-left:10px solid #C9A24B;border-radius:14px;padding:30px 34px">
+<p style="font-size:32px;font-weight:600;color:#1E1A1B">En la escritura y el código: asistencia</p>
+<p style="font-size:27px;line-height:1.4;color:#4E4446">Redacción y software con asistencia de modelos de la familia Claude, y diez rondas de revisión por agentes. Las decisiones son del autor, y las cifras y las citas, su responsabilidad.</p>
+</div>
+</div>
+<p style="font-size:30px;line-height:1.4;color:#2A2324">El informe abre con una <b>declaración de uso de IA</b>; la coautoría consta en cada commit del repositorio y las actas de revisión están publicadas.</p>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">Sebastián Velasco Ardila · Maestría en Ciencia de Datos · UPB</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">11 / 30</p>
+</div>
+<aside>Un minuto y medio. Anticiparse: el jurado va a preguntar por la IA, y conviene separar cuatro usos que no son lo mismo. (1) Componente del artefacto: el modelo es el proponente de reglas dentro de la superficie de autoría; todo lo que propone pasa por la compuerta de forma, el censo y la revisión. (2) Objeto del experimento: L2, L4 y L5 usan el mismo modelo y temperatura, fijados en el preregistro (Anexo A), para que la diferencia entre L4 y L5 sea el proceso y no el modelo. A temperatura cero el modelo no es determinista: la misma entrada dio 24 y 21 instancias; por eso la cifra se reporta como rango. (3) Adjudicación: dos agentes de modelo de lenguaje, independientes, juzgaron en blanco las fichas; acuerdo 283 de 297, kappa de 0,671 en L5; el autor resolvió los 14 desacuerdos a favor de la lectura más estricta, es decir, en contra de la línea comparadora. (4) Asistencia: el texto se redactó con asistencia a partir de mis explicaciones y decisiones, y revisé cada párrafo; el código, con asistencia en sesiones dirigidas por mí. Las diez rondas de revisión encontraron más de cien defectos, entre ellos dos referencias mal formadas que verifiqué una por una contra la fuente. Lo que decidí yo: el problema, el caso, los objetivos, la arquitectura y las decisiones registradas en los ADR, la taxonomía variable por variable y los umbrales del preregistro.</aside>
+</section>

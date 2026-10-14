@@ -1,0 +1,22 @@
+<section id="databricks" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">04 · Recorrido: la frontera en Databricks</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">El contrato aplicado en un espacio de trabajo real, y su tablero</h2>
+</div>
+<div style="display:flex;gap:32px;align-items:start">
+<div style="width:440px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:2px;border-left:6px solid #4F5D6E;padding:0px 0px 0px 20px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:700;line-height:1.05;color:#1E1A1B">50.101</p><p style="font-size:26px;color:#4E4446">filas entraron desde Bronze</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;border-left:6px solid #2F6B3A;padding:0px 0px 0px 20px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:700;line-height:1.05;color:#1E1A1B">47.910</p><p style="font-size:26px;color:#4E4446">pasaron a Silver</p></div>
+<div style="display:flex;flex-direction:column;gap:2px;border-left:6px solid #8E1A2E;padding:0px 0px 0px 20px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:700;line-height:1.05;color:#1E1A1B">2.191</p><p style="font-size:26px;color:#4E4446">a cuarentena (4,4 %), cada una con su regla y su localizador</p></div>
+<p style="font-size:24px;line-height:1.4;color:#6B6163">Sobre el corpus del experimento, con 3.100 fallos inyectados · serverless · contrato de L4 v1.0.0</p>
+</div>
+<img src="/_blob/11aa14f93fdb5749fac1c9e9ede86eaf" alt="Tablero AI/BI publicado: página de resultados del experimento con la tabla de la sustentación" style="width:588px;height:562px;object-fit:contain;background:#F3EFEA;border:2px solid #D9CFC4;border-radius:12px">
+<img src="/_blob/0080e065d87d4ff05e37fbec42765cf0" alt="Tablero AI/BI publicado: página de la frontera en operación con la última carga por fuente" style="width:588px;height:562px;object-fit:contain;background:#F3EFEA;border:2px solid #D9CFC4;border-radius:12px">
+</div>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">Tablero AI/BI publicado en Databricks · Figuras 49 a 51 del informe · versión autocontenida en docs/tablero</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">22 / 30</p>
+</div>
+<aside>Un minuto. El pipeline de Bronze a Silver se corrió en un espacio de trabajo de Databricks con cómputo serverless y el contrato que produjo el proceso en la tercera iteración (L4, versión 1.0.0): de 50.101 filas, 47.910 pasaron a Silver y 2.191 (4,4 %) quedaron en cuarentena (es el corpus del experimento, con sus 3.100 fallos inyectados: el 4,4 % no es una tasa sobre datos reales), cada una con la regla que incumplió y el localizador del documento que la sostiene. El tablero tiene dos páginas: los resultados del experimento, leídos desde las tablas Delta que publica la corrida (la tabla de la sustentación, la cobertura por aridad, la serie por corrida), y la frontera en operación: cómo salió la última carga de cada fuente, la tasa de cuarentena por versión del contrato, las reglas más incumplidas con su localizador y las columnas que el contrato gobierna. La versión del contrato es la dimensión central: sin ella, un cambio en los datos y un cambio en las reglas dibujan la misma curva. Si preguntan por la observabilidad activa del título: lo que el artefacto observa es el comportamiento del contrato por versión; la deriva estadística la da la plataforma. El título promete algo más amplio de lo que el cuerpo entrega, y conviene decirlo antes. Si no hay acceso al espacio de trabajo durante la sustentación, la versión autocontenida del tablero (docs/tablero/index.html) abre en cualquier navegador.</aside>
+</section>

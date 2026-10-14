@@ -1,23 +1,34 @@
-<section id="lenguaje" data-transition="fade" style="background:#F7F8FA;color:#141A24;font-family:'Source Serif 4', Georgia, serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
-<div style="display:flex;flex-direction:column;gap:20px">
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#4A5566">El lenguaje</p>
-<h2 style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.08;letter-spacing:-2px">ODCS v3.1.0 estándar, más un perfil de procedencia</h2>
+<section id="lenguaje" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">02 · El lenguaje de contratos</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">ODCS v3.1.0 estándar, más un perfil de procedencia</h2>
 </div>
-<div style="display:flex;gap:40px;align-items:stretch">
-<div style="flex:1;background:#141A24;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:14px">
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8FA9EA">dcgov-R001</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#EDEFF3">description: Un parto por cesárea no puede haber sido atendido por una partera en un domicilio.</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">authoritativeDefinitions:</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">— url: …xml#V1794 · «Tipo de parto: 2 = Cesárea»</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">— url: …xml#V1790 · «Atendido por: 5 = Partera»</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#D3D8E1">— url: …xml#V1783 · «Sitio del parto: 2 = Domicilio»</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#8FA9EA">dcgovCenso · dcgovRevision · dcgovAutoria</p>
+<div style="display:flex;gap:48px;align-items:start">
+<div style="width:1000px;display:flex;flex-direction:column;gap:4px;background:#1E1A1B;border-radius:14px;padding:32px 36px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#C9BEB5">Extracto de la regla que cubre B30, en el contrato:</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#F3DFA6">authoritativeDefinitions:</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#FFFBF5">  - url: …COL-DANE-EEVV-2023.xml#V1809, #V1810</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#C9BEB5">    Fecha de nacimiento del anterior hijo nacido vivo</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#FFFBF5">  - url: …MINSALUD-RUAF-ND.nacimientos.txt#R30</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#C9BEB5">    Este dato solo se registra si … es mayor a 1.</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#F3DFA6">dcgovCenso:</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#FFFBF5">  filas: 50001 · violacionesNativas: 0</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#FFFBF5">  umbral: 0.005 · veredicto: aceptada</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#F3DFA6">dcgovRevision:</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#FFFBF5">  revisor: Sebastián Velasco Ardila</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#F3DFA6">dcgovAutoria:</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;line-height:1.5;color:#FFFBF5">  origen: llm · huellaEntrada: 307846b4…</p>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:20px;justify-content:center">
-<p style="font-size:34px;line-height:1.4">Cada regla declara, con campos que el estándar ya prevé: <b>la cita textual</b> de su fuente, <b>las variables</b> que la sustentan, <b>el censo</b> contra datos reales, <b>la revisión</b> humana y <b>su autoría</b>.</p>
-<p style="font-size:30px;line-height:1.4;color:#4A5566">Sin campos inventados y sin bifurcar el estándar. Verificado contra el JSON Schema oficial de ODCS, contra <span style="color:#141A24">datacontract lint</span> y contra el generador nativo de DQX 0.16.</p>
-<p style="font-size:30px;line-height:1.4;color:#4A5566">El validador rechaza toda regla aceptada cuyo censo la devolvía a revisión: <b style="color:#141A24">no se puede firmar por encima de la compuerta</b>.</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:30px;line-height:1.4;color:#2A2324">Cada regla declara <b>de dónde sale</b>, <b>cómo la midieron los datos</b>, <b>quién la aceptó</b> y <b>quién la escribió</b>, con campos que el estándar ya prevé.</p>
+<p style="font-size:30px;line-height:1.4;color:#2A2324">Sin campos inventados y <b>sin bifurcar el estándar</b>: authoritativeDefinitions y customProperties son de ODCS.</p>
+<p style="font-size:30px;line-height:1.4;color:#2A2324">Validado contra el esquema oficial de ODCS y compilado con el generador nativo de DQX.</p>
 </div>
 </div>
-<aside>No leer el YAML entero: señalar las tres citas y decir que son tres porque la regla relaciona tres columnas. Si preguntan por el fork del estándar: no hay fork, son customProperties y authoritativeDefinitions, que ODCS ya define.</aside>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">Sebastián Velasco Ardila · Maestría en Ciencia de Datos · UPB</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">09 / 30</p>
+</div>
+<aside>Un minuto. No leer el YAML entero: señalar las citas (dos variables del DDI y la variable 30 del manual del productor) y el bloque del censo: la regla se ejecutó sobre las 50.001 filas limpias, no tuvo ninguna violación nativa, y con el umbral de 0,5 % (el 1 % dividido entre sus dos columnas) quedó aceptada. Este es un fragmento real del contrato de la tercera iteración (docs/resultados/sesion10/autoria/contrato_l4.yaml, regla dcgov_r041). La validación tiene dos capas: el esquema oficial de ODCS y el perfil de dcgov, que además rechaza toda regla aceptada cuyo censo la devolvía a revisión: no se puede firmar por encima de la compuerta. En el experimento, la revisión humana se limitó por protocolo a aceptar lo que el censo avaló, sin modificar ni agregar, para no contaminar la medición; en uso real, la persona decide. Si preguntan por qué ODCS y no un lenguaje propio: el plan original tenía un compilador propio y se retiró al comprobar que DQX ya compila contratos ODCS; está en las decisiones de arquitectura (ADR) del repositorio.</aside>
 </section>

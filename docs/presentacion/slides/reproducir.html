@@ -1,25 +1,32 @@
-<section id="reproducir" data-section="El artefacto y lo que queda." data-transition="push" style="background:#EDEFF3;color:#141A24;font-family:'Source Serif 4', Georgia, serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
-<div style="display:flex;flex-direction:column;gap:20px">
-<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#4A5566">Reproducir y adoptar</p>
-<h2 style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.08;letter-spacing:-2px">Qué tiene que salir igual, y qué no puede</h2>
+<section id="reproducir" data-transition="fade" style="background:#FFFFFF;color:#2A2324;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="position:absolute;left:0px;top:0px;width:16px;height:1080px;background:#8E1A2E"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#8E1A2E">04 · Reproducibilidad y pruebas</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.12;color:#1E1A1B">Un tercero lo verifica con una orden, sin datos y sin cuenta en la nube</h2>
 </div>
-<div style="display:flex;gap:40px;align-items:stretch">
-<div style="flex:1;background:#FFFFFF;border:1px solid #D3D8E1;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:18px">
-<p style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:32px;font-weight:600;color:#2B4B9B">Coincidencia exacta</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:30px">L1 · L3</p>
-<p style="font-size:29px;line-height:1.4">Derivan de entradas versionadas por un camino sin azar. Si a un tercero le sale otro número, <b>hay un defecto</b>, y hay que buscarlo.</p>
+<div style="display:flex;gap:40px;align-items:center;background:#1E1A1B;border-radius:14px;padding:30px 40px">
+<p style="font-family:'IBM Plex Mono', monospace;font-size:44px;font-weight:600;color:#F3DFA6;white-space:nowrap">make reproducir</p>
+<p style="font-size:28px;line-height:1.4;color:#E9E1DA">Pruebas, demostraciones, banco adversario, validación de contratos, verificación contra el manifiesto firmado y recálculo de las 806 cifras de la tabla publicada.</p>
 </div>
-<div style="flex:1;background:#FFFFFF;border:1px solid #D3D8E1;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:18px">
-<p style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:32px;font-weight:600;color:#9A6212">Tolerancia declarada</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:30px">L2 · L4 · L5</p>
-<p style="font-size:29px;line-height:1.4">Piden reglas a un modelo, que no repite su salida ni a temperatura cero. Exigirles coincidencia exacta declararía irreproducible lo que funciona.</p>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px;border-top:6px solid #8E1A2E;padding:14px 0px 0px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:700;color:#1E1A1B">869</p><p style="font-size:26px;color:#4E4446">pruebas: 857 superadas, 12 omitidas con su motivo, 0 fallidas</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:6px solid #8E1A2E;padding:14px 0px 0px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:700;color:#1E1A1B">83,5 %</p><p style="font-size:26px;color:#4E4446">de las líneas del paquete cubiertas por la suite</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:6px solid #C9A24B;padding:14px 0px 0px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:700;color:#1E1A1B">806</p><p style="font-size:26px;color:#4E4446">cifras de la tabla publicada que se recalculan desde los ficheros</p></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:6px solid #C9A24B;padding:14px 0px 0px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:700;color:#1E1A1B">3 + Spark + Airflow</p><p style="font-size:26px;color:#4E4446">versiones de Python en CI, más DQX real y el DAG con Airflow real</p></div>
 </div>
-<div style="flex:1;background:#141A24;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:18px">
-<p style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:32px;font-weight:600;color:#8FA9EA">Una orden</p>
-<p style="font-family:'IBM Plex Mono', monospace;font-size:28px;color:#EDEFF3">make reproducir</p>
-<p style="font-size:29px;line-height:1.4;color:#D3D8E1">Suite, demostraciones, bloque de control, compuerta de forma, validación de contratos y verificación contra el manifiesto. Sin datos y sin cuenta en ninguna nube.</p>
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-left:6px solid #8E1A2E;padding:2px 0px 2px 24px">
+<p style="font-size:28px;font-weight:600;color:#1E1A1B">Coincidencia exacta: L1 y L3</p>
+<p style="font-size:26px;line-height:1.4;color:#4E4446">Salen de entradas versionadas por un camino sin azar. Otro número es un defecto.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-left:6px solid #C9A24B;padding:2px 0px 2px 24px">
+<p style="font-size:28px;font-weight:600;color:#1E1A1B">Tolerancia declarada: L2, L4 y L5</p>
+<p style="font-size:26px;line-height:1.4;color:#4E4446">Un modelo no repite su salida ni a temperatura 0; se exige el mismo régimen, no el mismo número.</p>
 </div>
 </div>
-<p style="font-size:34px;line-height:1.4;width:1620px">Y la adopción, probada: el proceso completo corrió sobre tres fuentes públicas que no son EEVV, SECOP II (52 reglas, 22 entre campos), Inside Airbnb Bogotá (73, 20) y los taxis de Nueva York (14, 4), con <b>tres contratos válidos</b> y sin tocar código. Lo que no dice todavía es cuánto detectan: eso exige taxonomía y corpus corrompido por fuente.</p>
-<aside>El régimen por línea es lo que ningún paquete de replicación suele traer, y es defendible. Pero la tolerancia está declarada y no medida: con una sola corrida de L2 no hay varianza estimada. Decirlo si preguntan; medirla cuesta diez llamadas al modelo con el prompt ya archivado.</aside>
+<div style="position:absolute;left:128px;bottom:56px;width:1664px;display:flex;justify-content:space-between;align-items:center">
+<p style="font-size:24px;color:#6B6163">REPRODUCIR.md · docs/resultados/manifiesto.json · Anexo C del informe</p>
+<p style="font-family:'IBM Plex Mono', monospace;font-size:24px;color:#8E1A2E">25 / 30</p>
+</div>
+<aside>Cuarenta y cinco segundos. Un resultado que no se puede volver a producir no es un resultado. make reproducir corre sin los microdatos del DANE y sin cuenta en ninguna nube: la suite completa, las demostraciones, el banco adversario, la validación de los contratos, la verificación de cada fichero contra el manifiesto firmado y el recálculo de las 806 cifras de la tabla publicada (y 162 de la corrida corregida) desde la forma publicable del ledger. La suite: 869 pruebas, 857 superadas, 12 omitidas con su motivo declarado, ninguna fallida, 83,5 % de cobertura de líneas; corre en integración continua en Python 3.9, 3.11 y 3.12, un trabajo aparte levanta Spark y aplica DQX de verdad, y otro ejecuta el DAG con Airflow 2.10.5. El Anexo C del informe sale de esa misma suite, no de una lista escrita a mano. El régimen por línea: L1 y L3 deben coincidir exactamente; L2, L4 y L5 piden reglas a un modelo, y exigirles el mismo número declararía irreproducible algo que funciona; la tolerancia está declarada, aunque con una sola corrida por línea no está estimada. El propio informe tiene compuertas: higiene, cotejo con el markdown, páginas en blanco, listas, bibliografía y tabla de contenido.</aside>
 </section>
