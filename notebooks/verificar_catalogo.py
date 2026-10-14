@@ -37,8 +37,18 @@ ESQ = dbutils.widgets.get("esquema")  # noqa: F821
 FUENTE = dbutils.widgets.get("fuente")  # noqa: F821
 CONTRATO = dbutils.widgets.get("contrato")  # noqa: F821
 
+from databricks.sdk import WorkspaceClient  # noqa: E402
+
 from dcgov.contrato import cargar  # noqa: E402
 from dcgov.operacion.catalogo_uc import verificar_reflejo  # noqa: E402
+
+ws = WorkspaceClient()
+
+
+def api(ruta, parametros):
+    """GET a la API REST del espacio de trabajo: respaldo del linaje sin system.access."""
+    return ws.api_client.do("GET", ruta, query=parametros)
+
 
 contrato = cargar(CONTRATO)
 with open(CONTRATO, "rb") as f:
@@ -51,6 +61,7 @@ informe = verificar_reflejo(
     fuente=FUENTE,
     contrato=contrato,
     huella=huella,
+    api=api,
 )
 texto = json.dumps(informe, ensure_ascii=False, indent=2)
 destino = f"{CONTRATO.rsplit('/', 1)[0]}/verificacion_catalogo.json"

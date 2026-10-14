@@ -145,3 +145,56 @@ def test_la_verificacion_espera_exactamente_lo_que_el_pipeline_etiqueta(contrato
     assert escritas == list(columnas_gobernadas(contrato))
     for col, sentencia in zip(escritas, reg.sentencias):
         assert re.search(rf"ALTER COLUMN {re.escape(col)} SET TAGS \('{CLAVE_ETIQUETA}' = ", sentencia)
+
+
+class _ApiDeLinaje:
+    """La API REST de linaje, como responde el espacio de trabajo."""
+
+    def __init__(self, contrato, *, sin_cuarentena=False):
+        self.gobernadas = set(columnas_gobernadas(contrato))
+        self.sin_cuarentena = sin_cuarentena
+        self.llamadas = []
+
+    def __call__(self, ruta, parametros):
+        self.llamadas.append((ruta, parametros))
+        cat, esq, bronze = T["bronze"].split(".")
+        if ruta.endswith("/table-lineage"):
+            if self.sin_cuarentena and parametros["table_name"] == T["cuarentena"]:
+                return {"upstreams": []}
+            return {"upstreams": [{"tableInfo": {"name": bronze, "catalog_name": cat, "schema_name": esq}}]}
+        if ruta.endswith("/column-lineage"):
+            col = parametros["column_name"]
+            ok = col in self.gobernadas
+            cols = (
+                [{"name": col, "catalog_name": cat, "schema_name": esq, "table_name": bronze}] if ok else []
+            )
+            return {"upstream_cols": cols}
+        raise AssertionError(ruta)
+
+
+def test_sin_permiso_en_system_access_el_linaje_se_lee_de_la_api(contrato, huella):
+    catalogo = _Catalogo(contrato, huella, error_en="system.access")
+    api = _ApiDeLinaje(contrato)
+    informe = verificar_reflejo(
+        catalogo, catalogo="cat", esquema="esq", fuente="eevv_2023", contrato=contrato, huella=huella, api=api
+    )
+    assert informe["todo_ok"], informe
+    for nombre in ("linaje_de_tablas", "linaje_de_columnas"):
+        c = informe["comprobaciones"][nombre]
+        assert c["fuente"] == "API lineage-tracking" and "PermissionError" in c["sistema_no_disponible"]
+    assert informe["comprobaciones"]["linaje_de_columnas"]["columnas_con_linaje"] == len(api.gobernadas)
+
+
+def test_la_api_tambien_detecta_una_arista_que_falta(contrato, huella):
+    catalogo = _Catalogo(contrato, huella, error_en="system.access")
+    informe = verificar_reflejo(
+        catalogo,
+        catalogo="cat",
+        esquema="esq",
+        fuente="eevv_2023",
+        contrato=contrato,
+        huella=huella,
+        api=_ApiDeLinaje(contrato, sin_cuarentena=True),
+    )
+    linaje = informe["comprobaciones"]["linaje_de_tablas"]
+    assert not linaje["ok"] and linaje["faltan"] == [f"{T['bronze']} -> {T['cuarentena']}"]

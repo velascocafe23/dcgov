@@ -98,35 +98,97 @@ def comprobar_etiquetas(spark: Any, catalogo: str, esquema: str, tabla: str, con
     }
 
 
-def comprobar_linaje_tablas(spark: Any, t: dict[str, str]) -> dict:
-    """Las aristas Bronze -> Silver y Bronze -> cuarentena en system.access.table_lineage."""
-    destinos = (t["silver"], t["cuarentena"])
+API_LINAJE_TABLAS = "/api/2.0/lineage-tracking/table-lineage"
+API_LINAJE_COLUMNAS = "/api/2.0/lineage-tracking/column-lineage"
+
+
+def _aristas_sistema(spark: Any, t: dict[str, str]) -> set[tuple[str, str]]:
+    destinos = (t["silver"].lower(), t["cuarentena"].lower())
     filas = _filas(
         spark,
         "SELECT DISTINCT lower(source_table_full_name) AS origen, lower(target_table_full_name) AS destino "
         "FROM system.access.table_lineage "
-        f"WHERE lower(target_table_full_name) IN ('{destinos[0].lower()}', '{destinos[1].lower()}') "
+        f"WHERE lower(target_table_full_name) IN ('{destinos[0]}', '{destinos[1]}') "
         "AND source_table_full_name IS NOT NULL",
     )
-    aristas = sorted({(str(_campo(f, "origen", 0)), str(_campo(f, "destino", 1))) for f in filas})
-    necesarias = [(t["bronze"].lower(), d.lower()) for d in destinos]
-    faltan = [f"{o} -> {d}" for o, d in necesarias if (o, d) not in aristas]
-    return {"ok": not faltan, "aristas": [f"{o} -> {d}" for o, d in aristas], "faltan": faltan}
+    return {(str(_campo(f, "origen", 0)), str(_campo(f, "destino", 1))) for f in filas}
 
 
-def comprobar_linaje_columnas(spark: Any, t: dict[str, str], contrato: dict) -> dict:
-    """Las columnas de Silver con linaje desde Bronze en system.access.column_lineage."""
+def _aristas_api(api: Any, t: dict[str, str]) -> set[tuple[str, str]]:
+    aristas = set()
+    for destino in (t["silver"], t["cuarentena"]):
+        respuesta = api(API_LINAJE_TABLAS, {"table_name": destino, "include_entity_lineage": "false"}) or {}
+        for arriba in respuesta.get("upstreams") or []:
+            info = arriba.get("tableInfo") or {}
+            if info.get("name"):
+                origen = f"{info.get('catalog_name')}.{info.get('schema_name')}.{info['name']}".lower()
+                aristas.add((origen, destino.lower()))
+    return aristas
+
+
+def _columnas_sistema(spark: Any, t: dict[str, str], gobernadas: set[str]) -> set[str]:
     filas = _filas(
         spark,
         "SELECT DISTINCT lower(target_column_name) AS columna FROM system.access.column_lineage "
         f"WHERE lower(target_table_full_name) = '{t['silver'].lower()}' "
         f"AND lower(source_table_full_name) = '{t['bronze'].lower()}'",
     )
-    con_linaje = {str(_campo(f, "columna", 0)) for f in filas}
+    return {str(_campo(f, "columna", 0)) for f in filas}
+
+
+def _columnas_api(api: Any, t: dict[str, str], gobernadas: set[str]) -> set[str]:
+    bronze = t["bronze"].lower()
+    con_linaje = set()
+    for columna in sorted(gobernadas):
+        respuesta = api(API_LINAJE_COLUMNAS, {"table_name": t["silver"], "column_name": columna}) or {}
+        for arriba in respuesta.get("upstream_cols") or []:
+            origen = f"{arriba.get('catalog_name')}.{arriba.get('schema_name')}.{arriba.get('table_name')}"
+            if origen.lower() == bronze:
+                con_linaje.add(columna)
+    return con_linaje
+
+
+def _con_respaldo(sistema, respaldo, api: Any) -> tuple[Any, dict]:
+    """Primero las tablas de sistema; si no se pueden leer y hay API, la API de linaje.
+
+    Las tablas de sistema piden permiso sobre system.access, que un usuario sin
+    privilegios de administrador del metastore no suele tener; la API de linaje
+    solo pide permiso sobre las tablas consultadas. Se informa de cual salio.
+    """
+    try:
+        return sistema(), {"fuente": "system.access"}
+    except Exception as e:  # noqa: BLE001
+        if api is None:
+            raise
+        return respaldo(), {
+            "fuente": "API lineage-tracking",
+            "sistema_no_disponible": f"{type(e).__name__}: {str(e)[:160]}",
+        }
+
+
+def comprobar_linaje_tablas(spark: Any, t: dict[str, str], api: Any = None) -> dict:
+    """Las aristas Bronze -> Silver y Bronze -> cuarentena del linaje de Unity Catalog."""
+    aristas, origen = _con_respaldo(lambda: _aristas_sistema(spark, t), lambda: _aristas_api(api, t), api)
+    necesarias = [(t["bronze"].lower(), d.lower()) for d in (t["silver"], t["cuarentena"])]
+    faltan = [f"{o} -> {d}" for o, d in necesarias if (o, d) not in aristas]
+    return {
+        "ok": not faltan,
+        **origen,
+        "aristas": [f"{o} -> {d}" for o, d in sorted(aristas)],
+        "faltan": faltan,
+    }
+
+
+def comprobar_linaje_columnas(spark: Any, t: dict[str, str], contrato: dict, api: Any = None) -> dict:
+    """Las columnas gobernadas de Silver con linaje desde Bronze."""
     gobernadas = {c.lower() for c in columnas_gobernadas(contrato)}
+    con_linaje, origen = _con_respaldo(
+        lambda: _columnas_sistema(spark, t, gobernadas), lambda: _columnas_api(api, t, gobernadas), api
+    )
     sin_linaje = sorted(gobernadas - con_linaje)
     return {
         "ok": bool(con_linaje) and not sin_linaje,
+        **origen,
         "columnas_con_linaje": len(con_linaje),
         "gobernadas": len(gobernadas),
         "gobernadas_sin_linaje": sin_linaje,
@@ -134,16 +196,20 @@ def comprobar_linaje_columnas(spark: Any, t: dict[str, str], contrato: dict) -> 
 
 
 def verificar_reflejo(
-    spark: Any, *, catalogo: str, esquema: str, fuente: str, contrato: dict, huella: str
+    spark: Any, *, catalogo: str, esquema: str, fuente: str, contrato: dict, huella: str, api: Any = None
 ) -> dict:
-    """El informe completo: cada comprobacion con su resultado o con su error."""
+    """El informe completo: cada comprobacion con su resultado o con su error.
+
+    `api(ruta, parametros) -> dict` hace un GET a la API REST del espacio de trabajo;
+    con ella el linaje se lee aunque las tablas de sistema no esten disponibles.
+    """
     t = nombres(catalogo, esquema, fuente)
     pasos = {
         "propiedades_silver": lambda: comprobar_propiedades(spark, t["silver"], contrato, huella),
         "propiedades_cuarentena": lambda: comprobar_propiedades(spark, t["cuarentena"], contrato, huella),
         "etiquetas_de_columna": lambda: comprobar_etiquetas(spark, catalogo, esquema, t["silver"], contrato),
-        "linaje_de_tablas": lambda: comprobar_linaje_tablas(spark, t),
-        "linaje_de_columnas": lambda: comprobar_linaje_columnas(spark, t, contrato),
+        "linaje_de_tablas": lambda: comprobar_linaje_tablas(spark, t, api),
+        "linaje_de_columnas": lambda: comprobar_linaje_columnas(spark, t, contrato, api),
     }
     comprobaciones: dict[str, dict] = {}
     for nombre, paso in pasos.items():
