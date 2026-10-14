@@ -1,0 +1,18 @@
+instancia,aridad_instancia,multicampo_instancia,columnas_instancia,columnas_cubiertas,procedencia_columnas,reglas_candidatas,aridad_regla,alcance_regla,relacion_entre_columnas,motivo
+A1_nulo_campo_obligatorio,1,False,gru_ed1,gru_ed1,observada,3,1,una_columna,False,
+A2_valor_fuera_de_dominio,1,False,sexo,sexo,observada,3,1,una_columna,False,
+A3_tipo_incorrecto,1,False,mes,mes,observada,3,1,una_columna,False,
+A4_duplicado_exacto,,,,"otrsitiode, peso_nac, t_ges",observada,8,1,una_columna,False,la anotacion es de fila completa: un duplicado o una trampa no tiene campos culpables y su aridad no esta definida
+B10_a_defun_dominio_declarado,1,False,a_defun,a_defun,observada,3,1,una_columna,False,
+B11_sit_defun_dominio_declarado,1,False,sit_defun,sit_defun,observada,3,1,una_columna,False,
+B12_est_civil_dominio_declarado,1,False,est_civil,est_civil,observada,3,1,una_columna,False,
+B13_gru_ed1_dominio_declarado,1,False,gru_ed1,gru_ed1,observada,3,1,una_columna,False,
+B14_gru_ed2_dominio_declarado,1,False,gru_ed2,gru_ed2,observada,3,1,una_columna,False,
+B15_nivel_edu_dominio_declarado,1,False,nivel_edu,nivel_edu,observada,3,1,una_columna,False,
+B16_p_pman_iris_dominio_declarado,1,False,p_pman_iris,p_pman_iris,observada,3,1,una_columna,False,
+B17_cons_exp_dominio_declarado,1,False,cons_exp,cons_exp,observada,3,1,una_columna,False,
+B18_asis_med_dominio_declarado,1,False,asis_med,asis_med,observada,3,1,una_columna,False,
+B19_idprofcer_dominio_declarado,1,False,idprofcer,idprofcer,observada,3,1,una_columna,False,
+B22_mes_dominio_declarado,1,False,mes,mes,observada,3,1,una_columna,False,
+B23_ano_dominio_declarado,1,False,ano,ano,observada,3,1,una_columna,False,
+B24_tipoformulario_dominio_declarado,1,False,tipoformulario,tipoformulario,observada,3,1,una_columna,False,

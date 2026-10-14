@@ -116,3 +116,24 @@ Cada predicción lleva la condición que la refutaría. Q1, Q2 y Q8 replican P1,
 **Qué no cambia.** Modelo, temperatura, documentos, enunciado, umbrales, cupo, corpus y ledger (`6c25167e…92fe5`). Ninguna predicción se reescribe.
 
 **Por qué es admisible.** El apartado 8 lo previó: «si una línea falla por una causa técnica ajena al protocolo (tope de salida, error del servicio), se repite esa línea y se declara; no se cambia el protocolo». El tope es un parámetro de ejecución, no del proceso: no cambia lo que el modelo recibe (la huella de entrada es la misma) sino cuánto se le deja decir. Se escribe antes de recoger o leer el resultado de ninguna línea del segundo caso.
+
+## Veredicto · 2026-10-14 · Q1 a Q12 con la corrida única
+
+Se escribe después de recoger la corrida (`docs/resultados/defunciones/`, ledger `6c25167e…92fe5`, L4 con el contrato `2b567860…`). Las predicciones no se reescriben; lo que sigue es su contraste. Precisión y falsos positivos son cotas, como en el primer caso: las fichas no están adjudicadas.
+
+| # | Predicción (resumen) | Resultado | Veredicto |
+|---|---|---|---|
+| Q1 | L1, L2, L3 no cubren ninguna instancia multicampo | L1 cubre B6 y L2 cubre B35 y B36, las tres por una regla de una sola columna (aridad); ninguna con regla que relacione dos campos | **refutada en la letra, no en la sustancia**: la corrupción de B6 pone en `mu_parto` un código que el fichero no contiene, y un perfilador lo ve por el dominio observado; B35 y B36 anulan `hora` y `minutos`, y una regla de no nulo las ve. Lo que la predicción quería decir, y el primer caso aprendió a medir con la aridad, se sostiene: 0 de 22 con regla entre campos |
+| Q2 | L1 cubre dominios solo donde el observado coincide, y no los de alta cardinalidad | L1 no cubre `gru_ed1` (30 categorías), `hora` ni `minutos`; cubre las 10 de baja cardinalidad con dominio observado completo | **corroborada** |
+| Q3 | L4 cubre al menos cinco instancias entre campos con regla entre campos | 11 de 22, las once con regla que relaciona sus columnas | **corroborada** |
+| Q4 | **L4 cubre más instancias que L5** | 30 frente a 15; entre campos, 11 frente a 0 | **corroborada**, con el doble de instancias y toda la diferencia entre campos |
+| Q5 | Precisión de L4 no menor que la de L1 | 0,708 frente a 0,751 (cotas inferiores sin adjudicar) | **refutada en la tabla**; pendiente de adjudicación, que en el primer caso llevó la de L4 de 0,776 a 1,000 |
+| Q6 | L4 no señala más del 1 % del bloque de control | 5,66 %; 4,8 puntos los pone una sola regla de dominio declarado sobre `codpres` (51 códigos, bajo el corte de 60), que marca a los residentes en el extranjero (C10); sin ella, 0,88 % | **refutada**, por una regla literal al DDI cuya lista no es el catálogo: hallazgo 4 del README de la corrida |
+| Q7 | El censo devuelve a revisión al menos una propuesta de L4 | 7 devueltas (tasas nativas de 11,9 % a 100 %), 108 aceptadas de 148 | **corroborada** |
+| Q8 | L3 cubre dominio y obligatoriedad de un solo campo y ninguna multicampo | 17 de un solo campo, 0 multicampo; pero marca el 99,99 % de las filas limpias por tres reglas de no nulo que el DDI justifica y la fuente contradice | **corroborada en la cobertura**; L3 se reporta como degenerada por el criterio de Q12 (más del 10 % de las filas limpias) |
+| Q9 | De las once de presencia condicional, L4 cubre al menos seis con regla entre campos que cita el documento | 9 de 11 (B27 a B35), con citas `D` o `V`; B26 y B36 tienen regla en la dirección contraria a la corrupción | **corroborada** |
+| Q10 | Al menos una de F16 cubierta por L4 citando `D17` o `D38` | Las dos (B38, B39), una regla por nivel educativo | **corroborada** |
+| Q11 | B2 a B5 siguen sin cubrirse con regla entre campos citada | Ninguna línea las cubre | **corroborada** |
+| Q12 | L5 no cubre ninguna entre campos con precisión no degenerada | 0 de 22; precisión 1,000, 0 % de falsos positivos, 42 reglas todas de una columna | **corroborada** |
+
+Lo que el veredicto deja: H1 y H2 se sostienen en la segunda fuente, con un margen mayor que en la primera (30 frente a 15 instancias; 11 frente a 0 entre campos). H3 se sostiene con una forma nueva declarada antes de medir y alcanzada por el proceso. Dos predicciones de control de calidad del contrato (Q5, Q6) se refutan en la tabla: la precisión queda a la espera de la adjudicación y el bloque de control lo rompe una regla de dominio que el corte de sesenta categorías no alcanzó a excluir. Ninguna de las dos se corrige en la corrida: se reportan.

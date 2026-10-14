@@ -1,0 +1,8 @@
+instancia,aridad_instancia,multicampo_instancia,columnas_instancia,columnas_cubiertas,procedencia_columnas,reglas_candidatas,aridad_regla,alcance_regla,relacion_entre_columnas,motivo
+A2_valor_fuera_de_dominio,1,False,sexo,sexo,observada,2,1,una_columna,False,
+A4_duplicado_exacto,,,,"hora, minutos",observada,4,1,una_columna,False,la anotacion es de fila completa: un duplicado o una trampa no tiene campos culpables y su aridad no esta definida
+B20_hora_dominio_declarado,1,False,hora,hora,observada,2,1,una_columna,False,
+B21_minutos_dominio_declarado,1,False,minutos,minutos,observada,2,1,una_columna,False,
+B23_ano_dominio_declarado,1,False,ano,ano,observada,2,1,una_columna,False,
+B35_hora_ausente_en_institucion_de_salud,2,True,"hora, sit_defun",hora,observada,2,1,una_columna,False,
+B36_hora_y_minutos_desparejados,2,True,"hora, minutos",minutos,observada,2,1,una_columna,False,

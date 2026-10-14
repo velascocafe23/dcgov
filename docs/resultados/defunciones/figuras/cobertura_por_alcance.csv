@@ -1,0 +1,5 @@
+alcance,instancias,L1,L2,L3,L4,L5,etiqueta
+UNIVARIADO,20,12,4,16,19,15,Un solo campo
+INTRAFILA,21,1,2,0,11,0,Entre campos de la fila
+INTRATABLA,1,0,0,1,0,0,Entre filas
+REFERENCIAL,1,0,0,0,0,0,Contra un catálogo

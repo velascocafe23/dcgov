@@ -1,0 +1,15 @@
+instancia,aridad_instancia,multicampo_instancia,columnas_instancia,columnas_cubiertas,procedencia_columnas,reglas_candidatas,aridad_regla,alcance_regla,relacion_entre_columnas,motivo
+A1_nulo_campo_obligatorio,1,False,gru_ed1,gru_ed1,observada,1,1,una_columna,False,
+A2_valor_fuera_de_dominio,1,False,sexo,sexo,observada,2,1,una_columna,False,
+A4_duplicado_exacto,,,,idadmisalud,observada,2,1,una_columna,False,la anotacion es de fila completa: un duplicado o una trampa no tiene campos culpables y su aridad no esta definida
+B10_a_defun_dominio_declarado,1,False,a_defun,a_defun,observada,2,1,una_columna,False,
+B11_sit_defun_dominio_declarado,1,False,sit_defun,sit_defun,observada,2,1,una_columna,False,
+B12_est_civil_dominio_declarado,1,False,est_civil,est_civil,observada,2,1,una_columna,False,
+B14_gru_ed2_dominio_declarado,1,False,gru_ed2,gru_ed2,observada,2,1,una_columna,False,
+B16_p_pman_iris_dominio_declarado,1,False,p_pman_iris,p_pman_iris,observada,2,1,una_columna,False,
+B17_cons_exp_dominio_declarado,1,False,cons_exp,cons_exp,observada,2,1,una_columna,False,
+B18_asis_med_dominio_declarado,1,False,asis_med,asis_med,observada,2,1,una_columna,False,
+B19_idprofcer_dominio_declarado,1,False,idprofcer,idprofcer,observada,2,1,una_columna,False,
+B23_ano_dominio_declarado,1,False,ano,ano,observada,2,1,una_columna,False,
+B24_tipoformulario_dominio_declarado,1,False,tipoformulario,tipoformulario,observada,2,1,una_columna,False,
+B6_no_fetal_muerta_antes_del_parto,2,True,"mu_parto, tipo_defun",mu_parto,observada,2,1,una_columna,False,

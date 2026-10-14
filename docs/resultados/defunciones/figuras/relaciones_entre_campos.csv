@@ -1,0 +1,23 @@
+instancia,forma_nombre,campos,L1,L2,L3,L4,L5
+B26_otro_sitio_sin_sitio_otro,Presencia o ausencia indebida según otro campo,2,False,False,False,False,False
+B27_peso_al_nacer_en_mayor_de_un_ano,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B28_edad_de_la_madre_en_mayor_de_un_ano,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B29_embarazo_en_fallecido_masculino,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B30_embarazo_fuera_de_edad_fertil,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B31_embarazada_al_morir_con_pregunta_posterior,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B32_lugar_del_hecho_en_muerte_natural,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B33_accidente_de_trabajo_sin_ocupacion_causa,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B34_residencia_extranjera_con_area,Presencia o ausencia indebida según otro campo,2,False,False,False,True,False
+B35_hora_ausente_en_institucion_de_salud,Presencia o ausencia indebida según otro campo,2,False,True,False,True,False
+B36_hora_y_minutos_desparejados,Presencia o ausencia indebida según otro campo,2,False,True,False,False,False
+B38_grado_fuera_del_rango_del_nivel,Rango declarado condicionado por la categoría de otro campo,2,False,False,False,True,False
+B39_grado_de_la_madre_fuera_del_rango_del_nivel,Rango declarado condicionado por la categoría de otro campo,2,False,False,False,True,False
+B2_regimen_vs_administradora,Coexistencia de categorías mutuamente excluyentes,2,False,False,False,False,False
+B3_no_asegurado_con_administradora,Coexistencia de categorías mutuamente excluyentes,2,False,False,False,False,False
+B4_excepcion_o_especial_con_eps,Coexistencia de categorías mutuamente excluyentes,2,False,False,False,False,False
+B5_contributivo_o_subsidiado_con_entidad_especial,Coexistencia de categorías mutuamente excluyentes,2,False,False,False,False,False
+B6_no_fetal_muerta_antes_del_parto,Coexistencia de categorías mutuamente excluyentes,2,True,False,False,False,False
+B9_peso_vs_gestacion,Magnitud incompatible con la duración acumulada,2,False,False,False,False,False
+B1_divipola_par_inexistente,Combinación inexistente en un catálogo de autoridad,2,False,False,False,False,False
+B7_edad_doble_codificacion,Discrepancia entre dos codificaciones del mismo hecho,2,False,False,False,False,False
+B8_ges_doble_codificacion,Discrepancia entre dos codificaciones del mismo hecho,2,False,False,False,False,False
