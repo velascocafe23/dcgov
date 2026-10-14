@@ -1,0 +1,48 @@
+{
+  "ledger_checksum": "6c25167e9e2c85cdc0f55b221ba5981851ddbe7f2468e0cb1be73342f1b92fe5",
+  "n_filas": 50102,
+  "perfilador": {
+    "sample_fraction": 1.0,
+    "limit": 50002,
+    "llm_primary_key_detection": false
+  },
+  "modelo_l2": "databricks/databricks-claude-sonnet-4-5",
+  "contrato_l3": {
+    "origen": "metadatos estructurales del DDI (ADR-003, enmienda 2026-10-02)"
+  },
+  "documentos_L5": [
+    "COL-DANE-EEVV-2023.xml",
+    "MINSALUD-RUAF-ND.defunciones.txt"
+  ],
+  "L5": {
+    "modelo": "databricks/databricks-claude-sonnet-4-5",
+    "huella_entrada": "74482776da5942cd166b05218534b15760ccf06019894c7e4c2a13f0395e468a",
+    "caracteres_entrada": 97177,
+    "segundos_generacion": 68.5,
+    "max_tokens_salida": 16000
+  },
+  "L1_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  },
+  "L2_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": [
+      "(sin nombre): en ejecucion, NumberFormatException: [CAST_INVALID_INPUT] The value 'sin dato' of the type \"STRING\" cannot be cast to \"BIGINT\" because it is malformed. Correct the value as per the syntax, or chang"
+    ]
+  },
+  "L3_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": []
+  },
+  "L5_extraccion": {
+    "sin_columnas": 0,
+    "omitidas": 0,
+    "inaplicables": [
+      "(sin nombre): en ejecucion, NumberFormatException: [CAST_INVALID_INPUT] The value 'sin dato' of the type \"STRING\" cannot be cast to \"BIGINT\" because it is malformed. Correct the value as per the syntax, or chang"
+    ]
+  }
+}

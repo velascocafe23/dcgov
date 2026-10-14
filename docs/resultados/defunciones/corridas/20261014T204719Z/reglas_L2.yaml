@@ -1,0 +1,70 @@
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: ano
+- criticality: error
+  check:
+    function: is_equal_to
+    arguments:
+      column: ano
+      value: 2023.0
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: mes
+- criticality: error
+  check:
+    function: is_in_range
+    arguments:
+      column: mes
+      min_limit: 1
+      max_limit: 12
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: hora
+- criticality: error
+  check:
+    function: is_in_range
+    arguments:
+      column: hora
+      min_limit: 0
+      max_limit: 23
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: minutos
+- criticality: error
+  check:
+    function: is_in_range
+    arguments:
+      column: minutos
+      min_limit: 0
+      max_limit: 59
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: sexo
+- criticality: error
+  check:
+    function: is_in_range
+    arguments:
+      column: sexo
+      min_limit: 1
+      max_limit: 2
+- criticality: error
+  check:
+    function: is_not_null
+    arguments:
+      column: tipo_defun
+- criticality: error
+  check:
+    function: is_equal_to
+    arguments:
+      column: tipo_defun
+      value: 2.0

@@ -1,0 +1,620 @@
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: cod_dpto
+      allowed:
+      - '5'
+      - '8'
+      - '11'
+      - '13'
+      - '15'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '23'
+      - '25'
+      - '27'
+      - '41'
+      - '44'
+      - '47'
+      - '50'
+      - '52'
+      - '54'
+      - '63'
+      - '66'
+      - '68'
+      - '70'
+      - '73'
+      - '76'
+      - '81'
+      - '85'
+      - '86'
+      - '88'
+      - '91'
+      - '94'
+      - '95'
+      - '97'
+      - '99'
+  filter: cod_dpto IS NOT NULL AND cod_dpto != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: a_defun
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '9'
+  filter: a_defun IS NOT NULL AND a_defun != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: sit_defun
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: sit_defun IS NOT NULL AND sit_defun != ''
+- criticality: error
+  check:
+    function: is_equal_to
+    arguments:
+      column: tipo_defun
+      value: '2'
+  filter: tipo_defun IS NOT NULL AND tipo_defun != ''
+- criticality: error
+  check:
+    function: is_equal_to
+    arguments:
+      column: ano
+      value: '2023'
+  filter: ano IS NOT NULL AND ano != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: mes
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+  filter: mes IS NOT NULL AND mes != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: hora IS NULL OR hora = '' OR hora = '98' OR hora = '99' OR (TRY_CAST(hora
+        AS INT) IS NOT NULL AND TRY_CAST(hora AS INT) >= 0 AND TRY_CAST(hora AS INT)
+        <= 23)
+      columns:
+      - hora
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: minutos IS NULL OR minutos = '' OR minutos = '98' OR minutos = '99'
+        OR (TRY_CAST(minutos AS INT) IS NOT NULL AND TRY_CAST(minutos AS INT) >= 0
+        AND TRY_CAST(minutos AS INT) <= 59)
+      columns:
+      - minutos
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: sexo
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+  filter: sexo IS NOT NULL AND sexo != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: est_civil
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: est_civil IS NOT NULL AND est_civil != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: gru_ed1
+      allowed:
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - '13'
+      - '14'
+      - '15'
+      - '16'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '21'
+      - '22'
+      - '23'
+      - '24'
+      - '25'
+      - '26'
+      - '27'
+      - '28'
+      - '29'
+  filter: gru_ed1 IS NOT NULL AND gru_ed1 != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: gru_ed2
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+  filter: gru_ed2 IS NOT NULL AND gru_ed2 != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: nivel_edu
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - '13'
+      - '99'
+  filter: nivel_edu IS NOT NULL AND nivel_edu != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: ultcurfal IS NULL OR ultcurfal = '' OR ultcurfal = '99' OR (TRY_CAST(ultcurfal
+        AS INT) IS NOT NULL AND TRY_CAST(ultcurfal AS INT) >= 0 AND TRY_CAST(ultcurfal
+        AS INT) <= 99)
+      columns:
+      - ultcurfal
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: muerteporo
+      allowed:
+      - '1'
+      - '2'
+      - '9'
+  filter: muerteporo IS NOT NULL AND muerteporo != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: simuertepo
+      allowed:
+      - '1'
+      - '2'
+      - '9'
+  filter: simuertepo IS NOT NULL AND simuertepo != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idpertet
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: idpertet IS NOT NULL AND idpertet != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: codptore
+      allowed:
+      - '5'
+      - '8'
+      - '11'
+      - '13'
+      - '15'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '23'
+      - '25'
+      - '27'
+      - '41'
+      - '44'
+      - '47'
+      - '50'
+      - '52'
+      - '54'
+      - '63'
+      - '66'
+      - '68'
+      - '70'
+      - '73'
+      - '76'
+      - '81'
+      - '85'
+      - '86'
+      - '88'
+      - '91'
+      - '94'
+      - '95'
+      - '97'
+      - '99'
+  filter: codptore IS NOT NULL AND codptore != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: area_res
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '9'
+  filter: area_res IS NOT NULL AND area_res != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: seg_social
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '9'
+  filter: seg_social IS NOT NULL AND seg_social != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idadmisalud
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '9'
+  filter: idadmisalud IS NOT NULL AND idadmisalud != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: p_pman_iris
+      allowed:
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '8'
+      - '9'
+  filter: p_pman_iris IS NOT NULL AND p_pman_iris != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: cons_exp
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: cons_exp IS NOT NULL AND cons_exp != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: mu_parto
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '9'
+  filter: mu_parto IS NOT NULL AND mu_parto != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: t_parto
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '9'
+  filter: t_parto IS NOT NULL AND t_parto != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: tipo_emb
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '9'
+  filter: tipo_emb IS NOT NULL AND tipo_emb != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: t_ges
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: t_ges IS NOT NULL AND t_ges != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: t_ges_agru_cie
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: t_ges_agru_cie IS NOT NULL AND t_ges_agru_cie != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: peso_nac
+      allowed:
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+  filter: peso_nac IS NOT NULL AND peso_nac != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: edad_madre IS NULL OR edad_madre = '' OR edad_madre = '99' OR (TRY_CAST(edad_madre
+        AS INT) IS NOT NULL AND TRY_CAST(edad_madre AS INT) >= 1 AND TRY_CAST(edad_madre
+        AS INT) <= 99)
+      columns:
+      - edad_madre
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR (TRY_CAST(n_hijosv
+        AS INT) IS NOT NULL AND TRY_CAST(n_hijosv AS INT) >= 0 AND TRY_CAST(n_hijosv
+        AS INT) <= 99)
+      columns:
+      - n_hijosv
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: n_hijosm IS NULL OR n_hijosm = '' OR n_hijosm = '99' OR (TRY_CAST(n_hijosm
+        AS INT) IS NOT NULL AND TRY_CAST(n_hijosm AS INT) >= 0 AND TRY_CAST(n_hijosm
+        AS INT) <= 99)
+      columns:
+      - n_hijosm
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: est_civm
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: est_civm IS NOT NULL AND est_civm != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: niv_edum
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - '13'
+      - '99'
+  filter: niv_edum IS NOT NULL AND niv_edum != ''
+- criticality: error
+  check:
+    function: sql_expression
+    arguments:
+      expression: ultcurmad IS NULL OR ultcurmad = '' OR ultcurmad = '99' OR (TRY_CAST(ultcurmad
+        AS INT) IS NOT NULL AND TRY_CAST(ultcurmad AS INT) >= 0 AND TRY_CAST(ultcurmad
+        AS INT) <= 99)
+      columns:
+      - ultcurmad
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: emb_fal
+      allowed:
+      - '1'
+      - '2'
+      - '9'
+  filter: emb_fal IS NOT NULL AND emb_fal != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: emb_sem
+      allowed:
+      - '1'
+      - '2'
+      - '9'
+  filter: emb_sem IS NOT NULL AND emb_sem != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: emb_mes
+      allowed:
+      - '1'
+      - '2'
+      - '9'
+  filter: emb_mes IS NOT NULL AND emb_mes != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: codocur
+      allowed:
+      - '5'
+      - '8'
+      - '11'
+      - '13'
+      - '15'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '23'
+      - '25'
+      - '27'
+      - '41'
+      - '44'
+      - '47'
+      - '50'
+      - '52'
+      - '54'
+      - '63'
+      - '66'
+      - '68'
+      - '70'
+      - '73'
+      - '76'
+      - '81'
+      - '85'
+      - '86'
+      - '88'
+      - '91'
+      - '94'
+      - '95'
+      - '97'
+      - '99'
+  filter: codocur IS NOT NULL AND codocur != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: asis_med
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '9'
+  filter: asis_med IS NOT NULL AND asis_med != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: idprofcer
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+  filter: idprofcer IS NOT NULL AND idprofcer != ''
+- criticality: error
+  check:
+    function: is_in_list
+    arguments:
+      column: tipoformulario
+      allowed:
+      - '1'
+      - '2'
+      - '3'
+  filter: tipoformulario IS NOT NULL AND tipoformulario != ''
