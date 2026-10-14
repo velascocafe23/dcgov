@@ -24,7 +24,7 @@ Y una tercera, propia del segundo caso:
 
 **Registro:** `dcgov.taxonomies.eevv_defunciones_2023`, versión 1.0.0, congelado: 43 instancias en 12 formas (11 del primer caso más F16), 12 familias del bloque de control, las 20 celdas del cierre declaradas y las 59 variables recorridas (`docs/fuentes/saturacion_F38.md`). El registro se escribió con el censo sobre el archivo completo a la vista y antes de correr ninguna línea; se congeló en el mismo commit que este documento.
 
-**Unidad experimental:** la instancia. 43 evaluables con el catálogo DIVIPOLA, 42 sin él (B1 queda fuera, como en el primer caso). Por alcance: 20 instancias de un solo campo (A1 a A3, B10 a B25, B37), 21 que relacionan dos o más campos de la misma fila (B2 a B9, B26 a B36, B38, B39), más A4 (tabla) y B1 (referencial). Por documento que las declara: 30 por el DDI, 12 por el manual (B6, B26, B28 a B31, B33 a B36, B38, B39) y 1 por la metodología (B9).
+**Unidad experimental:** la instancia. 43 evaluables: a diferencia del primer caso, el catálogo DIVIPOLA está presente (descargado del geoportal del DANE el 2026-10-14, huellas en `data/README.md`), de modo que B1 entra al experimento. Por alcance: 20 instancias de un solo campo (A1 a A3, B10 a B25, B37), 21 que relacionan dos o más campos de la misma fila (B2 a B9, B26 a B36, B38, B39), más A4 (tabla) y B1 (referencial). Por documento que las declara: 30 por el DDI, 12 por el manual (B6, B26, B28 a B31, B33 a B36, B38, B39) y 1 por la metodología (B9).
 
 **Unidad de detección:** el par formado por el registro y la instancia vulnerada, con el criterio de acierto del primer caso (apartado 5.1.2 del informe): la detección acierta cuando señala el registro corrompido por alguna de las columnas que la instancia declara.
 
@@ -65,8 +65,8 @@ Cada predicción lleva la condición que la refutaría. Q1, Q2 y Q8 replican P1,
 
 ## 5. Procedimiento
 
-1. `make prepare-defunciones` con `data/raw/divipola.csv` presente: verifica la huella, muestrea 50.002 registros estratificados por `cod_dpto` con la semilla derivada del rótulo `eevv_defunciones_2023`, censa las 43 instancias y selecciona el bloque de control (2.386 casos en 12 familias; seis familias por debajo del cupo de 300, con intervalo más ancho y así se reporta).
-2. `make inject-defunciones`: 4.300 corrupciones, 100 por instancia (4.200 sin DIVIPOLA). El ledger y las nativas se versionan en su forma publicable (sin las dos columnas de microdato) al exportar el recálculo.
+1. `make prepare-defunciones` con `data/raw/divipola.csv` presente (derivado del CSV del DANE con `scripts/divipola_desde_dane.py`): verifica la huella, muestrea 50.002 registros estratificados por `cod_dpto` con la semilla derivada del rótulo `eevv_defunciones_2023`, censa las 43 instancias y selecciona el bloque de control (2.386 casos en 12 familias; seis familias por debajo del cupo de 300, con intervalo más ancho y así se reporta).
+2. `make inject-defunciones`: 4.300 corrupciones, 100 por instancia; ledger `6c25167e…92fe5`. El ledger y las nativas se versionan en su forma publicable (sin las dos columnas de microdato) al exportar el recálculo.
 3. `make subir-defunciones`: corpus limpio y corrompido, ledger y nativas al volumen `eevv_defunciones`.
 4. **L5 antes que L4**, como en el primer caso: `make lineas-base CASO=defunciones LINEAS=L1+L2+L3+L5`.
 5. `make autoria CASO=defunciones` con `modo=evaluacion`: la revisión se limita a aceptar lo que el censo por celda avala; se guardan la entrada con su huella, la respuesta cruda, la cola de revisión y el acta.

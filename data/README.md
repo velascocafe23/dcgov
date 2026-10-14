@@ -36,6 +36,22 @@ Misma ficha (catálogo 843), archivo `BD-EEVV-Defunciones-2023`. El ZIP trae
 Fecha de descarga: 2026-10-14. La huella está también en
 `experiments/eevv_defunciones_2023/config.yaml`, que es donde `prepare` la lee.
 
+### DIVIPOLA (catálogo de departamentos y municipios)
+
+El segundo caso sí cuenta con el catálogo oficial, que el primero no tuvo (allí
+B1 quedó fuera del experimento). Se descargó del geoportal del DANE el
+2026-10-14 y se transforma con `scripts/divipola_desde_dane.py` a la forma de
+dos columnas que `cargar_contexto` lee:
+
+| Archivo | SHA-256 | Contenido |
+|---|---|---|
+| `divipola_dane_original.csv` (DANE: `DIVIPOLA-_Códigos_municipios_20261014.csv`) | `8da58b8abaabad77f7e7c55c3e6de161d37097096263ecbd274547432b8eede0` | 1.122 municipios, 33 departamentos, con nombre, tipo y coordenadas |
+| `divipola.csv` | `c05b8b6433a0a68a6ae11e25123b3ccf22bbbb8463e02df992a7f4a7037bbf0d` | `cod_dpto`, `cod_munic`: 1.122 pares |
+
+Los 1.111 pares departamento-municipio observados en las defunciones de 2023
+están todos en el catálogo. Con él, el ledger del segundo caso tiene checksum
+`6c25167e9e2c85cdc0f55b221ba5981851ddbe7f2468e0cb1be73342f1b92fe5`.
+
 La documentación instrumental correspondiente está en
 [`docs/fuentes/`](../docs/fuentes/README.md) y sí se versiona.
 
