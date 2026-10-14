@@ -1,0 +1,808 @@
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: cod_dpto
+      trim_strings: true
+  name: cod_dpto_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: cod_munic
+      trim_strings: true
+  name: cod_munic_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: a_defun
+      trim_strings: true
+  name: a_defun_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: a_defun
+      allowed:
+      - '''1'''
+      - '''3'''
+      - '''2'''
+      - '''9'''
+  name: a_defun_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: sit_defun
+      trim_strings: true
+  name: sit_defun_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: sit_defun
+      allowed:
+      - '''3'''
+      - '''1'''
+      - '''6'''
+      - '''5'''
+      - '''2'''
+      - '''4'''
+      - '''9'''
+  name: sit_defun_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: otrsitiode
+      trim_strings: true
+  name: otrsitiode_is_not_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: tipo_defun
+      trim_strings: true
+  name: tipo_defun_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: tipo_defun
+      allowed:
+      - '''2'''
+  name: tipo_defun_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: ano
+      trim_strings: true
+  name: ano_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: ano
+      allowed:
+      - '''2023'''
+  name: ano_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: mes
+      trim_strings: true
+  name: mes_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: hora
+      trim_strings: true
+  name: hora_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: minutos
+      trim_strings: true
+  name: minutos_is_not_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: sexo
+      trim_strings: true
+  name: sexo_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: sexo
+      allowed:
+      - '''1'''
+      - '''2'''
+      - '''3'''
+  name: sexo_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: est_civil
+      trim_strings: true
+  name: est_civil_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: est_civil
+      allowed:
+      - '''6'''
+      - '''1'''
+      - '''4'''
+      - '''5'''
+      - '''9'''
+      - '''3'''
+      - '''2'''
+  name: est_civil_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: gru_ed1
+      trim_strings: true
+  name: gru_ed1_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: gru_ed2
+      trim_strings: true
+  name: gru_ed2_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: gru_ed2
+      allowed:
+      - '''6'''
+      - '''4'''
+      - '''5'''
+      - '''1'''
+      - '''3'''
+      - '''2'''
+      - '''7'''
+  name: gru_ed2_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: nivel_edu
+      trim_strings: true
+  name: nivel_edu_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: ultcurfal
+      trim_strings: true
+  name: ultcurfal_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: muerteporo
+      trim_strings: true
+  name: muerteporo_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: muerteporo
+      allowed:
+      - '''2'''
+      - '''9'''
+      - '''1'''
+  name: muerteporo_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: simuertepo
+      trim_strings: true
+  name: simuertepo_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: simuertepo
+      allowed:
+      - '''1'''
+      - '''2'''
+  name: simuertepo_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: ocupacion
+      trim_strings: true
+  name: ocupacion_is_not_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: idpertet
+      trim_strings: true
+  name: idpertet_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: idpertet
+      allowed:
+      - '''6'''
+      - '''1'''
+      - '''5'''
+      - '''3'''
+      - '''9'''
+      - '''4'''
+      - '''2'''
+  name: idpertet_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: codpres
+      trim_strings: true
+  name: codpres_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: codptore
+      trim_strings: true
+  name: codptore_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: codmunre
+      trim_strings: true
+  name: codmunre_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: area_res
+      trim_strings: true
+  name: area_res_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: area_res
+      allowed:
+      - '''1'''
+      - '''9'''
+      - '''2'''
+      - '''3'''
+  name: area_res_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: seg_social
+      trim_strings: true
+  name: seg_social_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: seg_social
+      allowed:
+      - '''2'''
+      - '''1'''
+      - '''9'''
+      - '''3'''
+      - '''5'''
+      - '''4'''
+  name: seg_social_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: idadmisalud
+      trim_strings: true
+  name: idadmisalud_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: idadmisalud
+      allowed:
+      - '''2'''
+      - '''1'''
+      - '''9'''
+      - '''5'''
+      - '''4'''
+  name: idadmisalud_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: p_pman_iris
+      trim_strings: true
+  name: p_pman_iris_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: p_pman_iris
+      allowed:
+      - '''0'''
+      - '''1'''
+      - '''3'''
+      - '''2'''
+      - '''5'''
+      - '''4'''
+      - '''8'''
+  name: p_pman_iris_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: cons_exp
+      trim_strings: true
+  name: cons_exp_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: cons_exp
+      allowed:
+      - '''2'''
+      - '''1'''
+      - '''3'''
+      - '''9'''
+      - '''4'''
+  name: cons_exp_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: mu_parto
+      trim_strings: true
+  name: mu_parto_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: mu_parto
+      allowed:
+      - '''3'''
+      - '''4'''
+  name: mu_parto_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: t_parto
+      trim_strings: true
+  name: t_parto_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: t_parto
+      allowed:
+      - '''2'''
+      - '''1'''
+      - '''4'''
+      - '''3'''
+  name: t_parto_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: tipo_emb
+      trim_strings: true
+  name: tipo_emb_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: tipo_emb
+      allowed:
+      - '''1'''
+      - '''2'''
+      - '''5'''
+      - '''4'''
+      - '''3'''
+  name: tipo_emb_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: t_ges
+      trim_strings: true
+  name: t_ges_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: t_ges
+      allowed:
+      - '''4'''
+      - '''3'''
+      - '''2'''
+      - '''9'''
+      - '''1'''
+      - '''5'''
+  name: t_ges_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: t_ges_agru_cie
+      trim_strings: true
+  name: t_ges_agru_cie_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: t_ges_agru_cie
+      allowed:
+      - '''4'''
+      - '''3'''
+      - '''2'''
+      - '''9'''
+      - '''1'''
+      - '''5'''
+  name: t_ges_agru_cie_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: peso_nac
+      trim_strings: true
+  name: peso_nac_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: peso_nac
+      allowed:
+      - '''6'''
+      - '''4'''
+      - '''1'''
+      - '''7'''
+      - '''9'''
+      - '''5'''
+      - '''2'''
+      - '''8'''
+      - '''3'''
+  name: peso_nac_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: edad_madre
+      trim_strings: true
+  name: edad_madre_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: n_hijosv
+      trim_strings: true
+  name: n_hijosv_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: n_hijosm
+      trim_strings: true
+  name: n_hijosm_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: n_hijosm
+      allowed:
+      - '''0'''
+      - '''1'''
+      - '''2'''
+      - '''3'''
+      - '''99'''
+      - '''4'''
+      - '''5'''
+  name: n_hijosm_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: est_civm
+      trim_strings: true
+  name: est_civm_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: est_civm
+      allowed:
+      - '''1'''
+      - '''9'''
+      - '''5'''
+      - '''6'''
+      - '''2'''
+      - '''4'''
+      - '''3'''
+  name: est_civm_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: niv_edum
+      trim_strings: true
+  name: niv_edum_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: ultcurmad
+      trim_strings: true
+  name: ultcurmad_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: emb_fal
+      trim_strings: true
+  name: emb_fal_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: emb_fal
+      allowed:
+      - '''2'''
+      - '''9'''
+      - '''1'''
+  name: emb_fal_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: emb_sem
+      trim_strings: true
+  name: emb_sem_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: emb_sem
+      allowed:
+      - '''2'''
+      - '''9'''
+      - '''1'''
+  name: emb_sem_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: emb_mes
+      trim_strings: true
+  name: emb_mes_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: emb_mes
+      allowed:
+      - '''2'''
+      - '''1'''
+      - '''9'''
+  name: emb_mes_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: codocur
+      trim_strings: true
+  name: codocur_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: codmunoc
+      trim_strings: true
+  name: codmunoc_is_not_empty
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muerte
+      trim_strings: true
+  name: c_muerte_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muerte
+      allowed:
+      - '''1'''
+  name: c_muerte_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muerteb
+      trim_strings: true
+  name: c_muerteb_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muerteb
+      allowed:
+      - '''1'''
+  name: c_muerteb_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muertec
+      trim_strings: true
+  name: c_muertec_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muertec
+      allowed:
+      - '''1'''
+  name: c_muertec_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muerted
+      trim_strings: true
+  name: c_muerted_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muerted
+      allowed:
+      - '''1'''
+  name: c_muerted_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muertee
+      trim_strings: true
+  name: c_muertee_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muertee
+      allowed:
+      - '''1'''
+  name: c_muertee_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muertef
+      trim_strings: true
+  name: c_muertef_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muertef
+      allowed:
+      - '''1'''
+  name: c_muertef_other_value
+  criticality: error
+- check:
+    function: is_not_empty
+    arguments:
+      column: c_muerteg
+      trim_strings: true
+  name: c_muerteg_is_not_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: c_muerteg
+      allowed:
+      - '''1'''
+  name: c_muerteg_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: asis_med
+      trim_strings: true
+  name: asis_med_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: asis_med
+      allowed:
+      - '''2'''
+      - '''1'''
+      - '''9'''
+  name: asis_med_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: causa_mult
+      trim_strings: true
+  name: causa_mult_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: c_bas1
+      trim_strings: true
+  name: c_bas1_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: causa_667
+      trim_strings: true
+  name: causa_667_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: idprofcer
+      trim_strings: true
+  name: idprofcer_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: idprofcer
+      allowed:
+      - '''1'''
+      - '''4'''
+      - '''9'''
+      - '''3'''
+      - '''2'''
+      - '''5'''
+  name: idprofcer_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: cau_homol
+      trim_strings: true
+  name: cau_homol_is_null_or_empty
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: tipoformulario
+      trim_strings: true
+  name: tipoformulario_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: tipoformulario
+      allowed:
+      - '''1'''
+      - '''2'''
+      - '''3'''
+  name: tipoformulario_other_value
+  criticality: error

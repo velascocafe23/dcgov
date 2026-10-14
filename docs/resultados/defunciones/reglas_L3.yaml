@@ -1,0 +1,1154 @@
+- check:
+    function: is_not_null
+    arguments:
+      column: row_id
+  name: row_id_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: row_id
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: is_unique
+    arguments:
+      columns:
+      - row_id
+  name: row_id_not_unique
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: row_id
+    dimension: uniqueness
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: cod_dpto
+  name: cod_dpto_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cod_dpto
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: cod_dpto
+      regex: ^(11|13|15|17|18|19|20|23|25|27|41|44|47|5|50|52|54|63|66|68|70|73|76|8|81|85|86|88|91|94|95|97|99)$
+  name: cod_dpto_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cod_dpto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(cod_dpto) <= 2
+      columns:
+      - cod_dpto
+  name: cod_dpto_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cod_dpto
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: cod_munic
+  name: cod_munic_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cod_munic
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(cod_munic) <= 3
+      columns:
+      - cod_munic
+  name: cod_munic_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cod_munic
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: a_defun
+  name: a_defun_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: a_defun
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: a_defun
+      regex: ^(1|2|3|9)$
+  name: a_defun_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: a_defun
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(a_defun) <= 1
+      columns:
+      - a_defun
+  name: a_defun_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: a_defun
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: sit_defun
+  name: sit_defun_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: sit_defun
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: sit_defun
+      regex: ^(1|2|3|4|5|6|9)$
+  name: sit_defun_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: sit_defun
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(sit_defun) <= 1
+      columns:
+      - sit_defun
+  name: sit_defun_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: sit_defun
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: otrsitiode
+  name: otrsitiode_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: otrsitiode
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(otrsitiode) <= 200
+      columns:
+      - otrsitiode
+  name: otrsitiode_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: otrsitiode
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: tipo_defun
+  name: tipo_defun_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: tipo_defun
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: tipo_defun
+      regex: ^(2)$
+  name: tipo_defun_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: tipo_defun
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(tipo_defun) <= 1
+      columns:
+      - tipo_defun
+  name: tipo_defun_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: tipo_defun
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: ano
+  name: ano_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: ano
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: ano
+      regex: ^(2023)$
+  name: ano_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: ano
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(ano) <= 4
+      columns:
+      - ano
+  name: ano_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: ano
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: mes
+  name: mes_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: mes
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: mes
+      regex: ^(1|10|11|12|2|3|4|5|6|7|8|9)$
+  name: mes_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: mes
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(mes) <= 2
+      columns:
+      - mes
+  name: mes_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: mes
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: sexo
+  name: sexo_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: sexo
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: sexo
+      regex: ^(1|2|3)$
+  name: sexo_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: sexo
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(sexo) <= 1
+      columns:
+      - sexo
+  name: sexo_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: sexo
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: est_civil
+  name: est_civil_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: est_civil
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: est_civil
+      regex: ^(1|2|3|4|5|6|9)$
+  name: est_civil_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: est_civil
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(est_civil) <= 1
+      columns:
+      - est_civil
+  name: est_civil_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: est_civil
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: gru_ed1
+  name: gru_ed1_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: gru_ed1
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: gru_ed1
+      regex: ^(0|1|10|11|12|13|14|15|16|17|18|19|2|20|21|22|23|24|25|26|27|28|29|3|4|5|6|7|8|9)$
+  name: gru_ed1_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: gru_ed1
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(gru_ed1) <= 2
+      columns:
+      - gru_ed1
+  name: gru_ed1_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: gru_ed1
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: gru_ed2
+  name: gru_ed2_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: gru_ed2
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: gru_ed2
+      regex: ^(1|2|3|4|5|6|7)$
+  name: gru_ed2_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: gru_ed2
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(gru_ed2) <= 2
+      columns:
+      - gru_ed2
+  name: gru_ed2_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: gru_ed2
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: nivel_edu
+  name: nivel_edu_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: nivel_edu
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: nivel_edu
+      regex: ^(1|10|11|12|13|2|3|4|5|6|7|8|9|99)$
+  name: nivel_edu_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: nivel_edu
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(nivel_edu) <= 2
+      columns:
+      - nivel_edu
+  name: nivel_edu_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: nivel_edu
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: ultcurfal
+  name: ultcurfal_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: ultcurfal
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: ultcurfal
+      regex: ^([0-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])$
+  name: ultcurfal_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: ultcurfal
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(ultcurfal) <= 2
+      columns:
+      - ultcurfal
+  name: ultcurfal_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: ultcurfal
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: idpertet
+  name: idpertet_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: idpertet
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: idpertet
+      regex: ^(1|2|3|4|5|6|9)$
+  name: idpertet_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: idpertet
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(idpertet) <= 1
+      columns:
+      - idpertet
+  name: idpertet_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: idpertet
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: seg_social
+  name: seg_social_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: seg_social
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: seg_social
+      regex: ^(1|2|3|4|5|9)$
+  name: seg_social_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: seg_social
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(seg_social) <= 1
+      columns:
+      - seg_social
+  name: seg_social_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: seg_social
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: p_pman_iris
+  name: p_pman_iris_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: p_pman_iris
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: p_pman_iris
+      regex: ^(0|1|2|3|4|5|6|8|9)$
+  name: p_pman_iris_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: p_pman_iris
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(p_pman_iris) <= 1
+      columns:
+      - p_pman_iris
+  name: p_pman_iris_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: p_pman_iris
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: cons_exp
+  name: cons_exp_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cons_exp
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: cons_exp
+      regex: ^(1|2|3|4|5|6|9)$
+  name: cons_exp_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cons_exp
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(cons_exp) <= 1
+      columns:
+      - cons_exp
+  name: cons_exp_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cons_exp
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: t_ges
+  name: t_ges_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: t_ges
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: t_ges
+      regex: ^(1|2|3|4|5|6|9)$
+  name: t_ges_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: t_ges
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(t_ges) <= 1
+      columns:
+      - t_ges
+  name: t_ges_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: t_ges
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: peso_nac
+  name: peso_nac_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: peso_nac
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: peso_nac
+      regex: ^(0|1|2|3|4|5|6|7|8|9)$
+  name: peso_nac_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: peso_nac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(peso_nac) <= 1
+      columns:
+      - peso_nac
+  name: peso_nac_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: peso_nac
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: asis_med
+  name: asis_med_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: asis_med
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: asis_med
+      regex: ^(1|2|3|9)$
+  name: asis_med_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: asis_med
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(asis_med) <= 1
+      columns:
+      - asis_med
+  name: asis_med_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: asis_med
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: causa_mult
+  name: causa_mult_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: causa_mult
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(causa_mult) <= 254
+      columns:
+      - causa_mult
+  name: causa_mult_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: causa_mult
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: c_bas1
+  name: c_bas1_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: c_bas1
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(c_bas1) <= 4
+      columns:
+      - c_bas1
+  name: c_bas1_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: c_bas1
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: causa_667
+  name: causa_667_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: causa_667
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(causa_667) <= 3
+      columns:
+      - causa_667
+  name: causa_667_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: causa_667
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: idprofcer
+  name: idprofcer_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: idprofcer
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: idprofcer
+      regex: ^(1|2|3|4|5|6|9)$
+  name: idprofcer_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: idprofcer
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(idprofcer) <= 1
+      columns:
+      - idprofcer
+  name: idprofcer_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: idprofcer
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: cau_homol
+  name: cau_homol_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cau_homol
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(cau_homol) <= 3
+      columns:
+      - cau_homol
+  name: cau_homol_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: cau_homol
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: is_not_null
+    arguments:
+      column: tipoformulario
+  name: tipoformulario_is_null
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: tipoformulario
+    dimension: completeness
+    rule_type: predefined
+- check:
+    function: regex_match
+    arguments:
+      column: tipoformulario
+      regex: ^(1|2|3)$
+  name: tipoformulario_invalid_pattern
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: tipoformulario
+    dimension: validity
+    rule_type: predefined
+- check:
+    function: sql_expression
+    arguments:
+      expression: LENGTH(tipoformulario) <= 1
+      columns:
+      - tipoformulario
+  name: tipoformulario_too_long
+  criticality: error
+  user_metadata:
+    contract_id: urn:dcgov:eevv_defunciones_2023:metadatos
+    contract_version: 2.0.0
+    odcs_version: v3.1.0
+    schema: eevv_defunciones_2023
+    field: tipoformulario
+    dimension: validity
+    rule_type: predefined
