@@ -1,0 +1,741 @@
+```yaml
+- descripcion: El código de departamento donde ocurrió la defunción debe ser uno de los 33 códigos válidos definidos por el DANE
+  dimension: conformity
+  columnas: [cod_dpto]
+  citas:
+    - localizador: V1921
+      texto: "05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arauca 85= Casanare 86= Putumayo 88= Archipiélago de"
+  expresion: cod_dpto IS NULL OR cod_dpto = '' OR cod_dpto IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+
+- descripcion: El área donde ocurrió la defunción debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)
+  dimension: conformity
+  columnas: [a_defun]
+  citas:
+    - localizador: V1923
+      texto: "1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+  expresion: a_defun IS NULL OR a_defun = '' OR a_defun IN ('1','2','3','9')
+
+- descripcion: El sitio donde ocurrió la defunción debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [sit_defun]
+  citas:
+    - localizador: V1924
+      texto: "1 = Hospital/clínica 2 = Centro /puesto de salud 3 = Casa /domicilio 4 = Lugar de trabajo 5 = Vía pública 6 = Otro 9 = Sin información"
+  expresion: sit_defun IS NULL OR sit_defun = '' OR sit_defun IN ('1','2','3','4','5','6','9')
+
+- descripcion: El tipo de defunción debe ser defunción no fetal (código 2)
+  dimension: conformity
+  columnas: [tipo_defun]
+  citas:
+    - localizador: V1926
+      texto: "2 = Defunción no fetal"
+  expresion: tipo_defun IS NULL OR tipo_defun = '' OR tipo_defun = '2'
+
+- descripcion: El año de la defunción debe ser 2023 según el DDI
+  dimension: conformity
+  columnas: [ano]
+  citas:
+    - localizador: V1927
+      texto: "2023"
+  expresion: ano IS NULL OR ano = '' OR ano = '2023'
+
+- descripcion: El mes de la defunción debe estar entre 1 y 12
+  dimension: conformity
+  columnas: [mes]
+  citas:
+    - localizador: V1928
+      texto: "01= Enero 02= Febrero 03= Marzo 04= Abril 05= Mayo 06= Junio 07= Julio 08= Agosto 09= Septiembre 10= Octubre 11= Noviembre 12= Diciembre"
+  expresion: mes IS NULL OR mes = '' OR TRY_CAST(mes AS INT) BETWEEN 1 AND 12
+
+- descripcion: La hora de la defunción debe estar entre 0 y 23, o ser 98 (sin establecer) o 99 (sin información)
+  dimension: conformity
+  columnas: [hora]
+  citas:
+    - localizador: V1929
+      texto: "00 A 23 = Hora 98 = Sin establecer 99 = Sin información"
+  expresion: hora IS NULL OR hora = '' OR (TRY_CAST(hora AS INT) BETWEEN 0 AND 23) OR hora IN ('98','99')
+
+- descripcion: Los minutos de la defunción deben estar entre 0 y 59, o ser 98 (sin establecer) o 99 (sin información)
+  dimension: conformity
+  columnas: [minutos]
+  citas:
+    - localizador: V1930
+      texto: "00 A 59 = Minutos 98 = Sin establecer 99 = Sin información"
+  expresion: minutos IS NULL OR minutos = '' OR (TRY_CAST(minutos AS INT) BETWEEN 0 AND 59) OR minutos IN ('98','99')
+
+- descripcion: El sexo del fallecido debe ser masculino, femenino o indeterminado
+  dimension: conformity
+  columnas: [sexo]
+  citas:
+    - localizador: V1931
+      texto: "1 = Masculino 2 = Femenino 3 = Indeterminado"
+  expresion: sexo IS NULL OR sexo = '' OR sexo IN ('1','2','3')
+
+- descripcion: El estado conyugal del fallecido debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [est_civil]
+  citas:
+    - localizador: V1932
+      texto: "1= No estaba casado(a) y llevaba dos o más años viviendo con su pareja 2= No estaba casado(a) y llevaba menos de dos años viviendo con su pareja 3= Estaba separado(a), divorciado(a) 4= Estaba viudo(a) 5= Estaba soltero(a) 6= Estaba casado(a) 9= Sin información"
+  expresion: est_civil IS NULL OR est_civil = '' OR est_civil IN ('1','2','3','4','5','6','9')
+
+- descripcion: La agrupación de edades gru_ed1 debe estar entre 0 y 29
+  dimension: conformity
+  columnas: [gru_ed1]
+  citas:
+    - localizador: V1933
+      texto: "00 = Menor de una hora 01 = Menor de un día 02 = De 1 a 6 días 03 = De 7 a 27 días 04 = De 28 a 29 días 05 = De 1 a 5 meses 06 = De 6 a 11 meses 07 = De 1 año 08 = De 2 a 4 años 09 = De 5 a 9 años 10 = De 10 a 14 años 11 = De 15 a 19 años 12 = De 20 a 24 años 13 = De 25 a 29 años 14 = De 30 a 34 años 15 = De 35 a 39 años 16 = De 40 a 44 años 17 = De 45 a 49 años 18 = De 50 a 54 años 19 = De 55 a 59 años 20 = De 60 a 64 años 21 = De 65 a 69 años 22 = De 70 a 74 años 23 = De 75 a 79 años 24 = De 80 a 84 años 25 = De 85 a 89 años 26 = De 90 a 94 años 27 = De 95 a 99 años 28 = De 100 años y más 29 = Edad desconocida"
+  expresion: gru_ed1 IS NULL OR gru_ed1 = '' OR TRY_CAST(gru_ed1 AS INT) BETWEEN 0 AND 29
+
+- descripcion: La agrupación de edades gru_ed2 debe estar entre 1 y 7
+  dimension: conformity
+  columnas: [gru_ed2]
+  citas:
+    - localizador: V1934
+      texto: "01 = Menor de 1 año 02 = De 1 a 4 años 03 = De 5 a 14 años 04 = De 15 a 44 años 05 = De 45 a 64 años 06 = De 65 y mas años 07 = Edad desconocida"
+  expresion: gru_ed2 IS NULL OR gru_ed2 = '' OR TRY_CAST(gru_ed2 AS INT) BETWEEN 1 AND 7
+
+- descripcion: El nivel educativo debe estar entre 1 y 13 o ser 99 (sin información)
+  dimension: conformity
+  columnas: [nivel_edu]
+  citas:
+    - localizador: V1935
+      texto: "01 = Preescolar 02 = Básica primaria 03 = Básica secundaria 04 = Media académica o clásica 05 = Media técnica 06 = Normalista 07 = Técnica profesional 08 = Tecnológica 09 = Profesional 10 = Especialización 11 = Maestría 12 = Doctorado 13 = Ninguno 99 = Sin información"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR TRY_CAST(nivel_edu AS INT) BETWEEN 1 AND 13 OR nivel_edu = '99'
+
+- descripcion: El último curso aprobado debe estar entre 0 y 99
+  dimension: conformity
+  columnas: [ultcurfal]
+  citas:
+    - localizador: V1936
+      texto: "Rango valido: max=99, min=0"
+  expresion: ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 0 AND 99
+
+- descripcion: La variable si la ocupación fue causa de muerte debe ser sí, no, sin información o vacía
+  dimension: conformity
+  columnas: [muerteporo]
+  citas:
+    - localizador: V1937
+      texto: "1= Si 2= No 9= Sin información"
+  expresion: muerteporo IS NULL OR muerteporo = '' OR muerteporo IN ('1','2','9')
+
+- descripcion: La variable de accidente de trabajo o enfermedad profesional debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [simuertepo]
+  citas:
+    - localizador: V1938
+      texto: "1 = Accidente de trabajo 2 = Enfermedad profesional 9 = Sin información"
+  expresion: simuertepo IS NULL OR simuertepo = '' OR simuertepo IN ('1','2','9')
+
+- descripcion: La pertenencia étnica debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [idpertet]
+  citas:
+    - localizador: V1940
+      texto: "1 = Indígena 2 = Rom (Gitano) 3 = Raizal del archipielago de San Andres y Providencia 4 = Palenquero de San Basilio 5 = Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente 6 = Ninguno de las anteriores 9 = Sin infornmación"
+  expresion: idpertet IS NULL OR idpertet = '' OR idpertet IN ('1','2','3','4','5','6','9')
+
+- descripcion: El código de país de residencia debe ser 170 (Colombia) o estar en la lista de países ISO válidos
+  dimension: conformity
+  columnas: [codpres]
+  citas:
+    - localizador: V1941
+      texto: "170 = Colombia"
+  expresion: codpres IS NULL OR codpres = '' OR codpres IN ('32','40','44','51','52','60','68','76','124','132','140','152','170','196','214','218','222','246','250','275','276','288','336','348','372','380','388','484','528','531','533','558','591','604','608','630','660','666','724')
+
+- descripcion: El departamento de residencia debe ser uno de los 33 códigos válidos o vacío
+  dimension: conformity
+  columnas: [codptore]
+  citas:
+    - localizador: V1942
+      texto: "05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arauca 85= Casanare 86= Putumayo 88= Archipiélago de San Andrés, Providencia y Santa Catalina 91= Amazonas 94= Guainía 95= Guaviare 97= Vaupés 99= Vichada"
+  expresion: codptore IS NULL OR codptore = '' OR codptore IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+
+- descripcion: El área de residencia debe ser uno de los cuatro valores válidos
+  dimension: conformity
+  columnas: [area_res]
+  citas:
+    - localizador: V1944
+      texto: "1 = Cabecera municipal 2 = Centro poblado (Inspección, corregimiento o caserío) 3 = Rural disperso 9 = Sin información"
+  expresion: area_res IS NULL OR area_res = '' OR area_res IN ('1','2','3','9')
+
+- descripcion: El régimen de seguridad social debe ser uno de los seis valores válidos
+  dimension: conformity
+  columnas: [seg_social]
+  citas:
+    - localizador: V1945
+      texto: "1= Contributivo 2= Subsidiado 3= Excepción 4= Especial 5= No asegurado 9= Sin información"
+  expresion: seg_social IS NULL OR seg_social = '' OR seg_social IN ('1','2','3','4','5','9')
+
+- descripcion: El tipo de entidad administradora en salud debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [idadmisalud]
+  citas:
+    - localizador: V1946
+      texto: "1= Entidad promotora de salud 2= Entidad promotora de salud - Subsidiado 3= Entidad adaptada de salud 4 = Entidad especial de salud 5= Entidad exceptuada de salud 9= Sin información"
+  expresion: idadmisalud IS NULL OR idadmisalud = '' OR idadmisalud IN ('1','2','3','4','5','9')
+
+- descripcion: La probable manera de muerte debe estar entre 0 y 9 según clasificación IRIS
+  dimension: conformity
+  columnas: [p_pman_iris]
+  citas:
+    - localizador: V1947
+      texto: "0 = Natural (Enfermedad) 1 = Homicidio 2 = Accidente 3 = Pendiente de investigación 4 = Suicidio (Autolesión) 5 = No se pudo determinar 6 = Desconocido (No completado) 8 = Intervención legal 9 = Guerra"
+  expresion: p_pman_iris IS NULL OR p_pman_iris = '' OR p_pman_iris IN ('0','1','2','3','4','5','6','8','9')
+
+- descripcion: El certificado debe ser expedido por uno de los siete tipos de profesionales válidos
+  dimension: conformity
+  columnas: [cons_exp]
+  citas:
+    - localizador: V1948
+      texto: "1 = Médico tratante 2 = Médico no tratante 3 = Médico legista 4 = Personal de salud autorizado 5 = Funcionario del registro civil 6 = Otro 9 = Sin información"
+  expresion: cons_exp IS NULL OR cons_exp = '' OR cons_exp IN ('1','2','3','4','5','6','9')
+
+- descripcion: La muerte fetal o del menor de un año con relación al parto debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [mu_parto]
+  citas:
+    - localizador: V1949
+      texto: "1 = Antes 2 = Durante 3 = Después 4 = Ignorado 9 = Sin información"
+  expresion: mu_parto IS NULL OR mu_parto = '' OR mu_parto IN ('1','2','3','4','9')
+
+- descripcion: El tipo de parto debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [t_parto]
+  citas:
+    - localizador: V1950
+      texto: "1 = Espontáneo 2 = Cesárea 3 = Instrumentado 4 = Ignorado 9 = Sin información."
+  expresion: t_parto IS NULL OR t_parto = '' OR t_parto IN ('1','2','3','4','9')
+
+- descripcion: La multiplicidad del embarazo debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [tipo_emb]
+  citas:
+    - localizador: V1951
+      texto: "1 = Simple 2 = Doble 3 = Triple 4 = Cuádruple o más 5 = Ignorado 9 = Sin información"
+  expresion: tipo_emb IS NULL OR tipo_emb = '' OR tipo_emb IN ('1','2','3','4','5','9')
+
+- descripcion: El tiempo de gestación debe estar entre 1 y 9
+  dimension: conformity
+  columnas: [t_ges]
+  citas:
+    - localizador: V1952
+      texto: "1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 37 4 = De 38 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información"
+  expresion: t_ges IS NULL OR t_ges = '' OR t_ges IN ('1','2','3','4','5','6','9')
+
+- descripcion: El tiempo de gestación agrupado según CIE debe estar entre 1 y 9
+  dimension: conformity
+  columnas: [t_ges_agru_cie]
+  citas:
+    - localizador: V1953
+      texto: "1 = Menos de 22 2 = De 22 a 27 3 = De 28 a 36 4 = De 37 a 41 5 = De 42 y más 6 = Ignorado 9 = Sin información"
+  expresion: t_ges_agru_cie IS NULL OR t_ges_agru_cie = '' OR t_ges_agru_cie IN ('1','2','3','4','5','6','9')
+
+- descripcion: El peso al nacer debe estar entre 0 y 9
+  dimension: conformity
+  columnas: [peso_nac]
+  citas:
+    - localizador: V1954
+      texto: "0 = N/A (Esta variable solo aplica para menores de un año) 1 = Menos de 1.000 2 = 1.000 - 1.499 3 = 1.500 - 1.999 4 = 2.000 - 2499 5 = 2.500 - 2.999 6 = 3.000 - 3499 7 = 3.500 - 3.999 8 = 4.000 y más 9 = Sin información"
+  expresion: peso_nac IS NULL OR peso_nac = '' OR peso_nac IN ('0','1','2','3','4','5','6','7','8','9')
+
+- descripcion: La edad de la madre debe estar entre 1 y 9 o ser 99 (sin información)
+  dimension: conformity
+  columnas: [edad_madre]
+  citas:
+    - localizador: V1955
+      texto: "1 = De 10 a 14 años 2 = De 15 a 19 años 3 = De 20 a 24 años 4 = De 25 a 29 años 5 = De 30 a 34 años 6 = De 35 a 39 años 7 = De 40 a 44 años 8 = De 45 a 49 años 9 = De 50 a 54 años 99 = Sin información"
+  expresion: edad_madre IS NULL OR edad_madre = '' OR TRY_CAST(edad_madre AS INT) BETWEEN 1 AND 9 OR edad_madre = '99'
+
+- descripcion: El número de hijos nacidos vivos debe estar entre 0 y 99
+  dimension: conformity
+  columnas: [n_hijosv]
+  citas:
+    - localizador: V1956
+      texto: "0 a 20 = Número de hijos nacidos vivos 99 = Sin información."
+  expresion: n_hijosv IS NULL OR n_hijosv = '' OR TRY_CAST(n_hijosv AS INT) BETWEEN 0 AND 99
+
+- descripcion: El número de hijos nacidos muertos debe estar entre 0 y 99
+  dimension: conformity
+  columnas: [n_hijosm]
+  citas:
+    - localizador: V1957
+      texto: "1 A 15 = Número de hijos nacidos muertos 99 = Sin información."
+  expresion: n_hijosm IS NULL OR n_hijosm = '' OR TRY_CAST(n_hijosm AS INT) BETWEEN 0 AND 99
+
+- descripcion: El estado conyugal de la madre debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [est_civm]
+  citas:
+    - localizador: V1958
+      texto: "1 = No estaba casado(a) y llevaba dos o más años viviendo con su pareja 2 = No estaba casado(a) y llevaba menos de dos años viviendo con su pareja 3 = Estaba separado(a), divorciado(a) 4 = Estaba viudo(a) 5 = Estaba soltero(a) 6 = Estaba casado(a) 9 = Sin información"
+  expresion: est_civm IS NULL OR est_civm = '' OR est_civm IN ('1','2','3','4','5','6','9')
+
+- descripcion: El nivel educativo de la madre debe estar entre 1 y 13 o ser 99 (sin información)
+  dimension: conformity
+  columnas: [niv_edum]
+  citas:
+    - localizador: V1959
+      texto: "01 = Preescolar 02 = Básica primaria 03 = Básica secundaria 04 = Media academica o clásica 05 = Media técnica 06 = Normalista 07 = Técnica profesional 08 = Tecnológica 09 = Profesional 10 = Especialización 11 = Maestria 12 = Doctorado 13 = Ninguno 99 = Sin información"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR TRY_CAST(niv_edum AS INT) BETWEEN 1 AND 13 OR niv_edum = '99'
+
+- descripcion: El último curso aprobado de la madre debe estar entre 0 y 99
+  dimension: conformity
+  columnas: [ultcurmad]
+  citas:
+    - localizador: V1960
+      texto: "99 = Sin información"
+  expresion: ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 0 AND 99
+
+- descripcion: La variable de si estaba embarazada cuando falleció debe ser sí, no o sin información
+  dimension: conformity
+  columnas: [emb_fal]
+  citas:
+    - localizador: V1961
+      texto: "1 = Si 2 = No 9 = Sin información"
+  expresion: emb_fal IS NULL OR emb_fal = '' OR emb_fal IN ('1','2','9')
+
+- descripcion: La variable de si estuvo embarazada en las últimas 6 semanas debe ser sí, no o sin información
+  dimension: conformity
+  columnas: [emb_sem]
+  citas:
+    - localizador: V1962
+      texto: "1 = Si 2 = No 9 = Sin información"
+  expresion: emb_sem IS NULL OR emb_sem = '' OR emb_sem IN ('1','2','9')
+
+- descripcion: La variable de si estuvo embarazada en los últimos 12 meses debe ser sí, no o sin información
+  dimension: conformity
+  columnas: [emb_mes]
+  citas:
+    - localizador: V1963
+      texto: "1 = Si 2 = No 9 = Sin información"
+  expresion: emb_mes IS NULL OR emb_mes = '' OR emb_mes IN ('1','2','9')
+
+- descripcion: El departamento de ocurrencia del hecho de muerte violenta debe ser uno de los códigos válidos
+  dimension: conformity
+  columnas: [codocur]
+  citas:
+    - localizador: V1964
+      texto: "05= Antioquia 08= Atlántico 11= Bogotá 13= Bolivar 15= Boyaca 17=Caldas 18= Caqueta 19=Cauca 20= Cesar 23= Cordoba 25=Cundinamarca 27= Choco 41= Huila 44= La guajira 47= Magdalena 50= Meta 52= Nariño 54= Norte de Santander 63= Quindio 66= Risaralda 68= Santander 70= Sucre 73= Tolima 76= Valle del Cauca 81= Arauca 85= Casanare 86= Putumayo 88= Archipiélago de San Andrés, Providencia y Santa Catalina 91= Amazonas 94= Guainía 95= Guaviare 97= Vaupés 99= Vichada"
+  expresion: codocur IS NULL OR codocur = '' OR codocur IN ('5','8','11','13','15','17','18','19','20','23','25','27','41','44','47','50','52','54','63','66','68','70','73','76','81','85','86','88','91','94','95','97','99')
+
+- descripcion: La variable de cómo determinó la causa de muerte A debe ser 1 (necropsia medicolegal) o vacía
+  dimension: conformity
+  columnas: [c_muerte]
+  citas:
+    - localizador: V1966
+      texto: "1 = Necropsia médicolegal"
+  expresion: c_muerte IS NULL OR c_muerte = '' OR c_muerte = '1'
+
+- descripcion: La variable de cómo determinó la causa de muerte B debe ser 1 (historia clínica) o vacía
+  dimension: conformity
+  columnas: [c_muerteb]
+  citas:
+    - localizador: V1967
+      texto: "1 = Historia clínica"
+  expresion: c_muerteb IS NULL OR c_muerteb = '' OR c_muerteb = '1'
+
+- descripcion: La variable de cómo determinó la causa de muerte C debe ser 1 (pruebas diagnósticas) o vacía
+  dimension: conformity
+  columnas: [c_muertec]
+  citas:
+    - localizador: V1968
+      texto: "1 = Pruebas diagnosticas"
+  expresion: c_muertec IS NULL OR c_muertec = '' OR c_muertec = '1'
+
+- descripcion: La variable de cómo determinó la causa de muerte D debe ser 1 (interrogatorio a familiares) o vacía
+  dimension: conformity
+  columnas: [c_muerted]
+  citas:
+    - localizador: V1969
+      texto: "1 = Interrogatorio a familiares"
+  expresion: c_muerted IS NULL OR c_muerted = '' OR c_muerted = '1'
+
+- descripcion: La variable de cómo determinó la causa de muerte E debe ser 1 (necropsia clínica) o vacía
+  dimension: conformity
+  columnas: [c_muertee]
+  citas:
+    - localizador: V1970
+      texto: "1 = Necropsia clinica"
+  expresion: c_muertee IS NULL OR c_muertee = '' OR c_muertee = '1'
+
+- descripcion: La variable de cómo determinó la causa de muerte F debe ser 1 (vigilancia demográfica) o vacía
+  dimension: conformity
+  columnas: [c_muertef]
+  citas:
+    - localizador: V1971
+      texto: "1 = Vigilancia demografica"
+  expresion: c_muertef IS NULL OR c_muertef = '' OR c_muertef = '1'
+
+- descripcion: La variable de cómo determinó la causa de muerte G debe ser 1 (sin información) o vacía
+  dimension: conformity
+  columnas: [c_muerteg]
+  citas:
+    - localizador: V1972
+      texto: "1 = Sin información"
+  expresion: c_muerteg IS NULL OR c_muerteg = '' OR c_muerteg = '1'
+
+- descripcion: La variable de si recibió asistencia médica debe ser uno de los valores válidos
+  dimension: conformity
+  columnas: [asis_med]
+  citas:
+    - localizador: V1973
+      texto: "1 = Sí 2 = No 3 = Ignorado 9 = Sin información"
+  expresion: asis_med IS NULL OR asis_med = '' OR asis_med IN ('1','2','3','9')
+
+- descripcion: La profesión de quien certifica debe ser uno de los siete valores válidos
+  dimension: conformity
+  columnas: [idprofcer]
+  citas:
+    - localizador: V1977
+      texto: "1 = Médico 2 = Enfermero 3 = Auxiliar de enfermeria 4 = Promotor(a) de salud 5 = Funcionario de registro civil 6 = Medico Legista 9 = Sin información"
+  expresion: idprofcer IS NULL OR idprofcer = '' OR idprofcer IN ('1','2','3','4','5','6','9')
+
+- descripcion: El tipo de formulario debe ser uno de los tres valores válidos
+  dimension: conformity
+  columnas: [tipoformulario]
+  citas:
+    - localizador: V1979
+      texto: "1 = Certificado RUAF-ND 2 = Formato de Notificación Étnica 3 = Recuperación cruce RNEC"
+  expresion: tipoformulario IS NULL OR tipoformulario = '' OR tipoformulario IN ('1','2','3')
+
+- descripcion: Si el sitio de defunción es otro (código 6), debe especificarse cuál en otrsitiode
+  dimension: completeness
+  columnas: [sit_defun, otrsitiode]
+  citas:
+    - localizador: V1924
+      texto: "6 = Otro"
+    - localizador: V1925
+      texto: "Otro sitio, ¿cúal?"
+  expresion: sit_defun IS NULL OR sit_defun = '' OR sit_defun != '6' OR (otrsitiode IS NOT NULL AND otrsitiode != '')
+
+- descripcion: El departamento de residencia debe coincidir con los dos primeros dígitos del código de municipio de residencia cuando ambos están informados
+  dimension: consistency
+  columnas: [codptore, codmunre]
+  citas:
+    - localizador: V1942
+      texto: "Departamento de residencia habitual del fallecido (para muerte fetal o de menor de un año el de la madre)"
+    - localizador: V1943
+      texto: "Municipio de residencia habitual del fallecido (para muerte fetal o de menor de un año el de la madre)"
+  expresion: codptore IS NULL OR codptore = '' OR codmunre IS NULL OR codmunre = '' OR LPAD(codptore, 2, '0') = SUBSTRING(LPAD(codmunre, 5, '0'), 1, 2)
+
+- descripcion: El departamento donde ocurrió la defunción debe coincidir con los dos primeros dígitos del código de municipio donde ocurrió
+  dimension: consistency
+  columnas: [cod_dpto, cod_munic]
+  citas:
+    - localizador: V1921
+      texto: "Departamento donde ocurrió la defunción"
+    - localizador: V1922
+      texto: "Municipio donde ocurrió la defunción"
+  expresion: cod_dpto IS NULL OR cod_dpto = '' OR cod_munic IS NULL OR cod_munic = '' OR LPAD(cod_dpto, 2, '0') = SUBSTRING(LPAD(cod_munic, 5, '0'), 1, 2)
+
+- descripcion: Si la ocupación fue causa de muerte (muerteporo = 1), debe especificarse si fue accidente de trabajo o enfermedad profesional en simuertepo
+  dimension: completeness
+  columnas: [muerteporo, simuertepo]
+  citas:
+    - localizador: V1937
+      texto: "La ocupación pudo ser causa o estar asociada con la defunción 1= Si"
+    - localizador: V1938
+      texto: "Accidente de trabajo o enfermedad profesional 1 = Accidente de trabajo 2 = Enfermedad profesional"
+  expresion: muerteporo IS NULL OR muerteporo = '' OR muerteporo != '1' OR (simuertepo IS NOT NULL AND simuertepo != '' AND simuertepo IN ('1','2','9'))
+
+- descripcion: Si el país de residencia es Colombia (170), debe especificarse el departamento de residencia
+  dimension: completeness
+  columnas: [codpres, codptore]
+  citas:
+    - localizador: V1941
+      texto: "170 = Colombia"
+    - localizador: V1942
+      texto: "Departamento de residencia habitual del fallecido"
+  expresion: codpres IS NULL OR codpres = '' OR codpres != '170' OR (codptore IS NOT NULL AND codptore != '')
+
+- descripcion: El mes debe estar entre 1 y 12 cuando está informado
+  dimension: conformity
+  columnas: [mes]
+  citas:
+    - localizador: V1928
+      texto: "01= Enero 02= Febrero 03= Marzo 04= Abril 05= Mayo 06= Junio 07= Julio 08= Agosto 09= Septiembre 10= Octubre 11= Noviembre 12= Diciembre"
+    - localizador: D7
+      texto: "Hace referencia al año, mes y día en el que ocurre la defunción"
+  expresion: mes IS NULL OR mes = '' OR (TRY_CAST(mes AS INT) IS NOT NULL AND TRY_CAST(mes AS INT) BETWEEN 1 AND 12)
+
+- descripcion: Cuando el sitio de defunción es hospital o clínica (código 1 o 2), la hora debe estar especificada y no puede ser sin establecer (98)
+  dimension: completeness
+  columnas: [sit_defun, hora]
+  citas:
+    - localizador: V1924
+      texto: "1 = Hospital/clínica 2 = Centro /puesto de salud"
+    - localizador: D8
+      texto: "El dato es obligatorio cuando la defunción ocurre en institución de salud"
+  expresion: sit_defun IS NULL OR sit_defun = '' OR sit_defun NOT IN ('1','2') OR (hora IS NOT NULL AND hora != '' AND hora != '98')
+
+- descripcion: Si el tipo de defunción es no fetal (código 2), el estado conyugal del fallecido debe estar informado
+  dimension: completeness
+  columnas: [tipo_defun, est_civil]
+  citas:
+    - localizador: V1926
+      texto: "2 = Defunción no fetal"
+    - localizador: D15
+      texto: "Es obligatoria si la variable 6, recibe el código 2 (Muerte No Fetal)"
+  expresion: tipo_defun IS NULL OR tipo_defun = '' OR tipo_defun != '2' OR (est_civil IS NOT NULL AND est_civil != '')
+
+- descripcion: El departamento de ocurrencia del hecho violento debe coincidir con los dos primeros dígitos del municipio de ocurrencia cuando ambos están informados
+  dimension: consistency
+  columnas: [codocur, codmunoc]
+  citas:
+    - localizador: V1964
+      texto: "Departamento de ocurrencia del hecho cuando es muerte violencia"
+    - localizador: V1965
+      texto: "Municipio de ocurrencia del hecho cuando es muerte violencia"
+  expresion: codocur IS NULL OR codocur = '' OR codmunoc IS NULL OR codmunoc = '' OR LPAD(codocur, 2, '0') = SUBSTRING(LPAD(codmunoc, 5, '0'), 1, 2)
+
+- descripcion: Si el nivel educativo es preescolar (01), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "01 = Preescolar"
+    - localizador: D17
+      texto: "Preescolar: permite valores entre 1-3"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '1' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 3
+
+- descripcion: Si el nivel educativo es básica primaria (02), el último curso debe estar entre 1 y 5
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "02 = Básica primaria"
+    - localizador: D17
+      texto: "Básica primaria: permite valores entre 1-5"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '2' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 5
+
+- descripcion: Si el nivel educativo es básica secundaria (03), el último curso debe estar entre 6 y 9
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "03 = Básica secundaria"
+    - localizador: D17
+      texto: "Básica Secundaria: permite valores entre 6-9"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '3' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 6 AND 9
+
+- descripcion: Si el nivel educativo es media académica o clásica (04), el último curso debe estar entre 10 y 11
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "04 = Media académica o clásica"
+    - localizador: D17
+      texto: "Media académica o clásica: permite valores entre 10 -11"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '4' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 10 AND 11
+
+- descripcion: Si el nivel educativo es media técnica (05), el último curso debe estar entre 10 y 11
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "05 = Media técnica"
+    - localizador: D17
+      texto: "Media técnica: permite valores entre 10 -11"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '5' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 10 AND 11
+
+- descripcion: Si el nivel educativo es normalista (06), el último curso debe estar entre 10 y 13
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "06 = Normalista"
+    - localizador: D17
+      texto: "Normalista: permite valores entre 10 -13"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '6' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 10 AND 13
+
+- descripcion: Si el nivel educativo es técnica profesional (07), el último curso debe estar entre 1 y 2
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "07 = Técnica profesional"
+    - localizador: D17
+      texto: "Técnica Profesional: permite valores entre 1-2"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '7' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 2
+
+- descripcion: Si el nivel educativo es tecnológica (08), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "08 = Tecnológica"
+    - localizador: D17
+      texto: "Tecnológica: permite valores entre 1-3"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '8' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 3
+
+- descripcion: Si el nivel educativo es profesional (09), el último curso debe estar entre 1 y 6
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "09 = Profesional"
+    - localizador: D17
+      texto: "Profesional: permite valores entre 1-6"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '9' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 6
+
+- descripcion: Si el nivel educativo es especialización (10), el último curso debe estar entre 1 y 2
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "10 = Especialización"
+    - localizador: D17
+      texto: "Especialización: permite valores entre 1-2"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '10' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 2
+
+- descripcion: Si el nivel educativo es maestría (11), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "11 = Maestría"
+    - localizador: D17
+      texto: "Maestría: permite valores entre 1-3"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '11' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 3
+
+- descripcion: Si el nivel educativo es doctorado (12), el último curso debe estar entre 1 y 6
+  dimension: consistency
+  columnas: [nivel_edu, ultcurfal]
+  citas:
+    - localizador: V1935
+      texto: "12 = Doctorado"
+    - localizador: D17
+      texto: "Doctorado: permite valores entre 1-6"
+  expresion: nivel_edu IS NULL OR nivel_edu = '' OR nivel_edu != '12' OR ultcurfal IS NULL OR ultcurfal = '' OR TRY_CAST(ultcurfal AS INT) BETWEEN 1 AND 6
+
+- descripcion: Si el nivel educativo de la madre es preescolar (01), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "01 = Preescolar"
+    - localizador: D38
+      texto: "Preescolar: permite valores entre 1-3"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '1' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 3
+
+- descripcion: Si el nivel educativo de la madre es básica primaria (02), el último curso debe estar entre 1 y 5
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "02 = Básica primaria"
+    - localizador: D38
+      texto: "Básica primaria: permite valores entre 1-5"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '2' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 5
+
+- descripcion: Si el nivel educativo de la madre es básica secundaria (03), el último curso debe estar entre 6 y 9
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "03 = Básica secundaria"
+    - localizador: D38
+      texto: "Básica Secundaria: permite valores entre 6-9"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '3' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 6 AND 9
+
+- descripcion: Si el nivel educativo de la madre es media académica o clásica (04), el último curso debe estar entre 10 y 11
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "04 = Media academica o clásica"
+    - localizador: D38
+      texto: "Media académica o clásica: permite valores entre 10 -11"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '4' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 10 AND 11
+
+- descripcion: Si el nivel educativo de la madre es media técnica (05), el último curso debe estar entre 10 y 11
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "05 = Media técnica"
+    - localizador: D38
+      texto: "Media técnica: permite valores entre 10 -11"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '5' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 10 AND 11
+
+- descripcion: Si el nivel educativo de la madre es normalista (06), el último curso debe estar entre 10 y 13
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "06 = Normalista"
+    - localizador: D38
+      texto: "Normalista: permite valores entre 10 -13"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '6' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 10 AND 13
+
+- descripcion: Si el nivel educativo de la madre es técnica profesional (07), el último curso debe estar entre 1 y 2
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "07 = Técnica profesional"
+    - localizador: D38
+      texto: "Técnica Profesional: permite valores entre 1-2"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '7' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 2
+
+- descripcion: Si el nivel educativo de la madre es tecnológica (08), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "08 = Tecnológica"
+    - localizador: D38
+      texto: "Tecnológica: permite valores entre 1-3"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '8' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 3
+
+- descripcion: Si el nivel educativo de la madre es profesional (09), el último curso debe estar entre 1 y 6
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "09 = Profesional"
+    - localizador: D38
+      texto: "Profesional: permite valores entre 1-6"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '9' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 6
+
+- descripcion: Si el nivel educativo de la madre es especialización (10), el último curso debe estar entre 1 y 2
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "10 = Especialización"
+    - localizador: D38
+      texto: "Especialización: permite valores entre 1-2"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '10' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 2
+
+- descripcion: Si el nivel educativo de la madre es maestría (11), el último curso debe estar entre 1 y 3
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "11 = Maestria"
+    - localizador: D38
+      texto: "Maestría: permite valores entre 1-3"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '11' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 3
+
+- descripcion: Si el nivel educativo de la madre es doctorado (12), el último curso debe estar entre 1 y 6
+  dimension: consistency
+  columnas: [niv_edum, ultcurmad]
+  citas:
+    - localizador: V1959
+      texto: "12 = Doctorado"
+    - localizador: D38
+      texto: "Doctorado: permite valores entre 1-6"
+  expresion: niv_edum IS NULL OR niv_edum = '' OR niv_edum != '12' OR ultcurmad IS NULL OR ultcurmad = '' OR TRY_CAST(ultcurmad AS INT) BETWEEN 1 AND 6
+
+- descripcion: El número de hijos nacidos vivos debe ser al menos 1 cuando está informado, ya que incluye el presente
+  dimension: consistency
+  columnas: [n_hijosv]
+  citas:
+    - localizador: V1956
+      texto: "Número de hijos nacidos vivos de la madre (incluyendo el presente)"
+    - localizador: D36
+      texto: "Debe ser mayor o igual 1 y menor a 20"
+  expresion: n_hijosv IS NULL OR n_hijosv = '' OR n_hijosv = '99' OR TRY_CAST(n_hijosv AS INT) >= 1
+```

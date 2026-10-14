@@ -1,0 +1,149 @@
+n,descripcion,columnas,localizadores,evaluables,noEvaluables,cobertura,violaciones,tasa,veredicto,motivo
+1,El código de departamento donde ocurrió la defunción debe ser uno de los 33 códigos válidos definidos por el DANE,cod_dpto,V1921,50002,0,1.0,0,0.0,aceptada,
+2,"El área donde ocurrió la defunción debe ser uno de los cuatro valores válidos (cabecera, centro poblado, rural disperso o sin información)",a_defun,V1923,50002,0,1.0,0,0.0,aceptada,
+3,El sitio donde ocurrió la defunción debe ser uno de los siete valores válidos,sit_defun,V1924,50002,0,1.0,0,0.0,aceptada,
+4,El tipo de defunción debe ser defunción no fetal (código 2),tipo_defun,V1926,50002,0,1.0,0,0.0,aceptada,
+5,El año de la defunción debe ser 2023 según el DDI,ano,V1927,0,0,0.0,0,0.0,cita sin texto del documento,cita sin texto del documento
+6,El mes de la defunción debe estar entre 1 y 12,mes,V1928,50002,0,1.0,0,0.0,aceptada,
+7,"La hora de la defunción debe estar entre 0 y 23, o ser 98 (sin establecer) o 99 (sin información)",hora,V1929,50002,0,1.0,0,0.0,aceptada,
+8,"Los minutos de la defunción deben estar entre 0 y 59, o ser 98 (sin establecer) o 99 (sin información)",minutos,V1930,50002,0,1.0,0,0.0,aceptada,
+9,"El sexo del fallecido debe ser masculino, femenino o indeterminado",sexo,V1931,50002,0,1.0,0,0.0,aceptada,
+10,El estado conyugal del fallecido debe ser uno de los siete valores válidos,est_civil,V1932,50002,0,1.0,0,0.0,aceptada,
+11,La agrupación de edades gru_ed1 debe estar entre 0 y 29,gru_ed1,V1933,50002,0,1.0,0,0.0,aceptada,
+12,La agrupación de edades gru_ed2 debe estar entre 1 y 7,gru_ed2,V1934,50002,0,1.0,0,0.0,aceptada,
+13,El nivel educativo debe estar entre 1 y 13 o ser 99 (sin información),nivel_edu,V1935,50002,0,1.0,0,0.0,aceptada,
+14,El último curso aprobado debe estar entre 0 y 99,ultcurfal,V1936,50002,0,1.0,0,0.0,aceptada,
+15,"La variable si la ocupación fue causa de muerte debe ser sí, no, sin información o vacía",muerteporo,V1937,50002,0,1.0,0,0.0,aceptada,
+16,La variable de accidente de trabajo o enfermedad profesional debe ser uno de los valores válidos,simuertepo,V1938,50002,0,1.0,0,0.0,aceptada,
+17,La pertenencia étnica debe ser uno de los siete valores válidos,idpertet,V1940,50002,0,1.0,0,0.0,aceptada,
+18,El código de país de residencia debe ser 170 (Colombia) o estar en la lista de países ISO válidos,codpres,V1941,50002,0,1.0,114,0.00228,aceptada,
+19,El departamento de residencia debe ser uno de los 33 códigos válidos o vacío,codptore,V1942,50002,0,1.0,0,0.0,aceptada,
+20,El área de residencia debe ser uno de los cuatro valores válidos,area_res,V1944,50002,0,1.0,0,0.0,aceptada,
+21,El régimen de seguridad social debe ser uno de los seis valores válidos,seg_social,V1945,50002,0,1.0,0,0.0,aceptada,
+22,El tipo de entidad administradora en salud debe ser uno de los valores válidos,idadmisalud,V1946,50002,0,1.0,0,0.0,aceptada,
+23,La probable manera de muerte debe estar entre 0 y 9 según clasificación IRIS,p_pman_iris,V1947,50002,0,1.0,0,0.0,aceptada,
+24,El certificado debe ser expedido por uno de los siete tipos de profesionales válidos,cons_exp,V1948,50002,0,1.0,0,0.0,aceptada,
+25,La muerte fetal o del menor de un año con relación al parto debe ser uno de los valores válidos,mu_parto,V1949,50002,0,1.0,0,0.0,aceptada,
+26,El tipo de parto debe ser uno de los valores válidos,t_parto,V1950,50002,0,1.0,0,0.0,aceptada,
+27,La multiplicidad del embarazo debe ser uno de los valores válidos,tipo_emb,V1951,50002,0,1.0,0,0.0,aceptada,
+28,El tiempo de gestación debe estar entre 1 y 9,t_ges,V1952,50002,0,1.0,0,0.0,aceptada,
+29,El tiempo de gestación agrupado según CIE debe estar entre 1 y 9,t_ges_agru_cie,V1953,50002,0,1.0,0,0.0,aceptada,
+30,El peso al nacer debe estar entre 0 y 9,peso_nac,V1954,50002,0,1.0,0,0.0,aceptada,
+31,La edad de la madre debe estar entre 1 y 9 o ser 99 (sin información),edad_madre,V1955,50002,0,1.0,0,0.0,aceptada,
+32,El número de hijos nacidos vivos debe estar entre 0 y 99,n_hijosv,V1956,50002,0,1.0,0,0.0,aceptada,
+33,El número de hijos nacidos muertos debe estar entre 0 y 99,n_hijosm,V1957,50002,0,1.0,0,0.0,aceptada,
+34,El estado conyugal de la madre debe ser uno de los valores válidos,est_civm,V1958,50002,0,1.0,0,0.0,aceptada,
+35,El nivel educativo de la madre debe estar entre 1 y 13 o ser 99 (sin información),niv_edum,V1959,50002,0,1.0,0,0.0,aceptada,
+36,El último curso aprobado de la madre debe estar entre 0 y 99,ultcurmad,V1960,50002,0,1.0,0,0.0,aceptada,
+37,"La variable de si estaba embarazada cuando falleció debe ser sí, no o sin información",emb_fal,V1961,50002,0,1.0,0,0.0,aceptada,
+38,"La variable de si estuvo embarazada en las últimas 6 semanas debe ser sí, no o sin información",emb_sem,V1962,50002,0,1.0,0,0.0,aceptada,
+39,"La variable de si estuvo embarazada en los últimos 12 meses debe ser sí, no o sin información",emb_mes,V1963,50002,0,1.0,0,0.0,aceptada,
+40,El departamento de ocurrencia del hecho de muerte violenta debe ser uno de los códigos válidos,codocur,V1964,50002,0,1.0,0,0.0,aceptada,
+41,La variable de cómo determinó la causa de muerte A debe ser 1 (necropsia medicolegal) o vacía,c_muerte,V1966,50002,0,1.0,0,0.0,aceptada,
+42,La variable de cómo determinó la causa de muerte B debe ser 1 (historia clínica) o vacía,c_muerteb,V1967,50002,0,1.0,0,0.0,aceptada,
+43,La variable de cómo determinó la causa de muerte C debe ser 1 (pruebas diagnósticas) o vacía,c_muertec,V1968,50002,0,1.0,0,0.0,aceptada,
+44,La variable de cómo determinó la causa de muerte D debe ser 1 (interrogatorio a familiares) o vacía,c_muerted,V1969,50002,0,1.0,0,0.0,aceptada,
+45,La variable de cómo determinó la causa de muerte E debe ser 1 (necropsia clínica) o vacía,c_muertee,V1970,50002,0,1.0,0,0.0,aceptada,
+46,La variable de cómo determinó la causa de muerte F debe ser 1 (vigilancia demográfica) o vacía,c_muertef,V1971,50002,0,1.0,0,0.0,aceptada,
+47,La variable de cómo determinó la causa de muerte G debe ser 1 (sin información) o vacía,c_muerteg,V1972,50002,0,1.0,0,0.0,aceptada,
+48,La variable de si recibió asistencia médica debe ser uno de los valores válidos,asis_med,V1973,50002,0,1.0,0,0.0,aceptada,
+49,La profesión de quien certifica debe ser uno de los siete valores válidos,idprofcer,V1977,50002,0,1.0,0,0.0,aceptada,
+50,El tipo de formulario debe ser uno de los tres valores válidos,tipoformulario,V1979,50002,0,1.0,0,0.0,aceptada,
+51,"Si el sitio de defunción es otro (código 6), debe especificarse cuál en otrsitiode","sit_defun,otrsitiode","V1924,V1925",0,0,0.0,0,0.0,cita sin texto del documento,cita sin texto del documento
+52,El departamento de residencia debe coincidir con los dos primeros dígitos del código de municipio de residencia cuando ambos están informados,"codptore,codmunre","V1942,V1943",50002,0,1.0,48768,0.975321,revisar,viola el 97.53% de los registros oficiales
+53,El departamento donde ocurrió la defunción debe coincidir con los dos primeros dígitos del código de municipio donde ocurrió,"cod_dpto,cod_munic","V1921,V1922",50002,0,1.0,50002,1.0,revisar,viola el 100.00% de los registros oficiales
+54,"Si la ocupación fue causa de muerte (muerteporo = 1), debe especificarse si fue accidente de trabajo o enfermedad profesional en simuertepo","muerteporo,simuertepo","V1937,V1938",50002,0,1.0,0,0.0,aceptada,
+55,"Si el país de residencia es Colombia (170), debe especificarse el departamento de residencia","codpres,codptore","V1941,V1942",50002,0,1.0,3,6e-05,aceptada,
+56,El mes debe estar entre 1 y 12 cuando está informado,mes,"V1928,D7",50002,0,1.0,0,0.0,aceptada,
+57,"Cuando el sitio de defunción es hospital o clínica (código 1 o 2), la hora debe estar especificada y no puede ser sin establecer (98)","sit_defun,hora","V1924,D8",50002,0,1.0,245,0.0049,aceptada,
+58,"Si el tipo de defunción es no fetal (código 2), el estado conyugal del fallecido debe estar informado","tipo_defun,est_civil","V1926,D15",50002,0,1.0,0,0.0,aceptada,
+59,El departamento de ocurrencia del hecho violento debe coincidir con los dos primeros dígitos del municipio de ocurrencia cuando ambos están informados,"codocur,codmunoc","V1964,V1965",50002,0,1.0,5923,0.118455,revisar,viola el 11.85% de los registros oficiales
+60,"Si el nivel educativo es preescolar (01), el último curso debe estar entre 1 y 3","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,1,2e-05,aceptada,
+61,"Si el nivel educativo es básica primaria (02), el último curso debe estar entre 1 y 5","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+62,"Si el nivel educativo es básica secundaria (03), el último curso debe estar entre 6 y 9","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+63,"Si el nivel educativo es media académica o clásica (04), el último curso debe estar entre 10 y 11","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+64,"Si el nivel educativo es media técnica (05), el último curso debe estar entre 10 y 11","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+65,"Si el nivel educativo es normalista (06), el último curso debe estar entre 10 y 13","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+66,"Si el nivel educativo es técnica profesional (07), el último curso debe estar entre 1 y 2","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+67,"Si el nivel educativo es tecnológica (08), el último curso debe estar entre 1 y 3","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+68,"Si el nivel educativo es profesional (09), el último curso debe estar entre 1 y 6","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+69,"Si el nivel educativo es especialización (10), el último curso debe estar entre 1 y 2","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+70,"Si el nivel educativo es maestría (11), el último curso debe estar entre 1 y 3","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+71,"Si el nivel educativo es doctorado (12), el último curso debe estar entre 1 y 6","nivel_edu,ultcurfal","V1935,D17",50002,0,1.0,0,0.0,aceptada,
+72,"Si el nivel educativo de la madre es preescolar (01), el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+73,"Si el nivel educativo de la madre es básica primaria (02), el último curso debe estar entre 1 y 5","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+74,"Si el nivel educativo de la madre es básica secundaria (03), el último curso debe estar entre 6 y 9","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+75,"Si el nivel educativo de la madre es media académica o clásica (04), el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+76,"Si el nivel educativo de la madre es media técnica (05), el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+77,"Si el nivel educativo de la madre es normalista (06), el último curso debe estar entre 10 y 13","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+78,"Si el nivel educativo de la madre es técnica profesional (07), el último curso debe estar entre 1 y 2","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+79,"Si el nivel educativo de la madre es tecnológica (08), el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+80,"Si el nivel educativo de la madre es profesional (09), el último curso debe estar entre 1 y 6","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+81,"Si el nivel educativo de la madre es especialización (10), el último curso debe estar entre 1 y 2","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+82,"Si el nivel educativo de la madre es maestría (11), el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+83,"Si el nivel educativo de la madre es doctorado (12), el último curso debe estar entre 1 y 6","niv_edum,ultcurmad","V1959,D38",50002,0,1.0,0,0.0,aceptada,
+84,"El número de hijos nacidos vivos debe ser al menos 1 cuando está informado, ya que incluye el presente",n_hijosv,"V1956,D36",50002,0,1.0,0,0.0,aceptada,
+85,"Si la defunción es fetal, no debe haber información de estado conyugal del fallecido","tipo_defun,est_civil","V1926,D6,V1932",50002,0,1.0,41125,0.822467,revisar,viola el 82.25% de los registros oficiales
+86,"Si la defunción es fetal, no debe haber información de nivel educativo del fallecido","tipo_defun,nivel_edu","V1926,D6,V1935",50002,0,1.0,36992,0.73981,revisar,viola el 73.98% de los registros oficiales
+87,"Si la defunción es fetal, no debe haber información de ocupación","tipo_defun,muerteporo,ocupacion","V1926,D6,V1937",50002,0,1.0,41736,0.834687,revisar,viola el 83.47% de los registros oficiales
+88,"Si la ocupación no fue causa de muerte, no debe registrarse accidente de trabajo o enfermedad profesional","muerteporo,simuertepo","V1937,V1938",50002,0,1.0,0,0.0,aceptada,
+89,"Si el sitio de defunción es 'Otro', debe especificarse cuál","sit_defun,otrsitiode","V1924,V1925,D4",50002,0,1.0,0,0.0,aceptada,
+90,El código de municipio debe corresponder al departamento de ocurrencia,"cod_dpto,cod_munic","V1921,V1922,D2",50002,0,1.0,0,0.0,aceptada,
+91,El código de municipio de residencia debe corresponder al departamento de residencia,"codptore,codmunre","V1942,V1943,D20",50002,0,1.0,0,0.0,aceptada,
+92,"Si el país de residencia no es Colombia, no debe haber departamento ni municipio de residencia","codpres,codptore,codmunre","V1941,V1942,D21",50002,0,1.0,0,0.0,aceptada,
+93,"Si el país de residencia es Colombia, debe haber departamento de residencia","codpres,codptore","V1941,V1942",0,0,0.0,0,0.0,"cita que no aparece en el documento: 'País de residencia habitual del fallecido, cuando residía en un país diferente a'","cita que no aparece en el documento: 'País de residencia habitual del fallecido, cuando residía en un país diferente a'"
+94,El año de defunción debe corresponder al año declarado en la documentación,ano,"V1927,D7",50002,0,1.0,0,0.0,aceptada,
+95,El mes debe estar entre 1 y 12,mes,"V1928,D7",0,0,0.0,0,0.0,repite la expresión de la propuesta 6,repite la expresión de la propuesta 6
+96,"La hora debe estar entre 0 y 23, o ser código de sin información",hora,"V1929,D8",50002,0,1.0,0,0.0,aceptada,
+97,"Los minutos deben estar entre 0 y 59, o ser código de sin información",minutos,"V1930,D8",50002,0,1.0,0,0.0,aceptada,
+98,"Si la muerte ocurrió en institución de salud, la hora es obligatoria","sit_defun,hora","V1924,D8",50002,0,1.0,245,0.0049,aceptada,
+99,"Si hay nivel educativo diferente de ninguno, debe haber último curso aprobado","nivel_edu,ultcurfal","V1935,V1936,D17",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Último nivel de estudios que aprobó el fallecido 01 = Preescolar 02 = Básica pri',cita que no aparece en el documento: 'Último nivel de estudios que aprobó el fallecido 01 = Preescolar 02 = Básica pri'
+100,"Si el nivel educativo es preescolar, el último curso debe estar entre 1 y 3","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 60,repite la expresión de la propuesta 60
+101,"Si el nivel educativo es básica primaria, el último curso debe estar entre 1 y 5","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 61,repite la expresión de la propuesta 61
+102,"Si el nivel educativo es básica secundaria, el último curso debe estar entre 6 y 9","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 62,repite la expresión de la propuesta 62
+103,"Si el nivel educativo es media académica, el último curso debe estar entre 10 y 11","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 63,repite la expresión de la propuesta 63
+104,"Si el nivel educativo es media técnica, el último curso debe estar entre 10 y 11","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 64,repite la expresión de la propuesta 64
+105,"Si el nivel educativo es normalista, el último curso debe estar entre 10 y 13","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 65,repite la expresión de la propuesta 65
+106,"Si el nivel educativo es técnica profesional, el último curso debe estar entre 1 y 2","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 66,repite la expresión de la propuesta 66
+107,"Si el nivel educativo es tecnológica, el último curso debe estar entre 1 y 3","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 67,repite la expresión de la propuesta 67
+108,"Si el nivel educativo es profesional, el último curso debe estar entre 1 y 6","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 68,repite la expresión de la propuesta 68
+109,"Si el nivel educativo es especialización, el último curso debe estar entre 1 y 2","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 69,repite la expresión de la propuesta 69
+110,"Si el nivel educativo es maestría, el último curso debe estar entre 1 y 3","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 70,repite la expresión de la propuesta 70
+111,"Si el nivel educativo es doctorado, el último curso debe estar entre 1 y 6","nivel_edu,ultcurfal","V1935,D17",0,0,0.0,0,0.0,repite la expresión de la propuesta 71,repite la expresión de la propuesta 71
+112,"Si hay información de muerte relacionada con parto, debe ser muerte fetal o menor de un año","mu_parto,gru_ed2","V1949,V1934,D26",50002,0,1.0,0,0.0,aceptada,
+113,"Si hay información de tipo de parto, debe ser muerte fetal o menor de un año","t_parto,gru_ed2","V1950,V1934,D27",50002,0,1.0,0,0.0,aceptada,
+114,"Si hay información de multiplicidad de embarazo, debe ser muerte fetal o menor de un año","tipo_emb,gru_ed2","V1951,V1934,D28",50002,0,1.0,0,0.0,aceptada,
+115,"Si hay información de tiempo de gestación, debe ser muerte fetal o menor de un año","t_ges,gru_ed2","V1952,V1934,D29",50002,0,1.0,0,0.0,aceptada,
+116,"Si hay información de peso al nacer, debe ser muerte fetal o menor de un año","peso_nac,gru_ed2","V1954,V1934,D30",50002,0,1.0,0,0.0,aceptada,
+117,"Si hay información de edad de la madre, debe ser muerte fetal o menor de un año","edad_madre,gru_ed2","V1955,V1934,D35",50002,0,1.0,0,0.0,aceptada,
+118,"Si hay información de hijos nacidos vivos de la madre, debe ser muerte fetal o menor de un año","n_hijosv,gru_ed2","V1956,V1934,D36",50002,0,1.0,0,0.0,aceptada,
+119,"Si hay información de hijos nacidos muertos de la madre, debe ser muerte fetal o menor de un año","n_hijosm,gru_ed2","V1957,V1934,D36",50002,0,1.0,0,0.0,aceptada,
+120,"Si hay información de estado conyugal de la madre, debe ser muerte fetal o menor de un año","est_civm,gru_ed2","V1958,V1934,D37",50002,0,1.0,0,0.0,aceptada,
+121,"Si hay información de nivel educativo de la madre, debe ser muerte fetal o menor de un año","niv_edum,gru_ed2","V1959,V1934,D38",50002,0,1.0,0,0.0,aceptada,
+122,"Si hay nivel educativo de la madre diferente de ninguno, debe haber último curso aprobado","niv_edum,ultcurmad","V1959,V1960",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Último nivel de estudios que aprobó de la madre 01 = Preescolar 02 = Básica prim',cita que no aparece en el documento: 'Último nivel de estudios que aprobó de la madre 01 = Preescolar 02 = Básica prim'
+123,"Si la madre tiene nivel preescolar, el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 72,repite la expresión de la propuesta 72
+124,"Si la madre tiene básica primaria, el último curso debe estar entre 1 y 5","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 73,repite la expresión de la propuesta 73
+125,"Si la madre tiene básica secundaria, el último curso debe estar entre 6 y 9","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 74,repite la expresión de la propuesta 74
+126,"Si la madre tiene media académica, el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 75,repite la expresión de la propuesta 75
+127,"Si la madre tiene media técnica, el último curso debe estar entre 10 y 11","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 76,repite la expresión de la propuesta 76
+128,"Si la madre tiene normalista, el último curso debe estar entre 10 y 13","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 77,repite la expresión de la propuesta 77
+129,"Si la madre tiene técnica profesional, el último curso debe estar entre 1 y 2","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 78,repite la expresión de la propuesta 78
+130,"Si la madre tiene tecnológica, el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 79,repite la expresión de la propuesta 79
+131,"Si la madre tiene profesional, el último curso debe estar entre 1 y 6","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 80,repite la expresión de la propuesta 80
+132,"Si la madre tiene especialización, el último curso debe estar entre 1 y 2","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 81,repite la expresión de la propuesta 81
+133,"Si la madre tiene maestría, el último curso debe estar entre 1 y 3","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 82,repite la expresión de la propuesta 82
+134,"Si la madre tiene doctorado, el último curso debe estar entre 1 y 6","niv_edum,ultcurmad","V1959,D38",0,0,0.0,0,0.0,repite la expresión de la propuesta 83,repite la expresión de la propuesta 83
+135,Las preguntas de embarazo solo aplican para mujeres en edad fértil,"sexo,edad_madre,emb_fal","V1931,V1955,D41",50002,0,1.0,0,0.0,aceptada,
+136,"Si estaba embarazada cuando falleció, no debe haber información de embarazo en últimas 6 semanas o 12 meses","emb_fal,emb_sem,emb_mes","V1961,V1962,V1963",50002,0,1.0,0,0.0,aceptada,
+137,"Si no estaba embarazada cuando falleció, puede haber información de embarazo previo","emb_fal,emb_sem,emb_mes","V1961,V1962,V1963",50002,0,1.0,0,0.0,aceptada,
+138,"Si hay departamento de ocurrencia del hecho violento, debe haber municipio","codocur,codmunoc","V1964,V1965,D45",50002,0,1.0,0,0.0,aceptada,
+139,El código de municipio de ocurrencia debe corresponder al departamento de ocurrencia,"codocur,codmunoc","V1964,V1965",50002,0,1.0,0,0.0,aceptada,
+140,"Si se determinó causa por necropsia medicolegal, debe estar marcado","c_muerte,cons_exp","V1966,V1948,D49",50002,0,1.0,165,0.0033,aceptada,
+141,"Si el certificado es expedido por médico legista, debe haber necropsia medicolegal","cons_exp,c_muerte","V1948,V1966",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Certificado de defunción expedido por 3 = Médico legista',cita que no aparece en el documento: 'Certificado de defunción expedido por 3 = Médico legista'
+142,"Si se determinó causa por historia clínica, debe haber recibido asistencia médica","c_muerteb,asis_med","V1967,V1973,D49",50002,0,1.0,3582,0.071637,revisar,viola el 7.16% de los registros oficiales
+143,"Si recibió asistencia médica, debe haberse determinado causa por historia clínica o pruebas diagnósticas","asis_med,c_muerteb,c_muertec","V1973,V1967,V1968",47668,2334,0.953322,0,0.0,aceptada,
+144,La probable manera de muerte debe ser natural para certificados de IPS,"p_pman_iris,tipoformulario","V1947,V1979,D24",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Probable manera de muerte con opciones IRIS 0 = Natural (Enfermedad)',cita que no aparece en el documento: 'Probable manera de muerte con opciones IRIS 0 = Natural (Enfermedad)'
+145,"Si hay causa básica, debe haber causa agrupada 667","c_bas1,causa_667","V1975,V1976",50002,0,1.0,0,0.0,aceptada,
+146,"Si hay causa básica, debe haber causa homologada 105","c_bas1,cau_homol","V1975,V1978",50002,0,1.0,0,0.0,aceptada,
+147,El número de hijos nacidos vivos debe ser al menos 1 para muerte de menor de un año,"n_hijosv,gru_ed2","V1956,V1934,D36",50002,0,1.0,0,0.0,aceptada,
+148,El peso al nacer debe estar informado para productos de 20 o más semanas de gestación,"t_ges,peso_nac","V1952,V1954,D30",0,0,0.0,0,0.0,cita que no aparece en el documento: 'Número de semanas tiempo de gestación 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a',cita que no aparece en el documento: 'Número de semanas tiempo de gestación 1 = Menos de 22 2 = De 22 a 27 3 = De 28 a'
