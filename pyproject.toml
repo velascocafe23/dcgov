@@ -57,7 +57,10 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --cov=dcgov --cov-report=term-missing"
-markers = ["spark: levanta una sesion local de Spark (lenta; se salta con -m 'not spark')"]
+markers = [
+    "spark: levanta una sesion local de Spark (lenta; se salta con -m 'not spark')",
+    "airflow: ejecuta el DAG con Airflow real (necesita apache-airflow; trabajo `orquestacion` de CI)",
+]
 
 [tool.ruff]
 line-length = 110

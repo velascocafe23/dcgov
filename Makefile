@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -227,6 +227,11 @@ cobertura-adjudicacion: install ## Medir por simulacion si el intervalo cubre lo
 
 adjudicar-calcular: install ## Precision ajustada a partir de las fichas ya adjudicadas (CORRIDA=docs/resultados/sesion10 usa su carpeta adjudicacion/)
 	$(BIN)/python experiments/eevv_2023/adjudicacion.py calcular --salida $(if $(CORRIDA),$(CORRIDA)/adjudicacion,$(ADJUDICACION))
+
+verificar-catalogo: desplegar ## Leer de Unity Catalog las propiedades, etiquetas y linaje que dejo la ultima carga
+	databricks bundle run verificar_catalogo -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"
+	mkdir -p docs/resultados/catalogo_uc
+	databricks fs cp dbfs:/Volumes/$(CATALOGO)/$(ESQUEMA)/eevv/verificacion_catalogo.json docs/resultados/catalogo_uc/verificacion.json --overwrite
 
 publicar-resultados: desplegar ## Escribir los resultados de las corridas en tablas y vistas
 	databricks bundle run publicar_resultados -t dev --var="catalog=$(CATALOGO)" --var="schema=$(ESQUEMA)"

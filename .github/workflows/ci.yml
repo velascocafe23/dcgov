@@ -38,6 +38,22 @@ jobs:
       - run: pip install -e ".[dev]" "databricks-labs-dqx[datacontract]==0.16.0" "pyspark==4.0.*"
       - run: pytest -m spark --no-cov
 
+  # El DAG de Airflow corre de punta a punta con Airflow real (las cuatro tareas,
+  # sus XCom y sus plantillas) y el espacio de Databricks simulado. Asi se encontro
+  # que la validacion del contrato abria /Volumes/... con open() en el worker.
+  orquestacion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: >-
+          pip install "apache-airflow==2.10.5" "apache-airflow-providers-databricks==7.0.0"
+          --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+      - run: pip install -e . databricks-sdk pytest
+      - run: pytest -m airflow -o addopts="" -W ignore::DeprecationWarning tests/test_dag_airflow.py
+
   determinismo:
     runs-on: ubuntu-latest
     steps:

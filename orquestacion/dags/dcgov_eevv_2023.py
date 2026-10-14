@@ -69,18 +69,30 @@ def pipeline_dcgov():
 
         Si no es valido, el DAG se detiene aqui y los datos no se tocan. Devuelve
         la version y la huella, que fijan el contrato para toda la ejecucion.
+
+        El contrato se descarga del Volume con el SDK, como la carga en
+        `detectar_carga`: la version anterior lo abria con `open()` sobre la ruta
+        /Volumes/..., que no existe en el worker de Airflow, y la tarea fallaba
+        siempre fuera de Databricks. La prueba de integracion del DAG lo encontro.
+        La huella se calcula sobre los mismos bytes que se validan.
         """
         import hashlib
+        import tempfile
+
+        from databricks.sdk import WorkspaceClient
 
         from dcgov.contrato import cargar, validar
 
-        contrato = cargar(CONTRATO)
+        datos = WorkspaceClient().files.download(CONTRATO).contents.read()
+        with tempfile.NamedTemporaryFile(suffix=".yaml", delete=False) as copia:
+            copia.write(datos)
+        contrato = cargar(copia.name)
         defectos = validar(contrato)
         if defectos:
             raise AirflowFailException(
                 f"el contrato {CONTRATO} tiene {len(defectos)} defectos: " + "; ".join(defectos[:5])
             )
-        huella = hashlib.sha256(open(CONTRATO, "rb").read()).hexdigest()
+        huella = hashlib.sha256(datos).hexdigest()
         return {"id": contrato["id"], "version": contrato["version"], "huella": huella}
 
     validado = validar_contrato()

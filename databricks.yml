@@ -89,6 +89,20 @@ resources:
               contrato: /Volumes/${var.catalog}/${var.schema}/eevv/contrato_l4.yaml
               origen: /Volumes/${var.catalog}/${var.schema}/eevv/corrupto.parquet
 
+    verificar_catalogo:
+      name: "[dcgov] Verificar el reflejo del contrato en Unity Catalog"
+      # Despues del pipeline: lee de vuelta las propiedades, las etiquetas de columna
+      # y el linaje que la carga dejo en el catalogo, y escribe el informe en el volumen.
+      tasks:
+        - task_key: verificar_catalogo
+          notebook_task:
+            notebook_path: ./notebooks/verificar_catalogo.py
+            base_parameters:
+              catalogo: ${var.catalog}
+              esquema: ${var.schema}
+              fuente: eevv_2023
+              contrato: /Volumes/${var.catalog}/${var.schema}/eevv/contrato_l4.yaml
+
 # Lo que NO se sube al workspace con el bundle. Los resultados publicados pesan
 # cientos de megas y no los lee ningun cuaderno; el despliegue de la sesion 10
 # se cayo a mitad de subirlos («write: broken pipe») y L5 no llego a correr.

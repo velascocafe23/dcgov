@@ -31,6 +31,7 @@ from .pipeline import (  # noqa: F401
     SinClaveDeFila,
     clave_de_fila,
     columnas_declaradas,
+    columnas_gobernadas,
     comprobar_esquema,
     detalle_por_regla,
     escribir_tabla,

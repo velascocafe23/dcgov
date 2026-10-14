@@ -447,11 +447,12 @@ porque las pruebas corren sobre Spark local, donde `SET TAGS` no se ejecuta."""
 LIMITE_ETIQUETA = 256
 
 
-def etiquetar_columnas(spark: Any, nombre: str, contrato: dict) -> list[str]:
-    """Etiqueta en el catalogo las columnas que intervienen en reglas del contrato.
+def columnas_gobernadas(contrato: dict) -> dict[str, list[str]]:
+    """Cada columna que interviene en una regla de dcgov, con las reglas que la miran.
 
-    Deja en Unity Catalog el rastro de que una columna esta gobernada y por que
-    regla, de modo que quien explore el catalogo lo vea sin abrir el contrato.
+    Es lo que `etiquetar_columnas` escribe en el catalogo y lo que
+    `catalogo_uc.verificar_reflejo` espera leer de vuelta: una sola definicion,
+    para que la verificacion no pueda dar por bueno algo distinto de lo escrito.
     """
     from ..contrato.perfil import _es_de_dcgov, _reglas
 
@@ -465,13 +466,28 @@ def etiquetar_columnas(spark: Any, nombre: str, contrato: dict) -> list[str]:
         columnas = objetivo.get("columns") or ([objetivo["column"]] if objetivo.get("column") else [])
         for col in columnas or ([columna] if columna else []):
             por_columna.setdefault(col, []).append(regla["id"])
+    return dict(sorted(por_columna.items()))
+
+
+def valor_etiqueta(reglas: list[str]) -> str:
+    """El valor de la etiqueta de una columna: sus reglas, recortado al limite del catalogo."""
+    valor = ",".join(reglas)
+    if len(valor) > LIMITE_ETIQUETA:  # el catalogo lo rechazaria entero
+        valor = valor[: LIMITE_ETIQUETA - 1].rsplit(",", 1)[0] + ",…"
+    return valor
+
+
+def etiquetar_columnas(spark: Any, nombre: str, contrato: dict) -> list[str]:
+    """Etiqueta en el catalogo las columnas que intervienen en reglas del contrato.
+
+    Deja en Unity Catalog el rastro de que una columna esta gobernada y por que
+    regla, de modo que quien explore el catalogo lo vea sin abrir el contrato.
+    """
     etiquetadas = []
-    for col, reglas in sorted(por_columna.items()):
-        valor = ",".join(reglas)
-        if len(valor) > LIMITE_ETIQUETA:  # el catalogo lo rechazaria entero
-            valor = valor[: LIMITE_ETIQUETA - 1].rsplit(",", 1)[0] + ",…"
+    for col, reglas in columnas_gobernadas(contrato).items():
         spark.sql(
-            f"ALTER TABLE {nombre} ALTER COLUMN {col} SET TAGS ('{CLAVE_ETIQUETA}' = '{_literal(valor)}')"
+            f"ALTER TABLE {nombre} ALTER COLUMN {col} "
+            f"SET TAGS ('{CLAVE_ETIQUETA}' = '{_literal(valor_etiqueta(reglas))}')"
         )
         etiquetadas.append(col)
     return etiquetadas
