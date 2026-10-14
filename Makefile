@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: prepare-defunciones inject-defunciones reproduce-defunciones subir-defunciones spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: recoger-autoria prepare-defunciones inject-defunciones reproduce-defunciones subir-defunciones spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -285,10 +285,14 @@ tablero-publicar: tablero-resultados ## Crear o actualizar el tablero en el espa
 		echo "listarlos: databricks warehouses list"; exit 1 )
 	$(BIN)/python observabilidad/publicar_tablero.py --warehouse $(WAREHOUSE) --publicar
 
-recoger: ## Traer del volumen los resultados de la ultima corrida (SALIDA=<marca de tiempo>)
+recoger: ## Traer del volumen los resultados de la ultima corrida (SALIDA=<marca de tiempo>; CASO=defunciones para el segundo caso)
 	@test -n "$(SALIDA)" || ( echo "uso: make recoger SALIDA=20261003T0130Z DESTINO=docs/resultados/sesion8"; exit 1 )
 	mkdir -p $(DESTINO)
-	databricks fs cp -r $(VOL)/resultados/$(SALIDA) $(DESTINO) --overwrite
+	databricks fs cp -r dbfs:$(VOLUMEN_NB)/resultados/$(SALIDA) $(DESTINO) --overwrite
+
+recoger-autoria: ## Traer del volumen la autoria (contrato L4, acta, cola) del caso (CASO=defunciones)
+	mkdir -p $(DESTINO)/autoria
+	databricks fs cp -r dbfs:$(VOLUMEN_NB)/autoria $(DESTINO)/autoria --overwrite
 
 reproduce-all: test demo bloque-control reproduce-eevv ## Regenerar todos los resultados publicados
 
