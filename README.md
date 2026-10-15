@@ -212,7 +212,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Mesa de gobierno | listo · `docs/portal/gobierno.html` decide sobre la cuarentena fila a fila o por regla; `dcgov remediar` aplica lo decidido y lista las reglas que vuelven a revisión |
 | Reproducibilidad por terceros | listo · manifiesto, paquetes de recálculo de los dos casos (806 y 1.106 cifras recalculadas sin los microdatos), contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 38 figuras construidas desde las corridas, verificadas con `make encaje` |
-| Comité de revisión | diez rondas cerradas · la última, el panel de validez sobre la V1.6 (`revision/actas/ronda-10.md`): sustentar, 4,0 sobre 5, correcciones aplicadas |
+| Comité de revisión | doce rondas cerradas · la última, el panel de validez sobre la V1.12 (`revision/actas/ronda-12.md`): sustentar, 4,2 sobre 5, mención de honor condicionada a correcciones de texto, aplicadas en la V1.13 |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
 | Informe | V1.12 · cinco líneas sobre dos casos de estudio (nacimientos en tres iteraciones, defunciones en una corrida preinscrita), precisión ajustada por dos adjudicadores automáticos, estudio de adopción en tres fuentes, declaración de uso de IA en el cuerpo, Anexo C de pruebas generado desde pytest, capturas del artefacto en uso y del tablero publicado, reflejo en Unity Catalog verificado y DAG de Airflow probado de punta a punta, compuertas en verde |
