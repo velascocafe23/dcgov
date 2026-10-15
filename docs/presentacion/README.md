@@ -22,7 +22,7 @@ Treinta diapositivas más dos de respaldo, con notas del orador en cada una (`<a
 | 16 | precision | En esta corrida, el error de L4 es atribuir a la columna gemela, no inventar |
 | 17 | segundo | Defunciones 2023: el mismo protocolo, una corrida, el doble de margen |
 | 18 | medido | Lo no medido se dice con la misma voz que lo medido |
-| 19 | entrega | Seis piezas, publicadas en GitHub como la versión 1.11.0 |
+| 19 | entrega | Seis piezas, publicadas en GitHub como la versión 1.12.0 |
 | 20 | taller | De un CSV y su documento a un contrato válido, en cuatro pasos |
 | 21 | compuerta | Una cita bien formada a algo que el documento no dice, no entra |
 | 22 | databricks | El contrato aplicado en un espacio de trabajo real, y su tablero |
