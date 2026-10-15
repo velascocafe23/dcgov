@@ -138,11 +138,11 @@ Asistencia en la construcción del software. El código del paquete dcgov, sus p
 
 Modelos de lenguaje como componente del artefacto y como objeto de estudio. Este uso no es asistencia a la escritura, y no hay que confundirlo con ella. El artefacto evaluado emplea un modelo de lenguaje como proponente de reglas dentro de su superficie de autoría, y tres de las cinco líneas base comparadas, L2, L4 y L5, usan el mismo modelo y la misma temperatura, identificados con su versión exacta en el ANEXO A y fijados allí antes de medir, precisamente para que ninguna diferencia entre ellas pueda atribuirse al modelo. Es el objeto que el experimento mide, y está descrito en los apartados 5.1.6, 5.1.7 y 6.4.2.
 
-Revisión interna asistida. Antes de someter este documento, el informe y el repositorio se sometieron a diez rondas de revisión crítica ejecutadas por agentes de modelo de lenguaje con encargos independientes: plataforma, metodología, lectura de jurado, estado de la práctica en la industria, autoría del texto y, en las dos últimas, un panel de validez que calificó contra la rúbrica del comité. Sus actas, con los hallazgos, lo aceptado, lo discutido y lo corregido, forman parte del repositorio. Esa revisión no sustituye a la del director ni a la del jurado: su función fue encontrar defectos antes de la entrega, y encontró más de cien, muchos de ellos en correcciones introducidas por rondas anteriores. Dos merecen quedar dichos aquí, porque son del tipo que esta declaración existe para no esconder: dos referencias bibliográficas estaban mal formadas, con autores que no eran los de la obra citada. Las verifiqué una por una contra la fuente, las corregí, y el repositorio ejecuta hoy sobre el informe construido una verificación automática de la bibliografía que esos dos defectos habrían hecho fallar.
+Revisión interna asistida. Antes de someter este documento, el informe y el repositorio se sometieron a doce rondas de revisión crítica ejecutadas por agentes de modelo de lenguaje con encargos independientes: plataforma, metodología, lectura de jurado, estado de la práctica en la industria, autoría del texto y, en las cuatro últimas, un panel de validez que calificó contra la rúbrica del comité. Sus actas, con los hallazgos, lo aceptado, lo discutido y lo corregido, forman parte del repositorio. Esa revisión no sustituye a la del director ni a la del jurado: su función fue encontrar defectos antes de la entrega, y encontró más de cien, muchos de ellos en correcciones introducidas por rondas anteriores. Dos merecen quedar dichos aquí, porque son del tipo que esta declaración existe para no esconder: dos referencias bibliográficas estaban mal formadas, con autores que no eran los de la obra citada. Las verifiqué una por una contra la fuente, las corregí, y el repositorio ejecuta hoy sobre el informe construido una verificación automática de la bibliografía que esos dos defectos habrían hecho fallar.
 
-Adjudicación asistida de las detecciones inválidas. La precisión ajustada que el capítulo 7 reporta sale de adjudicar, caso por caso, 297 detecciones muestreadas de la última corrida contra la documentación de la fuente, con el protocolo del anexo correspondiente. Esa adjudicación no la hicieron personas: la hicieron dos agentes de modelo de lenguaje (modelos de la familia Claude, de Anthropic, en octubre de 2026), cada uno con el DDI, el manual del instrumento, las reglas de cada corrida y un evaluador que ejecuta las reglas sobre cada fila; el segundo recibió un encargo independiente y no vio los veredictos del primero. Son de la misma familia que el modelo proponente de las líneas base L2, L4 y L5, y esa dependencia se declara como amenaza en el apartado 7.3. Coincidieron en 283 de 297 casos; los 14 desacuerdos, todos sobre reglas de la quinta línea base y todos del mismo tipo, los resolví yo a favor de la lectura más estricta del manual, es decir, en contra de la línea comparadora, y el capítulo 7 reporta la cifra que resultaría con la lectura contraria. Cada veredicto lleva en la ficha la nota que lo sostiene; las fichas, los veredictos del segundo adjudicador, el encargo de cada uno y la medida de acuerdo están versionados en el repositorio para que cualquiera pueda rehacer el juicio. La adjudicación humana externa, por un lector ajeno al trabajo, sigue pendiente y así lo dice el capítulo 7.
+Adjudicación asistida de las detecciones inválidas. La precisión ajustada que el capítulo 7 reporta sale de adjudicar, caso por caso, 297 detecciones muestreadas de la última corrida contra la documentación de la fuente, con el protocolo que el apartado 7.1.3 describe. Esa adjudicación no la hicieron personas: la hicieron dos agentes de modelo de lenguaje (modelos de la familia Claude, de Anthropic, en octubre de 2026), cada uno con el DDI, el manual del instrumento, las reglas de cada corrida y un evaluador que ejecuta las reglas sobre cada fila; el segundo recibió un encargo independiente y no vio los veredictos del primero. Son de la misma familia que el modelo proponente de las líneas base L2, L4 y L5, y esa dependencia se declara como amenaza en el apartado 7.3. Coincidieron en 283 de 297 casos; los 14 desacuerdos, todos sobre reglas de la quinta línea base y todos del mismo tipo, los resolví yo a favor de la lectura más estricta del manual, es decir, en contra de la línea comparadora, y el capítulo 7 reporta la cifra que resultaría con la lectura contraria. Cada veredicto lleva en la ficha la nota que lo sostiene; las fichas, los veredictos del segundo adjudicador, el encargo de cada uno y la medida de acuerdo están versionados en el repositorio para que cualquiera pueda rehacer el juicio. La adjudicación humana externa, por un lector ajeno al trabajo, sigue pendiente y así lo dice el capítulo 7.
 
-Lo que la asistencia no hizo. No produjo datos, no ejecutó mediciones y no decidió qué se mide ni cómo. La única salida de un modelo que entra como objeto de medición son las reglas de las líneas base segunda, cuarta y quinta, bajo el protocolo del apartado 5.1.7. Todas las cifras del documento provienen de corridas reproducibles del repositorio, y cualquier tercero puede regenerarlas conforme al anexo de reproducibilidad.
+Lo que la asistencia no hizo. No produjo datos, no ejecutó mediciones y no decidió qué se mide ni cómo. La única salida de un modelo que entra como objeto de medición son las reglas de las líneas base segunda, cuarta y quinta, bajo el protocolo del apartado 5.1.7. Todas las cifras del documento provienen de corridas reproducibles del repositorio, y cualquier tercero puede regenerarlas conforme a la guía de reproducción del repositorio.
 
 
 
@@ -2309,49 +2309,49 @@ Este anexo reproduce lo que sostiene al artefacto y al instrumento de medida: la
 
 C.1 La suite de pruebas
 
-La suite tiene 869 pruebas, de las que 857 se superan, 12 se omiten con su motivo declarado (11 por «el tipo usa campos sin codigo de faltante declarado»; 1 por «collection skipped») y 0 fallan. Corre entera en 234,1 s de tiempo de prueba, incluidas las que levantan Spark y aplican DQX de verdad. La cobertura de líneas del paquete es del 83,5 % sobre 5.719 sentencias. Las pruebas se corren en cada integración y antes de cada versión del informe; make reproducir las corre primero.
+La suite tiene 869 pruebas, de las que 857 se superan, 12 se omiten con su motivo declarado (11 por «el tipo usa campos sin codigo de faltante declarado»; 1 por «el módulo airflow no está instalado en este entorno; el DAG se prueba con Airflow real en un trabajo aparte de integración continua») y 0 fallan. Corre entera en 220,8 s de tiempo de prueba, incluidas las que levantan Spark y aplican DQX de verdad. La cobertura de líneas del paquete es del 83,5 % sobre 5.719 sentencias. Las pruebas se corren en cada integración y antes de cada versión del informe; make reproducir las corre primero.
 
 Por familia de módulos, con sus ficheros y el tiempo de cada uno:
 
 Taxonomía y cierre de facetas · 207 pruebas en 2 ficheros: test_taxonomy.py, 163 pruebas (11 omitidas), 0,2 s; test_taxonomia_defunciones.py, 44 pruebas, 0,1 s.
 
-Guiones que componen el informe · 93 pruebas en 3 ficheros: test_ronda6.py, 73 pruebas, 0,1 s; test_espaciado.py, 11 pruebas, 0,0 s; test_portada.py, 9 pruebas, 0,0 s.
+Guiones que componen el informe · 93 pruebas en 3 ficheros: test_aplicar_markdown.py, 73 pruebas, 0,1 s; test_espaciado.py, 11 pruebas, 0,0 s; test_portada.py, 9 pruebas, 0,0 s.
 
-Adjudicación de las detecciones · 72 pruebas en 2 ficheros: test_adjudicacion.py, 71 pruebas, 5,9 s; test_adjudicar_html.py, 1 pruebas, 2,7 s.
+Adjudicación de las detecciones · 72 pruebas en 2 ficheros: test_adjudicacion.py, 71 pruebas, 5,2 s; test_adjudicar_html.py, 1 prueba, 2,1 s.
 
-Arnés de inyección y ledger · 50 pruebas en 4 ficheros: test_arnes.py, 25 pruebas, 31,4 s; test_estrategias.py, 17 pruebas, 0,0 s; test_injection.py, 5 pruebas, 0,3 s; test_ledger.py, 3 pruebas, 0,1 s.
+Arnés de inyección y ledger · 50 pruebas en 4 ficheros: test_arnes.py, 25 pruebas, 30,5 s; test_estrategias.py, 17 pruebas, 0,0 s; test_injection.py, 5 pruebas, 0,2 s; test_ledger.py, 3 pruebas, 0,1 s.
 
-Superficie de autoría · 48 pruebas en 1 fichero: test_autoria.py, 48 pruebas, 4,1 s.
+Superficie de autoría · 48 pruebas en 1 fichero: test_autoria.py, 48 pruebas, 3,4 s.
 
-Recálculo y reproducibilidad · 47 pruebas en 3 ficheros: test_recalculo.py, 26 pruebas, 2,9 s; test_reproducibilidad.py, 19 pruebas, 0,5 s; test_seeds.py, 2 pruebas, 0,0 s.
+Recálculo y reproducibilidad · 47 pruebas en 3 ficheros: test_recalculo.py, 26 pruebas, 2,6 s; test_reproducibilidad.py, 19 pruebas, 0,5 s; test_seeds.py, 2 pruebas, 0,0 s.
 
-Aridad de las reglas · 46 pruebas en 1 fichero: test_aridad.py, 46 pruebas, 1,5 s.
+Aridad de las reglas · 46 pruebas en 1 fichero: test_aridad.py, 46 pruebas, 1,4 s.
 
-Lenguaje de contratos y compuerta · 46 pruebas en 2 ficheros: test_compuerta.py, 23 pruebas, 0,1 s; test_contrato.py, 23 pruebas, 14,0 s.
+Lenguaje de contratos y compuerta · 46 pruebas en 2 ficheros: test_compuerta.py, 23 pruebas, 0,1 s; test_contrato.py, 23 pruebas, 12,7 s.
 
-Procedencia y perfil del contrato · 42 pruebas en 1 fichero: test_procedencia.py, 42 pruebas, 0,3 s.
+Procedencia y perfil del contrato · 42 pruebas en 1 fichero: test_procedencia.py, 42 pruebas, 0,1 s.
 
-Sensibilidad al umbral · 37 pruebas en 1 fichero: test_sensibilidad.py, 37 pruebas, 17,8 s.
+Sensibilidad al umbral · 37 pruebas en 1 fichero: test_sensibilidad.py, 37 pruebas, 16,9 s.
 
-Bronze → Silver con Spark y DQX · 36 pruebas en 2 ficheros: test_operacion.py, 27 pruebas, 18,5 s; test_catalogo_uc.py, 9 pruebas, 0,6 s.
+Bronze → Silver con Spark y DQX · 36 pruebas en 2 ficheros: test_operacion.py, 27 pruebas, 18,2 s; test_catalogo_uc.py, 9 pruebas, 0,6 s.
 
-Oráculo y función de evaluación · 32 pruebas en 2 ficheros: test_metrics.py, 16 pruebas, 0,0 s; test_oraculo.py, 16 pruebas, 22,8 s.
+Oráculo y función de evaluación · 32 pruebas en 2 ficheros: test_metrics.py, 16 pruebas, 0,0 s; test_oraculo.py, 16 pruebas, 22,3 s.
 
-Portal y publicación · 30 pruebas en 3 ficheros: test_equivalencia_portal.py, 13 pruebas, 0,8 s; test_publicacion.py, 13 pruebas, 0,3 s; test_portal_fuente_ajena.py, 4 pruebas, 0,1 s.
+Portal y publicación · 30 pruebas en 3 ficheros: test_equivalencia_portal.py, 13 pruebas, 0,7 s; test_publicacion.py, 13 pruebas, 0,4 s; test_portal_fuente_ajena.py, 4 pruebas, 0,1 s.
 
-Líneas base · 26 pruebas en 3 ficheros: test_lineas_base.py, 17 pruebas, 0,4 s; test_lineas_base_spark.py, 5 pruebas, 59,0 s; test_lineas_base_extraccion.py, 4 pruebas, 0,0 s.
+Líneas base · 26 pruebas en 3 ficheros: test_lineas_base.py, 17 pruebas, 0,3 s; test_lineas_base_spark.py, 5 pruebas, 55,0 s; test_lineas_base_extraccion.py, 4 pruebas, 0,0 s.
 
-Bloque de control · 18 pruebas en 1 fichero: test_bloque_control.py, 18 pruebas, 42,9 s.
+Bloque de control · 18 pruebas en 1 fichero: test_bloque_control.py, 18 pruebas, 40,4 s.
 
 Resultados y catálogo de figuras · 14 pruebas en 1 fichero: test_resultados.py, 14 pruebas, 0,1 s.
 
-Interfaz de línea de comandos · 10 pruebas en 1 fichero: test_cli.py, 10 pruebas, 2,5 s.
+Interfaz de línea de comandos · 10 pruebas en 1 fichero: test_cli.py, 10 pruebas, 2,4 s.
 
-Estudio de adopción · 9 pruebas en 2 ficheros: test_adopcion.py, 6 pruebas, 1,5 s; test_adopcion_fuentes.py, 3 pruebas, 0,0 s.
+Estudio de adopción · 9 pruebas en 2 ficheros: test_adopcion.py, 6 pruebas, 1,4 s; test_adopcion_fuentes.py, 3 pruebas, 0,0 s.
 
-Mesa de gobierno de la cuarentena · 5 pruebas en 1 fichero: test_gobierno.py, 5 pruebas, 2,7 s.
+Mesa de gobierno de la cuarentena · 5 pruebas en 1 fichero: test_gobierno.py, 5 pruebas, 2,6 s.
 
-Orquestación en Airflow · 1 pruebas en 1 fichero: test_dag_airflow.py, 1 pruebas (1 omitidas), 0,0 s.
+Orquestación en Airflow · 1 prueba en 1 fichero: test_dag_airflow.py, 1 prueba (1 omitida), 0,0 s.
 
 C.2 Cobertura de líneas por módulo del paquete
 
@@ -2427,4 +2427,4 @@ C12_sexo_indeterminado · población 4 · seleccionados 4 de 300 · por debajo d
 
 C.5 Las compuertas del propio informe
 
-El documento que defiende el artefacto se construye con un guion que no termina si el texto no pasa sus propias compuertas: higiene (marcadores pendientes, vocabulario de bitácora, apartados vacíos, rayas como paréntesis), cotejo del markdown con el documento compuesto, páginas en blanco, listas de figuras y tablas que anuncian la página en que está cada una, bibliografía (toda cita con entrada, toda entrada citada, una sola secuencia alfabética, sin marcadores de pendiente), encaje de las figuras en la página con tipografía por encima del mínimo, y la paleta de las figuras medida contra la visión deficiente del color. Las compuertas están en docs/tesis y src/dcgov/resultados, y esta versión las pasa todas; la revisión externa que calificó la V1.4 encontró once defectos en el texto que aún no las tenía.
+El documento que defiende el artefacto se construye con un guion que no termina si el texto no pasa sus propias compuertas: higiene (marcadores pendientes, vocabulario de bitácora, apartados vacíos, rayas como paréntesis), cotejo del markdown con el documento compuesto, páginas en blanco, listas de figuras y tablas que anuncian la página en que está cada una, bibliografía (toda cita con entrada, toda entrada citada, una sola secuencia alfabética, sin marcadores de pendiente), encaje de las figuras en la página con tipografía por encima del mínimo, y la paleta de las figuras medida contra la visión deficiente del color. Las compuertas están en docs/tesis y src/dcgov/resultados, y esta versión las pasa todas; la primera revisión externa encontró once defectos en el texto que aún no las tenía.

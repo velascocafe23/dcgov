@@ -62,7 +62,7 @@ El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), qu
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
 | OE4 · Evaluar con experimento controlado | **completo en los dos casos** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas en los dos casos de estudio: nacimientos, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`); defunciones, una corrida preinscrita, veredicto Q1–Q12 (`docs/preregistro_defunciones.md`); paquete de recálculo para los dos |
 
-Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_12.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.12.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.12.0) · 198 páginas, 53 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), la medición del segundo caso de estudio, una sola orientación vertical, todas las compuertas en verde.
+Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_13.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.13.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.13.0) · 199 páginas, 53 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), la medición del segundo caso de estudio, una sola orientación vertical, todas las compuertas en verde.
 
 ## El lenguaje de contratos
 
@@ -166,7 +166,7 @@ make tablero-estatico             # el mismo tablero en docs/tablero/index.html,
 
 Requiere la CLI de Databricks autenticada. El catálogo por defecto es `az_dbk_sva` y el volumen, `az_dbk_sva.dcgov.eevv`.
 
-La entrega completa, pieza por pieza y con cómo se comprueba cada una, está en [`docs/entrega.md`](docs/entrega.md); el código y el informe, congelados, en el [release v1.12.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.12.0), con un paquete de entrega que trae las seis piezas ordenadas. Para poner dcgov sobre una fuente nueva, con su documentación, la guía paso a paso sobre un caso ya corrido (los taxis de Nueva York) está en [`docs/adopcion.md`](docs/adopcion.md).
+La entrega completa, pieza por pieza y con cómo se comprueba cada una, está en [`docs/entrega.md`](docs/entrega.md); el código y el informe, congelados, en el [release v1.13.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.13.0), con un paquete de entrega que trae las seis piezas ordenadas. Para poner dcgov sobre una fuente nueva, con su documentación, la guía paso a paso sobre un caso ya corrido (los taxis de Nueva York) está en [`docs/adopcion.md`](docs/adopcion.md).
 
 | Línea | Origen de las reglas | Qué representa |
 |---|---|---|
@@ -215,7 +215,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Comité de revisión | doce rondas cerradas · la última, el panel de validez sobre la V1.12 (`revision/actas/ronda-12.md`): sustentar, 4,2 sobre 5, mención de honor condicionada a correcciones de texto, aplicadas en la V1.13 |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
 | Ciclo de vida del contrato | listo · recenso y remediación (`src/dcgov/operacion/enmienda.py`) |
-| Informe | V1.12 · cinco líneas sobre dos casos de estudio (nacimientos en tres iteraciones, defunciones en una corrida preinscrita), precisión ajustada por dos adjudicadores automáticos, estudio de adopción en tres fuentes, declaración de uso de IA en el cuerpo, Anexo C de pruebas generado desde pytest, capturas del artefacto en uso y del tablero publicado, reflejo en Unity Catalog verificado y DAG de Airflow probado de punta a punta, compuertas en verde |
+| Informe | V1.13 · cinco líneas sobre dos casos de estudio (nacimientos en tres iteraciones, defunciones en una corrida preinscrita), precisión ajustada por dos adjudicadores automáticos, estudio de adopción en tres fuentes, declaración de uso de IA en el cuerpo, Anexo C de pruebas generado desde pytest, capturas del artefacto en uso y del tablero publicado, reflejo en Unity Catalog verificado y DAG de Airflow probado de punta a punta, compuertas en verde |
 | Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · medida: 16/31 |
 | Precisión ajustada | listo · 297 fichas adjudicadas por dos adjudicadores independientes (acuerdo 283/297), desacuerdos resueltos por el autor: L4 0,776 → 1,000, L5 0,501 → 0,556 (`docs/resultados/sesion10/adjudicacion/precision_ajustada.csv`) |
 | Estudio de adopción | listo · el proceso completo sobre tres fuentes públicas ajenas (SECOP II, Inside Airbnb Bogotá, NYC TLC): 139 reglas aceptadas, 46 entre campos, tres contratos válidos (`docs/resultados/adopcion/README.md`); el taller del portal recibe los mismos ficheros |
@@ -223,7 +223,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 
 ## Qué falta
 
-La medición está hecha sobre los dos casos y el informe V1.12 pasa sus compuertas y lleva aplicadas las correcciones de la tercera lectura del panel de validez (4,0 sobre 5 sobre la V1.11). Lo que queda, en orden:
+La medición está hecha sobre los dos casos y el informe V1.13 pasa sus compuertas y lleva aplicadas las correcciones de la tercera lectura del panel de validez (4,0 sobre 5 sobre la V1.11). Lo que queda, en orden:
 
 1. **Una adjudicación humana externa** de las mismas fichas (`docs/adjudicacion/adjudicar.html`), para medir el acuerdo con los dos adjudicadores automáticos.
 2. **Réplicas de la iteración 3** con la misma entrada, para dar a la cifra un rango con más de dos puntos.
