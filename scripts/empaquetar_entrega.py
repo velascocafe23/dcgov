@@ -213,6 +213,7 @@ def main() -> int:
             "docs/resultados/pruebas",
             "docs/resultados/compuerta",
             "docs/resultados/sesion10/bloque_de_control.csv",
+            "docs/resultados/defunciones/bloque_de_control.csv",
         )
 
         # 07 · acompanamiento
@@ -222,6 +223,7 @@ def main() -> int:
             "revision/actas",
             "docs/resultados/manifiesto.json",
             "docs/preregistro.md",
+            "docs/preregistro_defunciones.md",
             "docs/tesis/declaracion-ia.md",
             "docs/presentacion",
             "docs/entrega.md",

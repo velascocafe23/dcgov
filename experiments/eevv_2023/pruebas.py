@@ -69,8 +69,11 @@ def leer(junit: Path, cobertura: Path) -> dict:
     for c in casos:
         fichero = Path(c.get("file") or c.get("classname", "").replace(".", "/") + ".py").stem
         if not fichero.startswith("test_"):
-            # classname trae tests.test_x[.Clase]; el fichero es el tramo test_x
-            partes = [p for p in c.get("classname", "").split(".") if p.startswith("test_")]
+            # classname trae tests.test_x[.Clase]; el fichero es el tramo test_x. Un
+            # fichero omitido en la recoleccion (pytest.importorskip a nivel de modulo)
+            # llega con classname vacio y el modulo en name: «tests.test_dag_airflow».
+            origen = f"{c.get('classname', '')}.{c.get('name', '')}"
+            partes = [p for p in origen.split(".") if p.startswith("test_")]
             fichero = partes[0] if partes else fichero
         resultado = "superada"
         if c.find("failure") is not None or c.find("error") is not None:

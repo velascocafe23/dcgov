@@ -1,0 +1,13 @@
+caso,poblacion,seleccionadas,cupo,suficiente,cota_95
+C1_menor_de_un_ano_con_datos_del_parto,971,300,300,True,0.00993608194445772
+C2_fallecida_embarazada_en_el_ultimo_ano,78,78,300,False,0.03767863420096851
+C3_hora_sin_establecer_fuera_de_institucion,756,300,300,True,0.00993608194445772
+C4_sexo_indeterminado,7,7,300,False,0.34816365513116077
+C5_muerte_no_natural_con_lugar_del_hecho,5555,300,300,True,0.00993608194445772
+C6_regimen_de_excepcion_con_entidad_exceptuada,1372,300,300,True,0.00993608194445772
+C7_centenario,457,300,300,True,0.00993608194445772
+C8_profesional_con_seis_anos,291,291,300,False,0.01024180446788181
+C9_ocupacion_causa_con_relacion_laboral,23,23,300,False,0.12212338890652308
+C10_residente_en_el_extranjero,144,144,300,False,0.02058879229949584
+C11_edad_desconocida,43,43,300,False,0.06729675341386787
+C12_otro_sitio_con_texto,1350,300,300,True,0.00993608194445772

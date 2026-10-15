@@ -72,10 +72,25 @@ recalcula la *medición* sobre las detecciones archivadas; no se vuelve a
 ejecutar DQX ni el perfilador. Quien quiera repetir ese tramo necesita la fuente
 y el camino está en [`REPRODUCIR.md`](../../../REPRODUCIR.md), sección 2.
 
+## El segundo caso de estudio
+
+`defunciones/` es el mismo paquete para la corrida única de defunciones no fetales de
+2023, producido el 15 de octubre de 2026 con `make exportar-recalculo-defunciones`
+(ledger `6c25167e`, carpeta [`../defunciones/`](../defunciones)): el ledger exportado
+sin las dos columnas de microdato, con su suma en el `.meta.json`, y los identificadores
+de las 277 filas con violación nativa. `make recalcular-defunciones` recompone las
+1.106 cifras de su tabla comparativa y de sus cinco desgloses por instancia y las
+compara con lo publicado celda por celda; las dos órdenes corren dentro de
+`make reproducir`. El bloque de control y el censo por instancia del segundo caso
+quedaron versionados al lado de la corrida (`bloque_de_control.csv`, `censo.csv`), y el
+manifiesto firma el paquete y la carpeta entera.
+
 ## Cómo se produce (una sola vez, con los microdatos presentes)
 
 ```bash
 make reproduce-eevv          # deja el ledger completo en data/processed/
 make exportar-recalculo      # escribe los dos ficheros de este directorio
+make reproduce-defunciones   # lo mismo para el segundo caso
+make exportar-recalculo-defunciones
 make manifiesto              # el manifiesto los declara entre sus entradas
 ```

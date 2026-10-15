@@ -60,7 +60,7 @@ El informe se construye aparte, con [`docs/tesis/construir.sh`](docs/tesis/), qu
 | OE1 · Caracterizar el estado del arte | **completo** | Estado del arte con seis líneas de trabajo y la brecha (4.2), taxonomía (4.1.9), síntesis de fases 1–2 (7.1.1) |
 | OE2 · Diseñar la arquitectura y el lenguaje de contratos | **completo** | Lenguaje ODCS con perfil de procedencia (ADR-004), arquitectura C4 y componentes (ADR-005), capítulo 6 |
 | OE3 · Implementar el framework en Databricks | **completo** | Lenguaje y validación de contratos; superficie de autoría (ADR-006); cuarentena por fuente y métricas, probadas con Spark y DQX; etiquetas y linaje en Unity Catalog; DAG de Airflow; tablero de observabilidad |
-| OE4 · Evaluar con experimento controlado | **completo en un caso** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`) · falta el segundo caso de estudio |
+| OE4 · Evaluar con experimento controlado | **completo en los dos casos** | Diseño experimental (5.1), verdad-terreno, cinco líneas medidas en los dos casos de estudio: nacimientos, L4 y L5 en tres iteraciones preinscritas, veredicto P1–P18 (`docs/preregistro.md`); defunciones, una corrida preinscrita, veredicto Q1–Q12 (`docs/preregistro_defunciones.md`); paquete de recálculo para los dos |
 
 Informe vigente: [`docs/tesis/Informe_Final_MCD_UPB_Velasco_V1_11.docx`](docs/tesis/) también adjunto, con el paquete completo de la entrega, al [release v1.11.0](https://github.com/velascocafe23/dcgov/releases/tag/v1.11.0) · 185 páginas, 53 figuras y tres anexos (preregistro, decisiones de arquitectura, pruebas) con su lectura debajo, nueve capturas del artefacto en uso (taller, compuerta, mesa de gobierno y tablero publicado), la medición del segundo caso de estudio, una sola orientación vertical, todas las compuertas en verde.
 
@@ -210,7 +210,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Cuarentena y enrutamiento | listo · por fuente, probado con Spark y DQX reales |
 | Tablero de observabilidad | listo · nueve vistas de operación más seis de resultados, el tablero AI/BI que las junta y su versión autocontenida con capturas (`docs/tablero/`) |
 | Mesa de gobierno | listo · `docs/portal/gobierno.html` decide sobre la cuarentena fila a fila o por regla; `dcgov remediar` aplica lo decidido y lista las reglas que vuelven a revisión |
-| Reproducibilidad por terceros | listo · manifiesto, paquete de recálculo (806 cifras recalculadas sin los microdatos), contenedor y plantilla de adopción (`REPRODUCIR.md`) |
+| Reproducibilidad por terceros | listo · manifiesto, paquetes de recálculo de los dos casos (806 y 1.106 cifras recalculadas sin los microdatos), contenedor y plantilla de adopción (`REPRODUCIR.md`) |
 | Catálogo de figuras del informe | listo · 38 figuras construidas desde las corridas, verificadas con `make encaje` |
 | Comité de revisión | diez rondas cerradas · la última, el panel de validez sobre la V1.6 (`revision/actas/ronda-10.md`): sustentar, 4,0 sobre 5, correcciones aplicadas |
 | Unity Catalog y DAG de Airflow | listo · propiedades, etiquetas, linaje por nombre de tabla y DAG por fuente |
@@ -219,7 +219,7 @@ Las 37 figuras del capítulo de resultados y de evaluación están en [`docs/res
 | Línea base L3 | rehecha desde los metadatos del DDI · 94 reglas donde antes 0 · medida: 16/31 |
 | Precisión ajustada | listo · 297 fichas adjudicadas por dos adjudicadores independientes (acuerdo 283/297), desacuerdos resueltos por el autor: L4 0,776 → 1,000, L5 0,501 → 0,556 (`docs/resultados/sesion10/adjudicacion/precision_ajustada.csv`) |
 | Estudio de adopción | listo · el proceso completo sobre tres fuentes públicas ajenas (SECOP II, Inside Airbnb Bogotá, NYC TLC): 139 reglas aceptadas, 46 entre campos, tres contratos válidos (`docs/resultados/adopcion/README.md`); el taller del portal recibe los mismos ficheros |
-| Segundo caso de estudio | listo · EEVV Defunciones no fetales 2023: registro de 43 instancias (una forma nueva, F16), preregistro Q1 a Q12 con una enmienda, L4 30/43 frente a L5 15/43, once relaciones entre campos frente a cero (`docs/resultados/defunciones/README.md`) |
+| Segundo caso de estudio | listo · EEVV Defunciones no fetales 2023: registro de 43 instancias (una forma nueva, F16), preregistro Q1 a Q12 con una enmienda, L4 30/43 frente a L5 15/43, once relaciones entre campos frente a cero (ocho con regla sobre sus propias columnas), paquete de recálculo propio con 1.106 cifras recompuestas (`docs/resultados/defunciones/README.md`) |
 
 ## Qué falta
 

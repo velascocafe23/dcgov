@@ -5,7 +5,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: recoger-autoria prepare-defunciones inject-defunciones reproduce-defunciones subir-defunciones spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
+.PHONY: recoger-autoria prepare-defunciones inject-defunciones reproduce-defunciones subir-defunciones spark-local adopcion-preparar adopcion adopcion-resumen help install test lint fmt demo demo-autoria demo-pipeline compuerta anexo-pruebas catalogo paleta referencias encaje recoger bloque-control adjudicar-muestrear adjudicar-calcular cobertura-adjudicacion diagramas validar-contratos autoria pipeline prepare-eevv candidatas-eevv inject-eevv crear-volumen subir-eevv desplegar lineas-base publicar-resultados tablero-resultados tablero-estatico tablero-publicar verificar-catalogo entrega reproducir verificar-reproduccion manifiesto recalcular exportar-recalculo recalcular-defunciones exportar-recalculo-defunciones sensibilidad aridad adoptar reproduce-eevv reproduce-all clean
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -140,6 +140,18 @@ exportar-recalculo: install ## (una vez, con los microdatos presentes) producir 
 		--excluidas data/processed/eevv_2023_nativas.csv \
 		--destino $(RECALCULO)
 
+recalcular-defunciones: install ## Recalcular la tabla publicada del segundo caso desde su ledger exportado, sin la fuente
+	$(BIN)/python -m dcgov.recalculo verificar --corrida docs/resultados/defunciones \
+		--paquete $(RECALCULO)/defunciones --registro dcgov.taxonomies.eevv_defunciones_2023
+
+exportar-recalculo-defunciones: install ## (una vez, con los microdatos presentes) el paquete de recalculo del segundo caso
+	$(BIN)/python -m dcgov.recalculo exportar \
+		--ledger data/processed/eevv_defunciones_2023_ledger.csv \
+		--excluidas data/processed/eevv_defunciones_2023_nativas.csv \
+		--destino $(RECALCULO)/defunciones
+	cp data/processed/eevv_defunciones_2023_trampas_conteo.csv docs/resultados/defunciones/bloque_de_control.csv
+	cp data/processed/eevv_defunciones_2023_censo.csv docs/resultados/defunciones/censo.csv
+
 entrega: ## El paquete de la entrega desde el commit actual (dist/dcgov-<version>-entrega.zip); arbol limpio
 	$(BIN)/python scripts/empaquetar_entrega.py
 
@@ -161,6 +173,7 @@ reproducir: install ## Lo que un tercero corre sin descargar nada: pruebas, demo
 	@# verificacion del manifiesto, que si se puede hacer hoy. Un tercero merece
 	@# los dos veredictos, no solo el primero que falle.
 	$(MAKE) recalcular
+	$(MAKE) recalcular-defunciones
 
 adoptar: install ## Arrancar dcgov sobre una fuente propia (FUENTE=plantilla/mi_fuente.yaml)
 	@test -n "$(FUENTE)" || ( echo "uso: make adoptar FUENTE=plantilla/mi_fuente.yaml"; \

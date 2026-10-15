@@ -131,6 +131,13 @@ class Entry:
         return self.instance or self.strategy
 
 
+def _fichero_fuente(run_label: str) -> str:
+    """El fichero del DANE del que el ledger transcribe celdas, por el run_label."""
+    if "defunciones" in run_label:
+        return "BD-EEVV-Defuncionesnofetales-2023.sav"
+    return "BD-EEVV-Nacimientos-2023.sav"
+
+
 class Ledger:
     """Coleccion de anotaciones con serializacion verificable."""
 
@@ -270,9 +277,12 @@ class Ledger:
                     "schema_version": SCHEMA_VERSION,
                     "sin_microdato": True,
                     "columnas_retiradas": list(COLUMNAS_DE_MICRODATO),
+                    # El fichero se nombra por el run_label y no a mano: el segundo
+                    # caso exportaba un ledger de defunciones diciendo que
+                    # transcribia nacimientos.
                     "motivo_del_retiro": (
-                        "transcriben celdas de BD-EEVV-Nacimientos-2023.sav, que se obtiene "
-                        "bajo registro y no se redistribuye (data/README.md)"
+                        f"transcriben celdas de {_fichero_fuente(self.metadata.get('run_label', ''))}, "
+                        "que se obtiene bajo registro y no se redistribuye (data/README.md)"
                     ),
                     "checksum_sha256": self.checksum_publicable(),
                     "checksum_ledger_completo": self.checksum(),

@@ -1,9 +1,9 @@
 {
   "total": 869,
-  "superadas": 857,
+  "superadas": 856,
   "omitidas": 12,
-  "fallidas": 0,
-  "segundos": 202.7,
+  "fallidas": 1,
+  "segundos": 265.7,
   "motivos_de_omision": {
     "el tipo usa campos sin codigo de faltante declarado": 11,
     "collection skipped": 1
@@ -104,7 +104,7 @@
       "omitidas": 0,
       "ficheros": 1
     },
-    ".py": {
+    "Orquestación en Airflow": {
       "pruebas": 1,
       "omitidas": 1,
       "ficheros": 1
@@ -112,20 +112,12 @@
   },
   "ficheros": [
     {
-      "fichero": ".py",
-      "familia": ".py",
-      "pruebas": 1,
-      "omitidas": 1,
-      "fallidas": 0,
-      "segundos": 0.0
-    },
-    {
       "fichero": "test_adjudicacion",
       "familia": "Adjudicación de las detecciones",
       "pruebas": 71,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 3.9
+      "segundos": 6.0
     },
     {
       "fichero": "test_adjudicar_html",
@@ -133,7 +125,7 @@
       "pruebas": 1,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 14.2
+      "segundos": 7.4
     },
     {
       "fichero": "test_adopcion",
@@ -141,7 +133,7 @@
       "pruebas": 6,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.7
+      "segundos": 1.8
     },
     {
       "fichero": "test_adopcion_fuentes",
@@ -149,7 +141,7 @@
       "pruebas": 3,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.1
+      "segundos": 0.0
     },
     {
       "fichero": "test_aridad",
@@ -157,7 +149,7 @@
       "pruebas": 46,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.3
+      "segundos": 1.5
     },
     {
       "fichero": "test_arnes",
@@ -165,7 +157,7 @@
       "pruebas": 25,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 24.0
+      "segundos": 31.0
     },
     {
       "fichero": "test_autoria",
@@ -173,7 +165,7 @@
       "pruebas": 48,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.6
+      "segundos": 4.3
     },
     {
       "fichero": "test_bloque_control",
@@ -181,7 +173,7 @@
       "pruebas": 18,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 30.9
+      "segundos": 41.0
     },
     {
       "fichero": "test_catalogo_uc",
@@ -189,7 +181,7 @@
       "pruebas": 9,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.9
+      "segundos": 0.8
     },
     {
       "fichero": "test_cli",
@@ -197,7 +189,7 @@
       "pruebas": 10,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.6
+      "segundos": 2.5
     },
     {
       "fichero": "test_compuerta",
@@ -205,7 +197,7 @@
       "pruebas": 23,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.0
+      "segundos": 0.1
     },
     {
       "fichero": "test_contrato",
@@ -213,7 +205,15 @@
       "pruebas": 23,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 29.1
+      "segundos": 42.1
+    },
+    {
+      "fichero": "test_dag_airflow",
+      "familia": "Orquestación en Airflow",
+      "pruebas": 1,
+      "omitidas": 1,
+      "fallidas": 0,
+      "segundos": 0.0
     },
     {
       "fichero": "test_equivalencia_portal",
@@ -221,7 +221,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.9
+      "segundos": 0.8
     },
     {
       "fichero": "test_espaciado",
@@ -245,7 +245,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.3
+      "segundos": 2.7
     },
     {
       "fichero": "test_injection",
@@ -269,7 +269,7 @@
       "pruebas": 17,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.2
+      "segundos": 0.3
     },
     {
       "fichero": "test_lineas_base_extraccion",
@@ -285,7 +285,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 39.3
+      "segundos": 57.5
     },
     {
       "fichero": "test_metrics",
@@ -301,7 +301,7 @@
       "pruebas": 27,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 12.9
+      "segundos": 18.1
     },
     {
       "fichero": "test_oraculo",
@@ -309,7 +309,7 @@
       "pruebas": 16,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 19.3
+      "segundos": 25.0
     },
     {
       "fichero": "test_portada",
@@ -325,7 +325,7 @@
       "pruebas": 4,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.2
+      "segundos": 0.1
     },
     {
       "fichero": "test_procedencia",
@@ -341,7 +341,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.3
+      "segundos": 0.6
     },
     {
       "fichero": "test_recalculo",
@@ -349,15 +349,15 @@
       "pruebas": 26,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.1
+      "segundos": 3.0
     },
     {
       "fichero": "test_reproducibilidad",
       "familia": "Recálculo y reproducibilidad",
       "pruebas": 19,
       "omitidas": 0,
-      "fallidas": 0,
-      "segundos": 1.1
+      "fallidas": 1,
+      "segundos": 0.4
     },
     {
       "fichero": "test_resultados",
@@ -365,7 +365,7 @@
       "pruebas": 14,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.0
+      "segundos": 0.1
     },
     {
       "fichero": "test_ronda6",
@@ -389,7 +389,7 @@
       "pruebas": 37,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 13.0
+      "segundos": 17.8
     },
     {
       "fichero": "test_taxonomia_defunciones",
@@ -409,8 +409,8 @@
     }
   ],
   "cobertura": {
-    "lineas_cubiertas_pct": 83.5,
-    "lineas": 5713,
+    "lineas_cubiertas_pct": 83.6,
+    "lineas": 5719,
     "por_modulo": {
       "__init__.py": 100.0,
       "banco.py": 100.0,
@@ -430,7 +430,7 @@
       "fuentes.py": 100.0,
       "control.py": 96.4,
       "injector.py": 96.9,
-      "ledger.py": 100.0,
+      "ledger.py": 99.1,
       "preparacion.py": 93.5,
       "extraccion.py": 95.3,
       "spark.py": 58.2,
@@ -439,7 +439,7 @@
       "gobierno.py": 96.3,
       "pipeline.py": 84.2,
       "recalculo.py": 92.9,
-      "reproducibilidad.py": 71.3,
+      "reproducibilidad.py": 75.6,
       "analisis.py": 26.1,
       "catalogo.py": 0.0,
       "encaje.py": 0.0,

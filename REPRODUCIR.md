@@ -33,7 +33,9 @@ acierto; el entorno exacto en que corrió, para pegarlo en un acta; y, al final,
 El recálculo va último a propósito, y desde el 8 de octubre de 2026 **sale en verde**:
 el paquete que lo hace posible (`make exportar-recalculo`, una sola vez, en la máquina
 con los microdatos) está versionado en `docs/resultados/recalculo/` con su suma, y
-recompone las 806 cifras de la tabla publicada sin descargar la fuente. Está al final
+recompone las 806 cifras de la tabla publicada sin descargar la fuente; desde el 15 de
+octubre de 2026 lo mismo vale para el segundo caso de estudio (`make recalcular-defunciones`,
+1.106 cifras, paquete en `docs/resultados/recalculo/defunciones/`). Está al final
 para que lo que no depende de él (el manifiesto, la cota) llegue a verificarse antes
 de que la compuerta corte.
 
@@ -66,7 +68,8 @@ necesita los microdatos, y está en la sección 2.
 ### El recálculo, por separado
 
 ```bash
-make recalcular
+make recalcular                 # primer caso, nacimientos (806 cifras)
+make recalcular-defunciones     # segundo caso, defunciones no fetales (1.106 cifras)
 ```
 
 Recompone la tabla comparativa y el desglose por instancia de cada línea desde

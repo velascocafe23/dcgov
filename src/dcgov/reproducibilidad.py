@@ -59,6 +59,9 @@ DERIVADAS = (
     "docs/resultados/sesion10/adjudicacion",
     "docs/resultados/sesion10c",
     "docs/resultados/adopcion",
+    # El segundo caso de estudio entero: la corrida, su autoria, la aridad, el
+    # bloque de control y el censo. La ronda 11 lo encontro sin firmar.
+    "docs/resultados/defunciones",
 )
 """Tablas y carpetas que se derivan de artefactos versionados y se firman
 fichero a fichero, recorriendo subcarpetas."""
@@ -105,6 +108,26 @@ ENTRADAS = {
     "docs/resultados/adopcion/nyc_tlc_yellow/documento.txt": (
         "el diccionario de los taxis amarillos de NYC con un localizador por campo, como lo recibio el modelo"
     ),
+    # El segundo caso de estudio: lo que se fijo antes de medir, lo que recibio el
+    # modelo y el criterio de acierto con que se recompone su tabla.
+    "docs/preregistro_defunciones.md": (
+        "lo que se fijo antes de medir el segundo caso (defunciones no fetales 2023)"
+    ),
+    "experiments/eevv_defunciones_2023/config.yaml": (
+        "el plan de inyeccion del segundo caso, con la suma del fichero del DANE que exige"
+    ),
+    "src/dcgov/taxonomies/eevv_defunciones_2023.py": (
+        "el registro de la taxonomia del segundo caso: el criterio de acierto de su tabla"
+    ),
+    "docs/fuentes/MINSALUD-RUAF-ND.defunciones.txt": (
+        "el texto del certificado de defuncion del manual del RUAF-ND tal como lo recibio el modelo"
+    ),
+    "docs/resultados/recalculo/defunciones/ledger_publicable.csv": (
+        "la verdad-terreno del segundo caso sin las dos columnas de microdato"
+    ),
+    "docs/resultados/recalculo/defunciones/nativas.csv": (
+        "las filas del segundo caso que ya violaban una instancia en los datos oficiales"
+    ),
 }
 """Lo que hay que tener identico antes de comparar un resultado. No incluye el
 `.sav`: no se versiona, y su suma se verifica en `make prepare-eevv`.
@@ -126,6 +149,10 @@ SHA256_FUENTE = "e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da3
 """`BD-EEVV-Nacimientos-2023.sav`, catalogo 843 del DANE. La misma constante que
 comprueba `experiments/eevv_2023/prepare.py`, repetida aqui a proposito: el
 manifiesto tiene que poder leerse solo."""
+
+SHA256_FUENTE_DEFUNCIONES = "9d4d59056c3367a4e36572d8c1b46365aeae04d776c1a3b18878186d6467baa2"
+"""`BD-EEVV-Defuncionesnofetales-2023.sav`, el fichero del segundo caso, la misma
+constante que `experiments/eevv_defunciones_2023/config.yaml` exige en `prepare`."""
 
 DETERMINISTA = {"L1": True, "L2": False, "L3": True, "L4": False, "L5": False}
 """Que linea puede exigir coincidencia exacta.
@@ -277,6 +304,11 @@ def construir(
             "catalogo": "https://microdatos.dane.gov.co/index.php/catalog/843",
             "fichero": "BD-EEVV-Nacimientos-2023.sav",
             "sha256": SHA256_FUENTE,
+        },
+        "fuente_primaria_segundo_caso": {
+            "catalogo": "https://microdatos.dane.gov.co/index.php/catalog/843",
+            "fichero": "BD-EEVV-Defuncionesnofetales-2023.sav",
+            "sha256": SHA256_FUENTE_DEFUNCIONES,
         },
         "entradas": _entradas(base, entradas),
         # Lo que falta por producir, nombrado. Un manifiesto que lista cuatro
