@@ -47,9 +47,9 @@ pueda atribuirse al modelo. Es el objeto que el experimento mide, y está
 descrito en los apartados 5.1.6, 5.1.7 y 6.4.2.
 
 **Revisión interna asistida.** Antes de someter este documento, el informe y el
-repositorio se sometieron a diez rondas de revisión crítica ejecutadas por agentes
+repositorio se sometieron a doce rondas de revisión crítica ejecutadas por agentes
 de modelo de lenguaje con encargos independientes: plataforma, metodología, lectura
-de jurado, estado de la práctica en la industria, autoría del texto y, en las dos
+de jurado, estado de la práctica en la industria, autoría del texto y, en las cuatro
 últimas, un panel de validez que calificó contra la rúbrica del comité. Sus actas, con
 los hallazgos, lo aceptado, lo discutido y lo corregido, forman parte del
 repositorio. Esa revisión no sustituye a la del director ni a la del jurado: su
@@ -63,8 +63,8 @@ la bibliografía que esos dos defectos habrían hecho fallar.
 
 **Adjudicación asistida de las detecciones inválidas.** La precisión ajustada que
 el capítulo 7 reporta sale de adjudicar, caso por caso, 297 detecciones muestreadas
-de la última corrida contra la documentación de la fuente, con el protocolo del
-anexo correspondiente. Esa adjudicación no la hicieron personas: la hicieron dos
+de la última corrida contra la documentación de la fuente, con el protocolo que el
+apartado 7.1.3 describe. Esa adjudicación no la hicieron personas: la hicieron dos
 agentes de modelo de lenguaje (modelos de la familia Claude, de Anthropic, en
 octubre de 2026), cada uno con el DDI, el manual del instrumento, las reglas de cada
 corrida y un evaluador que ejecuta las reglas sobre cada fila; el segundo recibió un
@@ -85,4 +85,4 @@ decidió qué se mide ni cómo. La única salida de un modelo que entra como obj
 medición son las reglas de las líneas base segunda, cuarta y quinta, bajo el
 protocolo del apartado 5.1.7. Todas las cifras del documento
 provienen de corridas reproducibles del repositorio, y cualquier tercero puede
-regenerarlas conforme al anexo de reproducibilidad.
+regenerarlas conforme a la guía de reproducción del repositorio.

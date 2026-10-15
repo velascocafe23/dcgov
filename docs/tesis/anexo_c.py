@@ -98,14 +98,14 @@ for f in pruebas["ficheros"]:
 for familia, datos in pruebas["familias"].items():
     ficheros = por_familia.get(familia, [])
     detalle = "; ".join(
-        f"{f['fichero']}.py, {n(f['pruebas'])} pruebas"
-        + (f" ({n(f['omitidas'])} omitidas)" if f["omitidas"] else "")
+        f"{f['fichero']}.py, {n(f['pruebas'])} {'prueba' if f['pruebas'] == 1 else 'pruebas'}"
+        + (f" ({n(f['omitidas'])} {'omitida' if f['omitidas'] == 1 else 'omitidas'})" if f["omitidas"] else "")
         + f", {seg(f['segundos'])}"
         for f in sorted(ficheros, key=lambda f: -f["pruebas"])
     )
     bloques.append(
         cuerpo(
-            f"{familia} · {n(datos['pruebas'])} pruebas en {datos['ficheros']} "
+            f"{familia} · {n(datos['pruebas'])} {'prueba' if datos['pruebas'] == 1 else 'pruebas'} en {datos['ficheros']} "
             f"{'fichero' if datos['ficheros'] == 1 else 'ficheros'}: {detalle}.",
             sangria=False,
         )
@@ -188,7 +188,7 @@ bloques.append(
         "entrada citada, una sola secuencia alfabética, sin marcadores de pendiente), encaje de las figuras en "
         "la página con tipografía por encima del mínimo, y la paleta de las figuras medida contra la visión "
         "deficiente del color. Las compuertas están en docs/tesis y src/dcgov/resultados, y esta versión las pasa "
-        "todas; la revisión externa que calificó la V1.4 encontró once defectos en el texto que aún no las tenía.",
+        "todas; la primera revisión externa encontró once defectos en el texto que aún no las tenía.",
         sangria=False,
     )
 )

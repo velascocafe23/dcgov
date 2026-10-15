@@ -80,7 +80,19 @@ def leer(junit: Path, cobertura: Path) -> dict:
             resultado = "fallida"
         elif c.find("skipped") is not None:
             resultado = "omitida"
-            motivos_omision[(c.find("skipped").get("message") or "").strip()[:120]] += 1
+            motivo = (c.find("skipped").get("message") or "").strip()
+            if motivo == "collection skipped":
+                # pytest.importorskip a nivel de modulo: el motivo real va en el
+                # cuerpo del elemento («could not import 'airflow'»). En espanol y
+                # diciendo donde si corre, que es lo que un lector del anexo pregunta.
+                cuerpo = c.find("skipped").text or ""
+                motivo = (
+                    "el módulo airflow no está instalado en este entorno; el DAG se prueba con "
+                    "Airflow real en un trabajo aparte de integración continua"
+                    if "airflow" in cuerpo
+                    else f"fichero omitido en la recolección: {cuerpo.strip()[:80]}"
+                )
+            motivos_omision[motivo[:160]] += 1
         segundos = float(c.get("time") or 0)
         filas.append(
             {
