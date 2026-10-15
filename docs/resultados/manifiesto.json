@@ -62,7 +62,7 @@
       "que_es": "el diccionario de los taxis amarillos de NYC con un localizador por campo, como lo recibio el modelo"
     },
     "docs/preregistro_defunciones.md": {
-      "sha256": "675281feb386b916883c4a5c459e79d96cfda4d86fd1adb4be5c8cd71ec108b1",
+      "sha256": "dfc848fc3894004a917e40c9df6f234e833975a135ac9b9f9f2eb0e2127689a3",
       "que_es": "lo que se fijo antes de medir el segundo caso (defunciones no fetales 2023)"
     },
     "experiments/eevv_defunciones_2023/config.yaml": {
@@ -185,7 +185,7 @@
     "docs/resultados/adopcion/secop_ii/respuesta_pares.txt": "83678d6767c30cd36e6128395e3206632b89988003f87569bf9567e2b5577949",
     "docs/resultados/adopcion/secop_ii/resumen.json": "b4ae2e43c8dadba87cdc433962b49b45ba92cc339c2f7466c07f40dad2404a55",
     "docs/resultados/adopcion/secop_ii/validador.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "docs/resultados/defunciones/README.md": "ff7f5b7910c7e3abf3a87904dd797f77dea9ee22b9b431f463346490fd750758",
+    "docs/resultados/defunciones/README.md": "facb0c1a85262bd2b75856ad6bd98e59d1694b5bdf503875c3ddf72d71b3440d",
     "docs/resultados/defunciones/aridad/aridad_por_instancia_L1.csv": "1a2668277625a2901e34d0e4010fd6ab8937633091e925d1f70e03a937e683d7",
     "docs/resultados/defunciones/aridad/aridad_por_instancia_L2.csv": "c7d78eac14ed28aada31cbf160eda3bf067412d60f662cce2dfc3c89de863938",
     "docs/resultados/defunciones/aridad/aridad_por_instancia_L3.csv": "babd1010defe78d664f38e4dbb40c9568015132ed0b82a73258779a6f563766c",
@@ -323,7 +323,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
-    "commit": "e2c63c27dc380d9a7800b8265a3446e8bbc709b9",
+    "commit": "ca2b7b15b511cb4f2b24443679fb4bbc8e127a2e",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
