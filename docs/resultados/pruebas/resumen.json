@@ -1,9 +1,9 @@
 {
   "total": 869,
-  "superadas": 856,
+  "superadas": 857,
   "omitidas": 12,
-  "fallidas": 1,
-  "segundos": 265.7,
+  "fallidas": 0,
+  "segundos": 234.1,
   "motivos_de_omision": {
     "el tipo usa campos sin codigo de faltante declarado": 11,
     "collection skipped": 1
@@ -117,7 +117,7 @@
       "pruebas": 71,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 6.0
+      "segundos": 5.9
     },
     {
       "fichero": "test_adjudicar_html",
@@ -125,7 +125,7 @@
       "pruebas": 1,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 7.4
+      "segundos": 2.7
     },
     {
       "fichero": "test_adopcion",
@@ -133,7 +133,7 @@
       "pruebas": 6,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.8
+      "segundos": 1.5
     },
     {
       "fichero": "test_adopcion_fuentes",
@@ -157,7 +157,7 @@
       "pruebas": 25,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 31.0
+      "segundos": 31.4
     },
     {
       "fichero": "test_autoria",
@@ -165,7 +165,7 @@
       "pruebas": 48,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 4.3
+      "segundos": 4.1
     },
     {
       "fichero": "test_bloque_control",
@@ -173,7 +173,7 @@
       "pruebas": 18,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 41.0
+      "segundos": 42.9
     },
     {
       "fichero": "test_catalogo_uc",
@@ -181,7 +181,7 @@
       "pruebas": 9,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.8
+      "segundos": 0.6
     },
     {
       "fichero": "test_cli",
@@ -205,7 +205,7 @@
       "pruebas": 23,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 42.1
+      "segundos": 14.0
     },
     {
       "fichero": "test_dag_airflow",
@@ -253,7 +253,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.2
+      "segundos": 0.3
     },
     {
       "fichero": "test_ledger",
@@ -269,7 +269,7 @@
       "pruebas": 17,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.3
+      "segundos": 0.4
     },
     {
       "fichero": "test_lineas_base_extraccion",
@@ -285,7 +285,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 57.5
+      "segundos": 59.0
     },
     {
       "fichero": "test_metrics",
@@ -301,7 +301,7 @@
       "pruebas": 27,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 18.1
+      "segundos": 18.5
     },
     {
       "fichero": "test_oraculo",
@@ -309,7 +309,7 @@
       "pruebas": 16,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 25.0
+      "segundos": 22.8
     },
     {
       "fichero": "test_portada",
@@ -333,7 +333,7 @@
       "pruebas": 42,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.2
+      "segundos": 0.3
     },
     {
       "fichero": "test_publicacion",
@@ -341,7 +341,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.6
+      "segundos": 0.3
     },
     {
       "fichero": "test_recalculo",
@@ -349,15 +349,15 @@
       "pruebas": 26,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 3.0
+      "segundos": 2.9
     },
     {
       "fichero": "test_reproducibilidad",
       "familia": "Recálculo y reproducibilidad",
       "pruebas": 19,
       "omitidas": 0,
-      "fallidas": 1,
-      "segundos": 0.4
+      "fallidas": 0,
+      "segundos": 0.5
     },
     {
       "fichero": "test_resultados",
@@ -409,7 +409,7 @@
     }
   ],
   "cobertura": {
-    "lineas_cubiertas_pct": 83.6,
+    "lineas_cubiertas_pct": 83.5,
     "lineas": 5719,
     "por_modulo": {
       "__init__.py": 100.0,
@@ -439,7 +439,7 @@
       "gobierno.py": 96.3,
       "pipeline.py": 84.2,
       "recalculo.py": 92.9,
-      "reproducibilidad.py": 75.6,
+      "reproducibilidad.py": 71.7,
       "analisis.py": 26.1,
       "catalogo.py": 0.0,
       "encaje.py": 0.0,
