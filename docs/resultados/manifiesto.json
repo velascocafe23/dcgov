@@ -7,6 +7,11 @@
     "fichero": "BD-EEVV-Nacimientos-2023.sav",
     "sha256": "e6db2a924c88d5b5a01f94714cabb0089eb9ac8e7aa7339e50ab5c154ff9da39"
   },
+  "fuente_primaria_segundo_caso": {
+    "catalogo": "https://microdatos.dane.gov.co/index.php/catalog/843",
+    "fichero": "BD-EEVV-Defuncionesnofetales-2023.sav",
+    "sha256": "9d4d59056c3367a4e36572d8c1b46365aeae04d776c1a3b18878186d6467baa2"
+  },
   "entradas": {
     "docs/fuentes/COL-DANE-EEVV-2023.xml": {
       "sha256": "1ac7802f08a02308b947510f42341ef8787a02f2eda23e2bc43869b9909060d7",
@@ -55,6 +60,30 @@
     "docs/resultados/adopcion/nyc_tlc_yellow/documento.txt": {
       "sha256": "ee9c7b1e9c3922098a7a7d5deef086ce6cdb6d1f30b93b403787828351ddea55",
       "que_es": "el diccionario de los taxis amarillos de NYC con un localizador por campo, como lo recibio el modelo"
+    },
+    "docs/preregistro_defunciones.md": {
+      "sha256": "675281feb386b916883c4a5c459e79d96cfda4d86fd1adb4be5c8cd71ec108b1",
+      "que_es": "lo que se fijo antes de medir el segundo caso (defunciones no fetales 2023)"
+    },
+    "experiments/eevv_defunciones_2023/config.yaml": {
+      "sha256": "5f0d20c42045d4ab4cbf7c5257e7d9d2d170f33871ce5c4f025e5944f91b58f4",
+      "que_es": "el plan de inyeccion del segundo caso, con la suma del fichero del DANE que exige"
+    },
+    "src/dcgov/taxonomies/eevv_defunciones_2023.py": {
+      "sha256": "60e5292fe9817ed42319576b979949249358724e8f97d2443687a1b81187b4be",
+      "que_es": "el registro de la taxonomia del segundo caso: el criterio de acierto de su tabla"
+    },
+    "docs/fuentes/MINSALUD-RUAF-ND.defunciones.txt": {
+      "sha256": "25e1ff775087f739e56633380cd2c9342c3c42d8c04d20d4a08b17518841ee28",
+      "que_es": "el texto del certificado de defuncion del manual del RUAF-ND tal como lo recibio el modelo"
+    },
+    "docs/resultados/recalculo/defunciones/ledger_publicable.csv": {
+      "sha256": "1e17b353e6512fe8929af96530da77278b4c12863122a40cf770189a9a6e38ea",
+      "que_es": "la verdad-terreno del segundo caso sin las dos columnas de microdato"
+    },
+    "docs/resultados/recalculo/defunciones/nativas.csv": {
+      "sha256": "ec88559aff34989c60bd08207c00a8fe6b7cf8d706abc46b770f5f2b64145d1f",
+      "que_es": "las filas del segundo caso que ya violaban una instancia en los datos oficiales"
     }
   },
   "entradas_pendientes": [],
@@ -155,7 +184,85 @@
     "docs/resultados/adopcion/secop_ii/respuesta_cruda.txt": "4d643245ea02343283178dc3692e65f5f793aae1c4e88d44f414ea6a6e3e3f37",
     "docs/resultados/adopcion/secop_ii/respuesta_pares.txt": "83678d6767c30cd36e6128395e3206632b89988003f87569bf9567e2b5577949",
     "docs/resultados/adopcion/secop_ii/resumen.json": "b4ae2e43c8dadba87cdc433962b49b45ba92cc339c2f7466c07f40dad2404a55",
-    "docs/resultados/adopcion/secop_ii/validador.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "docs/resultados/adopcion/secop_ii/validador.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/resultados/defunciones/README.md": "ff7f5b7910c7e3abf3a87904dd797f77dea9ee22b9b431f463346490fd750758",
+    "docs/resultados/defunciones/aridad/aridad_por_instancia_L1.csv": "1a2668277625a2901e34d0e4010fd6ab8937633091e925d1f70e03a937e683d7",
+    "docs/resultados/defunciones/aridad/aridad_por_instancia_L2.csv": "c7d78eac14ed28aada31cbf160eda3bf067412d60f662cce2dfc3c89de863938",
+    "docs/resultados/defunciones/aridad/aridad_por_instancia_L3.csv": "babd1010defe78d664f38e4dbb40c9568015132ed0b82a73258779a6f563766c",
+    "docs/resultados/defunciones/aridad/aridad_por_instancia_L4.csv": "eacdfd9cacf2d21a381232296f9bcd52cc5d59a029457aec6c68437e07c8762e",
+    "docs/resultados/defunciones/aridad/aridad_por_instancia_L5.csv": "93e2379425a41cfb52b9b79ffcde92c7ad4f47630b8fc08f8f8ccd451fbb8ce5",
+    "docs/resultados/defunciones/aridad/aridad_reglas_L1.csv": "2920ca58995171da60a1e4cc0e0e6d46457f56f5362cdefe37ca2996322dff02",
+    "docs/resultados/defunciones/aridad/aridad_reglas_L2.csv": "2b1f65865d6d0bcb45dd1845a1afd839b1168583de711e67a44ad1ab4be444b6",
+    "docs/resultados/defunciones/aridad/aridad_reglas_L3.csv": "63e27efb2fc996ef02d53af6fdbb0f1596ea0e40b0ffd77dc842152abcb41368",
+    "docs/resultados/defunciones/aridad/aridad_reglas_L4.csv": "0b67ad7b750eba1d284e627492add2e04b83f99b92b7adc7066054b54bb7e4b3",
+    "docs/resultados/defunciones/aridad/aridad_reglas_L5.csv": "3f6e7fa5c11111918a7743e3e99ce721b6ff10ac7b4fb81830d9e102d423fd43",
+    "docs/resultados/defunciones/aridad/aridad_resumen.json": "bc4f13ec4496d79456b3cf7053a5617c0de1ea1cbcf7fd915d1925afa60b7255",
+    "docs/resultados/defunciones/autoria/acta.json": "f0fb58f15ed52b36e393ffe4bb121920a8ec1f14567f26fb6913563be68c14a7",
+    "docs/resultados/defunciones/autoria/cola_revision.csv": "af90f4b53b79e9b887a8d5a5ac2ce80ec5ea2fc67863d7e80f376486b231fea4",
+    "docs/resultados/defunciones/autoria/contrato_l4.yaml": "18a8645b6183db2677589b53ecba0c8fada7ec4f2118e6f375fd81fc70d87295",
+    "docs/resultados/defunciones/autoria/contrato_l4_sin_reescritura.yaml": "6e954cf8827424cc89e33000073271f5ada6ab107ac46995cce66e1cd0fe1821",
+    "docs/resultados/defunciones/autoria/entrada_L4.txt": "b4806a36133695bb21dc98d58d881014e9319cff0ddacd2a9bba9ffb95915ed5",
+    "docs/resultados/defunciones/autoria/entrada_L4_pares.txt": "93dcb5104b3ae11e39fff8e7a001a5299e4684db6dc7494b3a3649fbe93020a7",
+    "docs/resultados/defunciones/autoria/respuesta_cruda.txt": "02e3b8d8ef7bc1fd108a41fce843dc559c464529cad99288df20a31c457fb196",
+    "docs/resultados/defunciones/autoria/respuesta_pares.txt": "cb99debaa309fa65788b6367614fac378fc955d4009426ca07cf0a2ba4d1f1ec",
+    "docs/resultados/defunciones/bloque_de_control.csv": "109eeb2394be332e3752823bfdfa2c86e3146f18453c7de8df9517b8e9c37301",
+    "docs/resultados/defunciones/censo.csv": "598e90cc904c54f77622d3af364a9aa14e7eda866f3e33b27df9b247bf187682",
+    "docs/resultados/defunciones/comparativa.csv": "a16d77a8c97c5b3a6615d235891d98b633a9be01526051f1c25f74c82a0a30e1",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/comparativa.csv": "a0df6135ece02b7b763f84167ec5fd05a8d729187491f7269e990128aa340d5d",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/detecciones_L1.csv": "3402598d7cb9bb07d70e0218b42bffe2737209cd394f13ea0491b4f55b247d20",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/detecciones_L2.csv": "1dcbf4d1af2e8bb42dafdc810592ed21b3ffd141ca164c58d3eee091265306a2",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/detecciones_L3.csv": "54d4363a0e2c4a447f42e81e320c87148a897c4d4217f089025237edea276706",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/detecciones_L5.csv": "a6d5ad9df4d997a80e7e18cc159a956b64534a5c0143a9ef179e9c407f4de61a",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/entrada_L5.txt": "74482776da5942cd166b05218534b15760ccf06019894c7e4c2a13f0395e468a",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/notas.json": "2689f83b2504dcaa40c16b140352c7543cf075fb4fb22e22eb30188cc62ebaec",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/por_instancia_L1.csv": "787eaecec51f5b9d0ef0ee5088e515885e7bde1c7f666a92bca569fbf96f2cd7",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/por_instancia_L2.csv": "b18d3c29da2a680b0b4e639e6c263fa069c589d43773cccc0636d43bfa6217c1",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/por_instancia_L3.csv": "6fe596673e11c55fe39429643d49beb9a8c0479c40bf524f103eb1d3a86c7367",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/por_instancia_L5.csv": "a4101d77ccd36087a766c88970ff87c7745798831a0103898ca1d0bf37979b6f",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/reglas_L1.yaml": "2ce3390870a1d32c321ee3bb1e1986ed0ef9924fbe907a3412d8ab938d699d1d",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/reglas_L2.yaml": "b7844a34a0fccd1139dcc469af4e459550e57013bb8ebe10e5deca20708c286c",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/reglas_L3.yaml": "e868c2bce58b1bd51917fd82b332d2e45835da293ebc6433b6b5d6e78cb40076",
+    "docs/resultados/defunciones/corridas/20261014T204719Z/reglas_L5.yaml": "0e57d022b53af501cb2113482b93ac13c79b8f75244cea973cdaf2f7630f0c9e",
+    "docs/resultados/defunciones/corridas/20261014T211642Z/comparativa.csv": "b66c029ee49e73ba86c6a7cf5dec021f2dec8d96b6e5b27f2ee2b1f0a0dda384",
+    "docs/resultados/defunciones/corridas/20261014T211642Z/detecciones_L5.csv": "a6d5ad9df4d997a80e7e18cc159a956b64534a5c0143a9ef179e9c407f4de61a",
+    "docs/resultados/defunciones/corridas/20261014T211642Z/entrada_L5.txt": "74482776da5942cd166b05218534b15760ccf06019894c7e4c2a13f0395e468a",
+    "docs/resultados/defunciones/corridas/20261014T211642Z/notas.json": "04cb0d092092afa8905c853664900ea59ca00f9a14a0c56f949baa25be4963a0",
+    "docs/resultados/defunciones/corridas/20261014T211642Z/por_instancia_L5.csv": "a4101d77ccd36087a766c88970ff87c7745798831a0103898ca1d0bf37979b6f",
+    "docs/resultados/defunciones/corridas/20261014T211642Z/reglas_L5.yaml": "eca6cc997c4e072609362001ec56314038391c3dc029298f341fbd5f990e3548",
+    "docs/resultados/defunciones/corridas/20261014T212752Z/comparativa.csv": "9cbd83cc86456cc0321503077a0bb03fb2630a8a4a417772f96876125dafd051",
+    "docs/resultados/defunciones/corridas/20261014T212752Z/detecciones_L4.csv": "d335e0c8a73689a61da9fa4119aa413476a0fff17949e896c484eb91d94c892d",
+    "docs/resultados/defunciones/corridas/20261014T212752Z/notas.json": "7d86e092b5627e5f968a5490a89ecc2bb1ef6f3fce6c01ba89bba3a3b43c6575",
+    "docs/resultados/defunciones/corridas/20261014T212752Z/por_instancia_L4.csv": "cc3fdb272156a1fa46f5a2d03333967e716f6273b52b31872a88ca5f6bd20d52",
+    "docs/resultados/defunciones/corridas/20261014T212752Z/reglas_L4.yaml": "9093ee5c6f2bcd8e89a5fbb80dfb86826ff00da077cfde065ed79c5542b507ec",
+    "docs/resultados/defunciones/detecciones_L1.csv": "3402598d7cb9bb07d70e0218b42bffe2737209cd394f13ea0491b4f55b247d20",
+    "docs/resultados/defunciones/detecciones_L2.csv": "1dcbf4d1af2e8bb42dafdc810592ed21b3ffd141ca164c58d3eee091265306a2",
+    "docs/resultados/defunciones/detecciones_L3.csv": "54d4363a0e2c4a447f42e81e320c87148a897c4d4217f089025237edea276706",
+    "docs/resultados/defunciones/detecciones_L4.csv": "d335e0c8a73689a61da9fa4119aa413476a0fff17949e896c484eb91d94c892d",
+    "docs/resultados/defunciones/detecciones_L5.csv": "a6d5ad9df4d997a80e7e18cc159a956b64534a5c0143a9ef179e9c407f4de61a",
+    "docs/resultados/defunciones/entrada_L5.txt": "74482776da5942cd166b05218534b15760ccf06019894c7e4c2a13f0395e468a",
+    "docs/resultados/defunciones/figuras/cobertura_por_alcance.csv": "4f583467838c4fc0c9feba9a2dc3ecbb924ebd436c1bd8206041f260879b7f9a",
+    "docs/resultados/defunciones/figuras/cobertura_por_alcance.png": "2b64c618b09435d55db1568bd274dbeccf2bbfdd096096f87b38bdade2b1f3f1",
+    "docs/resultados/defunciones/figuras/cobertura_por_alcance.svg": "24cc13ac126616e9e874b5545908a19655e5f1db00cb73b4acd55df51b9a0ace",
+    "docs/resultados/defunciones/figuras/cobertura_por_instancia.png": "4b0c3bc2f4d0aa5c7e92e45b9036ddd12212ca5b0218e037ca3f29131347ce9b",
+    "docs/resultados/defunciones/figuras/cobertura_por_instancia.svg": "9f59a3112a7323c7cb3c3d91a125c123933febcfd82f549b8b66ae9d7d72b46c",
+    "docs/resultados/defunciones/figuras/cobertura_por_procedencia.csv": "9a8ca0d7ea154c4db14f62b40baa6d041f0976611fae495cd8fccbc11f09e2ac",
+    "docs/resultados/defunciones/figuras/cobertura_por_procedencia.png": "1c055dcc67f1ef571ea5360c4ec57fb08f75b38c95e3e37e3e1b0c73a0f015ea",
+    "docs/resultados/defunciones/figuras/cobertura_por_procedencia.svg": "dcb3cac3085932115975b9f187ca5c46a48d95b464d01b91717dff61ed19c7cb",
+    "docs/resultados/defunciones/figuras/matriz_cobertura.csv": "5a30868249071ee870563d401a8ac31d8486300b83aff3a110a987823deeb63b",
+    "docs/resultados/defunciones/figuras/perfil_de_lineas.png": "d95839ab12950f3a30bacf9850b33156e485d9eaaf72d55a2582339424db608a",
+    "docs/resultados/defunciones/figuras/perfil_de_lineas.svg": "ae08f7f2464bc3b4776ec74c35b0116fdef7d8fa3b8d6385ea0ae14560b47f28",
+    "docs/resultados/defunciones/figuras/relaciones_entre_campos.csv": "658b0b3f8b65d0c005b30e60304640ba43e7914d8929006b3fe9bf8d606614ab",
+    "docs/resultados/defunciones/notas.json": "7d86e092b5627e5f968a5490a89ecc2bb1ef6f3fce6c01ba89bba3a3b43c6575",
+    "docs/resultados/defunciones/por_instancia_L1.csv": "787eaecec51f5b9d0ef0ee5088e515885e7bde1c7f666a92bca569fbf96f2cd7",
+    "docs/resultados/defunciones/por_instancia_L2.csv": "b18d3c29da2a680b0b4e639e6c263fa069c589d43773cccc0636d43bfa6217c1",
+    "docs/resultados/defunciones/por_instancia_L3.csv": "6fe596673e11c55fe39429643d49beb9a8c0479c40bf524f103eb1d3a86c7367",
+    "docs/resultados/defunciones/por_instancia_L4.csv": "cc3fdb272156a1fa46f5a2d03333967e716f6273b52b31872a88ca5f6bd20d52",
+    "docs/resultados/defunciones/por_instancia_L5.csv": "a4101d77ccd36087a766c88970ff87c7745798831a0103898ca1d0bf37979b6f",
+    "docs/resultados/defunciones/reglas_L1.yaml": "2ce3390870a1d32c321ee3bb1e1986ed0ef9924fbe907a3412d8ab938d699d1d",
+    "docs/resultados/defunciones/reglas_L2.yaml": "b7844a34a0fccd1139dcc469af4e459550e57013bb8ebe10e5deca20708c286c",
+    "docs/resultados/defunciones/reglas_L3.yaml": "e868c2bce58b1bd51917fd82b332d2e45835da293ebc6433b6b5d6e78cb40076",
+    "docs/resultados/defunciones/reglas_L4.yaml": "9093ee5c6f2bcd8e89a5fbb80dfb86826ff00da077cfde065ed79c5542b507ec",
+    "docs/resultados/defunciones/reglas_L5.yaml": "eca6cc997c4e072609362001ec56314038391c3dc029298f341fbd5f990e3548"
   },
   "resultados": {
     "ledger_checksum": "4ee089abfbeae2c8d8d1f692a40d289810de3e23b3c2e56a52381d06e953565a",
@@ -216,7 +323,7 @@
   "entorno_de_referencia": {
     "python": "3.13.15",
     "plataforma": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
-    "commit": "8ec8c9d909895e74a57c8971704de9dd5571a33a",
+    "commit": "e2c63c27dc380d9a7800b8265a3446e8bbc709b9",
     "arbol_sucio": false,
     "paquetes": {
       "pandas": "3.0.6",
