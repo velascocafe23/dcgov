@@ -1,9 +1,9 @@
 {
   "total": 869,
-  "superadas": 856,
+  "superadas": 857,
   "omitidas": 12,
-  "fallidas": 1,
-  "segundos": 220.5,
+  "fallidas": 0,
+  "segundos": 220.8,
   "motivos_de_omision": {
     "el tipo usa campos sin codigo de faltante declarado": 11,
     "el módulo airflow no está instalado en este entorno; el DAG se prueba con Airflow real en un trabajo aparte de integración continua": 1
@@ -125,7 +125,7 @@
       "pruebas": 1,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.6
+      "segundos": 2.1
     },
     {
       "fichero": "test_adopcion",
@@ -133,7 +133,7 @@
       "pruebas": 6,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.6
+      "segundos": 1.4
     },
     {
       "fichero": "test_adopcion_fuentes",
@@ -157,7 +157,7 @@
       "pruebas": 46,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 1.5
+      "segundos": 1.4
     },
     {
       "fichero": "test_arnes",
@@ -165,7 +165,7 @@
       "pruebas": 25,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 32.0
+      "segundos": 30.5
     },
     {
       "fichero": "test_autoria",
@@ -173,7 +173,7 @@
       "pruebas": 48,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 3.6
+      "segundos": 3.4
     },
     {
       "fichero": "test_bloque_control",
@@ -181,7 +181,7 @@
       "pruebas": 18,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 40.3
+      "segundos": 40.4
     },
     {
       "fichero": "test_catalogo_uc",
@@ -213,7 +213,7 @@
       "pruebas": 23,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 13.2
+      "segundos": 12.7
     },
     {
       "fichero": "test_dag_airflow",
@@ -229,7 +229,7 @@
       "pruebas": 13,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 0.8
+      "segundos": 0.7
     },
     {
       "fichero": "test_espaciado",
@@ -253,7 +253,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.5
+      "segundos": 2.6
     },
     {
       "fichero": "test_injection",
@@ -293,7 +293,7 @@
       "pruebas": 5,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 53.6
+      "segundos": 55.0
     },
     {
       "fichero": "test_metrics",
@@ -309,7 +309,7 @@
       "pruebas": 27,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 16.9
+      "segundos": 18.2
     },
     {
       "fichero": "test_oraculo",
@@ -317,7 +317,7 @@
       "pruebas": 16,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 22.0
+      "segundos": 22.3
     },
     {
       "fichero": "test_portada",
@@ -357,14 +357,14 @@
       "pruebas": 26,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 2.7
+      "segundos": 2.6
     },
     {
       "fichero": "test_reproducibilidad",
       "familia": "Recálculo y reproducibilidad",
       "pruebas": 19,
       "omitidas": 0,
-      "fallidas": 1,
+      "fallidas": 0,
       "segundos": 0.5
     },
     {
@@ -389,7 +389,7 @@
       "pruebas": 37,
       "omitidas": 0,
       "fallidas": 0,
-      "segundos": 16.7
+      "segundos": 16.9
     },
     {
       "fichero": "test_taxonomia_defunciones",
@@ -409,7 +409,7 @@
     }
   ],
   "cobertura": {
-    "lineas_cubiertas_pct": 83.6,
+    "lineas_cubiertas_pct": 83.5,
     "lineas": 5719,
     "por_modulo": {
       "__init__.py": 100.0,
@@ -439,7 +439,7 @@
       "gobierno.py": 96.3,
       "pipeline.py": 84.2,
       "recalculo.py": 92.9,
-      "reproducibilidad.py": 75.0,
+      "reproducibilidad.py": 71.7,
       "analisis.py": 26.1,
       "catalogo.py": 0.0,
       "encaje.py": 0.0,
