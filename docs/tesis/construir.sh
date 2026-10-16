@@ -70,6 +70,11 @@ python "$GUIONES/figuras.py"
 "$PY" "$GUIONES/ronda6.py" un/word/document.xml "$GUIONES/informe.md"
 "$PY" "$GUIONES/forma.py" un/word/document.xml --solo-referencias
 
+# Cada ruta del repositorio que el texto nombra, convertida en enlace directo a
+# GitHub. Va despues de ronda6 porque es sobre el texto definitivo, y antes de la
+# tabla de contenido porque no cambia ninguna pagina.
+"$PY" "$GUIONES/enlaces.py" un/word/document.xml
+
 python "$GUIONES/tabla_de_contenido.py" ajustes un/word/settings.xml
 
 armar                                                      # pasada 1: medir
